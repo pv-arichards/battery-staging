@@ -1,0 +1,4 @@
+# Decision matrices for the draft 4 approval question (2026-11-10)
+Situation: review round 3 BLOCKING 1 (checks/2026-11-10-piece3-draft4-review-r3.md); fix edited in, tested in scratch by the round 3 reviewer and by the main agent (SET FAIL, exit 1, cause printed); no fresh reader has read the round 3 edits. AGENTS.md rule "Plans pass review in three rounds at most": "If the third round does not pass, stop and tell Jackson what is still open."
+true-dawn-260 (criteria mine): stop 99, one check 71, approve 35. Not used: its criterion "follows the three-round rule" scored only "stop" high, though every option is put to Jackson, so it did not separate the options.
+warm-spark-817 (criteria mine: final wording read by a fresh reviewer before any spend 5, acts on a known problem 4, reaches the proof run without a new planning cycle 3): one check of the fixes, then go 83; approve as is 69; stop and change the plan 16. Two runs identical (disagreement 0).

@@ -1,0 +1,68 @@
+{
+  "run_id": "2026-11-09-93d58744",
+  "time": "2026-11-09T21:25:52.176962Z",
+  "files": [
+    {
+      "role": "target",
+      "name": "proposal.md",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-router-audit-doubt/proposal.md",
+      "sha256": "fc7c4733a30b11e00cafdc83379baa4dc5db912ef150eded82eb2b4034ec6ddd"
+    },
+    {
+      "role": "target",
+      "name": "record.md",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/workspace/research/2026-11-09-is-resuming-audit-run-wf-a89ab01a-7ca-wi/record.md",
+      "sha256": "bf6ec48beb92f287d68e4b43b4e58156179595b7f372658487087d41a4170334"
+    },
+    {
+      "role": "target",
+      "name": "test-2.txt",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/workspace/research/2026-11-09-is-resuming-audit-run-wf-a89ab01a-7ca-wi/test-2.txt",
+      "sha256": "81f351c0c71a959b6d0c3a5874f1559f9a2949220ef921328e8dda36e1851c38"
+    },
+    {
+      "role": "target",
+      "name": "verdicts.md",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/reference/verdicts.md",
+      "sha256": "691e0da7cd1f0c2c6233f9aeb45241358ced4bfdbe519f1dd15d12d0feed9341"
+    },
+    {
+      "role": "target",
+      "name": "SKILL.md",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/bat-code-review-workflow/SKILL.md",
+      "sha256": "51a532e3e4f9ebee90a9bd544f0a651bcfcd365cb6f70c4f8961912dd4927f09"
+    },
+    {
+      "role": "target",
+      "name": "plan.md",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+      "sha256": "fe44663710a6a7225d3747905a7a218f54ea52a1efb6aa510a702db28ab895f2"
+    },
+    {
+      "role": "target",
+      "name": "AGENTS.md",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "sha256": "0fcc6eebec40981703c5e98444e119139a351b92968cf3c0fa6046bbf8fae5ff"
+    },
+    {
+      "role": "request",
+      "name": "request.txt",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-router-audit-doubt/request.txt",
+      "sha256": "bf81ea457e91858b39810f0c588c8a0ce661fd0bd18686b01ddcf0827439a26b"
+    },
+    {
+      "role": "criteria",
+      "name": "criteria.txt",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-router-audit-doubt/criteria.txt",
+      "sha256": "a6ff9763962f5ce4e8d530b8eef129637d01f975af67ad7bf8d6b3aed98d1183"
+    }
+  ],
+  "skills": [
+    "doubt-driven-development"
+  ],
+  "size": "normal",
+  "tier": "balance",
+  "criteria_count": 7,
+  "test_only_when_prepared": false,
+  "yes_rule": "work text: reply with one whole message that is exactly 'yes 93d58744' (yes, one space, the run code), sent after 'time'"
+}

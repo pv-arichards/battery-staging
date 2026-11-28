@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/r3-author-diagnostics.py", line 161, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/r3-author-diagnostics.py", line 153, in main
+    python=execute(item);check(item,python);check(item,result['trace'])
+                         ~~~~~^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/r3-author-diagnostics.py", line 142, in check
+    if item['phase']:assert last['phase']==item['phase'],(item['name'],last['phase'],item['phase'])
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('nested contextual interruption REPRO_AUTH/TAKEOVER', 'REVIEW', 'TAKEOVER')

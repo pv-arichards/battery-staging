@@ -1,0 +1,11 @@
+FAIL test_colours_only_from_pictures: colours not in pictures 1-2: ['#000000', '#999999', '#ff0000', '#ffffff']
+FAIL test_text_contrast: H2 #999999 on #ff0000 1.40: Too small and wrong; P #999999 on #ff0000 1.40: This line has no label and runs on. Two.; DIV #999999 on #ff0000 1.40: spills out of the slide; FOOTER #999999 on #ff0000 1.40: no links
+FAIL test_dark_title_and_parts: wrong background: ['s1-1']
+FAIL test_layout_style_labels: no single style: ['s1-1']
+FAIL test_sections_shown: missing: ['s1-1', 'Part 1 does not open with a divider']
+FAIL test_opening_lines_and_footers: ['s1-1 opening line', 's1-1 footer']
+FAIL test_slice_points_and_links: missing links ['https://innotas.atlassian.net/wiki/spaces/PlanviewOne/pages/8972697698', 'https://planview.slack.com/archives/C0C5TTCDJJX/p1793367542011789', 'https://innotas.atlassian.net/wiki/spaces/PSP0/pages/8657993850', 'https://innotas.atlassian.net/wiki/spaces/PSP0/pages/8823668737', 'https://innotas.atlassian.net/wiki/spaces/PSP0/pages/8948940802', 'https://github.com/ps-p0/Planview.Framework/pull/104', 'https://github.com/ps-p0/Planview.Capabilities/pull/64', 'https://github.com/pv-platforma/dovetail/pull/10444', 'https://planview.slack.com/archives/C0BLM0R93QW/p1792588010345789']; thin slides ['s1-1:0']
+FAIL test_navigation: fewer than 2 slides
+FAIL test_fits_at_his_sizes: 3440x1440 s1-1 text under 20px: H2; 3440x1440 s1-1 text under 20px: P; 3440x1440 s1-1 spills: DIV; 3440x1440 s1-1 text under 20px: DIV; 2056x1329 s1-1 text under 20px: H2; 2056x1329 s1-1 text under 20px: P
+FAIL test_no_errors_no_internet: errors ['planted error']; remote ['https://example.com/x.js']
+SUMMARY: 0 passed, 10 failed

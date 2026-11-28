@@ -1,0 +1,110 @@
+# Raw supplementary findings — planning walkthrough
+
+Primary: `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-flow-walkthrough.html`. SHA-256: `e4b6296b73375166a3d8ff61807921535d3cf7de6fa1d774e26a38cb10031292`. The executed extraction reports this hash. ˢʳᶜ
+
+These findings concern the fictional flow, not real approvals or live Battery enforcement. The HTML explicitly identifies its fixtures and has no execution/done transition. ˢʳᶜ Source: primary, “Throwaway abstract demonstration” and `planning-data`; extracted reducer.
+
+All priority labels and proposed remedies below are reviewer judgments, not Jackson-approved design decisions. ⁱⁿᶠ Fix: reconcile each against the exact contract and independently recheck any correction before dependent advancement.
+
+## F1 — Removed evidence and authority do not close downstream gates
+
+**Priority: P1 within the flow demonstration.** The model can depict advancement despite explicitly absent current prerequisites. ⁱⁿᶠ Fix: enforce the current prerequisites for the affected phase whenever facts change and before advancing.
+
+**Obligation:** `/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md`, “Required operating contract” — Mission and plan, Checkpoints and Actual outcome and enforcement; “Monitoring coverage inherited from the main specification” — Prove the actual current result and Enforce refusals without destroying valid completion. They require checking current authority/evidence at checkpoints and holding affected work when required checks are missing or failed. ˢʳᶜ
+
+**Observed source:** primary, checkbox `change` listener, `transition`, and `CLIENT_PLAN/advance` / `DRAFT_PLAN/advance` declarations. The listener assigns a fact directly; it does not invalidate dependent facts or move the phase. `transition` checks only that edge's short `requires` list. ˢʳᶜ
+
+**Executed counterexamples:**
+
+- Follow the nominal fixture path to `CLIENT_PLAN`; uncheck `review_pass`; set `plan_client=true`; `advance` reaches `IMPLEMENTATION_HOLD` with `review_pass=false`. ˢʳᶜ
+- Follow the nominal fixture path to `DRAFT_PLAN`; uncheck `repro_authority`, `spec_client`, `fresh_failure` and `real_chain`; set `separate_authors` and `expected_checked`; `advance` reaches `REVIEW_HOLD` with those prerequisite facts false. ˢʳᶜ
+
+Evidence: `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/review-walkthrough-r1-traces.json`, cases `review removed after gate` and `draft proceeds after authority/baseline removed`. These are executed reducer observations; UI clicks were not executed. ˢʳᶜ
+
+**Bounded proposed fix:** use a shared affected-dependency check for checkbox changes and transition entry. If a current required fact is removed, hold the affected path and invalidate dependent review evidence. Keep reporting available. Add the two traces as negative checks; checking only missing facts at their first gate does not cover removal after that gate. ⁱⁿᶠ Fix: implement only within the authorized abstract artifact and independently rerun these counterexamples.
+
+## F2 — Client revision reuses old decisions without the applicability gate
+
+**Priority: P1 within the flow demonstration.** Revision can reach the later approval boundary on a retained earlier approval while the explicit applicability fact remains false. ⁱⁿᶠ Fix: route revisions through applicability reconstruction and require evidence that each retained decision covers the revised action.
+
+**Obligation:** canonical SPEC, “Specification completeness and SDLC gates” — Change and recovery, plus “Required operating contract” — Client authority. Changed requirements/artifacts invalidate affected earlier proof; permission cannot be changed by a simulator button or recovered memory. ˢʳᶜ Supporting declaration: `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-flow-model.md`, “Transition table” — CLIENT-PLAN-DECISION; reject/revise returns the affected work rather than approving it. ˢʳᶜ
+
+**Observed source:** primary, `CLIENT_PLAN/revise` and `CLIENT_SPEC/revise`. They return to `SPECIFY` and clear only `review_pass`, `spec_review_pass` and `model_validation`. `plan_client`, `spec_client`, `sound_client`, `repro_authority`, `real_chain` and `fresh_failure` survive. The `authority_applicable` guard exists only on `RECONSTRUCT/reconciled`; neither revision edge enters reconstruction. ˢʳᶜ
+
+**Executed counterexample:** reach `CLIENT_PLAN`, set the plan-approval fixture true, then issue `revise`. Replay presentation/review with newly supplied validation and review fixtures, but never supply a new client decision or `authority_applicable`. The reducer returns to `IMPLEMENTATION_HOLD`; `authority_applicable` remains false and old client decisions/baseline fields remain true. ˢʳᶜ Evidence: trace case `client revision retains approvals and baseline without applicability`.
+
+The issue is reuse without checking applicability, not retention of a historical grant. Retaining granted authority is required by the recovery contract. ˢʳᶜ Source: SPEC, Current phase and resumption point / Change and recovery; supporting model, reconstruction paragraph.
+
+**Bounded proposed fix:** retain historical decisions, mark applicability and affected evidence unresolved on revision, and require reconciliation before reuse. Do not request a duplicate grant when the exact prior decision still applies. A materially revised plan must not inherit a current-plan approval merely because its old boolean survived. ⁱⁿᶠ Fix: add a revision trace that cannot cross the affected approval boundary until applicability is established for that revised artifact.
+
+## F3 — Repeat-error takeover is available only in CORRECT
+
+**Priority: P1 within the flow demonstration.** A confirmed trigger can coexist with continued advancement in another active phase. ⁱⁿᶠ Fix: apply the takeover trigger before ordinary work advancement in every affected active phase.
+
+**Obligation:** canonical SPEC, “Settled client answers” — Takeover trigger; “Required operating contract” — Interventions and correction. The supervisor/reviewer takes over as soon as the same error repeats after a clear checked correction; this is not restricted to repair-plan correction. ˢʳᶜ
+
+**Observed source:** primary, `transition` and `CORRECT/corrected` / `CORRECT/takeover`. The repeat-error denial is attached only to `CORRECT/corrected`; `takeover` has an edge only from `CORRECT`. Specification review and normal plan review do not check the trigger. ˢʳᶜ
+
+**Executed counterexample:** reach `REVIEW`; supply `checked_correction=true` and `repeat_error=true`. `takeover` stays in `REVIEW` with `No permitted transition for this action in this state.` Set `review_pass=true`; `advance` reaches `CLIENT_PLAN` with both trigger facts still true. ˢʳᶜ Evidence: trace case `repeat error at review`.
+
+**Bounded proposed fix:** give a confirmed repeated-error trigger precedence over ordinary affected advances. Preserve in-scope limits and independent re-review after the takeover solution. Do not require a user to choose an otherwise unrelated correction edge to activate an already-confirmed mandatory stop. ⁱⁿᶠ Fix: add trigger checks from specification review, drafting and plan review, including a simultaneous passing-review fixture.
+
+## F4 — Compaction erases a pending takeover instead of recovering it
+
+**Priority: P2 within the flow demonstration.** An already-established mandatory intervention disappears from the represented recovered state. ⁱⁿᶠ Fix: preserve the pending stop and reconstruct its supporting historical record separately from freshness-sensitive artifact proof.
+
+**Obligation:** canonical SPEC, “Current phase and resumption point,” required completion/resumption records; Takeover trigger; and Battery `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md`, “Ready to hand off or compact.” Recovery must preserve current unfinished work, stops, permissions and exact next permitted action. ˢʳᶜ
+
+**Observed source:** primary, `transition` global invalidation and `compact` declaration. Both `checked_correction` and `repeat_error` are classified as evidence and cleared. No separate pending-takeover state survives reconstruction. ˢʳᶜ
+
+**Executed counterexample:** reach `REVIEW`; `correct` enters `CORRECT`; supply both trigger facts. At this point `corrected` is blocked. Issue `compact`: phase becomes `RECONSTRUCT`, both trigger facts become false. Supply only `state_reconciled` and `authority_applicable`; `reconciled` returns to `SPECIFY`. Replaying the ordinary gates reaches `IMPLEMENTATION_HOLD` without any `TAKEOVER` transition. ˢʳᶜ Evidence: trace case `compaction erases pending takeover`.
+
+**Bounded proposed fix:** retain a historical pending intervention and the recorded pre-compaction step; recovery must reconcile that stop before work proceeds. Rechecking whether supporting observations still apply is appropriate; silently resetting the established obligation to false is insufficient. ⁱⁿᶠ Fix: add a compact/resume trace beginning at a triggered `CORRECT`, requiring takeover or an explicit source-backed resolution of the pending obligation before ordinary work resumes.
+
+## Reads, checks and limits
+
+- Read full primary HTML, full canonical SPEC, full Battery AGENTS and its imported `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/agents/2026-11-11-client-directions.md`. ˢʳᶜ
+- Read supporting `planning-model.json`, `planning-flow-model.md`, `planning-flow-model.mmd`, `check-planning-model.py` and `check-planning-html-reducer.js` in the primary folder. The Markdown includes historical author correction notes; those notes and earlier result receipts were not used as evidence for a finding. No prior author result/validation receipt was opened. ˢʳᶜ
+- Applied source/standards versus contract axes from `/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/code-review/SKILL.md`; no Git diff or further agents were used because this dispatch explicitly fixes one saved target and forbids those routes. Read `using-superpowers` (subagent skip applies) and `red-teaming-ideas`; did not invoke the latter's isolated model service because this dispatch permits pure local checks only and prohibits model runs. No full skill/workflow pass is claimed. ˢʳᶜ
+- Scratch checks retained in `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/review-walkthrough-r1-traces.cjs`; output retained in the adjacent `review-walkthrough-r1-traces.json`. Executed command: `node /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/review-walkthrough-r1-traces.cjs`. This extraction reads the primary and declared JSON, runs only isolated pure `initial`/`transition`, and checks that embedded and declared models match. They matched in this run. ˢʳᶜ
+- The scratch checks use just-in-time fixture provisioning along the nominal path; each finding changes only the stated facts/events. An initial missing-package/report control was also executed. ˢʳᶜ
+- A first inline scratch attempt failed in its helper because `reach('CORRECT')` was requested from a nominal-only path helper. The corrected retained script explicitly enters `CORRECT` through `REVIEW/correct`; it exited successfully. That harness failure is not evidence about the artifact. A later report packaging assertion also failed because it expected a full stop after a source annotation; that irrelevant punctuation assertion was removed. The corrected hash/path/report checks succeeded. ˢʳᶜ
+- Browser/server/CDP/alternate UI access, production imports, real recorder/validator reproduction, model/CLI/Git operations and target edits were not performed. The only executed JavaScript was the scratch extraction plus local result inspection. DOM binding and rendered interaction remain unverified; fixture assignments mirror the inspected change-handler assignment, not observed browser clicks. ˢʳᶜ
+- No formal train pass, Sound judgment, live enforcement claim or universal completeness claim is issued. The model's explicit boundary disclaimers were considered; the findings concern contradictions within the represented fictional flow, not absent authentication or genuine approval generation. ˢʳᶜ
+
+Next step: coordinator reconciles these raw findings against the contract, makes only authorized bounded corrections, and obtains independent rechecking; formal-review and execution holds remain. ˢʳᶜ Source: canonical SPEC, Supplementary review approved / Resumption.
+
+## Source-completion follow-up — actual applicability record
+
+Read `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/agents/agent-help-work-contract.md` in full after the coordinator identified the missing imported baseline. All thirteen skill bodies in its “Required uniform skill baseline” were then read in full. This completes the omitted reads now; it does not retroactively establish skill-first compliance for the original review. ˢʳᶜ Source: this follow-up's file-read outputs and coordinator assignment.
+
+**Actual phase and scope:** supplementary scrutiny during specification/model validation, followed here only by source completion and receipt amendment. No repair-plan drafting, implementation, activation, new target review or target edit occurred in this follow-up. ˢʳᶜ Source: original dispatch, follow-up assignment and this follow-up's operations.
+
+The table records relevant application, not completion of every skill workflow. Each source below is an installed `SKILL.md` body opened during this follow-up. ˢʳᶜ
+
+| Skill and source | Actual relevant step / evidence | Pending or inapplicable step |
+|---|---|---|
+| spec-driven-development — `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md` | “The Gated Workflow” and Specify boundaries: the receipt preserves canonical specification authority and distinguishes fictional model checks from later execution. The original raw findings/traces remain the evidence record. ˢʳᶜ | No new specification or human phase approval was produced; Plan, Tasks and Implement remain gated. Generic commit instructions do not override Battery's Git hold. ˢʳᶜ |
+| context-engineering — `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/context-engineering/SKILL.md` | “Restartable Session Boundaries”: receipt retains scope, exact trace command, baseline hash, failures, limits and next coordinator action. This amendment records the late baseline read explicitly. ˢʳᶜ | No session restart, compaction or Git inspection was performed. A complete cross-chat handoff/restart verification is not certified. ˢʳᶜ |
+| constraint-driven-development — `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/constraint-driven-development/SKILL.md` | “When NOT to use” excludes throwaway prototypes and a current code review; no new quality thresholds/defaults were adopted. Existing client requirements remain the review contract. ˢʳᶜ | No constraints interview, CONSTRAINTS.md, tool installation, enforced numerical gate or floor-enforcement run was performed or claimed. ˢʳᶜ |
+| doubt-driven-development — `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/doubt-driven-development/SKILL.md` | The original dispatch assigns the adversarial reviewer role and artifact/contract boundary; raw issues and observations were returned for coordinator reconciliation rather than treated as a verdict. “Loading Constraints” assigns orchestration to the main session. ˢʳᶜ | This helper did not run its own nested doubt cycle. Cross-model skipped: non-interactive helper context; model/service/CLI calls and further spawning were prohibited. Main-session reconciliation, applicable review-route resolution and any vetted interactive cross-model decision remain pending there. No full doubt cycle is claimed. ˢʳᶜ |
+| wayfinder — `/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/wayfinder/SKILL.md` | “Plan, don't do” and scope boundaries: this fixed source-completion assignment does not chart or decide a larger initiative. Its destination is the amended local receipt. ˢʳᶜ | No map/ticket lifecycle was invoked. No GitHub tracker, research branch, push or additional research helper was used; Battery's local-tracking hold supersedes those generic operations. ˢʳᶜ |
+| planning-and-task-breakdown — `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/planning-and-task-breakdown/SKILL.md` | Its “When NOT to use” covers this already-bounded single-receipt follow-up. The checklist below records the read → applicability → amendment dependency sequence. ˢʳᶜ | No implementation plan, new tasks directory, external tracker or implementation approval was created. Later correction tasks belong to coordinator reconciliation. ˢʳᶜ |
+| incremental-implementation — `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/incremental-implementation/SKILL.md` | “Scope Discipline” and “One Thing at a Time”: the follow-up only appends source-completion information to the existing receipt. ˢʳᶜ | The Implement → Test → Verify → Commit product cycle is outside this documentation-only assignment. No target implementation, build, repository test or commit was performed. ˢʳᶜ |
+| sequential-thinking — `/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/sequential-thinking/SKILL.md` | Read its ordered-dependency and contradiction rules. The receipt's existing traces expose event order; this amendment distinguishes those local observations from a service workflow. ˢʳᶜ | No isolated MCP session, `clear_history`, `process_thought`, numerical confidence chain or `generate_summary` ran: services are prohibited in this follow-up. No MCP-equivalent workflow is claimed. ˢʳᶜ |
+| performance-optimization — `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/performance-optimization/SKILL.md` | “Measure before optimizing” and “When NOT to use”: no performance finding, measured speed claim or optimization was added. ˢʳᶜ | No profiler, browser timing, benchmark, performance budget, synthetic check or field monitoring was run. Performance outcomes remain unmeasured. ˢʳᶜ |
+| karpathy-guidelines — `/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/karpathy-guidelines/SKILL.md` | “Surgical Changes” and “Goal-Driven Execution”: append only the requested read/applicability record; preserve original findings and traces; distinguish proposed remedies from proven fixes. ˢʳᶜ | No product code or adjacent cleanup. No claim that proposed remedies have been implemented or verified. ˢʳᶜ |
+| code-simplification — `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/code-simplification/SKILL.md` | “Scope to What Changed” and preserve-behavior principle: no target simplification was requested or performed. ˢʳᶜ | No refactoring, blame/diff inspection, product build/test/lint cycle or simplification signoff. Those would require a separately applicable task and authority. ˢʳᶜ |
+| interview-me — `/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/interview-me/SKILL.md` | “When NOT to use” and “Loading Constraints”: the helper's source-completion task is explicit and non-interactive; no user intent, DoD or approval was invented. ˢʳᶜ | No live interview, confidence percentage, confirmed statement of intent or new client acceptance was produced. Unresolved client decisions remain with the coordinator/Jackson. ˢʳᶜ |
+| grilling — `/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/grilling/SKILL.md` | Factual missing inputs were obtained by reading the named local sources. Decisions remain Jackson's; this assignment introduces none. ˢʳᶜ | No interview question or options menu was presented; no shared-understanding confirmation or DoD agreement is claimed. Any later unresolved client decision requires the governing live process. ˢʳᶜ |
+
+Follow-up evidence checklist:
+
+- [x] Read the shared contract and all required baseline bodies; a combined read truncated the end of sequential-thinking, so that complete body was reread separately. ˢʳᶜ
+- [x] Record phase, actual application, unavailable steps and pending gates without claiming loading equals completion. ˢʳᶜ
+- [x] Preserve the raw F1–F4 text and existing trace artifacts; make this additive receipt amendment only. ˢʳᶜ
+- [ ] Coordinator reconciliation and independent checking of any authorized correction remain next; no formal train pass, full Sound approval or execution authority is created here. ˢʳᶜ Source: canonical SPEC, Supplementary review approved / Resumption; original dispatch.
+
+**Estimate and uncertainty:** the follow-up is a small documentation-only amendment; the underlying stale-authority/UI-model review remains high relative risk as assigned. These are scope/risk judgments, not measured durations or new acceptance criteria. ⁱⁿᶠ Fix: use the completed-read checklist and preserved evidence for coordinator reconciliation; retain the existing holds and give no clock estimate.
+
+**Effect on findings:** no material change identified from these additional skill bodies; F1–F4 remain raw findings for coordinator reconciliation. This is a source-applicability assessment, not a second target review or renewed correctness verdict. ⁱⁿᶠ Fix: the coordinator must classify the raw findings against the complete current contract before making any correction or readiness claim.

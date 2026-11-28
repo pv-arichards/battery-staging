@@ -1,0 +1,23 @@
+--- released/planning-flow-walkthrough.html
++++ interruption-origin/planning-flow-walkthrough.html
+@@ -622,7 +622,7 @@
+   Object.entries(model.facts).forEach(([key,meta])=>{if(meta.kind==='evidence')s.facts[key]=false;});
+ }
+ function rememberInterruption(s){
+-  if(!['HOLD','RECONSTRUCT','CANCELLED'].includes(s.phase))s.facts._workflow.return_phase=s.phase;
++  s.facts._workflow={...model.workflow.initial};
+ }
+ function moveTo(s,target){
+   const context=s.facts._workflow;
+--- released/check-planning-model.py
++++ interruption-origin/check-planning-model.py
+@@ -33,8 +33,7 @@
+ 
+ 
+ def remember_interruption(facts, state):
+-    if state not in ('HOLD', 'RECONSTRUCT', 'CANCELLED'):
+-        facts['_workflow']['return_phase'] = state
++    facts['_workflow'] = dict(MODEL['workflow']['initial'])
+ 
+ 
+ def move_to(model, state, facts, target):

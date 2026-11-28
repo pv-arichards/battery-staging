@@ -1,0 +1,35 @@
+flowchart TD
+  J["Jackson: actual decisions and approvals"]
+  S["Canonical SPEC: scope, decisions, current step and holds"]
+  B["Battery rules and applicable skills"]
+  E["Opened sources and observed evidence"]
+  T["Requirement and source trace"]
+  F["Derived flow table and diagram"]
+  X["Fictional inputs: no real approval"]
+  W["Working walkthrough: planning model only"]
+  V["Scoped artifact checks: results, limits and defects"]
+  R["Formal review unresolved: no clearance"]
+  Q["Questions and evidence for Jackson"]
+  H["Actual execution, repair and activation stay held"]
+
+  J -->|"record exact answer"| S
+  S --> T
+  B --> T
+  E --> T
+  T --> F
+  F --> W
+  X -.->|"exercise branches only"| W
+  W --> V
+  F --> V
+  V --> Q
+  R --> Q
+  Q -->|"Jackson decides; artifacts do not approve"| J
+  S -->|"preserve permission boundaries"| H
+  V -.->|"does not release"| H
+
+  classDef authority fill:#e8f2ff,stroke:#285f9a,color:#163856;
+  classDef derived fill:#edf6ee,stroke:#437348,color:#203d23;
+  classDef held fill:#fff1df,stroke:#946320,color:#52360e;
+  class J,S,B authority;
+  class T,F,W,V derived;
+  class X,R,H held;

@@ -1,0 +1,45 @@
+{
+  "originals_unchanged": true,
+  "embedded_declared_json_equal": true,
+  "frozen_tests_unchanged": true,
+  "candidate_sha256": {
+    "planning-model.json": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+    "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+    "planning-flow-walkthrough.html": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+    "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9",
+    "planning-flow-model.md": "f440162550e92894facd22aa6c4b1bc6935ef9c40403b909fd4bfff4e0bde333",
+    "planning-flow-model.mmd": "55e11dea0ca9d97b056dbf960923a8aa609393820fa564ce22701cb8cacea98a"
+  },
+  "python_function_lines": {
+    "check-planning-model.py": {
+      "clear_evidence": 2,
+      "global_step": 11,
+      "advance_step": 17,
+      "takeover_required": 3,
+      "record_takeover": 5,
+      "takeover_step": 6,
+      "complete_takeover": 8,
+      "step": 11,
+      "valid_facts": 3,
+      "enforce_expectations": 11,
+      "check": 2,
+      "empty_facts_block": 5,
+      "valid_fixture_path": 8,
+      "cancellation_and_reporting": 17,
+      "resume_invalidates": 12,
+      "review_again_after_correction": 11,
+      "mutation_detected": 19
+    },
+    "candidate-author-diagnostics.py": {
+      "event": 2,
+      "supply": 2,
+      "path": 2,
+      "add": 2,
+      "define_cases": 21,
+      "execute_python": 8,
+      "main": 15
+    }
+  },
+  "scope": "Scratch fictional planning artifacts only; no browser/native/formal/Sound proof",
+  "diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/candidate-correction.diff"
+}

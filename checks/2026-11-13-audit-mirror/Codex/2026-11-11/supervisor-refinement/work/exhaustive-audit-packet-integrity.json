@@ -1,0 +1,9 @@
+{
+  "captured_utc": "2026-11-12T07:33:14.000575+00:00",
+  "scope": "Source-file identity and all supplied-text fingerprints; not semantic comprehension, extraction-recipe validation, token count, permission or runtime proof.",
+  "packet_bytes": 207177,
+  "packet_sha256": "289e1e55755c7251b8cac393014e34c2197feff8fb286774cd90d48a941d38ab",
+  "units": 29,
+  "mismatches": [],
+  "transport": "NOT SENT"
+}

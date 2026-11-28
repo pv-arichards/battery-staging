@@ -1,0 +1,3 @@
+adca76ea44e8933b93d4f5a93aedceec3787dc22f47cb13aed261c9cea0a0247  drafts/root-fix-plan-2026-11-04.v1.md
+75cdcbbbfb67cb3a785fab7c61260a2b99455fba61825a44b4d6b24d3e9a3e86  drafts/root-fix-plan-2026-11-04.v2.md
+5be29136a1d9f0af0df6e6409e7a965bd094d1fcbeec5f57fdc857ecab4cf6f6  drafts/root-fix-plan-2026-11-04.md

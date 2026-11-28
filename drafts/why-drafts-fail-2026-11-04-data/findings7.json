@@ -1,0 +1,1070 @@
+[
+ {
+  "receipt": "2026-11-02-design-research-recheck.md",
+  "reviewed": "intuitive-design.md and interaction-design.md after fixes P1-P16 (second review of the research files; first check was 2026-11-02-design-research-check.md)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "R1",
+    "finding": "P5 fix wrongly says Naumann abstract does not define intuitive use; saved abstract does",
+    "severity": "FAIL (new error)",
+    "quote": "their abstract does not define it.",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "Patch for first-check P5 introduced a false statement about the Naumann abstract.",
+    "knowable_then": "yes: saved S18 abstract was on disk; reading it would show the definition"
+   },
+   {
+    "id": "R2",
+    "finding": "P13 fix cites spec line numbers that are all wrong against the current spec",
+    "severity": "FAIL",
+    "quote": "every spec line number cited is now wrong",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Line numbers written into the fix without checking them against the current spec.md.",
+    "knowable_then": "yes: spec.md was open and greppable when the numbers were written"
+   },
+   {
+    "id": "R3",
+    "finding": "P4 check asks about keyboard focus on orbit items, conflicting with Jackson's B341 'No' decision",
+    "severity": "none given",
+    "quote": "P4 check conflicts with a decision of Jackson's.",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Jackson's B341 decision not carried into the check wording.",
+    "knowable_then": "yes: B341 is in spec line 384 and the plan file"
+   },
+   {
+    "id": "R4",
+    "finding": "Checks ignore arrange mode; P14 tests a before-release shift the spec did not ask for",
+    "severity": "none given",
+    "quote": "Checks ignore arrange mode, and P14 tests a timing the spec did not ask for.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Home-screen checks written without reading A127-A132 of the spec.",
+    "knowable_then": "yes: spec text A127-A132 existed"
+   },
+   {
+    "id": "R5a",
+    "finding": "P16 lists gestures (swipe, long press, scroll on orbit) the spec does not have",
+    "severity": "none given",
+    "quote": "P16 lists \"swipe, long press, scroll on the orbit\".",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Gesture list written from general principle, not from the spec's gestures.",
+    "knowable_then": "yes: spec A127/A118/A144 list the real gestures"
+   },
+   {
+    "id": "R5b",
+    "finding": "P18 asks about removing a widget; the spec has no remove",
+    "severity": "none given",
+    "quote": "P18 asks about \"removing a widget\".",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Check asks about a feature never confirmed in spec.",
+    "knowable_then": "yes: spec has only reset layout A137"
+   },
+   {
+    "id": "R5c",
+    "finding": "P2 says widget lifts under the pointer; spec has no lift on widgets",
+    "severity": "none given",
+    "quote": "P2 says \"widget lifts under the pointer\"",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Behavior assumed rather than read from spec.",
+    "knowable_then": "yes: spec readable"
+   },
+   {
+    "id": "R5d",
+    "finding": "P3 message list omits two spec-required messages (page not built yet, failure line)",
+    "severity": "none given",
+    "quote": "P3's message list omits two messages the spec requires",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Message list left out two kinds of message the spec requires.",
+    "knowable_then": "yes: A125 and A79-A81 in spec"
+   },
+   {
+    "id": "R6",
+    "finding": "Four intuitive checks need real content (Slack, meetings, Confluence) the UI-only proof does not show; contradicts B435",
+    "severity": "none given",
+    "quote": "Some intuitive checks need real content the proof does not show.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Standing rule B435 (no real data for home proof) not followed when writing the checks.",
+    "knowable_then": "yes: B435 in plan file line 435"
+   },
+   {
+    "id": "R7",
+    "finding": "Claims worded past their saved quote: no quote line in the record supports ~10 claims (C4, C16, C30, C14, C20, C25, P5, P8, P15, section 4)",
+    "severity": "none given",
+    "quote": "Claims worded past their saved quote.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Claims cite records whose quote lines do not say them; same class as first-check P6.",
+    "knowable_then": "yes: quote lines are in the record, compare when writing"
+   },
+   {
+    "id": "R8",
+    "finding": "Intuitive principle 5 says signifiers help cross both gulfs; no record quote says so and it is unlabeled",
+    "severity": "none given",
+    "quote": "Unlabeled step in intuitive principle 5.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Inference left without the required [Inference] label.",
+    "knowable_then": "yes: labeling rule is in CLAUDE.md"
+   },
+   {
+    "id": "R9a",
+    "finding": "Interaction P1 still cites C27/two-gulfs page after P12 split moved gulfs elsewhere",
+    "severity": "none given",
+    "quote": "Small leftovers from the P12 split.",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "P12 dedup patch left a stale citation in P1.",
+    "knowable_then": "yes: self-inflicted by the same edit"
+   },
+   {
+    "id": "R9b",
+    "finding": "Interaction P4 cites only C7 but its loading state is C9/Q81",
+    "severity": "none given",
+    "quote": "interaction P4 cites only C7, but its \"loading state\" is C9/Q81",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Citation incomplete for the claim made.",
+    "knowable_then": "yes: record readable"
+   },
+   {
+    "id": "R10",
+    "finding": "Headers and UNCHECKED lines still say fixed files have not been re-checked; must point at this receipt",
+    "severity": "none given",
+    "quote": "Headers and UNCHECKED lines.",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Header status text stale relative to the work done.",
+    "knowable_then": "unclear: depends on order, update only possible after recheck"
+   },
+   {
+    "id": "R11",
+    "finding": "Principle 10 check will fail by Jackson's own decision B187 (page menu only)",
+    "severity": "none given",
+    "quote": "Principle 10 will fail by Jackson's own decision.",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Jackson's B187 decision not reflected in the check.",
+    "knowable_then": "yes: B187 is spec line 146"
+   },
+   {
+    "id": "Style",
+    "finding": "'ease-out' and 'heuristic' used without plain-word explanation",
+    "severity": "none given",
+    "quote": "\"ease-out\" (interaction P8) and \"heuristic\" (both files) are not defined.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "AGENTS.md plain-words rule (explain terms in same sentence) not followed.",
+    "knowable_then": "yes: rule written in AGENTS.md"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-fail-closed-recheck.md",
+  "reviewed": "Fail-closed hook plus handoff-skills work and HANDOVER, second review",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "B1",
+    "finding": "HANDOVER line 10 says 994 entries; file and line 87 say 995",
+    "severity": "blocking",
+    "quote": "HANDOVER line 10 says \"994 entries\"; the file and line 87 say 995.",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Number repeated in two places, not synced.",
+    "knowable_then": "yes: count was one command away"
+   },
+   {
+    "id": "B2",
+    "finding": "HANDOVER line 38 claim 'tested on 970 messages, blocks only 4' not reproducible; today 8 paragraphs, 3 names incl. false block on verify.php",
+    "severity": "blocking",
+    "quote": "is not reproducible. Today (995 messages, 1456 paragraphs, in-process `check()`): 8 paragraphs block, 3 names",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Test result stated without a reproducible command/method.",
+    "knowable_then": "yes: rerun at write time would show"
+   },
+   {
+    "id": "B3",
+    "finding": "HANDOVER line 97 names backend/server.py as running server; process runs deleted app/server.py (old code)",
+    "severity": "blocking",
+    "quote": "the running server is `backend/server.py`. `pgrep` shows pid 14333 started Oct 29 from `.../squire-dashboard/app/server.py`",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Process state asserted without running pgrep.",
+    "knowable_then": "yes: pgrep available"
+   },
+   {
+    "id": "N1",
+    "finding": "Silent misses remain at name edges (_/handoff_, /handoff/, double names, see:/handoff)",
+    "severity": "non-blocking",
+    "quote": "Silent misses remain at name edges",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Name-pattern tests left out some punctuation edge cases.",
+    "knowable_then": "yes: edge cases enumerable at design"
+   },
+   {
+    "id": "N2",
+    "finding": "Silent skips by design: exists('/'+name) skips /dev; BUILT_IN skips /status etc. without looking on disk",
+    "severity": "non-blocking",
+    "quote": "Silent skips by design",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Skip rules cover too many cases, skip without checking disk.",
+    "knowable_then": "yes: design visible in code"
+   },
+   {
+    "id": "N3",
+    "finding": "False blocks: </div>, /README.md, '/verify.php' give names",
+    "severity": "non-blocking",
+    "quote": "False blocks (loud)",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Pattern did not exclude closing tags and file extensions.",
+    "knowable_then": "yes: test corpus would show"
+   },
+   {
+    "id": "N4",
+    "finding": "Fail-open outside the script: syntax error or missing python exits 1/127, non-blocking per hooks.md",
+    "severity": "non-blocking",
+    "quote": "Fail-open outside the script",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Fail-closed claim not run against exit-code semantics in hooks.md.",
+    "knowable_then": "yes: hooks.md saved and read"
+   },
+   {
+    "id": "N5",
+    "finding": "Unreadable plugin.json only reported on block",
+    "severity": "non-blocking",
+    "quote": "Unreadable `plugin.json` is only reported on a block",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Failure path silent unless another event fires.",
+    "knowable_then": "yes: visible in script"
+   },
+   {
+    "id": "N6",
+    "finding": "Handover is 127 lines (template 80-120), no Blockers line, no temp-copy path, council path/--tag unmentioned",
+    "severity": "non-blocking",
+    "quote": "Handover is 127 lines (council template: 80-120)",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Handover did not follow the council template limits/sections.",
+    "knowable_then": "yes: template in handover.md"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-fix-misses-done-check.md",
+  "reviewed": "fix-misses plan carried out (build plan, rules, handover)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "n(a)",
+    "finding": "Handover says '-redteam.md'; actual file is evidence-first-redteam.md",
+    "severity": "none given (note on PASS)",
+    "quote": "(a) handover says \"-redteam.md\"; file is evidence-first-redteam.md.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Filename typed from memory, not checked.",
+    "knowable_then": "yes: ls would show"
+   },
+   {
+    "id": "n(b)",
+    "finding": "Memory Why line 'wrong test counts, a wrong docs line number' not checkable from Jackson's words",
+    "severity": "none given (note on PASS)",
+    "quote": "not checkable from his words; mark (note) or remove.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Note-taker/own words presented in memory without (note) mark.",
+    "knowable_then": "yes: his-words file available"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-independent-read.md",
+  "reviewed": "Home-screen proof spec.md/spec-later.md and the two research files after P1-P12 and F1-F8 fixes",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "R1",
+    "finding": "Acceptance numbers in both research files wrong (49 of 52 citations)",
+    "severity": "FAIL",
+    "quote": "The Acceptance numbers in both research files are wrong (49 of 52 citations).",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Remap-by-script result not verified against spec.md before claiming done.",
+    "knowable_then": "yes: a check script exists and was run by this reviewer"
+   },
+   {
+    "id": "R2",
+    "finding": "Research P17/P18 say spec has no undo; spec now has layout-reset Undo (A157, A158)",
+    "severity": "none given",
+    "quote": "P17 and P18 say the spec has no undo; it now has one.",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Research file not updated after spec changed.",
+    "knowable_then": "yes: spec A157 is in same project"
+   },
+   {
+    "id": "S1",
+    "finding": "A276 contradicts A350/A351 after the P2 Zen-orbit fix (hands shown while menu expanded only)",
+    "severity": "PARTIAL (P2 fix)",
+    "quote": "A276 contradicts A350 and A351 (new from the P2 fix).",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "P2 patch added Zen orbit exceptions and created a clash with A276.",
+    "knowable_then": "yes: A276 grep-able at patch time"
+   },
+   {
+    "id": "S2",
+    "finding": "B460 'labels' turned into 'page names' in the spec without marking the narrowing",
+    "severity": "none given",
+    "quote": "B460 says \"labels\"; the spec turns it into \"page names\" without marking it.",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Jackson's word narrowed silently; should have been a question.",
+    "knowable_then": "yes: B460 text on record"
+   },
+   {
+    "id": "S3a",
+    "finding": "A440 uses WHERE for a non-setting and holds four behaviors",
+    "severity": "none given",
+    "quote": "starts with WHERE, but WHERE means \"only when a setting is on\"",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Spec shape rule (one behavior, WHERE=setting) not followed.",
+    "knowable_then": "yes: rule at spec line 26"
+   },
+   {
+    "id": "S3b",
+    "finding": "A450 holds two behaviors",
+    "severity": "none given",
+    "quote": "Line 936 [A450]: two behaviors",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "One-behavior-per-line rule not followed.",
+    "knowable_then": "yes: rule exists"
+   },
+   {
+    "id": "S3c",
+    "finding": "A136 holds three behaviors, one duplicating A400",
+    "severity": "none given",
+    "quote": "Line 600 [A136]: three",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "One-behavior-per-line rule not followed.",
+    "knowable_then": "yes: rule exists"
+   },
+   {
+    "id": "S4",
+    "finding": "Curly quotes used on AGENTS.md text, not Jackson's chat words",
+    "severity": "none given",
+    "quote": "it is `AGENTS.md` line 96 (verified), not a message of his.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Curly quotes reserved for his words used on a rule file quote.",
+    "knowable_then": "yes: line 21 rule"
+   },
+   {
+    "id": "S5a",
+    "finding": "A91 repeats A89 and holds two behaviors",
+    "severity": "none given",
+    "quote": "Line 553 [A91] \"look busy, with the word Refreshing\" repeats A89",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "Leftover overlap from earlier split of A89.",
+    "knowable_then": "yes: both lines adjacent"
+   },
+   {
+    "id": "S5b",
+    "finding": "Pixel values A67/A106/A108 add up only with an unstated 32 px left edge",
+    "severity": "none given",
+    "quote": "which only add up if the greeting column starts 32 px from the screen's left edge",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Derived number not stated in spec.",
+    "knowable_then": "yes: canvas source available"
+   },
+   {
+    "id": "S5c",
+    "finding": "Clarifications line 450 says 0-90 scale not taken but Figma layer 17:29 draws it",
+    "severity": "none given",
+    "quote": "Clarifications line 450 says the Figma layer's 0 to 90 scale \"is not taken\"",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Spec statement contradicts the layer it cites.",
+    "knowable_then": "yes: layer viewable"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-jx-handoff-check.md",
+  "reviewed": "/jx-handoff skill (SKILL.md) dry run",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "F1",
+    "finding": "Step 4 would overwrite today's existing HANDOVER file silently",
+    "severity": "blocking",
+    "quote": "a literal run overwrites it silently",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Output path rule not run against existing files.",
+    "knowable_then": "yes: file existed"
+   },
+   {
+    "id": "F2",
+    "finding": "No rule for trivial sessions, not asking what to include, suggest-not-auto-run",
+    "severity": "non-blocking",
+    "quote": "no rule for trivial sessions, not asking what to include",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "handover.md lines 106-121 requirements left out of skill.",
+    "knowable_then": "yes: handover.md read at build"
+   },
+   {
+    "id": "F3",
+    "finding": "--tag dropped",
+    "severity": "non-blocking",
+    "quote": "`--tag` dropped.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "handover.md --tag parse left out.",
+    "knowable_then": "yes: handover.md 21-24"
+   },
+   {
+    "id": "F4",
+    "finding": "pgrep -fl server.py matches wrong process and a stale one",
+    "severity": "non-blocking",
+    "quote": "`pgrep -fl server.py` matches claude-observer.py",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Command not run before putting it in the skill.",
+    "knowable_then": "yes: running it shows"
+   },
+   {
+    "id": "F5",
+    "finding": "Step 3 does not name project checks; resume_note.py check fails until write",
+    "severity": "non-blocking",
+    "quote": "`resume_note.py check` fails until `resume_note.py write` is run.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Checks not run in dry run before shipping.",
+    "knowable_then": "yes: dry run available"
+   },
+   {
+    "id": "F6",
+    "finding": "Step 6 criteria 2,4,5,8,10 have no command",
+    "severity": "non-blocking",
+    "quote": "step 6 criteria 2, 4, 5, 8, 10 have no command.",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Criteria that cannot be checked as written.",
+    "knowable_then": "yes: visible at design"
+   },
+   {
+    "id": "F7",
+    "finding": "Step 4 lacks title line, table form, temp path outside workspace",
+    "severity": "non-blocking",
+    "quote": "step 4 lacks the title line, the Important Files table form",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Template parts left out.",
+    "knowable_then": "yes: template read"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-ledger-round6-mechanical.md",
+  "reviewed": "drafts/ledger-2026-11-02.md round 6 mechanical audit",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "S05 Note says 'Don't 1' is the record's heading; record has no such heading",
+    "severity": "DEFECT, LOW",
+    "quote": "It says \"Don't 1\" is the record's heading.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Heading cited without opening the record line.",
+    "knowable_then": "yes: record file open"
+   },
+   {
+    "id": "2",
+    "finding": "MY-NOTE label defined as method note but used for items about him",
+    "severity": "DEFECT, LOW",
+    "quote": "MY-NOTE is defined as \"a method or research note, not about him\".",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Label definition contradicts its use in four rows.",
+    "knowable_then": "yes: all rows in same file"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-motion-engine-check.md",
+  "reviewed": "sq-private/canvas/design-canvas/project/Main.dc.html motion engine (static read)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "B1",
+    "finding": "toggleSpeed with menu open: cards snap and slide again, closeTimer not cleared",
+    "severity": "BLOCKING",
+    "quote": "closeTimer (L404) is not cleared, so a toggle during a close hides the menu.",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "State transitions not exercised, only the open/close happy path.",
+    "knowable_then": "yes: reading code or running toggle would show"
+   },
+   {
+    "id": "B2",
+    "finding": "Zen off: menu remounts, CSS replays but menuT0 old, cards at final positions while band grows",
+    "severity": "BLOCKING",
+    "quote": "menuT0 is old, so cards sit at final positions while the band grows.",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Zen-off transition not tested.",
+    "knowable_then": "yes: path visible in code"
+   },
+   {
+    "id": "M1",
+    "finding": "Layout writes then reads every frame (forced layout); contradicts record Q36/Q37/Q40",
+    "severity": "MINOR",
+    "quote": "Contradicts record Q36/Q37/Q40 (transform/opacity only).",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Build did not follow the research record it cited.",
+    "knowable_then": "yes: record Q36 on file"
+   },
+   {
+    "id": "M2",
+    "finding": "Canvas fixed 2x, ignores devicePixelRatio and Play-view scale",
+    "severity": "MINOR",
+    "quote": "canvas uses fixed 2x, not devicePixelRatio",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Scale hard-coded without testing on other displays.",
+    "knowable_then": "yes: standard knowledge"
+   },
+   {
+    "id": "M3",
+    "finding": "Every pair computed twice with Math.hypot, per-star array and sort",
+    "severity": "MINOR",
+    "quote": "every pair computed twice with Math.hypot",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Inefficient loop not reviewed.",
+    "knowable_then": "yes: visible in code"
+   },
+   {
+    "id": "M4",
+    "finding": "Three arrays rebuilt every frame",
+    "severity": "MINOR",
+    "quote": "three arrays rebuilt every frame; hoist to constants.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Not hoisted.",
+    "knowable_then": "yes: visible in code"
+   },
+   {
+    "id": "M5",
+    "finding": "Dead code in L383",
+    "severity": "MINOR",
+    "quote": "dead code `+ (s.fast ? '' : '')`.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Leftover code not cleaned.",
+    "knowable_then": "yes: visible in code"
+   },
+   {
+    "id": "M6",
+    "finding": "Close timer equals CSS duration but can fire early",
+    "severity": "MINOR",
+    "quote": "the timer can fire a few ms early and pop the last frame.",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Timer/animation sync not tested.",
+    "knowable_then": "yes: reasoning from code"
+   },
+   {
+    "id": "M7",
+    "finding": "Closing mid-open starts fold from scale 1, against Q63",
+    "severity": "MINOR",
+    "quote": "against record Q63 (retarget keeps velocity).",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Build did not follow research record Q63.",
+    "knowable_then": "yes: record on file"
+   },
+   {
+    "id": "M8",
+    "finding": "Ripple uses full radius mid-animation",
+    "severity": "MINOR",
+    "quote": "ripple uses the full radius even mid-animation",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Mid-animation case not tested.",
+    "knowable_then": "yes: code visible"
+   },
+   {
+    "id": "M9",
+    "finding": "Frame still computes points/stars with menu closed or zen",
+    "severity": "MINOR",
+    "quote": "frame still computes points/stars with menu closed or zen",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Wasted work not guarded.",
+    "knowable_then": "yes: code visible"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-03-research-plan-check.md",
+  "reviewed": "engineer-type-map-plan.md (319 lines), research plan draft",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Gauge part 3 presents the assistant's reading of 'impact' as his words",
+    "severity": "HIGH",
+    "quote": "Gauge part 3 presents my reading as his definition",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Own inversion of his pride answer attributed to him as 'In his words'.",
+    "knowable_then": "yes: pride answer on record"
+   },
+   {
+    "id": "2",
+    "finding": "Gauge parts 1 and 2 add content he did not say, unlabelled",
+    "severity": "HIGH",
+    "quote": "Gauge parts 1 and 2 add content he did not say, unlabelled",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Widened/narrowed his words as decided instead of as a proposal for him.",
+    "knowable_then": "yes: his words on record"
+   },
+   {
+    "id": "3",
+    "finding": "Fit rule contradicts itself and departs from approved design without saying so",
+    "severity": "HIGH",
+    "quote": "Fit rule contradicts itself, and departs from the approved design without saying so",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Overlapping rule definitions and silent departure from the design file.",
+    "knowable_then": "yes: design lines 41-43 on file"
+   },
+   {
+    "id": "4",
+    "finding": "Hypothesis test can pass or fail by construction",
+    "severity": "MEDIUM",
+    "quote": "The hypothesis test can pass or fail by construction",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Test criterion cannot be falsified / passes on zero cases.",
+    "knowable_then": "yes: logic checkable at write time"
+   },
+   {
+    "id": "5",
+    "finding": "Design scope (tech lead, architect, staff engineer) covered by no task",
+    "severity": "MEDIUM",
+    "quote": "Design scope not covered by any task: senior hands-on paths",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Scope narrower than design file line 93.",
+    "knowable_then": "yes: design line 93"
+   },
+   {
+    "id": "6",
+    "finding": "Task 18 cannot build promised columns; Task 17 has no build script for the md",
+    "severity": "MEDIUM",
+    "quote": "Task 18 cannot build the columns it promises; Task 17 has no build script",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Tasks and their inputs/outputs inconsistent.",
+    "knowable_then": "yes: plan readable"
+   },
+   {
+    "id": "7",
+    "finding": "His ranking and the record file never linked in any task",
+    "severity": "MEDIUM",
+    "quote": "His ranking and the record file are never linked",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Source listed or step referenced with no task using it.",
+    "knowable_then": "yes: plan readable"
+   },
+   {
+    "id": "8",
+    "finding": "Course count can double-count three course names; list mislabeled",
+    "severity": "MEDIUM",
+    "quote": "Course count can double-count",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Course lists not compared against the WGU pages.",
+    "knowable_then": "yes: pages fetchable"
+   },
+   {
+    "id": "9",
+    "finding": "Banned-word scripts would fail on legitimate text ('apply')",
+    "severity": "LOW-MEDIUM",
+    "quote": "Banned-word scripts would fail on legitimate text",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Check that fails correct work; not tried on the plan's own text.",
+    "knowable_then": "yes: grep of plan shows 5 hits"
+   },
+   {
+    "id": "10a",
+    "finding": "Task 5 'companion log line' has no file or name",
+    "severity": "LOW",
+    "quote": "Task 5: \"companion log line\" has no file or name.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Missing file name.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "10b",
+    "finding": "CSV has no ID column; duplicate notes ambiguous; answers and ranking mixed in one file",
+    "severity": "LOW",
+    "quote": "the CSV has no ID column",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Design not checked against the matching steps it requires.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "10c",
+    "finding": "Task 10 batch of 19 rows likely over 15 minutes",
+    "severity": "LOW",
+    "quote": "likely over 15 minutes (skill: split above 15)",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Skill sizing rule not applied.",
+    "knowable_then": "yes: skill read"
+   },
+   {
+    "id": "10d",
+    "finding": "Tasks 2-3 sources have no bibkeys in references.bib",
+    "severity": "LOW",
+    "quote": "Tasks 2-3 sources have no bibkeys in `references.bib`",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Skill rule (no citation without key) not followed.",
+    "knowable_then": "yes: skill read"
+   },
+   {
+    "id": "10e",
+    "finding": "Task 10 reads ledger rows for not-understood notes and questions, which must not be linked as preferences",
+    "severity": "LOW",
+    "quote": "Rule says not linked as preferences.",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Task step contradicts the plan's own rule.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "10f",
+    "finding": "Verification 'Review points 1 to 5' omits the pick round that needs his answers",
+    "severity": "LOW",
+    "quote": "omits the pick round (Task 13)",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Review point list left out a step.",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-handover-review.md",
+  "reviewed": "HANDOVER-2026-11-04-1721.md and COMPACT-PROMPTS.md",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "S1",
+    "finding": "Open Question 2 omits the documented per-plugin disable route",
+    "severity": "should fix",
+    "quote": "the docs give a third, narrower one.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Options list missing one documented route.",
+    "knowable_then": "yes: loading.md page"
+   },
+   {
+    "id": "S2",
+    "finding": "loading.md cited but not saved in the repo",
+    "severity": "should fix",
+    "quote": "loading.md is cited but not saved in the repo.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Source cited without saving it.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "S3",
+    "finding": "Fresh agent not told to read AGENTS.md; first question in third person",
+    "severity": "should fix",
+    "quote": "The fresh agent is not told to read AGENTS.md.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Handover omitted the rules file pointer.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "S4",
+    "finding": "Settings differ from backup beyond the hook (advisorModel sonnet -> opus)",
+    "severity": "should fix",
+    "quote": "Settings differ from the backup by more than the hook.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Claimed only hook removed without full diff.",
+    "knowable_then": "yes: diff available"
+   },
+   {
+    "id": "S5",
+    "finding": "'Recheck open pull requests' has no working command; gh pr list fails",
+    "severity": "should fix",
+    "quote": "\"Recheck open pull requests\" has no working command.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Command not run.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "m1",
+    "finding": "Partial quote of his message not marked",
+    "severity": "minor",
+    "quote": "is a partial quote of his message",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quote shortened without '(message continues)'.",
+    "knowable_then": "yes: AGENTS.md never shorten quote"
+   },
+   {
+    "id": "m2",
+    "finding": "'Short ids: org_account' vs app-folder account/org order; two unnamed folders unlisted",
+    "severity": "minor",
+    "quote": "the app-folder path (copy 5, and the folder dates line) is account/org.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Id order stated for one path pattern only.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "m3",
+    "finding": "check_named_skills.py --help prints hook JSON; exact --text form not given",
+    "severity": "minor",
+    "quote": "prints a hook-style `{\"decision\": \"block\"...}` JSON",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Command form not run.",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-research-enforcement-limits-check.md",
+  "reviewed": "drafts/research-enforcement-limits.md",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "'Require calibration...' quote is a one-letter paraphrase",
+    "severity": "PARAPHRASE",
+    "quote": "Page says \"Requires calibration with human graders for accuracy\". One-letter difference.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quote altered.",
+    "knowable_then": "yes: page fetchable"
+   },
+   {
+    "id": "2",
+    "finding": "Zheng 'copies the flawed reference answers' not on page; real wording differs",
+    "severity": "NOT FOUND",
+    "quote": "Page says \"LLM makes exactly the same mistake as the given answers\".",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Paraphrase put in quote marks.",
+    "knowable_then": "yes: author labeled it paraphrase but still quoted"
+   },
+   {
+    "id": "3",
+    "finding": "'EMNLP 2024 Findings' venue for Dong et al. not on source",
+    "severity": "NOT FOUND",
+    "quote": "arXiv abstract page lists no venue.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Venue from memory cited as sourced.",
+    "knowable_then": "yes: abstract page checkable"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-spike-charter-review.md",
+  "reviewed": "spike-charter.md (33 lines)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "B1",
+    "finding": "Chosen 'real past session' is a 5-second one-message session with no work",
+    "severity": "blocking",
+    "quote": "The chosen session is not a real session.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Session picked from manifest without opening it.",
+    "knowable_then": "yes: file openable"
+   },
+   {
+    "id": "B2",
+    "finding": "Success criterion 3 cannot fail",
+    "severity": "blocking",
+    "quote": "Success criterion 3 cannot fail.",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Criterion passes even if every step is 'fits no station'.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "B3",
+    "finding": "'Step' undefined; ignores earlier step-count finding",
+    "severity": "blocking",
+    "quote": "\"Step\" is undefined and the charter ignores the finding already in the record.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Earlier result in prep/ not read.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "S1",
+    "finding": "No 'Reviewed by' status line",
+    "severity": "should fix",
+    "quote": "Sign-off rule not met in the charter itself.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "AGENTS sign-off rule.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "S2",
+    "finding": "Four self-made decisions stand in place",
+    "severity": "should fix",
+    "quote": "Four self-made decisions stand in place.",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Marked (mine) but not cut out for Jackson.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "S3",
+    "finding": "No 'Questions for you' section",
+    "severity": "should fix",
+    "quote": "No \"Questions for you\" section.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "AGENTS question-format rule.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "S4",
+    "finding": "Frame (feature-dev phases) conflicts with his approved 'evidence not memory' direction",
+    "severity": "should fix",
+    "quote": "Frame conflicts with what he approved.",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Frame chosen by drafter, conflicts with approved plan.",
+    "knowable_then": "yes: plan-frozen-b.md:107"
+   },
+   {
+    "id": "S5",
+    "finding": "Helpers have no model or effort",
+    "severity": "should fix",
+    "quote": "Helpers have no model or effort.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "AGENTS helper rule.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "S6",
+    "finding": "Third-party skill used; his rule says only Anthropic-origin",
+    "severity": "should fix",
+    "quote": "If it doesn't come directly from Anthropic, you don't do it",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Standing rule not followed.",
+    "knowable_then": "yes: plan-frozen-b.md T43"
+   },
+   {
+    "id": "S7",
+    "finding": "Three citations point at lines that do not contain the claim, yet carry src label",
+    "severity": "should fix",
+    "quote": "Three cites point at lines that do not contain the claim, yet carry ˢʳᶜ.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Wrong line cites with src tag.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "M1",
+    "finding": "Silent on deleting/quarantining spike code",
+    "severity": "minor",
+    "quote": "charter is silent on whether spike code",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Skill verification list item.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "M2",
+    "finding": "Timebox 'about three hours' not hard, no watcher",
+    "severity": "minor",
+    "quote": "Timebox \"about three hours\" is not a hard limit",
+    "is_new": true,
+    "cause": "C",
+    "cause_note": "Soft timebox.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "M3",
+    "finding": "Plain words: charter, spike, non-goals etc. unexplained",
+    "severity": "minor",
+    "quote": "appear unexplained.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "AGENTS plain words rule.",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "M4",
+    "finding": "Relative paths with no base folder",
+    "severity": "minor",
+    "quote": "Paths are relative",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "AGENTS absolute path rule.",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ }
+]

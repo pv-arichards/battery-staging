@@ -1,0 +1,17 @@
+{
+  "recorded_utc": "2026-11-12T19:11:22.377549+00:00",
+  "checker": "/root",
+  "canonical_rule_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+  "canonical_rule_sha256": "08ec846a291005c1602cee57c408fc6249953c7374c7d1093ae3565ed3b1af12",
+  "only_one_endorsement_paragraph_added": true,
+  "exact_user_quote_preserved": true,
+  "withdrawal_record": "work/approval-readiness-correction.json",
+  "snapshot_identities_preserved": {
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md": true,
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE-REVIEW-ASSIGNMENT.md": true,
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-state-review-assignment-manifest.json": true,
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/review-unit-preparation-authorization.json": true
+  },
+  "index_top_withdrawal_present": true,
+  "scope": "Governance and administrative source check only; no endorsement of unfinished assignment, no target review or new execution authority."
+}

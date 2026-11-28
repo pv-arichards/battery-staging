@@ -1,0 +1,206 @@
+{
+  "scenario": "reachable DRAFT_PLAN with only earlier required facts; repeat observation arrives while held",
+  "trace": [
+    {
+      "event": "changed",
+      "before": "SPECIFY",
+      "after": "RECONSTRUCT",
+      "message": "changed",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "supply": [
+        "state_reconciled",
+        "authority_applicable"
+      ],
+      "phase": "RECONSTRUCT"
+    },
+    {
+      "event": "reconciled",
+      "before": "RECONSTRUCT",
+      "after": "SPECIFY",
+      "message": "advanced",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "supply": [
+        "spec_package",
+        "model_validation"
+      ],
+      "phase": "SPECIFY"
+    },
+    {
+      "event": "present_spec",
+      "before": "SPECIFY",
+      "after": "SPEC_REVIEW_HOLD",
+      "message": "advanced",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "supply": [
+        "review_route"
+      ],
+      "phase": "SPEC_REVIEW_HOLD"
+    },
+    {
+      "event": "advance",
+      "before": "SPEC_REVIEW_HOLD",
+      "after": "SPEC_REVIEW",
+      "message": "advanced",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "supply": [
+        "spec_review_pass"
+      ],
+      "phase": "SPEC_REVIEW"
+    },
+    {
+      "event": "advance",
+      "before": "SPEC_REVIEW",
+      "after": "CLIENT_SPEC",
+      "message": "advanced",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "supply": [
+        "sound_client",
+        "spec_client"
+      ],
+      "phase": "CLIENT_SPEC"
+    },
+    {
+      "event": "advance",
+      "before": "CLIENT_SPEC",
+      "after": "REPRO_AUTH",
+      "message": "advanced",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "supply": [
+        "repro_authority"
+      ],
+      "phase": "REPRO_AUTH"
+    },
+    {
+      "event": "advance",
+      "before": "REPRO_AUTH",
+      "after": "REPRODUCE",
+      "message": "advanced",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "supply": [
+        "real_chain",
+        "fresh_failure"
+      ],
+      "phase": "REPRODUCE"
+    },
+    {
+      "event": "advance",
+      "before": "REPRODUCE",
+      "after": "DRAFT_PLAN",
+      "message": "advanced",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "supply": [
+        "checked_correction"
+      ],
+      "phase": "DRAFT_PLAN"
+    },
+    {
+      "event": "hold",
+      "before": "DRAFT_PLAN",
+      "after": "HOLD",
+      "message": "hold",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "supply": [
+        "repeat_error"
+      ],
+      "phase": "HOLD"
+    },
+    {
+      "event": "report",
+      "before": "HOLD",
+      "after": "HOLD",
+      "message": "reported",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "event": "takeover",
+      "before": "HOLD",
+      "after": "HOLD",
+      "message": "no transition",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "event": "resume",
+      "before": "HOLD",
+      "after": "RECONSTRUCT",
+      "message": "advanced",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "event": "reconciled",
+      "before": "RECONSTRUCT",
+      "after": "SPECIFY",
+      "message": "advanced",
+      "takeover_pending": false,
+      "takeover_specification": false
+    },
+    {
+      "event": "takeover",
+      "before": "SPECIFY",
+      "after": "TAKEOVER",
+      "message": "takeover",
+      "takeover_pending": true,
+      "takeover_specification": true
+    },
+    {
+      "event": "corrected",
+      "before": "TAKEOVER",
+      "after": "SPECIFY",
+      "message": "checked takeover solution; independent re-review required",
+      "takeover_pending": false,
+      "takeover_specification": true
+    }
+  ],
+  "final_facts": {
+    "spec_package": true,
+    "sound_client": true,
+    "repro_authority": true,
+    "real_chain": true,
+    "fresh_failure": true,
+    "separate_authors": false,
+    "expected_checked": false,
+    "review_route": true,
+    "review_pass": false,
+    "plan_client": false,
+    "checked_correction": true,
+    "repeat_error": false,
+    "restart_client": false,
+    "state_reconciled": true,
+    "model_validation": false,
+    "spec_review_pass": false,
+    "spec_client": true,
+    "authority_applicable": true,
+    "repeat_recorded": true,
+    "takeover_specification": true,
+    "takeover_pending": false
+  }
+}

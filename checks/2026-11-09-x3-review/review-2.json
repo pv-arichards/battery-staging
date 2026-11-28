@@ -1,0 +1,602 @@
+{
+ "runId": "2026-11-09-x3-watcher-review-2",
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py"
+ ],
+ "trainRunId": "2026-11-09-971ca97d",
+ "verdict": "BLOCKED",
+ "rounds": 3,
+ "curve": [
+  23,
+  22,
+  22
+ ],
+ "blockingCurve": [
+  {
+   "round": 1,
+   "high": 0,
+   "medium": 5,
+   "blocking": 5
+  },
+  {
+   "round": 2,
+   "high": 0,
+   "medium": 4,
+   "blocking": 4
+  },
+  {
+   "round": 3,
+   "high": 0,
+   "medium": 4,
+   "blocking": 4
+  }
+ ],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 613
+   },
+   "problem": "The mark clearing happens inside decide_stop, which process() reaches only after load_state succeeds (lines 649-650). If the helper's state file is damaged or not a watcher state, load_state raises ValueError. decide_stop never runs and nothing is cleared. main()'s SubagentStop error path (lines 710-713) does not clear marks either.",
+   "failure": "A helper's state file is corrupted, and the helper had a Bash call running whose after-check never ran. It stops, load_state raises, and its running mark stays in bash-running. Done-criterion 1 (every mark the stopping helper left is cleared) is broken. The Copilot move step then waits on that mark until it runs out and goes to Jackson.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-2",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 406
+   },
+   "problem": "clear_running (lines 389-393) only ignores FileNotFoundError. If removing one of the helper's marks fails for another reason, such as PermissionError, the exception leaves clear_agent_marks and decide_stop. The loop stops, so the helper's other marks are not tried, and the stop-block count is not saved. Unlike copilot_moving (lines 449-451), this path does not catch the error and keep the mark. The same applies to os.listdir in bash_calls_running.",
+   "failure": "A helper left two marks and the first cannot be removed. The loop aborts on the first one, so the second mark is also left uncleared, even though it could have been removed. The user sees a raw watcher error instead of a plain statement that a mark is being kept and waited on. Done-criterion 3 asks for exactly that behaviour.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: a mark that cannot be read or removed is kept and waited on, and one bad mark must not stop the others from being cleared. Route: SubagentStop event, then process (626-655), then decide_stop (613), then clear_agent_marks (396), then bash_calls_running (414) and clear_running (389), with the error ending up in main (698). Fix, edited only inside lines 378-460 and 613. (1) In clear_agent_marks, wrap the clear_running(name) call in its own try/except OSError. On failure, keep the mark, remember its name and the reason, and carry on with the next mark. (2) Wrap the listing in clear_agent_marks so a failed os.listdir is handled the same way. Do not change bash_calls_running at line 417, because it is outside the changed lines and other code uses it. The old line-417 behaviour stays as a proposal only. (3) After the loop, report the kept marks in plain words: write a line to stderr naming the marks being kept and waited on. Do not raise, so decide_stop still reaches its stop-block count and save. The kept mark makes the move step wait, then go to Jackson, as at line 404. (4) Leave clear_running unchanged, so the later callers at 479, 526 and 582 keep their current behaviour. Their handling is a separate proposal outside the changed lines. (5) Add no setting, option or environment read. Tests to add in test_train_watcher.py: (a) the helper owns marks A and B, removal of A raises PermissionError, and the test asserts B is removed, A stays, nothing is raised, and a message names A. (b) The same with a second helper's mark C, which must stay untouched. (c) decide_stop with a failing remove still increments stop_blocks when calls is 0. (d) The listing fails and decide_stop still returns a decision. Proof: run test_train_watcher.py. The new tests must fail on the current code and pass after the fix. The existing tests for criteria 1 and 2 must still pass. Round 1 left this unresolved because no test file path inside the work folder was listed as changed, so list the test file below as changed.",
+   "sameAs": "",
+   "copies": [
+    "R1-13",
+    "R1-19"
+   ]
+  },
+  {
+   "id": "R1-3",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 447
+   },
+   "problem": "Done-criterion 3 says a mark that cannot be read or removed is kept and waited on. copilot_moving only guards the remove step. A mark whose last part after the final dash is a digit-like character that int() rejects (for example a superscript two) or is huge makes int() or os.kill raise ValueError or OverflowError. That error is not caught, so the whole wait crashes instead of keeping the mark.",
+   "failure": "Put a file named run-\u00b2 or run-99999999999999999999 in copilot-moving. copilot_moving raises. The hook errors out and the runner's Bash call is neither held nor reported as a wait. This is an edge case, and copilot_check.py only writes real process numbers.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-31",
+   "copies": []
+  },
+  {
+   "id": "R1-4",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 403
+   },
+   "problem": "Criterion 3 says a mark that cannot be read is never passed silently. clear_agent_marks skips an unreadable mark with a bare continue. It leaves no ledger line and no message. The comment says the move step will wait and then go to Jackson, but that only happens if a move step runs later. Nothing tells Jackson about the mark when the helper stops.",
+   "failure": "A helper's mark file is corrupt. The helper stops, and the mark stays. No one is told until some later Copilot move step times out on it.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-16",
+   "copies": []
+  },
+  {
+   "id": "R1-5",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 403
+   },
+   "problem": "Done-criterion 3 (a running mark that cannot be read is kept and waited on) has no test. The only stop test (test_X3_a_helpers_stop_clears_its_own_running_marks_only, test file line 859) uses two well-formed marks. No test plants a broken-JSON mark, a mark holding a non-object (for example a list, which raises AttributeError), or a mark from before the change with no agent field.",
+   "failure": "Someone changes `continue` to clear the file, or narrows the except so a bad mark crashes the stop. All 119 tests still pass. A mark that should hold the move step gets deleted, or the stop fails.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-12",
+   "copies": []
+  },
+  {
+   "id": "R1-6",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 451
+   },
+   "problem": "Done-criterion 3, second half (a dead-process move mark that cannot be removed is kept and waited on) is untested. No test makes os.remove fail, for example by making the folder read-only.",
+   "failure": "The `live.append(name)` line in the except is deleted or the except is changed to pass. The mark is then dropped silently and the call runs while the mark is still there. No test fails.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-12",
+   "copies": []
+  },
+  {
+   "id": "R1-7",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 405
+   },
+   "problem": "The `agent and` guard is untested. A stop with no agent_id (the main session) must clear nothing. Marks written with agent null must survive. Criterion 1 says no other helper's mark may be cleared.",
+   "failure": "The guard is removed. A stop with no agent_id then matches every mark whose agent is null (None == None) and wipes them. Every test still passes, because they all use named agents.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: the request says each ask needs a test that fails when the ask is missing. The route is the stop event (decide_stop, line 613) into clear_agent_marks (396-406), and the Copilot wait into copilot_moving and process_alive (430-454). This fix covers R1-7, R1-8, R1-10 and R1-12. Add tests only in test_train_watcher.py, next to line 874, and change nothing in train_watcher.py. (1) A stop with no helper name leaves marks that have a null helper untouched. (2) One helper with three marks has all three cleared. (3) Helpers agent-1 and agent-10: stopping agent-1 clears only its own marks, and the contents of the surviving mark are checked, not just the file name. (4) A garbled mark file and a mark with no helper field both survive a stop. (5) A move mark that can't be deleted (a folder, or a read-only parent folder) is kept and still holds the call. (6) A move mark whose name has no number at the end is kept. (7) A mark whose process is owned by someone else counts as alive: call process_alive with os.kill patched to raise PermissionError and expect True, and for a lookup failure expect False. Proof of fixing: run the whole test file and see all pass. Then, in the scratch copy only, break the code one way at a time (remove `agent and`, use startswith, delete unreadable marks, make PermissionError return False, drop the OSError keep) and confirm each break makes at least one new test fail. The work folder's test step needs the test file path listed as changed, since the earlier attempts failed for lacking it.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-8",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/test_train_watcher.py",
+    "line": 859
+   },
+   "problem": "The ownership test is too weak. It uses one mark per agent and checks only file names, not the mark's contents. It does not cover a helper with several marks (all should clear), nor ids that share a prefix such as agent-1 and agent-10 (matching must be exact).",
+   "failure": "The match is changed to startswith or `in`. Stopping agent-1 then clears agent-10's mark, and criterion 1 breaks without any test failing.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: the request says each ask needs a test that fails when the ask is missing. The route is the stop event (decide_stop, line 613) into clear_agent_marks (396-406), and the Copilot wait into copilot_moving and process_alive (430-454). This fix covers R1-7, R1-8, R1-10 and R1-12. Add tests only in test_train_watcher.py, next to line 874, and change nothing in train_watcher.py. (1) A stop with no helper name leaves marks that have a null helper untouched. (2) One helper with three marks has all three cleared. (3) Helpers agent-1 and agent-10: stopping agent-1 clears only its own marks, and the contents of the surviving mark are checked, not just the file name. (4) A garbled mark file and a mark with no helper field both survive a stop. (5) A move mark that can't be deleted (a folder, or a read-only parent folder) is kept and still holds the call. (6) A move mark whose name has no number at the end is kept. (7) A mark whose process is owned by someone else counts as alive: call process_alive with os.kill patched to raise PermissionError and expect True, and for a lookup failure expect False. Proof of fixing: run the whole test file and see all pass. Then, in the scratch copy only, break the code one way at a time (remove `agent and`, use startswith, delete unreadable marks, make PermissionError return False, drop the OSError keep) and confirm each break makes at least one new test fail. The work folder's test step needs the test file path listed as changed, since the earlier attempts failed for lacking it.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-9",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 487
+   },
+   "problem": "After a wait, mark_running(call, agent) writes the mark again with the agent. No test checks that the rewritten mark still names its owner. The wait-path tests check only exit codes and stderr.",
+   "failure": "The agent argument is dropped from the call at line 487. After any wait, the mark has agent null. The helper's stop then never clears it, and a stale mark blocks later move steps.",
+   "status": "refuted",
+   "evidence": "The finding says the agent argument is dropped at line 487. It is not dropped. /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py:487 reads `        mark_running(call, agent)`. The function takes the agent at line 475, `def wait_for_move_step(call, agent=None):`. The caller passes it in at line 577, `waited = wait_for_move_step(call, payload.get(\"agent_id\"))`. The first mark is also written with the agent, at line 575, `mark_running(call, payload.get(\"agent_id\"))`. So after a wait the mark still names its owner, and the helper's stop can clear it. The failure described is false. What remains true is that no test checks this path, but that is only a missing test and does not cause the failure described.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-10",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 430
+   },
+   "problem": "Edge cases of the dead-process check are untested. These are mark names with no numeric ending (should be kept), the permission-denied case in process_alive (a live process owned by someone else should be treated as alive), and a mark whose process dies during an already-running wait.",
+   "failure": "The permission-denied branch is changed to return False. A live Copilot step owned by another user then loses its mark, and the runner writes mid-move.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: the request says each ask needs a test that fails when the ask is missing. The route is the stop event (decide_stop, line 613) into clear_agent_marks (396-406), and the Copilot wait into copilot_moving and process_alive (430-454). This fix covers R1-7, R1-8, R1-10 and R1-12. Add tests only in test_train_watcher.py, next to line 874, and change nothing in train_watcher.py. (1) A stop with no helper name leaves marks that have a null helper untouched. (2) One helper with three marks has all three cleared. (3) Helpers agent-1 and agent-10: stopping agent-1 clears only its own marks, and the contents of the surviving mark are checked, not just the file name. (4) A garbled mark file and a mark with no helper field both survive a stop. (5) A move mark that can't be deleted (a folder, or a read-only parent folder) is kept and still holds the call. (6) A move mark whose name has no number at the end is kept. (7) A mark whose process is owned by someone else counts as alive: call process_alive with os.kill patched to raise PermissionError and expect True, and for a lookup failure expect False. Proof of fixing: run the whole test file and see all pass. Then, in the scratch copy only, break the code one way at a time (remove `agent and`, use startswith, delete unreadable marks, make PermissionError return False, drop the OSError keep) and confirm each break makes at least one new test fail. The work folder's test step needs the test file path listed as changed, since the earlier attempts failed for lacking it.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-11",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/test_train_watcher.py",
+    "line": 859
+   },
+   "problem": "Done-criterion 4 (no new switch, setting, option or environment read) has no test or scripted check. The mark's JSON shape also changed to add an agent field, and no test checks that copilot_check.py, which reads the running marks, still reads the new format.",
+   "failure": "A later edit adds an environment variable read, or the copilot_check.py move step is unable to read the new mark format. Nothing in the 119 tests fails.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: done-criterion 4, \"the change adds no new switch, setting, option, environment read or feature\", has no check. Route: the lines added (train_watcher.py 378-460 and 613) go to test_train_watcher.py, where the existing X3 tests sit at lines 857-879. Covers R1-11. Fix, in the copy only and only as new tests (no edit to the watcher): (1) add one test that reads train_watcher.py, finds every os.environ.get / os.getenv / os.environ[...] name, and checks the set equals the known list: TRAIN_MAX_CALLS, TRAIN_ALLOWED_ROOTS, TRAIN_RUN_ID, TRAIN_LEDGER, TRAIN_WATCH_DIR, TRAIN_WAITS. Names seen in this run: lines 103, 116, 198, 209, 358-359, 377, 427, 461, so the known list must be re-checked before it is written. (2) Optionally add one test that writes a mark with mark_running(call, agent) and checks bash_calls_running() still returns just the call name, as copilot_check.py uses it. This is labelled as an addition of mine, since the copilot_check.py read-back worry is not real. Proof it is fixed: the tests pass on the current file, and fail when a stray os.environ.get(\"TRAIN_NEW\") is added to a scratch copy. Not proven: the 119-test count was not re-run by me.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-12",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/test_train_watcher.py",
+    "line": 859
+   },
+   "problem": "Done-criterion 3 (a mark that cannot be read or removed is kept and waited on) has no test. The new tests are at lines 859, 865 and 874. They cover only a clean clear of one agent's mark, a dead process, and a live process. No test writes an unreadable or garbled mark file, a mark with no agent field, or a mark that cannot be deleted.",
+   "failure": "If clear_agent_marks wrongly deleted an unreadable mark, or the dead-process code dropped a mark it could not delete, all 119 tests would still pass. The request asked for a test that fails when each ask is missing.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: the request says each ask needs a test that fails when the ask is missing. The route is the stop event (decide_stop, line 613) into clear_agent_marks (396-406), and the Copilot wait into copilot_moving and process_alive (430-454). This fix covers R1-7, R1-8, R1-10 and R1-12. Add tests only in test_train_watcher.py, next to line 874, and change nothing in train_watcher.py. (1) A stop with no helper name leaves marks that have a null helper untouched. (2) One helper with three marks has all three cleared. (3) Helpers agent-1 and agent-10: stopping agent-1 clears only its own marks, and the contents of the surviving mark are checked, not just the file name. (4) A garbled mark file and a mark with no helper field both survive a stop. (5) A move mark that can't be deleted (a folder, or a read-only parent folder) is kept and still holds the call. (6) A move mark whose name has no number at the end is kept. (7) A mark whose process is owned by someone else counts as alive: call process_alive with os.kill patched to raise PermissionError and expect True, and for a lookup failure expect False. Proof of fixing: run the whole test file and see all pass. Then, in the scratch copy only, break the code one way at a time (remove `agent and`, use startswith, delete unreadable marks, make PermissionError return False, drop the OSError keep) and confirm each break makes at least one new test fail. The work folder's test step needs the test file path listed as changed, since the earlier attempts failed for lacking it.",
+   "sameAs": "",
+   "copies": [
+    "R1-30",
+    "R1-5",
+    "R1-6"
+   ]
+  },
+  {
+   "id": "R1-13",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 406
+   },
+   "problem": "Criterion 3 says a mark that cannot be removed is kept and waited on. copilot_moving handles this correctly at line 450. clear_agent_marks does not. It calls clear_running, which catches only FileNotFoundError (line 392). Any other OSError, such as a permission error, escapes from decide_stop. bash_calls_running's os.listdir (line 417) can also raise uncaught.",
+   "failure": "A helper stops while its mark file cannot be deleted. decide_stop raises instead of recording the mark as kept. Whether the raise is reported or the stop goes through depends on code I did not read (process() and the caller). The mark stays, but not by the wait-on-it path the request describes. No test covers this.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-2",
+   "copies": []
+  },
+  {
+   "id": "R1-14",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 577
+   },
+   "problem": "The agreed change area is lines 378-460 and 613. Other edited lines sit outside it: the agent parameter and re-mark at 475 and 487, and the agent_id arguments at 575 and 577. They are needed for criterion 1, because without them a mark re-set after a wait loses its owner. They are still edits to places the request did not list. I had no original copy to diff, so I cannot confirm exactly which lines changed.",
+   "failure": "The change reaches beyond what Jackson allowed, with no note asking him. The edits may be required, but they should have been flagged as outside the listed lines, or he should have been asked first.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: Jackson's pick said fixes are allowed only inside lines 378-460 and 613, and anything else gets a proposal only. Route the owner travels: decide_pre (575, 577) hands the helper's id to mark_running (380, 384) and to wait_for_move_step (475, 487), which re-marks after a wait. decide_stop (613) then calls clear_agent_marks (396-406), which reads the owner back. Covers: R1-14. Steps: (1) Do not keep the four edits silently. Ask Jackson, in plain words, to allow lines 475, 487, 575 and 577 as part of the change, because without them the owner is lost and the clean-up at stop does nothing. If he says no, put them in the proposal list and drop the owner feature, which fails criterion 1. (2) Record his answer in the plan. (3) Add a test for each of these, because I found no clear_agent_marks tests in test_train_watcher.py: one helper's stop clears only its own marks; an unreadable mark is kept; a mark re-set after a wait still has its owner. Proof it is fixed: Jackson's recorded yes or no on those four lines, plus the new tests failing before the edits and passing after, with the test file listed as changed in the work folder (the round 1 failure on that point).",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-15",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 447
+   },
+   "problem": "A move mark is treated as dead based only on a trailing number after the last '-' in its name. If the operating system gives that number to a new, unrelated program, the stale mark looks alive and holds calls until the wait limit. The reverse case is also possible: a mark whose number belongs to a different live process is kept. The code does not check that the process is the Copilot step. Criterion 2 only says process gone means removed, and process alive means kept.",
+   "failure": "A killed Copilot step's number is reused. Runner Bash calls wait out the full runner limit and are blocked, so the problem is not cleared. This fails safe, but it does not fully meet the dead-mark goal. It is not tested.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule being broken: a Copilot move mark should hold calls only while the Copilot step that wrote it is still running. Route: copilot_check.py writes the mark, then copilot_moving() (train_watcher.py:440-454) reads it, then the runner-wait loops at lines 478 and 482 hold or release the call. Option A, inside the allowed lines and with no new switch or setting: leave the code as it is and record the limit. Add a test in test_train_watcher.py for the dead number (name the mark with a pid from a finished child process, for example one from subprocess that has exited, and check that it is removed). Add a test that a live number is kept. Tell Jackson the number-reuse case fails safe, since the call is blocked after the runner limit and goes to him. Option B, a stronger fix that needs Jackson's yes because it reaches the file that writes the mark (copilot_check.py, outside the lines he allowed): have the mark's contents hold the process start time, and have copilot_moving() compare it before treating the mark as alive. Proof it is fixed: a test where the pid is alive but the recorded start time differs, expecting the mark to be removed, and a test where it matches, expecting the mark to be kept. The same test file covers findings R1-15 and its earlier unresolved attempt. That attempt failed only because no test file inside the work folder was listed as changed, so the fix must edit test_train_watcher.py and list it.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-16",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 403
+   },
+   "problem": "clear_agent_marks skips a mark it cannot read (OSError, ValueError, AttributeError) with a bare `continue`. Nothing is written to the run log or to stderr. The comment says the move step will wait and then go to Jackson, but this code never says so itself.",
+   "failure": "A helper stops while its mark file is damaged, for example half-written JSON after a kill. The stop handler skips the mark and logs nothing, and the stop is recorded as 'allow'. Nobody learns that a stuck mark belongs to that helper. The only signal is a later timeout in a different program. That is a caught error turned into a pass, which done-criterion 3 forbids.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: a mark that is skipped, cannot be read or removed, or is dropped because its process died must be told to Jackson, never passed silently (done-criterion 3). I opened train_watcher.py lines 340-630. I did NOT open the code that writes the run log, so how a decision reason reaches the log is assumed. Route: decide_stop (line 613) calls clear_agent_marks, which reads each mark and clears the ones with a matching owner. decide_pre (line 577) calls wait_for_move_step, which calls copilot_moving in a polling loop. Both routes end in the (decision, reason) pair that process() records. Fix in small steps, each with a test that fails first. (1) Make clear_agent_marks return a list of problems: marks it could not read, and marks it kept. Have decide_stop add that list to the reason it returns, still returning 'allow' so nothing new is blocked. (2) When the stop has no agent_id, report 'no agent_id, N running marks left in place' instead of clearing nothing quietly. Do not guess an owner, because that would break criterion 1's 'no other helper's mark is cleared'. (3) Make copilot_moving return the dead-process marks it removed and the marks it could not remove, with the error. Report them once, not on every 0.1 second poll. The wait-limit block text (line 484) should name a mark that could not be removed, so it no longer blames a move step that is already dead. (4) Add no new switch, setting or environment read (criterion 4). Only edit lines 378-460 and 613, which are the allowed parts. Open decision for Jackson: R1-18 asks for extra recording of a legitimate removal, which goes slightly past criterion 2. Ask him whether he wants it. Proof it works: new tests in test_train_watcher.py. (a) A damaged mark file plus a stop from another helper gives a reason that names the damaged mark and leaves the file in place. (b) A stop with no agent_id leaves every mark and reports that. (c) A dead-pid move mark is removed and reported once. (d) A move mark whose removal fails (PermissionError, forced in the test) stays held and the block text names it. (e) Helper A's stop never clears helper B's mark. (f) A live-pid mark still holds the call. The earlier round failed only because no test file inside the work folder was listed in 'changed'. The tests must be added to test_train_watcher.py inside the work folder and listed as changed.",
+   "sameAs": "",
+   "copies": [
+    "R1-4",
+    "R1-32"
+   ]
+  },
+  {
+   "id": "R1-17",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 405
+   },
+   "problem": "If the stop event has no agent_id, the test `if agent and owner == agent` is false for every mark. clear_agent_marks then clears nothing and says nothing. The same happens to marks written with agent=None, because mark_running defaults agent to None.",
+   "failure": "A stop payload arrives without agent_id (missing, renamed or empty). Every running mark that helper left stays in place, and the stop reports 'N tool calls made'. Done-criterion 1 (clear every mark the helper left) fails with no report. The move step is then held until its wait limit runs out.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: a mark that is skipped, cannot be read or removed, or is dropped because its process died must be told to Jackson, never passed silently (done-criterion 3). I opened train_watcher.py lines 340-630. I did NOT open the code that writes the run log, so how a decision reason reaches the log is assumed. Route: decide_stop (line 613) calls clear_agent_marks, which reads each mark and clears the ones with a matching owner. decide_pre (line 577) calls wait_for_move_step, which calls copilot_moving in a polling loop. Both routes end in the (decision, reason) pair that process() records. Fix in small steps, each with a test that fails first. (1) Make clear_agent_marks return a list of problems: marks it could not read, and marks it kept. Have decide_stop add that list to the reason it returns, still returning 'allow' so nothing new is blocked. (2) When the stop has no agent_id, report 'no agent_id, N running marks left in place' instead of clearing nothing quietly. Do not guess an owner, because that would break criterion 1's 'no other helper's mark is cleared'. (3) Make copilot_moving return the dead-process marks it removed and the marks it could not remove, with the error. Report them once, not on every 0.1 second poll. The wait-limit block text (line 484) should name a mark that could not be removed, so it no longer blames a move step that is already dead. (4) Add no new switch, setting or environment read (criterion 4). Only edit lines 378-460 and 613, which are the allowed parts. Open decision for Jackson: R1-18 asks for extra recording of a legitimate removal, which goes slightly past criterion 2. Ask him whether he wants it. Proof it works: new tests in test_train_watcher.py. (a) A damaged mark file plus a stop from another helper gives a reason that names the damaged mark and leaves the file in place. (b) A stop with no agent_id leaves every mark and reports that. (c) A dead-pid move mark is removed and reported once. (d) A move mark whose removal fails (PermissionError, forced in the test) stays held and the block text names it. (e) Helper A's stop never clears helper B's mark. (f) A live-pid mark still holds the call. The earlier round failed only because no test file inside the work folder was listed in 'changed'. The tests must be added to test_train_watcher.py inside the work folder and listed as changed.",
+   "sameAs": "",
+   "copies": [
+    "R1-34"
+   ]
+  },
+  {
+   "id": "R1-18",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 447
+   },
+   "problem": "copilot_moving deletes the move mark of a dead process without reporting it. There is no ledger line, stderr message or block. A move step that was killed partway through writing into checks/copilot-runs/ may have left half-written output, but the runner is simply let through.",
+   "failure": "The Copilot move step is killed mid-write. The next Bash call finds its mark with a dead pid and removes it quietly. The runner proceeds on a half-moved folder and nobody is told that a move step died. Done-criterion 2 asks for removal, but a removal of this kind arguably should be recorded.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: a mark that is skipped, cannot be read or removed, or is dropped because its process died must be told to Jackson, never passed silently (done-criterion 3). I opened train_watcher.py lines 340-630. I did NOT open the code that writes the run log, so how a decision reason reaches the log is assumed. Route: decide_stop (line 613) calls clear_agent_marks, which reads each mark and clears the ones with a matching owner. decide_pre (line 577) calls wait_for_move_step, which calls copilot_moving in a polling loop. Both routes end in the (decision, reason) pair that process() records. Fix in small steps, each with a test that fails first. (1) Make clear_agent_marks return a list of problems: marks it could not read, and marks it kept. Have decide_stop add that list to the reason it returns, still returning 'allow' so nothing new is blocked. (2) When the stop has no agent_id, report 'no agent_id, N running marks left in place' instead of clearing nothing quietly. Do not guess an owner, because that would break criterion 1's 'no other helper's mark is cleared'. (3) Make copilot_moving return the dead-process marks it removed and the marks it could not remove, with the error. Report them once, not on every 0.1 second poll. The wait-limit block text (line 484) should name a mark that could not be removed, so it no longer blames a move step that is already dead. (4) Add no new switch, setting or environment read (criterion 4). Only edit lines 378-460 and 613, which are the allowed parts. Open decision for Jackson: R1-18 asks for extra recording of a legitimate removal, which goes slightly past criterion 2. Ask him whether he wants it. Proof it works: new tests in test_train_watcher.py. (a) A damaged mark file plus a stop from another helper gives a reason that names the damaged mark and leaves the file in place. (b) A stop with no agent_id leaves every mark and reports that. (c) A dead-pid move mark is removed and reported once. (d) A move mark whose removal fails (PermissionError, forced in the test) stays held and the block text names it. (e) Helper A's stop never clears helper B's mark. (f) A live-pid mark still holds the call. The earlier round failed only because no test file inside the work folder was listed in 'changed'. The tests must be added to test_train_watcher.py inside the work folder and listed as changed.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-19",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 406
+   },
+   "problem": "clear_running(name) can raise PermissionError or another OSError, because only FileNotFoundError is caught. The exception propagates out of decide_stop before the state is saved. main() then reports it through error_stop_may_block, which gives up after STOP_BLOCK_CAP blocks and returns exit code 0.",
+   "failure": "A mark cannot be removed on every stop. The first stops are blocked with an error. Once the cap is reached the helper is allowed to stop and the error appears only in the log or stderr. The mark stays, and all the other marks in the loop are left uncleared because the loop was aborted. The failure is then effectively passed.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-2",
+   "copies": []
+  },
+  {
+   "id": "R1-20",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 451
+   },
+   "problem": "When a dead-process mark cannot be removed, the code keeps it in the live list and says nothing about why. The caller sees only a held mark. A marker whose removal fails (PermissionError) looks the same as a marker with a live process.",
+   "failure": "A dead move mark cannot be deleted, so the runner waits the full runner_wait_seconds. It then blocks with 'Copilot's move step did not finish', which blames a move step that is already dead. The real cause, a mark that cannot be removed, is never reported.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: a mark that is skipped, cannot be read or removed, or is dropped because its process died must be told to Jackson, never passed silently (done-criterion 3). I opened train_watcher.py lines 340-630. I did NOT open the code that writes the run log, so how a decision reason reaches the log is assumed. Route: decide_stop (line 613) calls clear_agent_marks, which reads each mark and clears the ones with a matching owner. decide_pre (line 577) calls wait_for_move_step, which calls copilot_moving in a polling loop. Both routes end in the (decision, reason) pair that process() records. Fix in small steps, each with a test that fails first. (1) Make clear_agent_marks return a list of problems: marks it could not read, and marks it kept. Have decide_stop add that list to the reason it returns, still returning 'allow' so nothing new is blocked. (2) When the stop has no agent_id, report 'no agent_id, N running marks left in place' instead of clearing nothing quietly. Do not guess an owner, because that would break criterion 1's 'no other helper's mark is cleared'. (3) Make copilot_moving return the dead-process marks it removed and the marks it could not remove, with the error. Report them once, not on every 0.1 second poll. The wait-limit block text (line 484) should name a mark that could not be removed, so it no longer blames a move step that is already dead. (4) Add no new switch, setting or environment read (criterion 4). Only edit lines 378-460 and 613, which are the allowed parts. Open decision for Jackson: R1-18 asks for extra recording of a legitimate removal, which goes slightly past criterion 2. Ask him whether he wants it. Proof it works: new tests in test_train_watcher.py. (a) A damaged mark file plus a stop from another helper gives a reason that names the damaged mark and leaves the file in place. (b) A stop with no agent_id leaves every mark and reports that. (c) A dead-pid move mark is removed and reported once. (d) A move mark whose removal fails (PermissionError, forced in the test) stays held and the block text names it. (e) Helper A's stop never clears helper B's mark. (f) A live-pid mark still holds the call. The earlier round failed only because no test file inside the work folder was listed in 'changed'. The tests must be added to test_train_watcher.py inside the work folder and listed as changed.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-21",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 7
+   },
+   "problem": "The header says 'Five events are watched', but only four are listed (PreToolUse line 8, PostToolUseFailure line 49, PostToolUse line 51, SubagentStop line 52). Line 47 is a rule about exempt tools, not an event.",
+   "failure": "A reader trying to wire the watcher into an agent file counts five events, looks for a fifth that does not exist, and may wire the wrong set.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: the header comment must match what the code does. Route: both faults sit in the header at the top of the file, and the code at line 282 is the source of truth. I opened lines 1-67 and 275-283. Fix, which is a proposal only because lines 7-32 are outside the added lines 378-460 and 613, so Jackson's limit forbids editing them: (1) at line 7, change \"Five events are watched\" to \"Four events are watched\". (2) At lines 30-32, change \"these three\" to \"these four\" and add checks/copilot-staging (Copilot's staging folder) to the list of places left out of the Bash compare. Covers R1-21 and R1-22. Both findings share one cause, so they count as one. Proof: after the fix, a script counts the event bullets in the header (PreToolUse, PostToolUseFailure, PostToolUse, SubagentStop) and checks the count matches the number named. A second check confirms every path returned by main_agent_files() appears in the header text. Also run the file's existing tests, because comment edits must not change behaviour. Earlier rounds failed because they had no test file. Since this is comment-only, say so plainly to Jackson rather than invent a test of a detail he did not ask for. Offer the script check above as the check, labelled as mine.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-22",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 282
+   },
+   "problem": "main_agent_files() locks a fourth place, checks/copilot-staging. The header (lines 30-32) names only three places (copilot-runs.jsonl, copilot-manifests, sq-private) as being left out of the Bash compare. The staging folder is undocumented there.",
+   "failure": "A person reading the header does not know the staging folder is write-locked. They may expect a helper to be able to write there, and the helper is refused with a drift block.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: the header comment must match what the code does. Route: both faults sit in the header at the top of the file, and the code at line 282 is the source of truth. I opened lines 1-67 and 275-283. Fix, which is a proposal only because lines 7-32 are outside the added lines 378-460 and 613, so Jackson's limit forbids editing them: (1) at line 7, change \"Five events are watched\" to \"Four events are watched\". (2) At lines 30-32, change \"these three\" to \"these four\" and add checks/copilot-staging (Copilot's staging folder) to the list of places left out of the Bash compare. Covers R1-21 and R1-22. Both findings share one cause, so they count as one. Proof: after the fix, a script counts the event bullets in the header (PreToolUse, PostToolUseFailure, PostToolUse, SubagentStop) and checks the count matches the number named. A second check confirms every path returned by main_agent_files() appears in the header text. Also run the file's existing tests, because comment edits must not change behaviour. Earlier rounds failed because they had no test file. Since this is comment-only, say so plainly to Jackson rather than invent a test of a detail he did not ask for. Offer the script check above as the check, labelled as mine.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-23",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 83
+   },
+   "problem": "PATH_KEYS does not include Glob's 'pattern' or Grep's 'glob'. A Glob call can take an absolute pattern such as /etc/**, and that pattern is never checked against the allowed folders. The header's list of known gaps mentions Bash but not this one.",
+   "failure": "A helper calls Glob with pattern '/Users/other/**/*.env'. paths_in returns nothing, so no drift is detected and file names outside the allowed folders are listed.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "This is a proposal only. Line 83 is outside the lines Jackson allowed edits on (378-460 and 613), so no edit is made in the copy. Rule broken: any file path a helper names must be inside the allowed folders. Route: hook event, then paths_in (line 224), then the drift loop (line 291), which compares each path with the allowed folders. Paths_in also feeds the loop-count reset at lines 564 and 585. Proposed change, for Jackson to approve: in paths_in, when the tool is Glob and tool_input has a text \"pattern\" that starts with \"/\" or \"~\", keep only the part before the first wildcard character (* ? [ {) and return it as a path to check. Relative patterns are skipped because they run inside the \"path\" folder, which is already checked. Do not add Grep's \"glob\". Also add one line to the known-gaps list in the header if the change is not approved. Proof of fix: a test in test_train_watcher.py where a Glob call with pattern /Users/other/**/*.env and an allowed folder elsewhere is blocked as drift. A second test where a Glob call with pattern /allowed/folder/**/*.py is allowed. A third test where a Glob call with only a relative pattern is allowed. Both existing tests and new ones must pass. Caveat still assumed: I did not open the drift loop at line 291 or any test file, so I have not confirmed how the tool name reaches paths_in.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 145
+   },
+   "problem": "load_state followed by save_state is a read-then-write with no lock. The ledger append takes a flock, but the state file does not. Only two Bash calls running together are listed as a known gap. Any parallel tool calls from one helper hit the same race.",
+   "failure": "A helper issues two tool calls in one turn. Both hooks load calls=5, and both save calls=6. The count is lost, so the loop and waste limits trigger late. Whichever process saves last also overwrites the other's stored fingerprint, which makes the Bash before/after compare report a missing before and block.",
+   "status": "refuted",
+   "evidence": "The finding says the state file is read and written with no lock. The code shows a per-helper exclusive lock around the whole read-decide-write.\n\n/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py:645 `lock = os.open(os.path.join(state_dir, key + \".lock\"), os.O_WRONLY | os.O_CREAT, 0o644)`\n.../train_watcher.py:647 `fcntl.flock(lock, fcntl.LOCK_EX)`\n.../train_watcher.py:649 `st = load_state(path)`\n.../train_watcher.py:650 `decision, reason = DECIDERS[event](payload, st)`\n.../train_watcher.py:651 `save_state_or_say(path, st)`\nThe docstring at line 627 says: \"Counting and the ledger line happen under one lock per helper.\"\n\nTwo parallel hooks from the same helper share the same key (state_key, line 131). The second hook waits at the flock until the first has saved. Neither can read calls=5 at the same time as the other. The calls count is not lost, and one process cannot overwrite another's fingerprint. The save also uses a temp file named with the process id, then os.replace (lines 158-162), so each write is whole.\n\nThe only unlocked use of load_state/save_state at line 145 is inside this locked section. I did not check the other callers of those two functions, but the race the finding describes (parallel tool calls from one helper) is covered by this lock.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-25",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 158
+   },
+   "problem": "save_state writes to a temp file and then renames it. If json.dump raises, the temp file 'path.tmp<pid>' is never removed. The fcntl lock is also absent here.",
+   "failure": "Repeated write failures (for example a full disk) leave stray .tmp files in the watcher's state folder. That folder is not compared by the Bash check, so the files go unnoticed.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Do NOT edit. Line 158 lies outside the allowed change lines (378-460 and 613), so under Jackson's pick this is a proposal only, and that is why no test file could be listed in changed (round 1 unresolved). Proposal for Jackson, in plain words: when saving the helper's notes fails halfway, delete the half-written temporary file, then report the failure as before. Code shape: wrap the write and the rename in try, and on any exception remove tmp (ignore a missing file) and re-raise. Second small gap to fold in: save_state_or_say (line 303) only catches OSError, so a json.dump TypeError skips its clear message. Rule broken: a failed save must leave nothing behind and must still say it failed. Route: main() line 651 -> save_state_or_say -> save_state. Covers R1-25 only. Proof once approved: a test that makes json.dump fail (an unwritable value or a read-only folder), then checks the state folder holds no .tmp files and that the error still reaches the caller; run it before the fix to see it fail, then after. Also correct the finding text to drop the \"lock is absent\" claim.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-26",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 135
+   },
+   "problem": "state_key keeps the agent id as the file name. This Mac's disk ignores letter case (the file's own comment on line 296 says so), but state_key does not casefold. Ids that differ only in case map to the same file.",
+   "failure": "Helpers 'Abc' and 'abc' share one state file, so their call counts are mixed and one helper is blocked for the other's calls. Real agent ids are likely unique, so this is a small risk.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Status: this is a proposal only. Line 135 is outside the allowed change lines (378-460 and 613), so it must be listed for Jackson and not edited. Also, the mirror folder's test file holds no test for it.\n\nRule being broken: two different helpers must never share one state file.\nRoute: state_key (line 131) is called at line 644 for the lock file and state file, and at line 674 for the error-stop count file. All three names come from the one function, so one change covers all of them.\nCovers: finding R1-26 only. The \".json\" and \".lock\" names at 645 and 648 and the \".errstops\" name at 674 are fixed by the same change. Also, the mark-clearing code at 378-460 uses the raw agent id, not state_key (line 613 passes payload.get(\"agent_id\")), so it is not touched.\nProposed change: in state_key, take the plain id only if it equals its own lowercase form, meaning no capital letters. Otherwise use the existing hashed name (\"x-\" plus the sha256 of the exact id). Hash digits are lowercase, and the hash is computed from the exact-case id, so Abc and abc get different names. Lowercase ids keep their current names, so existing state files stay valid.\nSide effect to tell Jackson: a helper that has capital letters in its id gets a new file name, so a count in progress during the switch starts again from zero.\nProof: add a test in test_train_watcher.py that checks state_key({\"agent_id\":\"Abc\"}) != state_key({\"agent_id\":\"abc\"}) and that the two names differ even after lowercasing. Add one more test that a plain lowercase id still returns itself. Run the whole test file to show nothing else broke. Also run a real two-helper call with Abc and abc in a scratch state folder and show two separate .json files appear.\nAlternative with no behaviour change: leave it and record it as a known small risk, since real ids are likely unique (this is from the finding, not verified).",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-27",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 251
+   },
+   "problem": "locked_places() runs on every changing call. Each time it rebuilds about 20 paths and calls realpath on all of them. locked_reason then runs a casefold over every place for every path form. Nothing is cached.",
+   "failure": "Many Write and Edit calls each pay this cost. It is small per call but repeated needlessly. The 119 tests took 19.6 seconds.",
+   "status": "refuted",
+   "evidence": "The finding says repeated work is paid on \"many Write and Edit calls\" and that a cache is missing. The file shows the watcher is a one-shot hook program, so a cache could not carry over between calls. `/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py:701` is `payload = json.loads(sys.stdin.read())`, inside `main()` (line 698). Line 718 is `if __name__ == \"__main__\":`. Each tool call therefore starts a new process, reads one payload from stdin, and exits. A cache held inside the process would be empty on every call and would save nothing.\n\nInside one call, `locked_reason` calls `locked_places()` once at line 290 (`places = locked_places()`). That call sits outside the `for raw in paths_in(tool_input)` loop at line 291. The only other caller is line 364, which is not in the per-path loop either. So within a call the places are not rebuilt per path.\n\nLine 251 is the cited place. The \"19.6 seconds for 119 tests\" figure does not measure this function. The work is about 20 path joins plus realpath, which is a small cost.\n\nI checked only the call structure. I did not time the function. If this watcher were run as a long-lived server, the finding would stand, but the file shows no sign of that.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-28",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 86
+   },
+   "problem": "DEFAULT_READ_ROOTS hardcodes one user's home path and opens the whole ~/.claude folder to the reading tools. Jackson chose this (R1-32), but nothing excludes secrets or private notes inside those folders.",
+   "failure": "If the watcher is run under another account, the allowed folder is wrong. Under this account, a helper can Read anything under ~/.claude, including any credential files kept there, without a drift block.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Scope: line 86 is outside the lines the change added (378-460 and 613), so under Jackson's \"change only\" pick this is a PROPOSAL ONLY. Do not edit it in the copy. List it for him.\n\nRule being broken: the folders a helper may read should come from where the tool is installed and from the current account, not from one person's typed path.\n\nRoute it travels: line 86 constant -> allowed_roots() lines 126-127 (only for Read, Grep, Glob) -> the drift check that blocks a read outside the allowed folders.\n\nProposal in two parts.\nPart A (safe, covers the wrong-account failure): build the list in code instead of typing it. The code already does this at line 269 with workspace_root() and os.path.expanduser(\"~/.claude\"). So use workspace_root() and expanduser(\"~/.claude\") in place of the typed strings. It adds no switch, setting, or environment read, so it fits done-criterion 4.\nPart B (needs Jackson's decision, since he chose both folders): narrow ~/.claude to the parts helpers need, for example its skills, agents, and references folders, or keep the whole folder and rule out credential files by name. Ask him which, as a multiple-choice question.\n\nProof that it is fixed: a test in test_train_watcher.py that (1) runs with a different home folder and shows the allowed list follows that home, not the old typed path; (2) shows a Read of a credential-style file under ~/.claude is blocked once Part B is chosen. Also run the full existing test file and confirm it still passes.\n\nFindings covered: R1-28 only. The earlier round failed because no test file was named in the changed list. The test must go into test_train_watcher.py and be listed, if Jackson approves a change.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-29",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 186
+   },
+   "problem": "next_step takes a 'reason' parameter that it never uses. Two of its branches could also fold into the final lookup.",
+   "failure": "No wrong output. A reader looks for how the reason changes the next step and finds nothing.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: a function should not take an input it never uses. Route: line 186 definition, line 206 caller (append_ledger), and the test at test_train_watcher.py lines 493-495, which passes three values. Covers R1-29 only. This is a proposal only, with no edit, because line 186 and the test at 491 are outside the allowed lines (378-460 and 613). Proposed change: (1) make the definition next_step(event, decision). (2) Change the caller at line 206 to next_step(event, decision). (3) Change the three calls in the test to pass two values. (4) Optional tidy-up, which I would not do unless Jackson asks: fold the allow-at-cap branch into the lookup by keying on (event, decision). The error branch needs its own default and cannot fold in the same way, so the claim that both branches fold is only partly true. Proof it is fixed: run the full test file test_train_watcher.py and see it all pass. Grep for \"next_step(\" and confirm every call passes two values. Confirm the ledger rows for error and allow-at-cap decisions have the same \"next\" text as before. Done-criterion (4), no new switch or setting, is kept, since this only removes an input.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-30",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/test_train_watcher.py",
+    "line": 859
+   },
+   "problem": "Done-criterion 3 (a mark that cannot be read or removed is kept and waited on) has no test. The only new tests are the three X3 tests at lines 859-879: helper stop clears own marks only, dead-pid move mark removed, live-pid move mark holds. None covers an unreadable running mark, a running mark with bad or older content, a move mark that cannot be removed, or a stop with no agent_id.",
+   "failure": "Someone changes `continue` to a clear, or drops the OSError handling around os.remove in copilot_moving. All 119 tests still pass, and a mark that should be kept is silently deleted. The passing round check does not cover this criterion.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-12",
+   "copies": []
+  },
+  {
+   "id": "R1-31",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 447
+   },
+   "problem": "The pid taken from the mark name is not checked before use. `tail.isdigit()` is also true for characters like '\u00b2', and int() then raises ValueError. A very long digit string makes os.kill raise OverflowError. Neither is caught in copilot_moving. Pid 0 passes the digit check, and os.kill(0, 0) signals the watcher's own process group and reports alive, so such a mark is never removed.",
+   "failure": "A stray file such as `run-99999999999999999999` or `run-\u00b2` in the copilot-moving folder crashes copilot_moving. Every runner Bash call then goes through the watcher's error path instead of waiting properly. A file named `run-0` can never be cleared as dead.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: a mark can only be called dead when it names a real process number, and a mark that cannot be understood must be kept and waited on (done-criterion 3). Route: a file name in the copilot-moving folder goes to copilot_moving (lines 440-454), where the tail of the name is parsed, then to process_alive (430-437), then to os.kill. The wait loops at 478 and 482 call it. Fix, all inside lines 430-454 (the lines this change added): (1) accept the tail only if tail.isascii() and tail.isdigit(), which rejects '\u00b2'; (2) convert with int(), and treat a value of 0 or a value above a sane ceiling as unreadable, which keeps the mark in the live list; (3) in process_alive, catch OverflowError and ValueError and treat the mark as unreadable rather than letting it crash. An unreadable mark stays in `live`, so the caller keeps waiting and the usual wait limit takes it to Jackson. Add no switch, setting or environment read (done-criterion 4). Tests to add in test_train_watcher.py, each of which fails before the fix: marks named run-99999999999999999999, run-\u00b2, and run-0 must not raise, must stay in the returned list, and must not be deleted. A mark whose process is gone (a finished child's pid) is still removed, and one whose process is alive (the test's own pid) still holds. Proof it is fixed: run the new tests and the full existing test file, and see them pass. Then drop the three bad marks into a scratch copilot-moving folder and call copilot_moving to see that it returns all three without an error. This fix covers finding R1-31 only.",
+   "sameAs": "",
+   "copies": [
+    "R1-3"
+   ]
+  },
+  {
+   "id": "R1-32",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 404
+   },
+   "problem": "In clear_agent_marks an unreadable or non-JSON running mark is skipped with `continue` and no report. Criterion 3 says a mark that cannot be read is kept and waited on, never passed silently. Nothing else ever removes that mark. clear_running(name) at line 406 can also raise OSError other than FileNotFoundError, such as PermissionError. That error propagates out of decide_stop, so it is not handled as 'kept' there, and the helper's stop is sent back as an error.",
+   "failure": "A helper stops while one of its marks is unreadable, for example a half-written file at stop time or a mark from before this change. The mark stays forever without any message. The move step then waits and blocks every time until someone finds the file by hand.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-16",
+   "copies": []
+  },
+  {
+   "id": "R1-33",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 386
+   },
+   "problem": "The error text for a failed running mark says 'so the locked-file fingerprint is not kept'. That is copied from another function. The real consequence, per the comment on the line above, is that the Copilot move step could write during the call.",
+   "failure": "When the mark cannot be saved, the message sent to the reader names the wrong consequence, so they look at the fingerprint instead of the state folder's bash-running permissions.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: an error message must name the real consequence of the failure. Route: mark_running (lines 380-386) raises OSError, called at line 487 and line 575 (before the fingerprint), and the message reaches whoever reads the failure. Covers R1-33 only. Change only the text on line 386, for example to: \"the running mark could not be saved, so the Copilot move step could write while this call runs: %s\". Line 386 sits inside the allowed change range 378-460. Proof: add a test in test_train_watcher.py that makes the state folder unwritable (or makes os.makedirs fail), calls mark_running, and checks the OSError text mentions the move step and does not contain \"fingerprint\". Run the full test file and confirm it passes. Also check nothing else matches the old text by searching for \"running mark could not be saved\". Only line 386 matched this session. Line 308 is outside the change range and is correct for its own function, so leave it.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-34",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 396
+   },
+   "problem": "Marks made by the main session have agent None and are never cleared by clear_agent_marks, because of the `agent and owner == agent` guard. The docstring says 'a helper that stops leaves no running mark behind'. The code only does that for helpers that have an agent_id.",
+   "failure": "The main session's Bash call dies before its after-check runs. Its mark stays and holds the Copilot move step until the wait runs out, and no stop event clears it.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-17",
+   "copies": []
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "agent cap reached: maxAgents 100, 100 helper calls made; 62 calls not made, first ones: root:c2-12, root:c2-13, root:c2-14, newtest:c2-3, newtest:c2-1, newtest:c2-4, newtest:c2-5, newtest:c2-6, newtest:c2-7, newtest:c2-9, newtest:c2-8, newtest:c2-10, newtest:c2-11, council:design:position, council:risk:position, council:testing:position, council:design:challenge, council:risk:challenge, council:testing:challenge, council:design:converge. Narrow the scope, or ask Jackson for a bigger cap with its cost.",
+ "failures": [],
+ "agentsUsed": 100,
+ "helpersOnFailedFixes": 15
+}

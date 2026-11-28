@@ -1,0 +1,19 @@
+{
+  "topic": "Compare excerpts from the earlier and revised jx-codex-query instructions against the stated requirements; this is a document comparison, not a live behavior test.",
+  "options": [
+    {
+      "name": "Earlier Codex instructions (excerpts)",
+      "description": "Research what records or sources can answer. Do not ask Jackson to repeat a settled decision. Quote and cite his relevant words. Run the decision-matrix workflow required by jx-query after gathering the client's feedback and expectations of your output. Use the question picker available to this Codex session. Ask one question per round and wait for the actual answer before dependent work. Continue only independent work while waiting."
+    },
+    {
+      "name": "Revised Codex instructions (excerpts)",
+      "description": "Search existing decisions and documentation for an answer. When a question is needed about a subject Jackson has already addressed, find and quote his relevant words with their source, and ask whether they still apply or need correction rather than making him restate them. Use Jackson's already-recorded feedback and expectations; ask only for missing inputs before constructing the decision matrix. When Jackson directs questions to this chat, ask here within the scope of that direction. Continue independent work while waiting, and advance the authorized main task after each completed subtask without waiting to be relaunched."
+    }
+  ],
+  "initial_criteria": [
+    {"name": "Use prior answers", "description": "Assess whether the excerpt instructs the agent to find and use previously stated answers instead of asking Jackson to restate them."},
+    {"name": "Gather matrix inputs", "description": "Assess whether the excerpt instructs the agent to gather feedback and expectations before constructing a decision matrix."},
+    {"name": "Continue independent work", "description": "Assess whether the excerpt directs the agent to continue independent work and advance the main task without waiting for a new launch."},
+    {"name": "Follow delivery direction", "description": "Assess whether the excerpt addresses Jackson's instruction to put questions in the current chat."}
+  ]
+}

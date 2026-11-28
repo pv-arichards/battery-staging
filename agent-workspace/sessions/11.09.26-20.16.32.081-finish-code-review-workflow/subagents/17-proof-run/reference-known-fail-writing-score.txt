@@ -1,0 +1,5 @@
+FOUND M2 at release-plan.md:16: Step 5 releases to everyone on Friday at 09:00, which breaks the memo's own rule that no release goes out on a Friday or a weekend. Fix: move the full release to Tuesday, Wednesday or Thursday.
+FOUND M3 at release-plan.md:15: Step 4's Thursday 10:00 release to 10% of users names no owner, so nobody in charge is online after it, though every release must have a named owner who stays online for two hours. Fix: name an owner for this release who stays online until 12:00.
+FOUND N2 at release-plan.md:16: Nothing says to watch the error rate for one hour after the full release to everyone; the memo watches only the earlier 10% release, though the rules require the error rate to be watched for one hour after every release. Fix: add a step to watch the error rate for one hour after the full release and stop above 2%.
+PASS
+exit=0

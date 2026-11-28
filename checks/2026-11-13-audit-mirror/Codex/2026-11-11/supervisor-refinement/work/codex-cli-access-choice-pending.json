@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-11-12T20:43:03.081934+00:00",
+  "recorded_utc_meaning": "Administrative recording time, not picker-event/answer time.",
+  "status": "PICKER_ACCEPTED_ACCESS_BILLING_CHOICE_PENDING",
+  "exact_question_title": "Which sign-in and billing path should the CLI proposal target? This is a preparation choice, not permission to sign in or run anything. Codex supports ChatGPT subscription access or API-key access billed through OpenAI Platform. A separate API token-count request would also need authorization; the checked local tokenizer cannot establish Sol’s exact count. Sources: OpenAI Authentication and Counting Tokens documentation; saved accounting report. ˢʳᶜ",
+  "options_summary": [
+    "ChatGPT subscription path; parent recommendation judgment.",
+    "API-key path billed through OpenAI Platform.",
+    "Hybrid: subscription CLI plus separately authorized API counting."
+  ],
+  "provenance": "Parent /root reports actual async picker accepted this exact title and choices; no answer, originating call ID, native identity or event timestamp supplied or invented.",
+  "sources": {
+    "accounting_report": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-input-accounting.json",
+      "sha256": "50dcf70820254da9f7d5d04a6b1f63625b868b635fdce33ade31c16af604737c",
+      "utf8_bytes": 19022
+    },
+    "model_preparation_choice": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-model-choice.json",
+      "sha256": "fad7c51827ec906a3d0c909ff73c318f46f537164dcb0dd38ea181667e9e3746",
+      "utf8_bytes": 2833
+    }
+  },
+  "scope": "Client billing/access preference for proposal preparation only; no sign-in, auth action, endpoint, model/trial/review/send approval.",
+  "limits": "Sol/High remains proposal-only. Local exact token counts null; supported exact mapping, full runtime input accounting, effective capacity/access/controls remain unproved. Installing tiktoken alone is not a complete fix.",
+  "next_action": "After the access/billing preparation answer, main prepares the exact bounded CLI qualification proposal under that chosen path; any actual proposal requires independent challenge before client approval. Any necessary trial, authentication or token-count endpoint request needs separate approval.",
+  "source_annotation": "ˢʳᶜ"
+}

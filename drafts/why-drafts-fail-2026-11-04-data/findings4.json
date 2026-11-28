@@ -1,0 +1,1729 @@
+[
+ {
+  "receipt": "2026-11-02-evidence-first-redteam.md",
+  "reviewed": "evidence-first-design.md, draft 1 (36 lines), red-team",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Claims and log evidence are never bound; paraphrase or lookalike claims pass",
+    "severity": "Fatal",
+    "quote": "Claims and evidence are never bound. Haiku extracts \"claims\" and matches them to log excerpts",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Designed a check (model extracts claims, matches to log) that cannot fail on paraphrase or unextracted sentences",
+    "knowable_then": "yes: gap visible from the design's own mechanism"
+   },
+   {
+    "id": "2",
+    "finding": "Only the final message is checked; mid-turn text, Write/Edit, commits, subagent prompts unchecked",
+    "severity": "Fatal",
+    "quote": "Only the final message is checked. Text between tool calls, Write/Edit content, commit messages and subagent prompts reach Jackson or the record unchecked",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Scoped the check to the last message only; left other output channels out",
+    "knowable_then": "yes: design itself lists last_assistant_message coverage as open"
+   },
+   {
+    "id": "3",
+    "finding": "Evidence laundering: subagent reports or own writes count as evidence",
+    "severity": "Fatal",
+    "quote": "A log entry proves a tool ran, not that the claim is true.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Log does not separate primary from secondary evidence, so the check can pass on the agent's own output",
+    "knowable_then": "yes: derivable from the design's log structure"
+   },
+   {
+    "id": "4",
+    "finding": "Root cause (\"writes first\") asserted, not shown",
+    "severity": "Costly",
+    "quote": "Root cause is asserted, not shown (\"writes first\" is the agent's own [NV] inference).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Stated a cause for past failures from own inference, without checking against the record",
+    "knowable_then": "yes: record of broken rules was available"
+   },
+   {
+    "id": "5",
+    "finding": "Mid-turn checks are only logging and a voluntary draft; draft can differ from final send",
+    "severity": "Costly",
+    "quote": "Mid-turn \"checks\" are only logging (step 2) and a voluntary draft (step 3). Draft can differ from the final send.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Steps described as checks do not check the text actually sent",
+    "knowable_then": "yes: design steps show it"
+   },
+   {
+    "id": "6",
+    "finding": "Judge cannot read hashes/short excerpts, so judging is lenient",
+    "severity": "Costly",
+    "quote": "log holds hash or short excerpt, which a judge cannot read",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Log format gives the judge nothing it can verify against",
+    "knowable_then": "yes: design specifies the log format"
+   },
+   {
+    "id": "7",
+    "finding": "Per-session log lets old evidence cover later claims after files changed",
+    "severity": "Costly",
+    "quote": "per-session log lets turn-1 evidence cover a turn-20 claim after files changed",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Evidence has no freshness binding (per-turn log, hash re-check)",
+    "knowable_then": "yes: design specifies per-session log"
+   },
+   {
+    "id": "8",
+    "finding": "UserPromptSubmit fail-closed could drop or erase Jackson's message on crash/timeout",
+    "severity": "Costly",
+    "quote": "a crashing or timed-out script (30 s) can block or erase Jackson's message",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:unguarded-failure-mode",
+    "cause_note": "[a failure mode of the design (crash, false block, cost, growth) with no stated guard] Did not state how the hook itself fails; no guard for a crashing hook",
+    "knowable_then": "yes: global pre-mortem rule asks for failure modes with guards"
+   },
+   {
+    "id": "9",
+    "finding": "False blocks on opinions, plans and \"I don't know\"",
+    "severity": "Costly",
+    "quote": "opinions, recommendations, plans, and \"I don't know\" get flagged",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:unguarded-failure-mode",
+    "cause_note": "[a failure mode of the design (crash, false block, cost, growth) with no stated guard] No exemption for non-factual sentences; no guard against false blocks",
+    "knowable_then": "yes: obvious from the claim-extraction design"
+   },
+   {
+    "id": "10",
+    "finding": "A block costs a whole model turn; the 8-cap resets on tool calls; no fast path",
+    "severity": "Costly",
+    "quote": "a block costs a whole model turn; the 8-cap resets on tool calls",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:unguarded-failure-mode",
+    "cause_note": "[a failure mode of the design (crash, false block, cost, growth) with no stated guard] Loop/cost behaviour of blocks not analysed",
+    "knowable_then": "yes: design states the cap and the reset"
+   },
+   {
+    "id": "11",
+    "finding": "His-words quote check lags: current-turn messages not in the harvested file",
+    "severity": "Costly",
+    "quote": "His-words quote check lags: current-turn messages are not in the harvested file yet.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Quote check reads only the harvested file; the live transcript left out",
+    "knowable_then": "yes: the harvester's timing is known"
+   },
+   {
+    "id": "12",
+    "finding": "Log growth with no cleanup",
+    "severity": "Minor",
+    "quote": "Log growth (per-turn files, delete after the turn).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:unguarded-failure-mode",
+    "cause_note": "[a failure mode of the design (crash, false block, cost, growth) with no stated guard] No retention rule for the log",
+    "knowable_then": "yes: log is part of the design"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-handoff-check.md",
+  "reviewed": "Squire home-screen proof handoff set (HANDOVER, COMPACT-PROMPTS, HANDOFF top, TASTE Added section, AGENTS rules, docs/README)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "1.3",
+    "finding": "Harvester command in docs gives no output path; bare command crashes",
+    "severity": "FAIL",
+    "quote": "The script writes to `sys.argv[1]` (line 36), so the bare command crashes after reading transcripts.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Wrote the command into two docs without running it or reading the script's usage",
+    "knowable_then": "yes: script is in the repo"
+   },
+   {
+    "id": "1.5",
+    "finding": "research.py path in AGENTS not found under the jx-research skill",
+    "severity": "NV",
+    "quote": "NV: `research.py` (AGENTS line 98) was not found under `~/.claude/skills/jx-research`.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Named a script path without opening the folder to confirm it exists",
+    "knowable_then": "yes: one ls would show it"
+   },
+   {
+    "id": "1.6",
+    "finding": "Old HANDOFF.md read order names about 14 paths that no longer exist",
+    "severity": "FAIL",
+    "quote": "Its read order names about 14 paths that do not exist",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Left a stale 2026-10-29 read order in the file with no history banner",
+    "knowable_then": "yes: files were moved by earlier work"
+   },
+   {
+    "id": "1.7",
+    "finding": "Older TASTE.md rows name missing files (squire/HANDOFF.md, ref-sonnen-circkel.jpg)",
+    "severity": "FAIL, minor",
+    "quote": "`squire/HANDOFF.md` does not exist.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Stale cross-references in older rows were not re-checked",
+    "knowable_then": "yes: paths checkable at handoff time"
+   },
+   {
+    "id": "1.9",
+    "finding": "Canvas \"version 11\" not recorded in canvas files",
+    "severity": "NV",
+    "quote": "`canvas.json` and `Main.dc.html` carry no version number.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Stated a version number without confirming it exists in the artifact",
+    "knowable_then": "yes: files readable"
+   },
+   {
+    "id": "1.10",
+    "finding": "Canvas URL and Figma file key not opened",
+    "severity": "NV",
+    "quote": "Not opened in this read-only check.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Handover gives URL/key as fact; never opened or checked in a signed-in session",
+    "knowable_then": "unclear: needed a signed-in browser"
+   },
+   {
+    "id": "2.4",
+    "finding": "Heading labels put in quote marks could be read as his words",
+    "severity": "PASS as labels (minor fix)",
+    "quote": "These are headings, not his words.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Quote marks used on labels, not quotes",
+    "knowable_then": "yes: visible at write time"
+   },
+   {
+    "id": "2.7",
+    "finding": "Four B472 quotes are verbatim in plan line 472 but not in his-words-all.md",
+    "severity": "FAIL",
+    "quote": "None is fully in his-words-all.md at 23:22",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Cited his-words file without matching the quotes against it",
+    "knowable_then": "yes: file existed; also rewritten mid-check (unclear for latest)"
+   },
+   {
+    "id": "2.8",
+    "finding": "Message-to-quote binding for chat timestamps checked for only one quote",
+    "severity": "NV",
+    "quote": "The message-to-quote binding was checked for one quote only (22:34).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Timestamps attached to quotes without binding each to its message",
+    "knowable_then": "yes: his-words file existed"
+   },
+   {
+    "id": "2.9",
+    "finding": "Message counts disagree: 965 vs 958 vs 754",
+    "severity": "NV",
+    "quote": "The three numbers disagree and the count was not reproduced.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Three documents give three counts; none reproduced",
+    "knowable_then": "yes: harvester can print its count"
+   },
+   {
+    "id": "3.1",
+    "finding": "Handover says \"one form for anything truly open\" but AGENTS says one question per message",
+    "severity": "FAIL",
+    "quote": "AGENTS line 27 (Battery rule, copied) says one question per message.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Handover line contradicts the standing one-question-per-message rule",
+    "knowable_then": "yes: AGENTS and memory rule existed"
+   },
+   {
+    "id": "3.2",
+    "finding": "AGENTS calls docs/reference/SPEC.md the current spec; docs/README says the newer spec is elsewhere",
+    "severity": "FAIL",
+    "quote": "AGENTS names `docs/reference/SPEC.md` as \"the current design spec\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Two files name different current specs; AGENTS not updated",
+    "knowable_then": "yes: both files existed"
+   },
+   {
+    "id": "3.3",
+    "finding": "Spec D58 \"sans-serif only\" conflicts with Cinzel lettering Jackson picked",
+    "severity": "FAIL, a conflict to bring to the user",
+    "quote": "D58 \"Type is sans-serif only\" (spec line 893) vs Cinzel (a serif face)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Spec rule and his recorded picks conflict; conflict was not put to Jackson",
+    "knowable_then": "yes: S142/S153 were in his-words"
+   },
+   {
+    "id": "3.4",
+    "finding": "Handover says 17 principles; the file has 18",
+    "severity": "FAIL",
+    "quote": "The file has 18 numbered principles (lines 19 to 36).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Gave a count without counting",
+    "knowable_then": "yes: file readable"
+   },
+   {
+    "id": "3.5",
+    "finding": "Handover says no open questions and names no receipt, but the helper receipt lists open problems",
+    "severity": "FAIL",
+    "quote": "It lists open real problems: the A463 ripple trigger, outer-band lines 249 and 250",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Handover contradicts the earlier independent-read receipt and does not name it",
+    "knowable_then": "yes: receipt written 23:21 before handover (spec changed 23:30)"
+   },
+   {
+    "id": "3.9",
+    "finding": "\"Esc\" for Zen exit in spec not checked",
+    "severity": "NV",
+    "quote": "The spec's \"Esc\" hits were not checked one by one.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Claim that Esc is impossible in the canvas not verified against the spec",
+    "knowable_then": "yes: grep of spec"
+   },
+   {
+    "id": "4.1",
+    "finding": "COMPACT read order step 3 fails as written (harvester has no output path)",
+    "severity": "FAIL as written, PASS after fixes",
+    "quote": "Step 3 gives the harvester with no output path (1.3).",
+    "is_new": false,
+    "repeat_of": "1.3 (same receipt)",
+    "cause": "A",
+    "cause_note": "Same unrun harvester command as 1.3",
+    "knowable_then": "yes: same as 1.3"
+   },
+   {
+    "id": "4.3",
+    "finding": "Spec-checks README claims curly-quote checking no script does",
+    "severity": "FAIL",
+    "quote": "None of the five scripts checks curly quotes.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "README claim about what the checks cover was not tested against the scripts",
+    "knowable_then": "yes: scripts readable"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-ledger-round6-semantic.md",
+  "reviewed": "drafts/ledger-2026-11-02.md, round 6 semantic audit",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "D1",
+    "finding": "R117 row says flat 'CONTRADICTED by S28' while other lines are conditional",
+    "severity": "DEFECT, MED",
+    "quote": "The clause only physical hardware is out is CONTRADICTED by S28",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "One row flat, while lines 41/111/88 hedge the same reading",
+    "knowable_then": "yes: ledger lines readable"
+   },
+   {
+    "id": "D2",
+    "finding": "R97 UPDATE states a broader-group reading flat; S30 Note tags it MY-READING",
+    "severity": "DEFECT, LOW",
+    "quote": "it names a broader group (entities doing damage to the world)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Left a reading untagged against the ledger's tagging rule",
+    "knowable_then": "yes: header rule existed"
+   },
+   {
+    "id": "D3",
+    "finding": "Decision 1 B bullet reads 'not rejected' without noting S05 refusal",
+    "severity": "DEFECT, LOW",
+    "quote": "not chosen, not rejected ... no choice made",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Omitted S05, his own stated refusal, from the bullet",
+    "knowable_then": "yes: S05 in ledger"
+   },
+   {
+    "id": "D4",
+    "finding": "Decision 1 C bullet omits hands-on marks C2-02 and C2-05",
+    "severity": "DEFECT, LOW",
+    "quote": "omits the hands-on marks C2-02 (\"You stay deep in the codebase\") and C2-05 (\"You go deep into knotty problems\")",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Listed only lead/manager marks; hands-on marks left out",
+    "knowable_then": "yes: JSON marks available"
+   },
+   {
+    "id": "D5",
+    "finding": "Two items mislabelled MY-NOTE though they are about him",
+    "severity": "DEFECT, LOW",
+    "quote": "MY-NOTE, but it includes \"not chosen by him\", a statement about him.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Applied label against the header definition of MY-NOTE",
+    "knowable_then": "yes: header definition existed"
+   },
+   {
+    "id": "D6",
+    "finding": "Conflicts line: weaker pairs untagged MY-GUESS; P3 pair contradicts unknown-terms bullet",
+    "severity": "DEFECT, LOW",
+    "quote": "Only the last two pairs carry MY-GUESS.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Did not tag guesses; also line 142 contradicts lines 57-60",
+    "knowable_then": "yes: ledger rules and lines readable"
+   },
+   {
+    "id": "D7",
+    "finding": "S09 row never states the question he answered",
+    "severity": "DEFECT, LOW",
+    "quote": "The ledger never states the question he answered.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Omitted the question text (R60) so row reads as a career choice",
+    "knowable_then": "yes: R60 available"
+   },
+   {
+    "id": "P1",
+    "finding": "First-row UPDATE covers only the management half of the guess",
+    "severity": "PREFERENCE, LOW",
+    "quote": "UPDATE covers only the management half.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Covered one half of a two-part guess",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "P2",
+    "finding": "Record-line column says R184-197 though those lines hold notes, not the reading",
+    "severity": "PREFERENCE, LOW",
+    "quote": "those lines hold his notes, not the reading",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Wrong source reference in the column",
+    "knowable_then": "yes: lines checkable"
+   },
+   {
+    "id": "P3",
+    "finding": "CONFLICT label unconditional while Notes say it depends on a MY-READING",
+    "severity": "PREFERENCE, LOW",
+    "quote": "The label is unconditional while both Notes say it holds \"if S17 meant hardware generally (MY-READING)\".",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Label does not carry the reading dependency required by tagging rule",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "P4",
+    "finding": "\"Items need a definition...\" is an untagged assertion",
+    "severity": "PREFERENCE, LOW",
+    "quote": "\"Items need a definition before the mark means anything\" is the assistant's assertion, untagged.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Left assertion without MY-READING tag",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "P5",
+    "finding": "S04 Note \"such as\" reading untagged",
+    "severity": "PREFERENCE, LOW",
+    "quote": "is a reading, untagged (header: a reading is tagged MY-READING)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Left a reading without the tag",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-guard-piece-1-check.md",
+  "reviewed": "jackson-guard piece 1 (hooks/register.ts, tests, spec), check 1",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Agent with subagent_type fork bypasses the model/effort guard",
+    "severity": "none given (verdict NOT SOUND)",
+    "quote": "Agent with subagent_type \"fork\": NOT COVERED.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Guard covered non-fork Agent calls only; fork case left out although the types doc says fork ignores model",
+    "knowable_then": "yes: claude-code.d.ts documents it"
+   },
+   {
+    "id": "2",
+    "finding": "Workflow agent(), other plugins' agent.spawn, resume paths uncovered",
+    "severity": "none given (verdict NOT SOUND)",
+    "quote": "Workflow script `agent()` calls: NOT COVERED (Workflow input L18141; spec excludes it).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Hook only on the Agent tool; other spawn paths left out",
+    "knowable_then": "yes: d.ts L254-L259 says agent.spawn covers them"
+   },
+   {
+    "id": "3",
+    "finding": ".catch fail-closed path untested",
+    "severity": "none given (verdict NOT SOUND)",
+    "quote": "no test covers the `.catch` path (fail-closed is by code read only",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Fail-closed claim has no test that can fail",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "4",
+    "finding": "tsc 5.6.3 type-check pass bar not run",
+    "severity": "none given (verdict NOT SOUND)",
+    "quote": "tsc 5.6.3 type-check (pass bar 1) not re-run by me",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "No tsc output attached for the pass bar",
+    "knowable_then": "yes: command available"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-guard-piece-1-recheck.md",
+  "reviewed": "jackson-guard piece 1 after check 1 (agent.spawn hook added), re-check",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Resume / teammate wake blocked because resume carries no model",
+    "severity": "none given (verdict NOT SOUND)",
+    "quote": "Resume / wake blocked.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "B",
+    "cause_note": "agent.spawn hook added to fix fork/workflow gap refuses resumes, stricter than Jackson's rule",
+    "knowable_then": "yes: types say a resume has no model (L387)"
+   },
+   {
+    "id": "2",
+    "finding": "tool.call requires model/effort on a fork where types say both ignored",
+    "severity": "Minor",
+    "quote": "tool.call requires `model` and `effort` on a fork, where the types say both are ignored.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Fork handling coded without reading the Agent input doc for fork",
+    "knowable_then": "yes: documented in d.ts"
+   },
+   {
+    "id": "3",
+    "finding": "Mutation survives: Opus through agent.spawn has no test",
+    "severity": "none given (mutation SURVIVES)",
+    "quote": "No test sends model `opus` to agent.spawn.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "New agent.spawn hook tested only for missing model, not for opus",
+    "knowable_then": "yes: tests visible"
+   },
+   {
+    "id": "4",
+    "finding": "Mutation survives: tool.call catch returning next(e) not tested",
+    "severity": "none given (mutation SURVIVES)",
+    "quote": "tool.call catch returns `next(e)`: SURVIVES, 9 pass.",
+    "is_new": false,
+    "repeat_of": "check 1 gap 3 (.catch untested), partly fixed",
+    "cause": "H",
+    "cause_note": "Catch test added only on spawn hook",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "5",
+    "finding": "tsc 5.6.3 pass bar still not run",
+    "severity": "none given (open from check 1)",
+    "quote": "tsc 5.6.3 pass bar: not re-run by me (no tsc run in this check). Still open from check 1.",
+    "is_new": false,
+    "repeat_of": "check 1 gap 4",
+    "cause": "A",
+    "cause_note": "tsc output still not attached",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "6",
+    "finding": "Spec L21 still says Workflow-script agents are not in this piece",
+    "severity": "none given",
+    "quote": "Spec L21 \"Not in this piece: Workflow-script agents\" contradicts L11-L16 and the tests",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "B",
+    "cause_note": "Code fix for the workflow gap left the old spec clause in place",
+    "knowable_then": "yes: spec is in same folder"
+   },
+   {
+    "id": "7",
+    "finding": "Effort not checked on agent.spawn / workflow agent()",
+    "severity": "none given (take: check or state out of scope)",
+    "quote": "Workflow `agent()` effort: not checked.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "B",
+    "cause_note": "Spawn hook added without effort check or stated scope",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "8",
+    "finding": "Forked skills not covered",
+    "severity": "none given",
+    "quote": "Forked skills (L3318: tracked as agents with no `agent.spawn`): not covered.",
+    "is_new": false,
+    "repeat_of": "check 1 gap 2 (forked skills)",
+    "cause": "E",
+    "cause_note": "Case left out; no hook point found",
+    "knowable_then": "yes: types doc L3318"
+   },
+   {
+    "id": "9",
+    "finding": "Mod loaded in Jackson's sessions not shown (per-session dev mod)",
+    "severity": "none given",
+    "quote": "\"Is the mod loaded in Jackson's sessions\": NOT shown.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Live runs used --plugin-dir only; no proof in a normal session",
+    "knowable_then": "yes: install location checkable"
+   },
+   {
+    "id": "10",
+    "finding": "Live evidence does not prove agent.spawn; fork and workflow not run live",
+    "severity": "none given",
+    "quote": "Fork and workflow were not run live.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Live opus refusal came from tool.call text, not the new hook",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-second-account-research-review.md",
+  "reviewed": "workspace/research/2026-11-04-jackson-still-signs-in-to-claude-on-this/record.md, round 1 (59 lines) and round 2 (76 lines)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "B-1",
+    "finding": "C4 says all 9 session logs; real sample is 3",
+    "severity": "BLOCKING",
+    "quote": "C4 says \"all 9 session logs\"; the real sample is 3",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Stated count stronger than test output showed",
+    "knowable_then": "yes: S5 lines show 6 of 9 had no SessionStart"
+   },
+   {
+    "id": "B-2",
+    "finding": "Missed finding: sessions loaded plugin from a spaceless temp path",
+    "severity": "BLOCKING",
+    "quote": "Missing finding: the sessions did not use the spaced path at all",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Test searched script names only; never extracted the path strings",
+    "knowable_then": "yes: logs available"
+   },
+   {
+    "id": "B-3",
+    "finding": "C10 'works only because no space' unsourced and untested",
+    "severity": "BLOCKING",
+    "quote": "C10 \"works there only because its path has no space\" is unsourced and untested",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Cited Q17 which shows only command text",
+    "knowable_then": "yes: hooks.md line 451 in sibling folder"
+   },
+   {
+    "id": "B-4",
+    "finding": "C3 'not marked required by an organization' not shown by quote",
+    "severity": "BLOCKING",
+    "quote": "C3 \"not marked required by an organization\" is not shown by the quote",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Claim goes beyond the manifest field cited",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "SF-1",
+    "finding": "C6 'shared by every terminal sign-in' not in Q6",
+    "severity": "SHOULD-FIX",
+    "quote": "C6: \"the settings file is shared by every terminal sign-in here\". Q6 says \"user-level\".",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Claim wider than quote",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "SF-2",
+    "finding": "C9 does not say what it does to the broken copy",
+    "severity": "SHOULD-FIX",
+    "quote": "C9: add what it does to the broken copy.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Effect on the broken copy not worked out or labelled inference",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "SF-3",
+    "finding": "C5 counter-search cites Q5 as the table; table row not in quotes",
+    "severity": "SHOULD-FIX",
+    "quote": "Q5 is S1's terminal-sessions sentence, not the table.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Wrong quote cited for the table claim",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "SF-4",
+    "finding": "C2 folder listing not saved as a source",
+    "severity": "SHOULD-FIX",
+    "quote": "C2: save the folder listing (names only, above) as a source",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Claim rests on an unsaved listing",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "SF-5",
+    "finding": "C8 mixes documented removal with inference labelled FACT",
+    "severity": "SHOULD-FIX",
+    "quote": "C8: split \"documented removal, per account\" (Q7, Q4) from \"must be signed in as that account\" (INFERENCE).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Inference carried a FACT label",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "SF-6",
+    "finding": "C5 does not name the unexplained fact it sits on",
+    "severity": "SHOULD-FIX",
+    "quote": "C5 should name the unexplained fact it sits on",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Left out the skill-listed-but-no-hook-record fact and installationPreference candidate",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "SF-7",
+    "finding": "Cowork treated as one thing (cloud vs local)",
+    "severity": "SHOULD-FIX",
+    "quote": "The record treats Cowork as one thing.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Cloud vs local Cowork distinction in S1 left out",
+    "knowable_then": "yes: S1 lines 122-124"
+   },
+   {
+    "id": "SF-8",
+    "finding": "Q16 cites one line for a claim about nine logs",
+    "severity": "SHOULD-FIX",
+    "quote": "Q16 quotes one line (S5 line 7) for a claim about nine logs.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Quote range too narrow for the claim",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "T1",
+    "finding": "Test-1 script was not saved; per-type counts not reproducible",
+    "severity": "none given",
+    "quote": "I could not reproduce S5's per-type dictionaries, because the test script was not saved.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Test run without saving the script, so it cannot be re-run",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "R2-1",
+    "finding": "C5 lacks the field and id tie (system/init plugins[].path; id to handoff-doc); prefix cut by sed",
+    "severity": "SHOULD-FIX",
+    "quote": "C5 and the quotes: add the field.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Claim shown by a script output line, not the field or full path",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "R2-2",
+    "finding": "C6/C8 say 'no hook ran'; stronger than evidence; lost quote",
+    "severity": "SHOULD-FIX",
+    "quote": "C6 and C8: replace \"no handoff-doc hook command appears / no hook ran\"",
+    "is_new": false,
+    "repeat_of": "SF-6 (partly) and SF-8 (moot, job not replaced)",
+    "cause": "F",
+    "cause_note": "Overstated claim after Q16 removed",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "R2-3",
+    "finding": "C6 'file already existed' wrong for session 86650c40",
+    "severity": "SHOULD-FIX",
+    "quote": "\"File already existed\" is off for 86650c40, which began 2026-10-07 21:12 (birth time), 16 min before the file.",
+    "is_new": false,
+    "repeat_of": "B-1 (timing fix incomplete)",
+    "cause": "A",
+    "cause_note": "Timing claim not checked per session",
+    "knowable_then": "yes: stat output was available"
+   },
+   {
+    "id": "R2-4",
+    "finding": "C7/C16 lack the direct quotes at hooks.md 471 and 602; same-sha note missing",
+    "severity": "SHOULD-FIX",
+    "quote": "C7 and C16: add hooks.md line 471",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Weaker quote cited when sharper ones exist in the saved source",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "R2-5",
+    "finding": "C3 count 48/48 not quoted; 'shows nothing about an organization' is inference",
+    "severity": "SHOULD-FIX",
+    "quote": "C3: add the quote \"installedBy user: 48 of 48 plugins; installationPreference available: 48 of 48\"",
+    "is_new": false,
+    "repeat_of": "B-4 (leftover)",
+    "cause": "F",
+    "cause_note": "Count stated without quote or inference label",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "R2-6",
+    "finding": "Q18 stored without header row so column order is lost",
+    "severity": "SHOULD-FIX",
+    "quote": "Q18: store the header row with it",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Flattened table row without header",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "R2-7",
+    "finding": "C1 'two surfaces' incomplete; grep not in search log",
+    "severity": "SHOULD-FIX",
+    "quote": "C1: reword to \"Cowork and terminal Claude Code sessions (Chat also reads account plugins, Q4)\".",
+    "is_new": false,
+    "repeat_of": "claim review of C1 in round 1 (minor)",
+    "cause": "E",
+    "cause_note": "Chat surface left out",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "R2-8",
+    "finding": "'Terminal' is the record's word; Cowork effect of syncClaudeAiPlugins false unknown",
+    "severity": "SHOULD-FIX",
+    "quote": "\"Terminal\" is the record's word.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Unquoted qualifier stated as fact",
+    "knowable_then": "yes: Q9, s1:150, Q2 available"
+   },
+   {
+    "id": "R2-9",
+    "finding": "C19 steers with an opinion (memory rule: no opinions in questions)",
+    "severity": "SHOULD-FIX",
+    "quote": "C19: drop \"leaving it as is fits the evidence\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Question to Jackson carried a recommendation against the memory rule",
+    "knowable_then": "yes: memory rule existed"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-train-mvp-spec-review-glean.md",
+  "reviewed": "Train MVP spec (condensed), cross-model review via Glean chat, with reconcile of both reviews",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Map owners vs 'every station a helper'; no mid-run client input",
+    "severity": "valid, needs Jackson's decision",
+    "quote": "Map owners vs all-helpers; no mid-run input (s2.txt:352)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Spec's map and its helper rule disagree",
+    "knowable_then": "unclear: spec text not in receipt"
+   },
+   {
+    "id": "2",
+    "finding": "Preload proof can be fooled (Bash, injected CLAUDE.md)",
+    "severity": "valid + actionable",
+    "quote": "Preload proof can be fooled (Bash, injected CLAUDE.md; use nonce, control helper, omitClaudeMd s5.txt:311)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Proof design could pass without proving real preload",
+    "knowable_then": "unclear: spec not in receipt"
+   },
+   {
+    "id": "3",
+    "finding": "Fix never runs a hook; args fix asserted, not reproduced",
+    "severity": "valid + actionable",
+    "quote": "Fix never runs a hook; reproduce before/after",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Fix claimed without reproducing before and after",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "4",
+    "finding": "Station-to-helper mapping, prefixed skill names, disable-model-invocation check",
+    "severity": "valid + actionable",
+    "quote": "Station-to-helper mapping, prefixed skill names, disable-model-invocation check",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Names/flags written without checking the skill sources",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "5",
+    "finding": "One-copy scope; copy may never run; scope not put to the client",
+    "severity": "valid, needs Jackson's decision",
+    "quote": "One-copy scope; copy may never run (not in enabledPlugins, Cowork-managed)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Scope choice and open questions not put to Jackson",
+    "knowable_then": "yes: scope is his call"
+   },
+   {
+    "id": "6",
+    "finding": "node on PATH for exec form untested",
+    "severity": "valid, needs a test",
+    "quote": "node on PATH for exec form",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Exec-form assumption not tested",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "7",
+    "finding": "Research helper lacks web/save tools and citation output",
+    "severity": "valid + actionable",
+    "quote": "Research helper lacks web/save tools",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Assigned tools to a helper without checking its tool list",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "8",
+    "finding": "Per-station stop rules; three-try loop undefined",
+    "severity": "valid + actionable",
+    "quote": "Per-station stop rules; retry definition",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:underspecified-rule",
+    "cause_note": "[a rule or step stated without its trigger, owner or definition] 'Keep going' and 'three tries' lack trigger, owner, attempt",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "9",
+    "finding": "Backup not verified before edit; no restore path",
+    "severity": "valid + actionable",
+    "quote": "Backup verified before edit, restore path",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:missing-safeguard-step",
+    "cause_note": "[a safety step (verify, restore) left out of a plan] Edit step has no verified backup or restore",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "10",
+    "finding": "plugin validate cannot fail; define pass as the 3 warnings gone",
+    "severity": "valid + actionable",
+    "quote": "plugin validate cannot fail; define pass as the 3 warnings gone",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Check chosen cannot detect the problem",
+    "knowable_then": "yes: validate behaviour is documentable"
+   },
+   {
+    "id": "11",
+    "finding": "Tests must trace to Jackson's words; receipt fields undefined",
+    "severity": "valid + actionable",
+    "quote": "Tests trace to Jackson's words; receipt fields defined",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Tests not tied to his asks, per memory rule",
+    "knowable_then": "yes: rule exists"
+   },
+   {
+    "id": "12",
+    "finding": "Skill version not pinned for preload proof",
+    "severity": "trade-off",
+    "quote": "Unpinned skill version",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:underspecified-rule",
+    "cause_note": "[a rule or step stated without its trigger, owner or definition] Version not stated; reconcile dismissed it because proof uses a planted marker",
+    "knowable_then": "yes: dismissed in receipt"
+   },
+   {
+    "id": "13",
+    "finding": "Independent check not separated from build context (Glean only)",
+    "severity": "Should fix (Glean)",
+    "quote": "independent check not separated from build context",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Checker context not isolated from builder",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "14",
+    "finding": "Checker invocation with a spaced path untested; test md5 proves nothing alone (Glean only)",
+    "severity": "Should fix (Glean)",
+    "quote": "checker invocation with a spaced path untested; test md5 proves nothing on its own",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Tests that cannot show real-use behaviour",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "15",
+    "finding": "Bash on a research helper vs ask-first boundaries (Glean only)",
+    "severity": "Should fix (Glean)",
+    "quote": "Bash on a research helper vs ask-first boundaries",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Tool grant not checked against ask-first rules",
+    "knowable_then": "unclear"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-voice-enforcer-plan-check.md",
+  "reviewed": "drafts/voice-enforcer-plan.md (v1 draft), factual claims vs sources",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "A3b",
+    "finding": "Second next(e) re-running prompt.compose with a new section is unproven",
+    "severity": "COULD-NOT-CHECK",
+    "quote": "The docs do not say a second `next(e)` re-runs `prompt.compose`.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Load-bearing retry step written before running; plan marks it Unproven and defers to spike 1",
+    "knowable_then": "unclear: needs a spike; plan flags it"
+   },
+   {
+    "id": "A4",
+    "finding": "'$.model.complete always returns' omits that a refused request rejects",
+    "severity": "PARTLY",
+    "quote": "The same sentence adds: \"only a request the engine refuses to send... rejects.\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Quoted doc sentence but dropped its exception",
+    "knowable_then": "yes: ref line 199"
+   },
+   {
+    "id": "A5b",
+    "finding": ".catch that blocks on a streaming turn.step hook unproven; mid-stream failure lets text through",
+    "severity": "COULD-NOT-CHECK",
+    "quote": "Whether a catch can emit a block message in place of held text is not stated.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Claimed fail-closed for a streaming hook without checking docs or a spike",
+    "knowable_then": "yes: d.ts 12951 says chunk yielded stays"
+   },
+   {
+    "id": "A6",
+    "finding": "'No tool calls = final answer' not supported; server tool use missed",
+    "severity": "PARTLY",
+    "quote": "It does not say such a step is the final answer.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Inferred beyond what d.ts says about toolUses",
+    "knowable_then": "yes: d.ts 14444-14457"
+   },
+   {
+    "id": "B3",
+    "finding": "Quoted 'proving an absence' is not the library's wording",
+    "severity": "PARTLY",
+    "quote": "The words \"proving an absence\" in quotes are not the library's wording; the idea matches.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Put own phrase in quote marks",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "B4",
+    "finding": "Fresh-memory judge claim not in cited atlas section",
+    "severity": "PARTLY",
+    "quote": "It does not state fresh memory or exclusion of the author's reasoning",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Cited section supports packed contract, not fresh memory",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "B5",
+    "finding": "'One retry, then block' not in cited section",
+    "severity": "PARTLY",
+    "quote": "Does NOT support \"one retry, then block\"; no cap or block appears",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Citation does not say it",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "B6b",
+    "finding": "'So drift audit runs fresh' is inference; every-4th-reply cadence unsourced",
+    "severity": "PARTLY",
+    "quote": "The \"so\" is the plan's inference.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Inference presented as sourced; no source for cadence",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "D1",
+    "finding": "v0.5 leaked because it tried to prove an absence ('no praise') does not match HANDOFF line 124",
+    "severity": "PARTLY",
+    "quote": "It says nothing of \"no praise\" or of proving an absence",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Claim attached no HANDOFF citation and adds an example not in source",
+    "knowable_then": "yes: HANDOFF.md readable"
+   },
+   {
+    "id": "D2",
+    "finding": "Output-style statement has no source",
+    "severity": "No source. Unchecked.",
+    "quote": "Today's output style is text loaded at session start",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Factual statement without source label",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "D3",
+    "finding": "Haiku as judge via $.model.complete, cost/latency, no source",
+    "severity": "No source.",
+    "quote": "Haiku availability not checked.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Model choice stated without checking availability",
+    "knowable_then": "yes: plan defers to spike 2"
+   },
+   {
+    "id": "D4",
+    "finding": "Adversarial analysis and premortem attributions reference output not linked",
+    "severity": "COULD-NOT-CHECK",
+    "quote": "Refers to prior session output not present in the plan or in a cited file.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Cited prior analysis without linking files or receipts",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "D5",
+    "finding": "Auditor's usage-policy/GDPR claims 'came with no source' not checkable",
+    "severity": "COULD-NOT-CHECK",
+    "quote": "COULD-NOT-CHECK, same reason as D4.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Claim about a prior report with no link",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "D6",
+    "finding": "Reply counter, /drift-check command, status line claims unsourced",
+    "severity": "No source.",
+    "quote": "Reference mentions `$.ui.status` and slash commands in the skill description only.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Mod abilities stated without verifying",
+    "knowable_then": "yes: docs available"
+   },
+   {
+    "id": "D7",
+    "finding": "Rule paraphrases not tied to a cited Voice rules file",
+    "severity": "COULD-NOT-CHECK",
+    "quote": "No Voice rules file is cited in the plan.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Paraphrased his words with no cited rules file",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-voice-spike-code-review.md",
+  "reviewed": "voice-spike mod: hooks/register.ts, hooks.json, plugin.json (static read)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Q1 retry test can return an unreadable false negative",
+    "severity": "HIGH",
+    "quote": "So \"NOT seen\" is the docs-predicted outcome, and it cannot tell \"hook never re-fired\" from \"fired, never sent\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Spike design cannot separate fired/sent/ignored; ref:192 says changed section not sent",
+    "knowable_then": "yes: ref:192 states it"
+   },
+   {
+    "id": "2",
+    "finding": "Log write failure blocks every reply in every mode, /spike off cannot fix",
+    "severity": "HIGH",
+    "quote": "A log failure blocks every reply in EVERY mode, including `off`",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Awaited an unguarded fs write inside turn.step; never ran it",
+    "knowable_then": "yes: d.ts:3382 says write can reject"
+   },
+   {
+    "id": "3",
+    "finding": "Catch handler yields text but no stop chunk; result shape unproven",
+    "severity": "HIGH",
+    "quote": "It yields one text chunk and returns a result with no stop chunk.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Response shape written without checking stop-chunk requirement",
+    "knowable_then": "yes: d.ts:14540"
+   },
+   {
+    "id": "4",
+    "finding": "Original text may still reach the person or transcript after a crash",
+    "severity": "HIGH",
+    "quote": "The docs do not say whether the engine's remaining stream",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Assumed no leak without checking what is shown and recorded",
+    "knowable_then": "yes: d.ts:13136 documents stay behaviour"
+   },
+   {
+    "id": "5",
+    "finding": "/spike command may not register on hot load",
+    "severity": "HIGH",
+    "quote": "The command is registered only in `session.start` (register.ts:29-32)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Assumed hot-load re-fires session.start",
+    "knowable_then": "yes: ref:208"
+   },
+   {
+    "id": "6",
+    "finding": "Holding and re-yielding every chunk on tool steps unproven",
+    "severity": "MEDIUM",
+    "quote": "Holding and re-yielding every chunk on tool steps is unproven.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Replay of chunk refs after stream end not verified",
+    "knowable_then": "yes: d.ts:14395"
+   },
+   {
+    "id": "7",
+    "finding": "PINEAPPLE startsWith check is weak",
+    "severity": "MEDIUM",
+    "quote": "`startsWith` after `trimStart` (line 87) fails on a leading quote, markdown, or any preface",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Marker test fails on harmless output variation",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "8",
+    "finding": "Crash mode throws on any text chunk including pre-tool narration",
+    "severity": "MEDIUM",
+    "quote": "Crash mode throws on ANY text chunk, including pre-tool narration (line 63).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Test trigger not isolated to the final answer, muddies Q2",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "9",
+    "finding": "String(next.error) logs [object Object]",
+    "severity": "MEDIUM",
+    "quote": "`String(next.error)` logs `[object Object]` (line 100).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Logged error without checking its type",
+    "knowable_then": "yes: d.ts:5350"
+   },
+   {
+    "id": "10",
+    "finding": "fs.write has no append; read-modify-write racy; read failure restarts log silently",
+    "severity": "LOW",
+    "quote": "`$.fs.write` has no append (d.ts:3382, \"the whole new content\").",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Read-failure case not handled; reviewer says fine for spike",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "11",
+    "finding": "isRetrying is module-global; concurrent subagent could get the section",
+    "severity": "LOW",
+    "quote": "`isRetrying` is module-global.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Concurrent subagent case left out",
+    "knowable_then": "yes: ref:192 thread note"
+   },
+   {
+    "id": "12",
+    "finding": "Evolving array types and possible missing as const; tsc not run",
+    "severity": "LOW",
+    "quote": "`const chunks = []` and `const again = []` are evolving arrays",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Code not type-checked or validated before review",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "engineer-type-map-task-06-quality.md",
+  "reviewed": "engineer-direction/knowledge/synthesis/reliability-grouping.md (Task 6), quality review",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "1.1",
+    "finding": "Test sentence covers only the checking half of his reliability definition",
+    "severity": "none given (Check 1, PARTLY)",
+    "quote": "The sentence covers only the second half of his definition.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Narrowed Jackson's definition to checking without putting guardrails/grounding question to him",
+    "knowable_then": "yes: record lines 11 and 169 and D2 existed"
+   },
+   {
+    "id": "1.2",
+    "finding": "'Main daily work' cannot be read from most source rows; fail-closed rule not stated",
+    "severity": "none given",
+    "quote": "\"Main daily work\" cannot be read from the sources for most types.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:unstated-limitation",
+    "cause_note": "[an assumption, limit or rule the draft relied on but never wrote down] Applied 'not reliability when unclear' without writing the rule",
+    "knowable_then": "yes: families file said abstract-only"
+   },
+   {
+    "id": "1.3",
+    "finding": "'Prevented'/'constraining' stretch the sentence; attacker vs system-failure line implied",
+    "severity": "none given",
+    "quote": "\"or prevented\" and \"constraining\" stretch the sentence.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:unstated-limitation",
+    "cause_note": "[an assumption, limit or rule the draft relied on but never wrote down] Line between types 9 and 11 used but not written",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "2.1",
+    "finding": "Type 11 marked reliability on thin sources with no borderline flag",
+    "severity": "none given (Check 2)",
+    "quote": "It is the only \"reliability\" verdict resting on such a source with no warning.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Verdict more confident than sources (framework doc not opened)",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "2.2",
+    "finding": "Type 24 doubt is about the wrong thing; sources show measuring only",
+    "severity": "none given",
+    "quote": "The file's stated doubt is about the wrong thing: the sources show measuring only",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Doubt written from type list wording, not from the sources",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "2.3",
+    "finding": "Type 15 needs a borderline flag",
+    "severity": "none given",
+    "quote": "Same under the sentence; flag it as borderline.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Borderline status not flagged although source row lists checking",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "2.4",
+    "finding": "Type 18 needs a borderline flag",
+    "severity": "none given",
+    "quote": "The second source measures \"the share of misses\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Borderline status not flagged",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "2.5",
+    "finding": "Type 4 should note the O*NET note is why it is borderline",
+    "severity": "none given",
+    "quote": "Add a line that the O*NET file's note is the reason the file calls it borderline.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Did not cite the O*NET verdict text behind the borderline call",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "3",
+    "finding": "Group of 3 of 32 tilts the hypothesis test; consequences not reported",
+    "severity": "none given (Check 3)",
+    "quote": "The first way to fail is easy.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:unstated-limitation",
+    "cause_note": "[an assumption, limit or rule the draft relied on but never wrote down] Effect of tiny group on falsify/confirm rules not written down",
+    "knowable_then": "yes: rules in plan"
+   },
+   {
+    "id": "4",
+    "finding": "Assumptions and limits section missing",
+    "severity": "FAIL (Check 4)",
+    "quote": "It does not list assumptions, and it does not name these limits",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:unstated-limitation",
+    "cause_note": "[an assumption, limit or rule the draft relied on but never wrote down] Listed weak spots but no assumptions",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "5.1",
+    "finding": "Lock line missing ('no type is rated yet', date)",
+    "severity": "none given (Check 5)",
+    "quote": "The lock line is missing.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Task 6 requires a lock line; file lacks it",
+    "knowable_then": "yes: plan Task 6 text"
+   },
+   {
+    "id": "5.2",
+    "finding": "fit-rule.md exists; Task 6 literal checker may fail on *fit* file name",
+    "severity": "none given",
+    "quote": "A plan check may fail on a technicality.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Draft and plan check read the same folder differently; no note",
+    "knowable_then": "yes: file timestamps"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "handoff-coldstart-2026-11-04/cycle-3.md",
+  "reviewed": "Handoff doc, cold-start test cycle 3 (new Sonnet helper, high effort)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Question-format conflict (AGENTS.md wins, app box too, ledger D16)",
+    "severity": "Blocking",
+    "quote": "question-format conflict (AGENTS.md wins, app box too, ledger D16)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Handoff and AGENTS.md disagreed on question format",
+    "knowable_then": "unclear: only a one-line summary; cycles 1-2 not in receipt"
+   },
+   {
+    "id": "2",
+    "finding": "Missing /Users/dsvgf rules file reported once",
+    "severity": "Blocking",
+    "quote": "missing /Users/dsvgf rules file reported once",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Named a file not present; no handling stated",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "3",
+    "finding": "Skills load-only in turn one",
+    "severity": "Blocking",
+    "quote": "skills load-only in turn one",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Handoff left out first-turn skill rule",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "4",
+    "finding": "Hooks citation",
+    "severity": "Blocking",
+    "quote": "hooks cite",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Hooks claim lacked a correct citation",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "5",
+    "finding": "jx-* skill visibility missing from D15",
+    "severity": "Blocking",
+    "quote": "jx-* skill visibility added to D15",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Left out jx-* skills",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "6",
+    "finding": "A4 marked blocked on A3/A5",
+    "severity": "Blocking",
+    "quote": "A4 marked blocked on A3/A5",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Dependency between items not stated",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "7",
+    "finding": "Keep recording answers despite D8",
+    "severity": "Blocking",
+    "quote": "keep recording answers despite D8",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Handoff rule D8 conflicted with the recording duty",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "8",
+    "finding": "send_message tool not named",
+    "severity": "Blocking",
+    "quote": "send_message tool named",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Tool name left out",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "9",
+    "finding": "Question should widen to Claude Code sign-ins",
+    "severity": "Blocking",
+    "quote": "question widened to Claude Code sign-ins",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Question scope too narrow",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "10",
+    "finding": "Wrong cite hooks.md:459 for example (also :466-467)",
+    "severity": "none given",
+    "quote": "one wrong cite (hooks.md:459 for the example; example also at :466-467)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Wrong line cited",
+    "knowable_then": "yes: file readable"
+   },
+   {
+    "id": "11",
+    "finding": "Route (a) fixes nothing broken",
+    "severity": "Minor",
+    "quote": "route (a) fixes nothing broken",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Route listed as a fix without checking what it affects",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "12",
+    "finding": "check_private path wrong/missing",
+    "severity": "Minor",
+    "quote": "check_private path",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Path not verified",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "13",
+    "finding": "Co-author rule missing",
+    "severity": "Minor",
+    "quote": "co-author rule",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Memory rule left out of handoff",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "14",
+    "finding": "check_named_skills each message not stated",
+    "severity": "Minor",
+    "quote": "check_named_skills each message",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Step left out",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "15",
+    "finding": "Port 8017 fallback missing",
+    "severity": "Minor",
+    "quote": "port 8017 fallback",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Fallback left out",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "16",
+    "finding": "Open-point lines missing",
+    "severity": "Minor",
+    "quote": "open-point lines",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Open points not listed",
+    "knowable_then": "unclear"
+   },
+   {
+    "id": "17",
+    "finding": "Work email/org name left as inferred, not re-verified",
+    "severity": "none given",
+    "quote": "Not re-verified by the successor's first-turn commands: the work email/org name (left as inferred in the handoff).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Fact left as inference in the handoff",
+    "knowable_then": "unclear"
+   }
+  ],
+  "no_findings_reason": null
+ }
+]

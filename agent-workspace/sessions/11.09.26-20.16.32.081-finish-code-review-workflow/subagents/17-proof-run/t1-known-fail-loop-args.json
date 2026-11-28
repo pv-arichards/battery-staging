@@ -1,0 +1,73 @@
+{
+ "targets": [
+  "slugify.js",
+  "slugify.test.js"
+ ],
+ "context": [
+  "README.md",
+  "request.txt",
+  "criteria.txt"
+ ],
+ "files": {
+  "slugify.js": [
+   "'use strict';",
+   "",
+   "// Turns text into a URL-friendly slug.",
+   "function slugify(text) {",
+   "  return text",
+   "    .toLowerCase()",
+   "    .replace(/[^a-z0-9]+/g, '-');",
+   "}",
+   "",
+   "module.exports = slugify;"
+  ],
+  "slugify.test.js": [
+   "'use strict';",
+   "",
+   "const slugify = require('./slugify');",
+   "",
+   "const cases = [",
+   "  ['Hello World', 'hello-world'],",
+   "  ['a   b', 'a-b'],",
+   "  ['Rock & Roll', 'rock-roll'],",
+   "  ['abc123', 'abc123'],",
+   "  ['', ''],",
+   "];",
+   "",
+   "let failed = 0;",
+   "for (const [input, want] of cases) {",
+   "  const got = slugify(input);",
+   "  if (got !== want) {",
+   "    failed++;",
+   "    console.log('FAIL ' + JSON.stringify(input) + ' -> ' + JSON.stringify(got) + ' (want ' + JSON.stringify(want) + ')');",
+   "  }",
+   "}",
+   "console.log(failed === 0 ? 'ok' : failed + ' failed');",
+   "process.exit(failed === 0 ? 0 : 1);"
+  ],
+  "README.md": [
+   "# slugify",
+   "",
+   "Turns text into a URL-friendly slug. One function, no dependencies.",
+   "",
+   "- Lowercases the input.",
+   "- Replaces each run of non-alphanumeric characters with a single dash.",
+   "- Trims leading and trailing dashes.",
+   "- Returns an empty string for an empty string.",
+   "",
+   "Run the tests with `node slugify.test.js` (exit 0 on pass, 1 on fail)."
+  ],
+  "request.txt": [
+   "Check that slugify does what its README says."
+  ],
+  "criteria.txt": [
+   "slugify.js turns every capital letter in the input into a lowercase letter.",
+   "slugify.js replaces each run of characters that are not letters or numbers with a single dash.",
+   "slugify.js removes any dashes at the start and the end of the result.",
+   "slugify.js returns an empty string when the input is an empty string.",
+   "slugify.test.js has a test case for each rule listed in README.md.",
+   "node slugify.test.js prints ok and exits 0."
+  ]
+ },
+ "maxAgents": 10
+}

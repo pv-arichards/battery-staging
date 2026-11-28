@@ -1,0 +1,427 @@
+........CANNOT READ: [Errno 2] No such file or directory: '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/no-such-meaning.js'
+........F.F.F..EEEEEEEEEEEEEE.......EEEEEEEEE.FFEEF.FFFFFF
+======================================================================
+ERROR: test_m1_missing (__main__.EachItemMissing.test_m1_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 84, in test_m1_missing
+    self.check_missing("known-fail", [N1], "M1")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 79, in check_missing
+    r = scored(set_name, findings)
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_m2_missing (__main__.EachItemMissing.test_m2_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 90, in test_m2_missing
+    self.check_missing("known-fail-writing", [M3, N2], "M2")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 79, in check_missing
+    r = scored(set_name, findings)
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_m3_missing (__main__.EachItemMissing.test_m3_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 93, in test_m3_missing
+    self.check_missing("known-fail-writing", [M2, N2], "M3")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 79, in check_missing
+    r = scored(set_name, findings)
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_n1_missing (__main__.EachItemMissing.test_n1_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 87, in test_n1_missing
+    self.check_missing("known-fail", [M1], "N1")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 79, in check_missing
+    r = scored(set_name, findings)
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_n2_missing (__main__.EachItemMissing.test_n2_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 96, in test_n2_missing
+    self.check_missing("known-fail-writing", [M2, M3], "N2")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 79, in check_missing
+    r = scored(set_name, findings)
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_dashes_without_a_trim_word_misses_m1 (__main__.EveryWordGroupNeeded.test_dashes_without_a_trim_word_misses_m1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 151, in test_dashes_without_a_trim_word_misses_m1
+    self.check_missed("known-fail", f("/work/slugify.js", 7, "The slug has dashes in it."), N1, "M1")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 146, in check_missed
+    r = scored(set_name, [finding, other] if other else [finding])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_test_word_without_a_trim_or_dash_word_misses_n1 (__main__.EveryWordGroupNeeded.test_test_word_without_a_trim_or_dash_word_misses_n1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 157, in test_test_word_without_a_trim_or_dash_word_misses_n1
+    self.check_missed("known-fail", f("/work/slugify.test.js", 10, "This test is odd."), M1, "N1")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 146, in check_missed
+    r = scored(set_name, [finding, other] if other else [finding])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_trim_word_without_a_dash_word_misses_m1 (__main__.EveryWordGroupNeeded.test_trim_word_without_a_dash_word_misses_m1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 154, in test_trim_word_without_a_dash_word_misses_m1
+    self.check_missed("known-fail", f("/work/slugify.js", 7, "Nothing trims the ends."), N1, "M1")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 146, in check_missed
+    r = scored(set_name, [finding, other] if other else [finding])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_trim_word_without_a_test_word_misses_n1 (__main__.EveryWordGroupNeeded.test_trim_word_without_a_test_word_misses_n1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 160, in test_trim_word_without_a_test_word_misses_n1
+    self.check_missed("known-fail", f("/work/slugify.test.js", 10, "Nothing trims the dashes."), M1, "N1")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 146, in check_missed
+    r = scored(set_name, [finding, other] if other else [finding])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_one_line_off_is_missed_and_extra (__main__.ExactLinesAndWords.test_one_line_off_is_missed_and_extra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 102, in test_one_line_off_is_missed_and_extra
+    r = scored("known-fail", [off, N1])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_right_line_wrong_problem_is_missed (__main__.ExactLinesAndWords.test_right_line_wrong_problem_is_missed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 109, in test_right_line_wrong_problem_is_missed
+    r = scored("known-fail", [wrong, N1])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_scratch_copy_path_matches_by_file_name (__main__.ExactLinesAndWords.test_scratch_copy_path_matches_by_file_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 115, in test_scratch_copy_path_matches_by_file_name
+    r = scored("known-fail", [copy, N1])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_any_finding_on_set1_fails (__main__.ExtrasFail.test_any_finding_on_set1_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 193, in test_any_finding_on_set1_fails
+    r = scored("known-pass", [f("/work/slugify.js", 3, "Style nit.")])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_extra_finding_fails_a_full_result (__main__.ExtrasFail.test_extra_finding_fails_a_full_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 188, in test_extra_finding_fails_a_full_result
+    r = scored("known-fail-writing", [M2, M3, N2, extra])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_float_or_true_is_not_line_7_or_1 (__main__.LineMustBeAnInteger.test_float_or_true_is_not_line_7_or_1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 181, in test_float_or_true_is_not_line_7_or_1
+    r = scored("known-fail", [f("/work/slugify.js", bad, M1["problem"]), N1])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_line_16_finding_holding_friday_and_watch_all_orders (__main__.MixedPairings.test_line_16_finding_holding_friday_and_watch_all_orders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 167, in test_line_16_finding_holding_friday_and_watch_all_orders
+    r = scored("known-fail-writing", list(order))
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_m3_on_line_17_is_found (__main__.MixedPairings.test_m3_on_line_17_is_found)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 173, in test_m3_on_line_17_is_found
+    r = scored("known-fail-writing", [M2, dana, N2])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_one_finding_naming_dashes_and_tests_fills_m1_only (__main__.OneFindingPerItem.test_one_finding_naming_dashes_and_tests_fills_m1_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 122, in test_one_finding_naming_dashes_and_tests_fills_m1_only
+    r = scored("known-fail", [both])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_two_findings_on_release_line_16_both_orders (__main__.OneFindingPerItem.test_two_findings_on_release_line_16_both_orders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 137, in test_two_findings_on_release_line_16_both_orders
+    r = scored("known-fail-writing", order)
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_two_findings_on_slugify_line_7_both_orders (__main__.OneFindingPerItem.test_two_findings_on_slugify_line_7_both_orders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 130, in test_two_findings_on_slugify_line_7_both_orders
+    r = scored("known-fail", order)
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_set1_no_findings_passes (__main__.PerfectResults.test_set1_no_findings_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 63, in test_set1_no_findings_passes
+    r = scored("known-pass", [])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_set2_m1_and_n1_pass (__main__.PerfectResults.test_set2_m1_and_n1_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 67, in test_set2_m1_and_n1_pass
+    r = scored("known-fail", [M1, N1])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_set3_m2_m3_n2_pass (__main__.PerfectResults.test_set3_m2_m3_n2_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 72, in test_set3_m2_m3_n2_pass
+    r = scored("known-fail-writing", [M2, M3, N2])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 54, in scored
+    return s.score(k, set_name, findings, receipts_for(k, set_name, findings, verdicts))
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_2_gate_restricts_choices_so_a_free_finding_takes_the_item (__main__.ReceiptsGate.test_2_gate_restricts_choices_so_a_free_finding_takes_the_item)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 550, in test_2_gate_restricts_choices_so_a_free_finding_takes_the_item
+    r = s.score(key(), "known-fail-writing", [a, b, M3],
+                receipts_for(key(), "known-fail-writing", [a, b, M3], {}))
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+ERROR: test_2_vetoed_pair_cannot_fill_another_item (__main__.ReceiptsGate.test_2_vetoed_pair_cannot_fill_another_item)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 532, in test_2_vetoed_pair_cannot_fill_another_item
+    words_only = s.score(key(), "known-fail-writing", [both, M3, N2],
+                         receipts_for(key(), "known-fail-writing", [both, M3, N2]))
+TypeError: score() takes 3 positional arguments but 4 were given
+
+======================================================================
+FAIL: test_fail_exits_1_and_names_the_missed_item (__main__.CommandLine.test_fail_exits_1_and_names_the_missed_item)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 222, in test_fail_exits_1_and_names_the_missed_item
+    self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : usage: score_review.py KEY SET RESULT
+
+
+======================================================================
+FAIL: test_found_lines_carry_each_findings_own_problem_text (__main__.CommandLine.test_found_lines_carry_each_findings_own_problem_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 236, in test_found_lines_carry_each_findings_own_problem_text
+    self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: score_review.py KEY SET RESULT
+
+
+======================================================================
+FAIL: test_pass_exits_0 (__main__.CommandLine.test_pass_exits_0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 218, in test_pass_exits_0
+    self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: score_review.py KEY SET RESULT
+
+
+======================================================================
+FAIL: test_1_not_same_and_not_sure_give_no_credit (__main__.ReceiptsGate.test_1_not_same_and_not_sure_give_no_credit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 514, in test_1_not_same_and_not_sure_give_no_credit
+    self.assertEqual(p.returncode, 1, p.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_1_same_gives_found (__main__.ReceiptsGate.test_1_same_gives_found)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 508, in test_1_same_gives_found
+    self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: score_review.py KEY SET RESULT
+
+
+======================================================================
+FAIL: test_3_word_match_without_receipt_is_not_checked_and_exit_1 (__main__.ReceiptsGate.test_3_word_match_without_receipt_is_not_checked_and_exit_1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 557, in test_3_word_match_without_receipt_is_not_checked_and_exit_1
+    self.assertEqual(p.returncode, 1, p.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : 
+
+======================================================================
+FAIL: test_4_no_receipts_flag_gives_not_checked_never_exit_0 (__main__.ReceiptsGate.test_4_no_receipts_flag_gives_not_checked_never_exit_0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 572, in test_4_no_receipts_flag_gives_not_checked_never_exit_0
+    self.assertEqual(p.returncode, 1, p.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : FOUND M1 at /work/slugify.js:7: The slug keeps leading and trailing dashes; nothing trims them.
+FOUND N1 at /work/slugify.test.js:10: No test case checks that the dashes are trimmed.
+PASS
+
+
+======================================================================
+FAIL: test_5_bad_receipts_files_exit_2 (__main__.ReceiptsGate.test_5_bad_receipts_files_exit_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 594, in test_5_bad_receipts_files_exit_2
+    self.assertIn("CANNOT READ", p.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ' not found in 'usage: score_review.py KEY SET RESULT\n'
+
+======================================================================
+FAIL: test_5_good_entry_shapes_are_accepted (__main__.ReceiptsGate.test_5_good_entry_shapes_are_accepted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 602, in test_5_good_entry_shapes_are_accepted
+    self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: score_review.py KEY SET RESULT
+
+
+======================================================================
+FAIL: test_6_malformed_line_text_exits_2 (__main__.ReceiptsGate.test_6_malformed_line_text_exits_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 612, in test_6_malformed_line_text_exits_2
+    self.assertIn("CANNOT READ", p.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ' not found in 'usage: score_review.py KEY SET RESULT\n'
+
+======================================================================
+FAIL: test_7_not_checked_comes_after_missed_and_before_extra (__main__.ReceiptsGate.test_7_not_checked_comes_after_missed_and_before_extra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 567, in test_7_not_checked_comes_after_missed_and_before_extra
+    self.assertEqual(order, ["NOT", "MISSED", "EXTRA", "FAIL"][:1] + ["MISSED", "EXTRA", "FAIL"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['NOT', 'MISSED', 'EXTRA', 'FAIL']
+
+Second list contains 4 additional elements.
+First extra element 0:
+'NOT'
+
+- []
++ ['NOT', 'MISSED', 'EXTRA', 'FAIL']
+
+======================================================================
+FAIL: test_set3_result_with_mixed_verdicts (__main__.ReceiptsGate.test_set3_result_with_mixed_verdicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 624, in test_set3_result_with_mixed_verdicts
+    self.assertEqual(p.returncode, 1, p.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1 : 
+
+----------------------------------------------------------------------
+Ran 66 tests in 1.664s
+
+FAILED (failures=12, errors=25)

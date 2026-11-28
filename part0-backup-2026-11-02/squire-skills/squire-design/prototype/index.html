@@ -1,0 +1,1594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example team dashboard</title>
+<!--
+  Static design prototype for the squire-design skill. FAKE sample data only.
+  Single file: CSS and JS are inline. No network loads. Fonts: PVDS specifies Proxima Nova, which is
+  licensed, so this page uses the system fallback stack from tokens.css. It will not look exactly
+  like Planview products. All color values are placeholders (PVDS publishes no hex values).
+  The tokens block and the embedded data block are generated: run scripts/sync_prototype.py after
+  editing references/tokens.css or prototype/sample-data.json.
+  Views: add ?state=empty, ?state=error, ?state=nodata or ?state=loading. Add ?body=16 for 16px text.
+-->
+<style>
+/* tokens:begin */
+/*
+  KITT dashboard design tokens.
+
+  SOURCE OF NAMES: Planview Design System (PVDS), /foundation/colors/color-system,
+  /foundation/utilities/{text,spacing,sizes,borders,shadows,motion}. PVDS documents token
+  NAMES in camelCase (for example backgroundNeutral50, primary500). Here each name is written
+  as a kebab-case custom property with a --pvds- prefix (backgroundNeutral50 becomes
+  --pvds-background-neutral-50). The prefix and kebab form are this skill's convention, not a
+  PVDS export format. The real package export names are not in the PVDS docs (gap E1).
+
+  SOURCE OF VALUES, BY SECTION:
+    [PVDS]        value is stated in the PVDS docs (sizes, spacing, radius, shadow, motion).
+    [PLACEHOLDER] PVDS publishes NO hex values (gap E1). Every color hex below is a stand-in
+                  chosen so that it passes WCAG 2.2 1.4.3 (text 4.5:1) and 1.4.11 (UI 3:1),
+                  checked by scripts/check_contrast.py. Replace with the real values from the
+                  PVDS Figma file or the @planview/pv-uikit package once Andre can read them,
+                  then rerun the script. The look will not match Planview products until then.
+    [opinion]     the dark theme. PVDS has a dark theme but no values for it, and Andre has not
+                  approved dark mode for this page. Delete both dark blocks to remove it.
+
+  Components must use semantic tokens (text, background, border), not raw palette tokens,
+  except for badge, tag and chip backgrounds where PVDS itself names gray200 and gray100
+  (PVDS color-system, "Choosing colors"; /components/data-display/badge).
+
+  Keep the dark block and the data-theme block identical. check_contrast.py enforces this.
+*/
+
+/* ---------- Light theme: required. Colors are [PLACEHOLDER] ---------- */
+:root {
+  /* Backgrounds. PVDS rule: higher elevated elements are lighter, lower are darker. */
+  --pvds-background-neutral-0: #ffffff;   /* surfaces: sections, widgets */
+  --pvds-background-neutral-50: #f3f4f6;  /* page */
+  --pvds-background-neutral-100: #e8eaee; /* sunken areas */
+
+  /* Raw palette: only for badge, tag, chip backgrounds and the avatar. */
+  --pvds-gray-0: #ffffff;
+  --pvds-gray-100: #eceef1;
+  --pvds-gray-200: #dde1e6;
+  --pvds-gray-300: #c4cad2;
+  --pvds-gray-900: #1b2128;
+
+  /* Brand and accent. One accent only. */
+  --pvds-primary-500: #0b5cad;
+  --pvds-primary-600: #084a8c;
+  --pvds-secondary-700: #3b4a5a;          /* tooltip background */
+  --pvds-error-500: #b42318;
+
+  /* Text colors. */
+  --pvds-text-primary: #1b2128;
+  --pvds-text-secondary: #4a5461;
+  --pvds-text-placeholder: #5f6b7a;
+  --pvds-text-link: #0b5cad;
+  --pvds-text-inverse: #ffffff;
+  --pvds-text-error: #b42318;
+  --pvds-text-warning: #8a4b00;
+  --pvds-text-success: #1b6e3c;
+  --pvds-text-info: #0b5cad;
+
+  /* Border colors. Normal is for component boundaries (3:1). Light is a decorative divider. */
+  --pvds-border-normal: #6b7686;
+  --pvds-border-light: #d3d8de;
+  --pvds-border-focus: #0b5cad;
+  --pvds-border-error: #b42318;
+
+  /* Hover background. */
+  --pvds-background-translucent-hover: rgba(27, 33, 40, 0.06);
+}
+
+/* ---------- Dark theme: OPTIONAL and [opinion]. Colors are [PLACEHOLDER] ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pvds-background-neutral-0: #232a33;
+    --pvds-background-neutral-50: #171c22;
+    --pvds-background-neutral-100: #11151a;
+    --pvds-gray-0: #232a33;
+    --pvds-gray-100: #2c343e;
+    --pvds-gray-200: #36404b;
+    --pvds-gray-300: #4a5563;
+    --pvds-gray-900: #e8ebee;
+    --pvds-primary-500: #7ab6f5;
+    --pvds-primary-600: #9ccbf8;
+    --pvds-secondary-700: #e8ebee;
+    --pvds-error-500: #ff8a80;
+    --pvds-text-primary: #e8ebee;
+    --pvds-text-secondary: #aab3be;
+    --pvds-text-placeholder: #9aa4b0;
+    --pvds-text-link: #7ab6f5;
+    --pvds-text-inverse: #0f1318;
+    --pvds-text-error: #ff8a80;
+    --pvds-text-warning: #f0b45c;
+    --pvds-text-success: #6fcf97;
+    --pvds-text-info: #7ab6f5;
+    --pvds-border-normal: #8793a2;
+    --pvds-border-light: #3a4450;
+    --pvds-border-focus: #7ab6f5;
+    --pvds-border-error: #ff8a80;
+    --pvds-background-translucent-hover: rgba(232, 235, 238, 0.08);
+  }
+}
+:root[data-theme="dark"] {
+  --pvds-background-neutral-0: #232a33;
+  --pvds-background-neutral-50: #171c22;
+  --pvds-background-neutral-100: #11151a;
+  --pvds-gray-0: #232a33;
+  --pvds-gray-100: #2c343e;
+  --pvds-gray-200: #36404b;
+  --pvds-gray-300: #4a5563;
+  --pvds-gray-900: #e8ebee;
+  --pvds-primary-500: #7ab6f5;
+  --pvds-primary-600: #9ccbf8;
+  --pvds-secondary-700: #e8ebee;
+  --pvds-error-500: #ff8a80;
+  --pvds-text-primary: #e8ebee;
+  --pvds-text-secondary: #aab3be;
+  --pvds-text-placeholder: #9aa4b0;
+  --pvds-text-link: #7ab6f5;
+  --pvds-text-inverse: #0f1318;
+  --pvds-text-error: #ff8a80;
+  --pvds-text-warning: #f0b45c;
+  --pvds-text-success: #6fcf97;
+  --pvds-text-info: #7ab6f5;
+  --pvds-border-normal: #8793a2;
+  --pvds-border-light: #3a4450;
+  --pvds-border-focus: #7ab6f5;
+  --pvds-border-error: #ff8a80;
+  --pvds-background-translucent-hover: rgba(232, 235, 238, 0.08);
+}
+
+/* ---------- Non-color tokens: theme independent. Values are [PVDS] ---------- */
+:root {
+  /* Spacing. PVDS /foundation/utilities/spacing */
+  --pvds-spacing-xsmall: 5px;
+  --pvds-spacing-small: 10px;
+  --pvds-spacing-medium: 20px;
+  --pvds-spacing-large: 36px;
+  --pvds-spacing-xlarge: 46px;
+
+  /* Sizes. PVDS /foundation/utilities/sizes */
+  --pvds-size-xxsmall: 6px;
+  --pvds-size-xsmall: 16px;
+  --pvds-size-small-compact: 26px;
+  --pvds-size-small: 36px;
+  --pvds-size-medium: 46px;
+  --pvds-size-large: 92px;
+
+  /* Radius. PVDS /foundation/utilities/borders */
+  --pvds-radius-small: 2px;
+  --pvds-radius-medium: 6px;
+  --pvds-radius-rounded: 999px;           /* PVDS "rounded" is 50% of height */
+
+  /* Shadow. PVDS /foundation/utilities/shadows. Use Small on section containers only. */
+  --pvds-shadow-small: 0 1px 2px rgba(0, 0, 0, 0.2);
+
+  /* Motion. PVDS /foundation/utilities/motion */
+  --pvds-motion-expand: 150ms ease-in-out;   /* expand, collapse, chevron rotate */
+  --pvds-motion-fade: 300ms ease-in-out;
+
+  /* Typeface. PVDS specifies Proxima Nova. It is licensed, so this stack is a fallback [opinion]. */
+  --pvds-font-family: "Proxima Nova", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Type styles. PVDS /foundation/utilities/text (size / line height) */
+  --pvds-text-h1-size: 18px;      --pvds-text-h1-line: 30px;
+  --pvds-text-h2-size: 16px;      --pvds-text-h2-line: 26px;
+  --pvds-text-title-size: 12px;   --pvds-text-title-line: 14px;  --pvds-text-title-tracking: 1px;
+  --pvds-text-regular-size: 13px; --pvds-text-regular-line: 16px;
+  --pvds-text-small-size: 11px;   --pvds-text-small-line: 13px;
+
+  /* OPEN DECISION O1: body text size. PVDS Regular is 13px. Research suggested 15 to 16px with
+     line height 1.5 for a reading page [opinion]. The prototype follows --kitt-body-size.
+     Not decided. */
+  --kitt-body-size: var(--pvds-text-regular-size);
+  --kitt-body-line: 1.5;
+
+  /* Reading measure. NNg chunking: 50 to 75 characters. WCAG 1.4.8: at most 80.
+     The ch unit is the width of "0", and a "0" is wider than the average letter, so 70ch held
+     92 characters per line in a browser test. 54ch held about 71 characters (see checklist item 8).
+     The value depends on the font. Re-measure if the font stack changes. */
+  --kitt-measure: 54ch;
+  /* Content width [opinion]: about 720px. */
+  --kitt-content-width: 720px;
+}
+/* tokens:end */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--pvds-background-neutral-50);
+  color: var(--pvds-text-primary);
+  font-family: var(--pvds-font-family);
+  font-size: var(--kitt-body-size);
+  line-height: var(--kitt-body-line);
+}
+body[data-body="16"] { --kitt-body-size: 16px; }
+main { max-width: var(--kitt-content-width); margin: 0 auto; padding: var(--pvds-spacing-medium); }
+h1, h2, h3, h4, p, ul, ol { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: var(--pvds-text-link); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.measure { max-width: var(--kitt-measure); }
+
+/* Type styles (PVDS names) */
+.t-h1 { font-size: var(--pvds-text-h1-size); line-height: var(--pvds-text-h1-line); font-weight: 600; }
+.t-title { font-size: var(--pvds-text-title-size); line-height: var(--pvds-text-title-line); letter-spacing: var(--pvds-text-title-tracking); text-transform: uppercase; font-weight: 600; }
+.t-small { font-size: var(--pvds-text-small-size); line-height: 1.4; }
+.t-secondary { color: var(--pvds-text-secondary); }
+
+/* Focus: 2px inside border, keyboard only (PVDS states) */
+:focus-visible { outline: 2px solid var(--pvds-border-focus); outline-offset: -2px; }
+
+/* Header */
+.page-head { margin-bottom: var(--pvds-spacing-medium); }
+.page-head-top { display: flex; flex-wrap: wrap; gap: var(--pvds-spacing-small); align-items: center; justify-content: space-between; }
+.page-head .t-secondary { margin-top: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--pvds-spacing-xsmall); margin-top: var(--pvds-spacing-small); }
+
+/* Buttons */
+.btn {
+  min-height: var(--pvds-size-small); padding: 0 var(--pvds-spacing-small);
+  font: inherit; color: var(--pvds-text-primary); background: var(--pvds-background-neutral-0);
+  border: 1px solid var(--pvds-border-normal); border-radius: var(--pvds-radius-small); cursor: pointer;
+}
+.btn:hover { background: var(--pvds-background-translucent-hover); }
+.btn-link { border: 0; background: none; color: var(--pvds-text-link); text-decoration: underline; padding: 0 var(--pvds-spacing-small); }
+
+/* Chip (source and freshness). Wraps instead of truncating so descriptive labels stay readable. */
+.chip {
+  display: inline-flex; align-items: center; min-height: var(--pvds-size-small-compact);
+  padding: 0 var(--pvds-spacing-small); max-width: 100%;
+  font-size: var(--pvds-text-small-size); line-height: 1.3;
+  background: var(--pvds-gray-100); color: var(--pvds-text-primary);
+  border-radius: var(--pvds-radius-rounded); text-decoration: none;
+}
+a.chip { color: var(--pvds-text-link); text-decoration: underline; }
+a.chip:hover { background: var(--pvds-gray-200); }
+.chip-warn { color: var(--pvds-text-warning); }
+.chip-ok { color: var(--pvds-text-success); }
+.chip-bad { color: var(--pvds-text-error); }
+
+/* Badge and Counter */
+.badge {
+  display: inline-flex; align-items: center; min-height: var(--pvds-size-xsmall);
+  padding: 0 var(--pvds-spacing-xsmall); background: var(--pvds-gray-200); color: var(--pvds-text-primary);
+  font-size: var(--pvds-text-small-size); line-height: 1.3; border-radius: var(--pvds-radius-rounded); white-space: nowrap;
+}
+.counter {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--pvds-size-xsmall); height: var(--pvds-size-xsmall); padding: 0 var(--pvds-spacing-xsmall);
+  background: var(--pvds-primary-500); color: var(--pvds-text-inverse);
+  font-size: var(--pvds-text-small-size); line-height: 1; border-radius: var(--pvds-radius-rounded);
+}
+
+/* Section container (PVDS Section): lighter surface on darker page, Small shadow */
+.block { background: var(--pvds-background-neutral-0); border-radius: var(--pvds-radius-small); box-shadow: var(--pvds-shadow-small); margin-bottom: var(--pvds-spacing-medium); }
+.block-head { display: flex; align-items: center; gap: var(--pvds-spacing-small); min-height: var(--pvds-size-small); padding: var(--pvds-spacing-xsmall) var(--pvds-spacing-small); border-bottom: 1px solid var(--pvds-border-light); }
+.group { margin-bottom: var(--pvds-spacing-medium); }
+.group > .block { margin-bottom: 0; }
+.group > .block + .block { margin-top: var(--pvds-spacing-xsmall); }
+
+/* Disclosure header button (chevron + title + sub label) */
+.disc {
+  display: flex; align-items: flex-start; gap: var(--pvds-spacing-small); width: 100%; min-height: var(--pvds-size-small);
+  padding: var(--pvds-spacing-small); font: inherit; color: inherit; text-align: left;
+  background: none; border: 0; cursor: pointer;
+}
+.disc:hover { background: var(--pvds-background-translucent-hover); }
+.disc-main { flex: 1; min-width: 0; }
+.disc-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--pvds-spacing-small); }
+.chev {
+  flex: none; width: 7px; height: 7px; margin: 7px 3px 0 3px;
+  border-right: 2px solid var(--pvds-text-secondary); border-bottom: 2px solid var(--pvds-text-secondary);
+  transform: rotate(-45deg); transition: transform var(--pvds-motion-expand);
+}
+.disc[aria-expanded="true"] .chev { transform: rotate(45deg); }
+.collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--pvds-motion-expand); }
+.collapse[data-open="true"] { grid-template-rows: 1fr; }
+.collapse > div { overflow: hidden; min-height: 0; }
+
+/* Rows */
+.rows > li { padding: var(--pvds-spacing-small); border-top: 1px solid var(--pvds-border-light); }
+.rows > li:first-child { border-top: 0; }
+.row-title { display: block; }
+.row-meta { display: flex; flex-wrap: wrap; gap: var(--pvds-spacing-xsmall) var(--pvds-spacing-small); align-items: center; margin-top: var(--pvds-spacing-xsmall); color: var(--pvds-text-secondary); font-size: var(--pvds-text-small-size); line-height: 1.4; }
+.row-meta > span { max-width: var(--kitt-measure); }
+.item-head { display: flex; align-items: flex-start; gap: var(--pvds-spacing-small); width: 100%; min-height: var(--pvds-size-small-compact); padding: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; cursor: pointer; }
+.item-head .chev { margin-top: 7px; }
+.detail { padding: var(--pvds-spacing-small) 0 0 23px; }
+.indent { padding-left: 23px; }
+.hwrap { margin: 0; font: inherit; }
+.foot a { display: inline-flex; align-items: center; min-height: var(--pvds-size-small); padding: 0 var(--pvds-spacing-small); }
+.detail p + .chips { margin-top: var(--pvds-spacing-small); }
+.foot { display: flex; justify-content: center; min-height: var(--pvds-size-small); align-items: center; border-top: 1px solid var(--pvds-border-light); }
+.info-line { padding: var(--pvds-spacing-small); color: var(--pvds-text-secondary); }
+.more { padding: var(--pvds-spacing-small); border-top: 1px solid var(--pvds-border-light); }
+.day { padding: var(--pvds-spacing-small) var(--pvds-spacing-small) 0; color: var(--pvds-text-secondary); font-size: var(--pvds-text-small-size); }
+
+/* Error and empty states */
+.state-error { border: 1px solid var(--pvds-border-error); border-radius: var(--pvds-radius-small); padding: var(--pvds-spacing-small); margin-bottom: var(--pvds-spacing-medium); background: var(--pvds-background-neutral-0); }
+.state-error p { color: var(--pvds-text-error); }
+.state-error .btn { margin-top: var(--pvds-spacing-small); }
+.empty { text-align: center; max-width: 500px; margin: 0 auto; padding: var(--pvds-spacing-medium); }
+.empty-error h3 { color: var(--pvds-text-error); }
+.skel { height: 16px; margin: var(--pvds-spacing-small); background: var(--pvds-gray-100); border-radius: var(--pvds-radius-small); }
+
+/* Tabs (PVDS horizontal tab group: navigation only, underline 2px primary500) */
+.tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--pvds-border-light); padding: 0 var(--pvds-spacing-small); }
+.tab {
+  min-height: var(--pvds-size-small); padding: 0 var(--pvds-spacing-small); font: inherit; color: var(--pvds-text-secondary);
+  background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer;
+}
+.tab:hover { border-bottom-color: var(--pvds-gray-900); }
+.tab[aria-selected="true"] { color: var(--pvds-text-primary); border-bottom-color: var(--pvds-primary-500); font-weight: 600; }
+.panel { padding: var(--pvds-spacing-small) 0 0; }
+.filter { padding: 0 var(--pvds-spacing-small) var(--pvds-spacing-small); }
+.filter input {
+  width: 100%; min-height: var(--pvds-size-small); padding: 0 var(--pvds-spacing-small); font: inherit;
+  color: var(--pvds-text-primary); background: var(--pvds-background-neutral-0);
+  border: 1px solid var(--pvds-border-normal); border-radius: var(--pvds-radius-small);
+}
+.filter input::placeholder { color: var(--pvds-text-placeholder); }
+.person { display: flex; gap: var(--pvds-spacing-small); align-items: center; }
+.avatar {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: var(--pvds-size-small); height: var(--pvds-size-small); border-radius: 50%;
+  background: var(--pvds-gray-200); color: var(--pvds-text-primary); font-size: var(--pvds-text-small-size); font-weight: 600;
+}
+.subhead { padding: var(--pvds-spacing-small) var(--pvds-spacing-small) 0; font-weight: 600; }
+.proto { margin-top: var(--pvds-spacing-large); padding-top: var(--pvds-spacing-small); border-top: 1px dashed var(--pvds-border-normal); color: var(--pvds-text-secondary); font-size: var(--pvds-text-small-size); line-height: 1.6; }
+.proto a { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--pvds-spacing-xsmall); margin-right: var(--pvds-spacing-xsmall); }
+
+@media (prefers-reduced-motion: reduce) {
+  .collapse, .chev { transition: none; }
+}
+</style>
+</head>
+<body>
+<main id="app" aria-live="off"></main>
+
+<script type="application/json" id="embedded-data">
+<!-- data:begin -->
+{
+ "meta": {
+  "note": "FAKE sample data for the design prototype. No real people, channels, or documents.",
+  "pageTitle": "Example team dashboard",
+  "generatedAt": "2026-10-22T07:00:00",
+  "lastVisit": "2026-10-21"
+ },
+ "sources": [
+  {
+   "id": "chat",
+   "label": "Chat channels",
+   "status": "fresh",
+   "updatedAt": "2026-10-22T07:00:00"
+  },
+  {
+   "id": "meetings",
+   "label": "Meeting notes",
+   "status": "stale",
+   "updatedAt": "2026-10-20T07:00:00"
+  },
+  {
+   "id": "wiki",
+   "label": "Wiki pages",
+   "status": "fresh",
+   "updatedAt": "2026-10-22T07:00:00"
+  }
+ ],
+ "refresh": {
+  "failed": {
+   "what": "Refresh failed. The meeting notes source did not respond.",
+   "cause": "The calendar permission expired.",
+   "fix": "Renew the permission, then select Refresh."
+  }
+ },
+ "needsYou": [
+  {
+   "title": "Reply to Priya Nair about the schema review",
+   "meta": "Waiting since Oct 21, 2026.",
+   "basis": {
+    "type": "stated",
+    "by": "Priya Nair"
+   },
+   "source": {
+    "kind": "Chat thread",
+    "where": "#team-example",
+    "date": "2026-10-21",
+    "href": "#"
+   }
+  },
+  {
+   "title": "Approve the rollout checklist",
+   "meta": "Due Oct 23, 2026.",
+   "basis": {
+    "type": "stated",
+    "by": "Marcus Webb"
+   },
+   "source": {
+    "kind": "Chat message",
+    "where": "#team-example-pm",
+    "date": "2026-10-20",
+    "href": "#"
+   }
+  },
+  {
+   "title": "Send the mock review feedback to design",
+   "meta": "Promised in a meeting.",
+   "basis": {
+    "type": "stated",
+    "by": "you"
+   },
+   "source": {
+    "kind": "Meeting notes",
+    "where": "Design sync",
+    "date": "2026-10-21",
+    "href": "#"
+   }
+  },
+  {
+   "title": "Check whether the audit export needs your sign-off",
+   "meta": "Owner is unclear.",
+   "basis": {
+    "type": "inferred",
+    "from": "two unanswered questions"
+   },
+   "source": {
+    "kind": "Chat thread",
+    "where": "#team-example-arch",
+    "date": "2026-10-19",
+    "href": "#"
+   }
+  },
+  {
+   "title": "Confirm who joins the Oct 27, 2026 planning session",
+   "meta": "Invite list is incomplete.",
+   "basis": {
+    "type": "stated",
+    "by": "Dana Ortiz"
+   },
+   "source": {
+    "kind": "Calendar invite",
+    "where": "Planning session",
+    "date": "2026-10-22",
+    "href": "#"
+   }
+  },
+  {
+   "title": "Read the updated rule syntax proposal",
+   "meta": "Posted Oct 22, 2026.",
+   "basis": {
+    "type": "stated",
+    "by": "Leah Kim"
+   },
+   "source": {
+    "kind": "Wiki page",
+    "where": "Rule syntax proposal",
+    "date": "2026-10-22",
+    "href": "#"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "rules",
+   "title": "Rule engine",
+   "state": "Syntax proposal is out for review. Two questions are open.",
+   "newCount": 3,
+   "viewAll": {
+    "label": "View all in chat",
+    "href": "#"
+   },
+   "items": [
+    {
+     "title": "Leah Kim posted a new rule syntax proposal",
+     "date": "2026-10-22",
+     "basis": {
+      "type": "stated",
+      "by": "Leah Kim"
+     },
+     "summary": "The proposal replaces nested conditions with a flat list of clauses.",
+     "sources": [
+      {
+       "kind": "Wiki page",
+       "where": "Rule syntax proposal",
+       "date": "2026-10-22",
+       "href": "#"
+      }
+     ],
+     "isNew": true
+    },
+    {
+     "title": "Schema review moved to Oct 24, 2026",
+     "date": "2026-10-21",
+     "basis": {
+      "type": "stated",
+      "by": "Priya Nair"
+     },
+     "summary": "Two reviewers asked for one more day to read the draft.",
+     "sources": [
+      {
+       "kind": "Chat thread",
+       "where": "#team-example-arch",
+       "date": "2026-10-21",
+       "href": "#"
+      }
+     ],
+     "isNew": true
+    },
+    {
+     "title": "Audit export may need a second field",
+     "date": "2026-10-21",
+     "basis": {
+      "type": "inferred",
+      "from": "the Oct 21, 2026 thread, where two people asked about export fields"
+     },
+     "summary": "Nobody has said the field is required. The questions suggest it.",
+     "sources": [
+      {
+       "kind": "Chat thread",
+       "where": "#team-example-arch",
+       "date": "2026-10-21",
+       "href": "#"
+      },
+      {
+       "kind": "Meeting notes",
+       "where": "Architecture sync",
+       "date": "2026-10-20",
+       "href": "#"
+      }
+     ],
+     "isNew": true
+    },
+    {
+     "title": "Test plan draft reached version 2",
+     "date": "2026-10-18",
+     "basis": {
+      "type": "stated",
+      "by": "Marcus Webb"
+     },
+     "summary": "Version 2 adds the negative cases for date handling.",
+     "sources": [
+      {
+       "kind": "Wiki page",
+       "where": "Test plan",
+       "date": "2026-10-18",
+       "href": "#"
+      }
+     ],
+     "isNew": false
+    }
+   ]
+  },
+  {
+   "id": "design",
+   "title": "Design system fit",
+   "state": "Mocks use custom components. No plan to map them yet.",
+   "newCount": 1,
+   "viewAll": {
+    "label": "View all in chat",
+    "href": "#"
+   },
+   "items": [
+    {
+     "title": "Mocks use three components outside the design system",
+     "date": "2026-10-21",
+     "basis": {
+      "type": "stated",
+      "by": "Jordan Ellis"
+     },
+     "summary": "Jordan Ellis named the date range picker, the stacked tag list, and the split button.",
+     "sources": [
+      {
+       "kind": "Meeting notes",
+       "where": "Design sync",
+       "date": "2026-10-21",
+       "href": "#"
+      }
+     ],
+     "isNew": true
+    },
+    {
+     "title": "Accessibility review is not on the plan",
+     "date": "2026-10-20",
+     "basis": {
+      "type": "inferred",
+      "from": "the Oct 20, 2026 plan, which has no review step"
+     },
+     "summary": "The plan lists no review step. That may be an omission.",
+     "sources": [
+      {
+       "kind": "Wiki page",
+       "where": "Delivery plan",
+       "date": "2026-10-20",
+       "href": "#"
+      }
+     ],
+     "isNew": false
+    }
+   ]
+  },
+  {
+   "id": "delivery",
+   "title": "Delivery plan",
+   "state": "On track for the Nov 12, 2026 milestone.",
+   "newCount": 0,
+   "viewAll": {
+    "label": "View all in chat",
+    "href": "#"
+   },
+   "items": [
+    {
+     "title": "Milestone date holds at Nov 12, 2026",
+     "date": "2026-10-19",
+     "basis": {
+      "type": "stated",
+      "by": "Dana Ortiz"
+     },
+     "summary": "Dana Ortiz confirmed the date after the staffing review.",
+     "sources": [
+      {
+       "kind": "Meeting notes",
+       "where": "Planning sync",
+       "date": "2026-10-19",
+       "href": "#"
+      }
+     ],
+     "isNew": false
+    },
+    {
+     "title": "One engineer is out Nov 2, 2026 – Nov 6, 2026",
+     "date": "2026-10-16",
+     "basis": {
+      "type": "stated",
+      "by": "Marcus Webb"
+     },
+     "summary": "The plan already covers the gap.",
+     "sources": [
+      {
+       "kind": "Chat message",
+       "where": "#team-example-pm",
+       "date": "2026-10-16",
+       "href": "#"
+      }
+     ],
+     "isNew": false
+    }
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-10-22",
+   "text": "Leah Kim posted the rule syntax proposal",
+   "source": {
+    "kind": "Wiki page",
+    "where": "Rule syntax proposal",
+    "date": "2026-10-22",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-22",
+   "text": "Dana Ortiz updated the Oct 27, 2026 invite",
+   "source": {
+    "kind": "Calendar invite",
+    "where": "Planning session",
+    "date": "2026-10-22",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-22",
+   "text": "Marcus Webb edited the rollout checklist",
+   "source": {
+    "kind": "Wiki page",
+    "where": "Rollout checklist",
+    "date": "2026-10-22",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-21",
+   "text": "Priya Nair moved the schema review",
+   "source": {
+    "kind": "Chat thread",
+    "where": "#team-example-arch",
+    "date": "2026-10-21",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-21",
+   "text": "Jordan Ellis named three custom components",
+   "source": {
+    "kind": "Meeting notes",
+    "where": "Design sync",
+    "date": "2026-10-21",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-21",
+   "text": "Two people asked about audit export fields",
+   "source": {
+    "kind": "Chat thread",
+    "where": "#team-example-arch",
+    "date": "2026-10-21",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-21",
+   "text": "Leah Kim shared a test data sample",
+   "source": {
+    "kind": "Chat message",
+    "where": "#team-example",
+    "date": "2026-10-21",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "text": "Marcus Webb requested rollout approval",
+   "source": {
+    "kind": "Chat message",
+    "where": "#team-example-pm",
+    "date": "2026-10-20",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "text": "Architecture sync notes were added",
+   "source": {
+    "kind": "Meeting notes",
+    "where": "Architecture sync",
+    "date": "2026-10-20",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "text": "Delivery plan changed its owner list",
+   "source": {
+    "kind": "Wiki page",
+    "where": "Delivery plan",
+    "date": "2026-10-20",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-20",
+   "text": "A new glossary term was added",
+   "source": {
+    "kind": "Wiki page",
+    "where": "Glossary",
+    "date": "2026-10-20",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-19",
+   "text": "Dana Ortiz confirmed the milestone date",
+   "source": {
+    "kind": "Meeting notes",
+    "where": "Planning sync",
+    "date": "2026-10-19",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-19",
+   "text": "Priya Nair asked about versioning",
+   "source": {
+    "kind": "Chat thread",
+    "where": "#team-example",
+    "date": "2026-10-19",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-19",
+   "text": "Jordan Ellis shared updated mocks",
+   "source": {
+    "kind": "Chat message",
+    "where": "#team-example-ux",
+    "date": "2026-10-19",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-18",
+   "text": "Test plan reached version 2",
+   "source": {
+    "kind": "Wiki page",
+    "where": "Test plan",
+    "date": "2026-10-18",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-18",
+   "text": "Leah Kim answered a syntax question",
+   "source": {
+    "kind": "Chat thread",
+    "where": "#team-example-arch",
+    "date": "2026-10-18",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-17",
+   "text": "Marcus Webb posted a staffing note",
+   "source": {
+    "kind": "Chat message",
+    "where": "#team-example-pm",
+    "date": "2026-10-17",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-17",
+   "text": "Planning sync agenda was shared",
+   "source": {
+    "kind": "Calendar invite",
+    "where": "Planning sync",
+    "date": "2026-10-17",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "text": "One engineer's time off was noted",
+   "source": {
+    "kind": "Chat message",
+    "where": "#team-example-pm",
+    "date": "2026-10-16",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "text": "Dana Ortiz closed two open questions",
+   "source": {
+    "kind": "Wiki page",
+    "where": "Open questions",
+    "date": "2026-10-16",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-15",
+   "text": "Design sync notes were added",
+   "source": {
+    "kind": "Meeting notes",
+    "where": "Design sync",
+    "date": "2026-10-15",
+    "href": "#"
+   }
+  },
+  {
+   "date": "2026-10-15",
+   "text": "Priya Nair updated the schema draft",
+   "source": {
+    "kind": "Wiki page",
+    "where": "Schema draft",
+    "date": "2026-10-15",
+    "href": "#"
+   }
+  }
+ ],
+ "people": [
+  {
+   "name": "Dana Ortiz",
+   "role": "Program manager"
+  },
+  {
+   "name": "Marcus Webb",
+   "role": "Engineering manager"
+  },
+  {
+   "name": "Priya Nair",
+   "role": "Backend engineer"
+  },
+  {
+   "name": "Leah Kim",
+   "role": "Principal engineer"
+  },
+  {
+   "name": "Jordan Ellis",
+   "role": "Front-end engineer"
+  },
+  {
+   "name": "Sam Rivera",
+   "role": "Product designer"
+  },
+  {
+   "name": "Chen Wu",
+   "role": "Quality engineer"
+  },
+  {
+   "name": "Rosa Alvarez",
+   "role": "Data engineer"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "Clause",
+   "definition": "One condition in a rule, written on its own line."
+  },
+  {
+   "term": "Rule set",
+   "definition": "A group of clauses that run together."
+  },
+  {
+   "term": "Schema review",
+   "definition": "The meeting where the team approves the data shapes."
+  },
+  {
+   "term": "Audit export",
+   "definition": "A file of rule changes for compliance staff."
+  },
+  {
+   "term": "Design system",
+   "definition": "The shared components and tokens that screens must use."
+  },
+  {
+   "term": "Milestone",
+   "definition": "A dated delivery checkpoint with named scope."
+  },
+  {
+   "term": "Rollout checklist",
+   "definition": "The steps to release a change to users."
+  }
+ ],
+ "decisions": [
+  {
+   "title": "Use flat clauses in the rule syntax",
+   "date": "2026-10-22",
+   "outcome": "Proposed. Review is open.",
+   "source": {
+    "kind": "Wiki page",
+    "where": "Rule syntax proposal",
+    "date": "2026-10-22",
+    "href": "#"
+   }
+  },
+  {
+   "title": "Hold the milestone at Nov 12, 2026",
+   "date": "2026-10-19",
+   "outcome": "Decided. Scope stays the same.",
+   "source": {
+    "kind": "Meeting notes",
+    "where": "Planning sync",
+    "date": "2026-10-19",
+    "href": "#"
+   }
+  },
+  {
+   "title": "Move the schema review to Oct 24, 2026",
+   "date": "2026-10-21",
+   "outcome": "Decided. Reviewers need one more day.",
+   "source": {
+    "kind": "Chat thread",
+    "where": "#team-example-arch",
+    "date": "2026-10-21",
+    "href": "#"
+   }
+  },
+  {
+   "title": "Add negative date cases to the test plan",
+   "date": "2026-10-18",
+   "outcome": "Decided. Marcus Webb owns it.",
+   "source": {
+    "kind": "Wiki page",
+    "where": "Test plan",
+    "date": "2026-10-18",
+    "href": "#"
+   }
+  },
+  {
+   "title": "Defer the export format choice",
+   "date": "2026-10-14",
+   "outcome": "Deferred until the schema review.",
+   "source": {
+    "kind": "Meeting notes",
+    "where": "Architecture sync",
+    "date": "2026-10-14",
+    "href": "#"
+   }
+  },
+  {
+   "title": "Keep one rule set per customer",
+   "date": "2026-10-09",
+   "outcome": "Decided. Revisit after the pilot.",
+   "source": {
+    "kind": "Wiki page",
+    "where": "Design notes",
+    "date": "2026-10-09",
+    "href": "#"
+   }
+  }
+ ],
+ "risks": {
+  "risks": [
+   {
+    "title": "Custom components may block design system review",
+    "level": "Medium",
+    "basis": {
+     "type": "inferred",
+     "from": "the Oct 21, 2026 design sync"
+    },
+    "source": {
+     "kind": "Meeting notes",
+     "where": "Design sync",
+     "date": "2026-10-21",
+     "href": "#"
+    }
+   },
+   {
+    "title": "Audit export scope is unclear",
+    "level": "Medium-high",
+    "basis": {
+     "type": "inferred",
+     "from": "unanswered questions in the thread"
+    },
+    "source": {
+     "kind": "Chat thread",
+     "where": "#team-example-arch",
+     "date": "2026-10-21",
+     "href": "#"
+    }
+   },
+   {
+    "title": "One engineer is out for a week in November",
+    "level": "Low",
+    "basis": {
+     "type": "stated",
+     "by": "Marcus Webb"
+    },
+    "source": {
+     "kind": "Chat message",
+     "where": "#team-example-pm",
+     "date": "2026-10-16",
+     "href": "#"
+    }
+   }
+  ],
+  "questions": [
+   {
+    "title": "Who owns the audit export?",
+    "basis": {
+     "type": "stated",
+     "by": "Priya Nair"
+    },
+    "source": {
+     "kind": "Chat thread",
+     "where": "#team-example-arch",
+     "date": "2026-10-19",
+     "href": "#"
+    }
+   },
+   {
+    "title": "Does the plan include an accessibility review?",
+    "basis": {
+     "type": "inferred",
+     "from": "the delivery plan, which lists none"
+    },
+    "source": {
+     "kind": "Wiki page",
+     "where": "Delivery plan",
+     "date": "2026-10-20",
+     "href": "#"
+    }
+   }
+  ],
+  "dependencies": [
+   {
+    "title": "Customer data team delivers the sample set",
+    "due": "2026-10-30",
+    "basis": {
+     "type": "stated",
+     "by": "Dana Ortiz"
+    },
+    "source": {
+     "kind": "Meeting notes",
+     "where": "Planning sync",
+     "date": "2026-10-19",
+     "href": "#"
+    }
+   },
+   {
+    "title": "Design system team confirms the date picker",
+    "due": "2026-11-04",
+    "basis": {
+     "type": "stated",
+     "by": "Jordan Ellis"
+    },
+    "source": {
+     "kind": "Meeting notes",
+     "where": "Design sync",
+     "date": "2026-10-21",
+     "href": "#"
+    }
+   }
+  ]
+ },
+ "documents": [
+  {
+   "title": "Rule syntax proposal",
+   "source": "Wiki page",
+   "date": "2026-10-22",
+   "href": "#"
+  },
+  {
+   "title": "Delivery plan",
+   "source": "Wiki page",
+   "date": "2026-10-20",
+   "href": "#"
+  },
+  {
+   "title": "Test plan",
+   "source": "Wiki page",
+   "date": "2026-10-18",
+   "href": "#"
+  },
+  {
+   "title": "Schema draft",
+   "source": "Wiki page",
+   "date": "2026-10-15",
+   "href": "#"
+  },
+  {
+   "title": "Rollout checklist",
+   "source": "Wiki page",
+   "date": "2026-10-22",
+   "href": "#"
+  },
+  {
+   "title": "Design notes",
+   "source": "Wiki page",
+   "date": "2026-10-09",
+   "href": "#"
+  }
+ ],
+ "meetingPrep": {
+  "next": {
+   "title": "Schema review",
+   "when": "2026-10-24",
+   "questions": [
+    {
+     "q": "Design system: do we have a plan to map the three custom components?",
+     "why": "Mocks changed on Oct 21, 2026 and the review locks the screens.",
+     "source": {
+      "kind": "Meeting notes",
+      "where": "Design sync",
+      "date": "2026-10-21",
+      "href": "#"
+     }
+    },
+    {
+     "q": "Audit export: who decides whether the second field is required?",
+     "why": "Two people asked and no owner answered.",
+     "source": {
+      "kind": "Chat thread",
+      "where": "#team-example-arch",
+      "date": "2026-10-21",
+      "href": "#"
+     }
+    },
+    {
+     "q": "Accessibility: where does the review fit in the plan?",
+     "why": "The Oct 20, 2026 plan lists no review step.",
+     "source": {
+      "kind": "Wiki page",
+      "where": "Delivery plan",
+      "date": "2026-10-20",
+      "href": "#"
+     }
+    }
+   ]
+  },
+  "later": [
+   {
+    "title": "Planning session",
+    "when": "2026-10-27",
+    "questions": [
+     {
+      "q": "Staffing: how does the Nov 2, 2026 gap change test coverage?",
+      "why": "The plan covers the gap but not the test work.",
+      "source": {
+       "kind": "Chat message",
+       "where": "#team-example-pm",
+       "date": "2026-10-16",
+       "href": "#"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Design sync",
+    "when": "2026-10-28",
+    "questions": []
+   }
+  ]
+ }
+}
+<!-- data:end -->
+</script>
+
+<script>
+"use strict";
+var FEED_LIMIT = 20;      // [opinion] cap for the what-changed feed
+var NEEDS_YOU_CAP = 5;    // [opinion] open decision O2
+var TAB_ROW_LIMIT = 5;    // [opinion] rows per reference tab before "Show more"
+var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+var uid = 0;
+
+function fmtDate(iso) {
+  var p = iso.slice(0, 10).split("-");
+  return MONTHS[+p[1] - 1] + " " + (+p[2]) + ", " + p[0];
+}
+function fmtDateTime(iso) {
+  var hh = +iso.slice(11, 13), mm = iso.slice(14, 16);
+  var ap = hh >= 12 ? "PM" : "AM";
+  var h12 = hh % 12 === 0 ? 12 : hh % 12;
+  return fmtDate(iso) + ", " + h12 + ":" + mm + " " + ap;
+}
+function h(tag, props) {
+  var el = document.createElement(tag);
+  props = props || {};
+  Object.keys(props).forEach(function (k) {
+    var v = props[k];
+    if (v === false || v == null) return;
+    if (k === "class") el.className = v;
+    else if (k === "text") el.textContent = v;
+    else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  });
+  for (var i = 2; i < arguments.length; i++) {
+    var c = arguments[i];
+    if (c == null || c === false) continue;
+    el.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+  }
+  return el;
+}
+function basisText(b) {
+  if (b.type === "stated") return b.by === "you" ? "You said this" : b.by + " said this";
+  return "Inferred from " + b.from;
+}
+function sourceChip(s) {
+  var label = s.kind + ", " + s.where + ", " + fmtDate(s.date);
+  return h("a", { class: "chip", href: s.href, title: "Open source: " + label, "aria-label": "Open source: " + label, text: label });
+}
+function setOpen(btn, panel, open) {
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  panel.setAttribute("data-open", open ? "true" : "false");
+  if (open) panel.removeAttribute("inert"); else panel.setAttribute("inert", "");
+}
+// Disclosure: a button that shows or hides one panel. Collapsed panels leave the tab order (inert).
+function disclosure(btn, panel, open) {
+  var id = "p" + (++uid);
+  panel.id = id;
+  btn.setAttribute("aria-controls", id);
+  setOpen(btn, panel, !!open);
+  btn.addEventListener("click", function () { setOpen(btn, panel, btn.getAttribute("aria-expanded") !== "true"); });
+}
+function collapse(inner) { return h("div", { class: "collapse" }, h("div", {}, inner)); }
+function chev() { return h("span", { class: "chev", "aria-hidden": "true" }); }
+
+function pageHeader(d, state) {
+  var refreshBtn = h("button", { class: "btn", type: "button", onclick: function () { location.reload(); } }, "Refresh");
+  var chips = h("div", { class: "chips", role: "list", "aria-label": "Source freshness" });
+  d.sources.forEach(function (s) {
+    var status = s.status;
+    if (state === "error" && s.id === "meetings") status = "failed";
+    var cls = "chip", lead = s.label + ", updated " + fmtDateTime(s.updatedAt);
+    if (status === "stale") { cls += " chip-warn"; lead = s.label + ", stale. Last updated " + fmtDateTime(s.updatedAt); }
+    else if (status === "failed") { cls += " chip-bad"; lead = s.label + ", refresh failed. Last updated " + fmtDateTime(s.updatedAt); }
+    else cls += " chip-ok";
+    chips.appendChild(h("span", { class: cls, role: "listitem", text: lead }));
+  });
+  return h("header", { class: "page-head" },
+    h("div", { class: "page-head-top" },
+      h("h1", { class: "t-h1", text: d.meta.pageTitle }), state === "error" || state === "nodata" ? null : refreshBtn),
+    h("p", { class: "t-secondary" }, "Last visit: " + fmtDate(d.meta.lastVisit)),
+    chips);
+}
+
+function refreshFailedBlock(d) {
+  var f = d.refresh.failed;
+  return h("div", { class: "state-error", role: "alert" },
+    h("p", { text: f.what }), h("p", { text: f.cause }), h("p", { text: f.fix }),
+    h("button", { class: "btn", type: "button", onclick: function () { location.reload(); } }, "Refresh"));
+}
+
+function needsYou(d, state) {
+  var items = state === "empty" ? [] : d.needsYou;
+  var head = h("div", { class: "block-head" }, h("h2", { class: "t-title", text: "Needs you" }),
+    items.length > NEEDS_YOU_CAP ? h("span", { class: "counter", "aria-label": items.length + " items need you", text: String(items.length) }) : null);
+  var block = h("section", { class: "block", "aria-labelledby": "needs-h" }, head);
+  head.firstChild.id = "needs-h";
+  if (!items.length) {
+    block.appendChild(h("p", { class: "info-line", text: "Nothing needs you today." }));
+    return block;
+  }
+  var list = h("ul", { class: "rows" });
+  var extra = [];
+  items.forEach(function (it, i) {
+    var li = h("li", {},
+      h("span", { class: "row-title", text: it.title }),
+      h("div", { class: "row-meta" }, h("span", { text: it.meta + " " + basisText(it.basis) + "." }), sourceChip(it.source)));
+    if (i >= NEEDS_YOU_CAP) { li.hidden = true; extra.push(li); }
+    list.appendChild(li);
+  });
+  block.appendChild(list);
+  if (extra.length) {
+    var more = h("button", { class: "btn-link btn", type: "button", "aria-expanded": "false" }, "Show " + extra.length + " more");
+    more.addEventListener("click", function () {
+      var open = more.getAttribute("aria-expanded") !== "true";
+      extra.forEach(function (li) { li.hidden = !open; });
+      more.setAttribute("aria-expanded", open ? "true" : "false");
+      more.textContent = open ? "Show fewer" : "Show " + extra.length + " more";
+    });
+    block.appendChild(h("div", { class: "more" }, more));
+  }
+  return block;
+}
+
+function topicItem(it) {
+  var head = h("button", { class: "item-head", type: "button" }, chev(),
+    h("span", { class: "disc-main" }, h("span", { class: "row-title", text: it.title })),
+    it.isNew ? h("span", { class: "badge", text: "New" }) : null);
+  var detail = h("div", { class: "detail" }, h("p", { class: "measure", text: it.summary }));
+  if (it.sources.length > 1) {
+    var cs = h("div", { class: "chips" });
+    it.sources.slice(1).forEach(function (s) { cs.appendChild(sourceChip(s)); });
+    detail.appendChild(cs);
+  }
+  var panel = collapse(detail);
+  disclosure(head, panel, false);
+  return h("li", {}, head,
+    h("div", { class: "row-meta indent" }, h("span", { text: fmtDate(it.date) + ". " + basisText(it.basis) + "." }), sourceChip(it.sources[0])),
+    panel);
+}
+
+function topics(d, state) {
+  var wrap = h("section", { class: "group", "aria-labelledby": "topics-h" },
+    h("h2", { class: "t-title", id: "topics-h", style: "margin-bottom:10px", text: "Topics" }));
+  d.topics.forEach(function (t) {
+    var newLine = t.newCount > 0 ? [
+      h("span", { class: "counter", "aria-hidden": "true", text: String(t.newCount) }),
+      h("span", { class: "t-small t-secondary", text: t.newCount + " new since " + fmtDate(d.meta.lastVisit) })
+    ] : [];
+    var btn = h("button", { class: "disc", type: "button" }, chev(),
+      h("span", { class: "disc-main" },
+        h("span", { class: "disc-line" }, h("span", { class: "t-title", text: t.title }), newLine[0], newLine[1]),
+        h("span", { class: "t-small t-secondary", style: "display:block;margin-top:5px", text: t.state })));
+    var list = h("ul", { class: "rows" });
+    t.items.slice(0, 5).forEach(function (it) { list.appendChild(topicItem(it)); });
+    var body = h("div", {}, list,
+      h("div", { class: "foot" }, h("a", { href: t.viewAll.href, text: t.viewAll.label })));
+    var panel = collapse(body);
+    disclosure(btn, panel, t.newCount > 0);
+    wrap.appendChild(h("div", { class: "block" }, h("h3", { class: "hwrap" }, btn), panel));
+  });
+  return wrap;
+}
+
+function changes(d) {
+  var rows = d.changes.filter(function (c) { return c.date >= d.meta.lastVisit; });
+  var older = d.changes.length - Math.min(d.changes.length, FEED_LIMIT);
+  var btn = h("button", { class: "disc", type: "button" }, chev(),
+    h("span", { class: "disc-main" },
+      h("span", { class: "t-title", text: "What changed since " + fmtDate(d.meta.lastVisit) }),
+      h("span", { class: "t-small t-secondary", style: "display:block;margin-top:5px", text: rows.length + " updates since your last visit. " + d.changes.length + " in the feed." })));
+  var list = h("div", {});
+  var hiddenNodes = [], lastDay = "";
+  d.changes.forEach(function (c, i) {
+    var group = [];
+    if (c.date !== lastDay) { group.push(h("p", { class: "day", text: fmtDate(c.date) })); lastDay = c.date; }
+    group.push(h("ul", { class: "rows" }, h("li", {}, h("span", { class: "row-title", text: c.text }), h("div", { class: "row-meta" }, sourceChip(c.source)))));
+    group.forEach(function (n) { if (i >= FEED_LIMIT) { n.hidden = true; hiddenNodes.push(n); } list.appendChild(n); });
+  });
+  var body = h("div", {}, list);
+  if (older > 0) {
+    var more = h("button", { class: "btn-link btn", type: "button", "aria-expanded": "false" }, "Show older");
+    more.addEventListener("click", function () {
+      hiddenNodes.forEach(function (n) { n.hidden = false; });
+      more.parentNode.hidden = true;
+    });
+    body.appendChild(h("div", { class: "more" }, more));
+  }
+  var panel = collapse(body);
+  disclosure(btn, panel, false);
+  return h("div", { class: "block" }, h("h2", { class: "hwrap" }, btn), panel);
+}
+
+// Reference tabs
+function personRow(p) {
+  var initials = p.name.split(" ").map(function (w) { return w[0]; }).join("");
+  return h("li", {}, h("div", { class: "person" }, h("span", { class: "avatar", "aria-hidden": "true", text: initials }),
+    h("div", {}, h("span", { class: "row-title", text: p.name }), h("span", { class: "row-meta", style: "margin-top:0", text: p.role }))));
+}
+function termRow(t) { return h("li", {}, h("span", { class: "row-title", style: "font-weight:600", text: t.term }), h("span", { class: "measure", style: "display:block", text: t.definition })); }
+function decisionRow(x) { return h("li", {}, h("span", { class: "row-title", text: x.title }), h("div", { class: "row-meta" }, h("span", { text: fmtDate(x.date) + ". " + x.outcome }), sourceChip(x.source))); }
+function docRow(x) { return h("li", {}, h("a", { class: "row-title", href: x.href, text: x.title }), h("div", { class: "row-meta" }, h("span", { text: x.source + ", " + fmtDate(x.date) }))); }
+function plainRow(x) {
+  return h("li", {}, h("span", { class: "row-title", text: x.title }),
+    h("div", { class: "row-meta" }, x.level ? h("span", { class: "badge", text: "Risk: " + x.level }) : null,
+      x.due ? h("span", { text: "Due " + fmtDate(x.due) + "." }) : null, h("span", { text: basisText(x.basis) + "." }), sourceChip(x.source)));
+}
+
+function listPanel(rows, build, filterLabel, haystack) {
+  var box = h("div", { class: "panel" });
+  var ul = h("ul", { class: "rows" });
+  var moreWrap = h("div", { class: "more" });
+  var moreBtn = h("button", { class: "btn-link btn", type: "button", "aria-expanded": "false" }, "Show more");
+  moreWrap.appendChild(moreBtn);
+  var expanded = false, query = "";
+  function render() {
+    ul.textContent = "";
+    var shown = rows.filter(function (r) { return !query || haystack(r).toLowerCase().indexOf(query) !== -1; });
+    var cap = expanded || query ? shown.length : TAB_ROW_LIMIT;
+    shown.slice(0, cap).forEach(function (r) { ul.appendChild(build(r)); });
+    if (!shown.length) ul.appendChild(h("li", {}, h("p", { text: "No matches found. Try modifying the filter." })));
+    moreWrap.hidden = expanded || !!query || shown.length <= TAB_ROW_LIMIT;
+  }
+  moreBtn.addEventListener("click", function () { expanded = true; render(); });
+  if (filterLabel) {
+    var input = h("input", { type: "search", placeholder: filterLabel, "aria-label": filterLabel });
+    input.addEventListener("input", function () { query = input.value.trim().toLowerCase(); render(); });
+    box.appendChild(h("div", { class: "filter" }, input));
+  }
+  box.appendChild(ul); box.appendChild(moreWrap);
+  render();
+  return box;
+}
+
+function riskPanel(d) {
+  var box = h("div", { class: "panel" });
+  [["Risks", d.risks.risks], ["Open questions", d.risks.questions], ["Dependency watch-list", d.risks.dependencies]].forEach(function (g) {
+    box.appendChild(h("h3", { class: "subhead", text: g[0] }));
+    var ul = h("ul", { class: "rows" });
+    g[1].forEach(function (x) { ul.appendChild(plainRow(x)); });
+    box.appendChild(ul);
+  });
+  return box;
+}
+
+function questionList(m) {
+  var ol = h("ul", { class: "rows" });
+  m.questions.slice(0, 3).forEach(function (q) {
+    ol.appendChild(h("li", {}, h("span", { class: "row-title measure", text: q.q }),
+      h("div", { class: "row-meta" }, h("span", { text: "Why now: " + q.why }), sourceChip(q.source))));
+  });
+  if (!m.questions.length) ol.appendChild(h("li", {}, h("p", { class: "t-secondary", text: "No questions for this meeting yet." })));
+  return ol;
+}
+function prepPanel(d) {
+  var box = h("div", { class: "panel" });
+  var n = d.meetingPrep.next;
+  box.appendChild(h("p", { class: "info-line", text: "Questions you could ask. These are suggestions, not decisions." }));
+  box.appendChild(h("h3", { class: "subhead", text: "Next: " + n.title + ", " + fmtDate(n.when) }));
+  box.appendChild(questionList(n));
+  var later = d.meetingPrep.later;
+  var btn = h("button", { class: "disc", type: "button" }, chev(),
+    h("span", { class: "disc-main" }, h("span", { class: "t-title", text: "Later this week" }),
+      h("span", { class: "t-small t-secondary", style: "display:block;margin-top:5px", text: later.length + " meetings" })));
+  var inner = h("div", {});
+  later.forEach(function (m) {
+    inner.appendChild(h("h4", { class: "subhead", text: m.title + ", " + fmtDate(m.when) }));
+    inner.appendChild(questionList(m));
+  });
+  var panel = collapse(inner);
+  disclosure(btn, panel, false);
+  box.appendChild(h("div", { style: "border-top:1px solid var(--pvds-border-light);margin-top:10px" }, h("h3", { class: "hwrap" }, btn), panel));
+  return box;
+}
+
+function reference(d) {
+  var tabsDef = [
+    ["People", function () { return listPanel(d.people, personRow, "Filter people", function (p) { return p.name + " " + p.role; }); }],
+    ["Glossary", function () { return listPanel(d.glossary, termRow, "Filter glossary", function (t) { return t.term + " " + t.definition; }); }],
+    ["Decisions", function () { return listPanel(d.decisions, decisionRow, "Filter decisions", function (x) { return x.title + " " + x.outcome; }); }],
+    ["Risks and questions", function () { return riskPanel(d); }],
+    ["Documents", function () { return listPanel(d.documents, docRow, "Filter documents", function (x) { return x.title + " " + x.source; }); }],
+    ["Meeting prep", function () { return prepPanel(d); }]
+  ];
+  var wrap = h("section", { class: "block", "aria-labelledby": "ref-h" });
+  var head = h("div", { class: "block-head" }, h("h2", { class: "t-title", id: "ref-h", text: "Reference" }));
+  var bar = h("div", { class: "tabs", role: "tablist", "aria-label": "Reference areas" });
+  var body = h("div", {});
+  var tabs = [], panels = [];
+  tabsDef.forEach(function (t, i) {
+    var tid = "tab" + i, pid = "tabpanel" + i;
+    var tab = h("button", { class: "tab", type: "button", role: "tab", id: tid, "aria-controls": pid, "aria-selected": "false", tabindex: "-1", text: t[0] });
+    var panel = h("div", { role: "tabpanel", id: pid, "aria-labelledby": tid, hidden: true });
+    tabs.push(tab); panels.push(panel);
+    bar.appendChild(tab); body.appendChild(panel);
+    tab.addEventListener("click", function () { select(i, false); });
+    tab.addEventListener("keydown", function (e) {
+      var k = e.key, j = null;
+      if (k === "ArrowRight") j = (i + 1) % tabs.length;
+      else if (k === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      else if (k === "Home") j = 0;
+      else if (k === "End") j = tabs.length - 1;
+      if (j !== null) { e.preventDefault(); select(j, true); }
+    });
+  });
+  var built = {};
+  function select(i, focus) {
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      panels[k].hidden = !on;
+    });
+    if (!built[i]) { panels[i].appendChild(tabsDef[i][1]()); built[i] = true; }
+    if (focus) tabs[i].focus();
+  }
+  wrap.appendChild(head); wrap.appendChild(bar); wrap.appendChild(body);
+  select(0, false);
+  return wrap;
+}
+
+function emptyErrorBlock() {
+  return h("div", { class: "block" }, h("div", { class: "empty empty-error", role: "alert" },
+    h("h3", { class: "t-h1", text: "Oops... something went wrong. Information could not be loaded." }),
+    h("button", { class: "btn", type: "button", style: "margin-top:10px", onclick: function () { location.reload(); } }, "Refresh")));
+}
+function loadingBlock() {
+  var b = h("div", { class: "block", "aria-busy": "true" }, h("p", { class: "visually-hidden", text: "Loading" }));
+  for (var i = 0; i < 4; i++) b.appendChild(h("div", { class: "skel", style: "width:" + (90 - i * 12) + "%" }));
+  return b;
+}
+function protoControls() {
+  var p = new URLSearchParams(location.search);
+  function link(text, params) {
+    var q = new URLSearchParams(params).toString();
+    return h("a", { href: q ? "?" + q : location.pathname, text: text });
+  }
+  var body = p.get("body") === "16" ? "16" : "13";
+  return h("footer", { class: "proto" },
+    h("p", { text: "Prototype only. This footer is not part of the design. Sample data is fake." }),
+    h("p", {}, "Views: ", link("Normal", { body: body }), link("Nothing needs you", { state: "empty", body: body }),
+      link("Refresh failed", { state: "error", body: body }), link("Could not load", { state: "nodata", body: body }), link("Loading", { state: "loading", body: body })),
+    h("p", {}, "Body text size: ", link("13 pixels", p.get("state") ? { state: p.get("state") } : {}), link("16 pixels", p.get("state") ? { state: p.get("state"), body: "16" } : { body: "16" })));
+}
+
+function render(d) {
+  var params = new URLSearchParams(location.search);
+  var state = params.get("state") || "normal";
+  document.body.setAttribute("data-body", params.get("body") === "16" ? "16" : "13");
+  var app = document.getElementById("app");
+  app.textContent = "";
+  app.appendChild(pageHeader(d, state));
+  if (state === "loading") app.appendChild(loadingBlock());
+  else if (state === "nodata") app.appendChild(emptyErrorBlock());
+  else {
+    if (state === "error") app.appendChild(refreshFailedBlock(d));
+    app.appendChild(needsYou(d, state));
+    app.appendChild(topics(d, state));
+    app.appendChild(changes(d));
+    app.appendChild(reference(d));
+  }
+  app.appendChild(protoControls());
+}
+
+function boot() {
+  var embedded = JSON.parse(document.getElementById("embedded-data").textContent.replace(/<!--[\s\S]*?-->/g, ""));
+  // file:// pages cannot fetch, so the embedded copy is the fallback. Both hold the same fake data.
+  fetch("sample-data.json").then(function (r) { return r.json(); }).catch(function () { return embedded; }).then(render);
+}
+boot();
+</script>
+</body>
+</html>

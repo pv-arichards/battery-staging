@@ -1,0 +1,45 @@
+{
+  "syntax": "PASS; compile only, no browser execution",
+  "functions": [
+    {
+      "name": "initial",
+      "physical_lines": 1
+    },
+    {
+      "name": "clearEvidence",
+      "physical_lines": 3
+    },
+    {
+      "name": "applyGlobalEvent",
+      "physical_lines": 11
+    },
+    {
+      "name": "missingRequirements",
+      "physical_lines": 5
+    },
+    {
+      "name": "setFictionalFact",
+      "physical_lines": 7
+    },
+    {
+      "name": "takeoverRequired",
+      "physical_lines": 3
+    },
+    {
+      "name": "recordTakeover",
+      "physical_lines": 5
+    },
+    {
+      "name": "applyTakeover",
+      "physical_lines": 9
+    },
+    {
+      "name": "completeTakeover",
+      "physical_lines": 9
+    },
+    {
+      "name": "transition",
+      "physical_lines": 22
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+# Decision matrix bold-wave-595 (2026-11-10): Q-a same-line repeat. Criteria (mine): correct reviewer not failed 5, catches sloppy duplicate output 3, strictness kept 3, build size 1. Totals: same line stays EXTRA 75; same line also REPEAT 70. Two runs identical. Close (about 7% apart).

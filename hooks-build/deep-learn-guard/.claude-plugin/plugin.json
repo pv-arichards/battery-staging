@@ -1,0 +1,6 @@
+{
+  "name": "deep-learn-guard",
+  "version": "0.5.0",
+  "description": "Fail-closed lifecycle hooks that enforce Andre's deep-learn source and label rules.",
+  "author": { "name": "Andre Richardson" }
+}

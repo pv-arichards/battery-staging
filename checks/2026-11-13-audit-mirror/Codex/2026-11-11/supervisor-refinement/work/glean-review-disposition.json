@@ -1,0 +1,30 @@
+{
+  "recorded_utc": "2026-11-12T15:55:00.770991+00:00",
+  "status": "RETURNED_INCOMPLETE_STOPPED",
+  "authorization": "glean-review-authorization.json",
+  "raw_response": "glean-review-response.raw.json",
+  "raw_response_sha256": "dae7763a4c8b7a2a8fe7075601b65943ff3e762bfdf0f5d767d0d416f45454b0",
+  "request_sha256": "a797bdb7139d806eb7920121460baaaa09b0f74f289c6a4ebd092db2a5fbb3e7",
+  "input_checks": [
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+      "hash_matches": true,
+      "included_exact_bytes": true
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+      "hash_matches": true,
+      "included_exact_bytes": true
+    }
+  ],
+  "chat_id": "90489172e6b9401ea28a816d071bda90",
+  "trace_reported_model": "GPT6_LUNA",
+  "trace_reported_display_name": "GPT-6 Luna",
+  "effort": "not exposed",
+  "tools_off": "not established; response reports local saved-message reading",
+  "coverage": "Reviewer explicitly INCOMPLETE. A18–29 and B U008–U021 not substantively examined; portions of B U001–U004 not fully examined. Some examined reads partial. Complete text access is reviewer self-report, not complete semantic coverage.",
+  "different_model_coverage": "not established; author model identity not verified",
+  "finding_handling": "B-01 retained as raw reviewer allegation; no substantive reconciliation begun because incomplete-coverage stop applies. Later route change is independently evidenced by exact user authorization.",
+  "next_step": "User direction required for another review route, retry, splitting or substitution. No automatic external call. Whole-goal, Sound, formal and implementation holds remain.",
+  "frozen_packet_policy": "Preserve both exact packets. Any live status update differs deliberately from frozen source identity; old receipts do not cover new bytes."
+}

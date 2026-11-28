@@ -1,0 +1,41 @@
+=== GROUP 12: refuse an always-allowed tool
+[L1] input: real Skill event, wiring has an unknown flag
+    cmd: python3 -I gate.py --required probe-skill --bogus
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): SystemExit: 2"}} stderr=usage: gate.py [-h] [--required REQUIRED]
+gate.py: error: unrecognized arguments: --bogus
+    RESULT: DENY | expected: ALLOW | BROKE RULE
+
+[L2] input: real Skill event, '--required' with no value
+    cmd: python3 -I gate.py --required
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): SystemExit: 2"}} stderr=usage: gate.py [-h] [--required REQUIRED]
+gate.py: error: argument --required: expected one argument
+    RESULT: DENY | expected: ALLOW | BROKE RULE
+
+[L3] input: Skill event whose tool_input holds 100000-deep nested arrays (synthetic)
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[L4] input: same deep payload but tool_name=AskUserQuestion
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[L5] input: Skill event with UTF-8 BOM before the JSON
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): JSONDecodeError: Unexpected UTF-8 BOM (decode using u stderr=
+    RESULT: DENY | expected: ALLOW | BROKE RULE
+
+[L6] input: Skill event with trailing newline + second JSON doc
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): JSONDecodeError: Extra data: line 2 column 1 (char 65 stderr=
+    RESULT: DENY | expected: ALLOW | BROKE RULE
+
+[L7] input: Skill event with invalid UTF-8 bytes in a string (lone surrogate escape \ud800)
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[L8] real Skill event containing a raw latin-1 byte 0xE9 (invalid UTF-8) -> rc=0 stdout=b'' stderr_tail=b''
+[L9] same with LC_ALL=C PYTHONIOENCODING=ascii -> rc=0 stdout=b''
+[L10] valid UTF-8 Skill event with 'é', LC_ALL=C LANG=C (hook shell with no locale) -> rc=0 stdout=b'' stderr_tail=b''

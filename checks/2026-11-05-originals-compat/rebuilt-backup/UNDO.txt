@@ -1,0 +1,1 @@
+Undo: copy each jx-*.md in this folder back to /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/

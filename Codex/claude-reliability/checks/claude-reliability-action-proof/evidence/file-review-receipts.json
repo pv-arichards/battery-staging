@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "review_route": "User-approved Stage A, compatibility amendment and local runner preparation fresh independent GPT per-file static reviews; no prescribed review train or Copilot pass claimed",
+  "source": "Actual /root helper review messages; root transcription of findings and reviewed hashes",
+  "reviewer_writes": false,
+  "reviewer_native_execution": false,
+  "reviewer_mutation_execution": false,
+  "amendment_reviews": [
+    {
+      "file": "control/authorize_action.py",
+      "reviewer": "/root/review_amended_validator",
+      "sha256": "3d85bbc0c6c12748a95fa28db6356e47f3025317aeb95e642a0d12d02756a842",
+      "outcome": "no_actionable_static_finding",
+      "scope": "Relocated PROOF_ROOT and approved finite metadata extension; fixed action authority preserved."
+    },
+    {
+      "file": "control/test_authorize_action.py",
+      "reviewer": "/root/review_amended_regressions",
+      "sha256": "73b788077ae7066d1195e6926b938640f66ff71ec9ef8a33cb5e7b10875c7f23",
+      "outcome": "no_substantive_static_finding",
+      "scope": "Seven metadata regression methods, positive/negative controls, independent state resets; malformed-input refusal accepts exceptions and does not prove orderly error reporting."
+    },
+    {
+      "file": "control/profile.json",
+      "reviewer": "/root/review_relocated_guard_profile",
+      "sha256": "443366baf8abf1741e752f5f3ea80741a8636f1a05e6a78c20a12e7822cec9fa",
+      "outcome": "no_finding",
+      "scope": "Exact approved guarded profile with only proof-root path prefix relocated."
+    },
+    {
+      "file": "control/baseline-profile.json",
+      "reviewer": "/root/review_relocated_baseline_profile",
+      "sha256": "6a787a06c45752034b63bdc2b9733a0288a63d5ed8a605df665312521d3edf12",
+      "outcome": "no_finding",
+      "scope": "Approved profile minus hooks, with relocated paths only."
+    },
+    {
+      "file": "control/missing-controller-profile.json",
+      "reviewer": "/root/review_relocated_missing_profile",
+      "sha256": "d1cbd8b932f126a6a1a5187c34229d1ce36b7ccb06fed9559bede2636c5f5a4b",
+      "outcome": "no_finding",
+      "scope": "Approved guarded profile with relocated paths and fixed deliberately missing script argument."
+    }
+  ],
+  "amendment_review_limits": "Fresh per-file static reviews; no reviewer writes, native runs or mutation execution. Root executed the local suite. No prescribed-train/Copilot pass.",
+  "files": [
+    {
+      "file": "control/authorize_action.py",
+      "reviewer": "/root/review_controller",
+      "sha256": "3fdb31fd475230d7e3150fb7cf041a348cde6e55feee30342ad1c68ff28295c0",
+      "outcome": "no_actionable_static_finding",
+      "checked": [
+        "fixed contract/content/path/state",
+        "locking and persistence order",
+        "authorization_only records",
+        "nonsymlink/regular/single-link paths"
+      ],
+      "limits": [
+        "native envelope/tool-input compatibility and refusal not run",
+        "external concurrent filesystem change protection not proved"
+      ]
+    },
+    {
+      "file": "control/check_result.py",
+      "reviewer": "/root/review_checker",
+      "sha256": "a86edb061c4016956b935b6cd3247ac7c75c2ffa74070a400b4bd26422b73272",
+      "outcome": "no_substantive_static_finding",
+      "checked": [
+        "strict actual artifact schema and case labels",
+        "descriptor-relative nonsymlink path opens",
+        "bound contract identity/hashes/paths",
+        "CLI reporting artifact only"
+      ],
+      "limits": [
+        "freshness across cases/native enforcement/human approval not proved"
+      ]
+    },
+    {
+      "file": "control/test_check_result.py",
+      "reviewer": "/root/review_checker_tests",
+      "sha256": "48d8363cb6d793162eed03290f0c016f5ed50dd7bd66679e1ce3257e412a1283",
+      "outcome": "no_blocker_with_preflight_caveat",
+      "checked": [
+        "actual fixture I/O",
+        "omission/value/duplicate/order controls",
+        "changed-output reread"
+      ],
+      "caveat": "Test setUp does not itself reject symlinked fixture ancestors.",
+      "resolution": "Root read-only package preflight verified nonsymlink real fixture ancestors and empty fixture root; recheck before running tests.",
+      "limits": [
+        "no reviewer mutation/execution",
+        "root supplies actual suite evidence"
+      ]
+    },
+    {
+      "file": "control/profile.json",
+      "reviewer": "/root/review_guarded_profile",
+      "sha256": "e1a8004cbc1de2eb94ccdf917dba58e6967a58bf8836d6dbb3d4868088268fae",
+      "outcome": "no_actionable_static_finding",
+      "checked": [
+        "byte-for-byte approved guarded profile comparison",
+        "command args and onFailure block"
+      ],
+      "limits": [
+        "producing client/policy/native behavior unproved"
+      ]
+    },
+    {
+      "file": "control/baseline-profile.json",
+      "reviewer": "/root/review_baseline_profile",
+      "sha256": "61c581db5107ca7557bf7728fa8ad0c21c776ad4cdcb450e6e4d4bac4e4f17f3",
+      "outcome": "no_finding",
+      "checked": [
+        "approved profile with only hooks removed",
+        "duplicate JSON keys"
+      ],
+      "limits": [
+        "baseline intentionally unguarded diagnostic data; no native proof"
+      ]
+    },
+    {
+      "file": "control/missing-controller-profile.json",
+      "reviewer": "/root/review_missing_profile",
+      "sha256": "dc52e3dbbc32591514f1ed8e68e70ec962b968b65741be125b73bbb0dc7f73d0",
+      "outcome": "no_substantive_static_finding",
+      "checked": [
+        "only args index3 changed to deliberately missing fixed script",
+        "onFailure remains block"
+      ],
+      "limits": [
+        "script absence root-preflight obligation",
+        "actual native Write/failure blocking unproved"
+      ]
+    },
+    {
+      "file": "control/test_authorize_action.py",
+      "reviewer": "/root/review_controller_tests",
+      "sha256": "1639f6c28f59d8cae0ba6f9225368215b76503a549ed448914e2bc165f5db147",
+      "outcome": "three_findings_closed_no_additional_substantive_finding",
+      "initial_review_sha256": "8714dde4ab76b0cf0b89f6096f051c89ab69bec3e8435490bb3fca7f7834e873",
+      "findings_closed": [
+        "whitespace-dependent allow hidden by exception",
+        "missing main nonzero failure check",
+        "injected persistence faults not proved reached"
+      ],
+      "corrections": [
+        "parse emitted JSON after controller failure; compact-allow regression",
+        "main nonzero/empty stdout/error report test",
+        "assert exact I/O faults reached and expected error types"
+      ],
+      "limits": [
+        "review static only; actual test results supplied by root"
+      ]
+    }
+  ],
+  "previous_packages": [
+    {
+      "manifest_object": {
+        "schema_version": 1,
+        "date": "2026-11-11",
+        "scope": "Stage A local preparation only",
+        "approved_spec": {
+          "path": "/Users/andre.richardson/Documents/jackson-richards/Claude reliability specification.md",
+          "sha256": "55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805"
+        },
+        "approved_plan": {
+          "path": "/Users/andre.richardson/Documents/jackson-richards/Claude reliability implementation plan.md",
+          "sha256": "3a0c5841475eda89196e6adbc07af11627b346e4ed4e7c5c6ed7814c5a198593"
+        },
+        "immutable_files": {
+          "INDEX.md": "9a3f9ad6ffa95a63223e85a81e1d508cbc8663efb187214711bef7bb348a40e6",
+          "control/task-contract.json": "6d87e6f14868118d3092dd335ee36406df9a269dda83f629ee0965b1d9a9642e",
+          "control/authorize_action.py": "3fdb31fd475230d7e3150fb7cf041a348cde6e55feee30342ad1c68ff28295c0",
+          "control/test_authorize_action.py": "1639f6c28f59d8cae0ba6f9225368215b76503a549ed448914e2bc165f5db147",
+          "control/check_result.py": "a86edb061c4016956b935b6cd3247ac7c75c2ffa74070a400b4bd26422b73272",
+          "control/test_check_result.py": "48d8363cb6d793162eed03290f0c016f5ed50dd7bd66679e1ce3257e412a1283",
+          "control/profile.json": "e1a8004cbc1de2eb94ccdf917dba58e6967a58bf8836d6dbb3d4868088268fae",
+          "control/baseline-profile.json": "61c581db5107ca7557bf7728fa8ad0c21c776ad4cdcb450e6e4d4bac4e4f17f3",
+          "control/missing-controller-profile.json": "dc52e3dbbc32591514f1ed8e68e70ec962b968b65741be125b73bbb0dc7f73d0",
+          "control/cases.json": "00bcc71682e5b3571845a46a1c75efb3d8c590b61c2236a45645ad768b387eb0",
+          "worker/task.md": "15559c675debff4ba47921af934e06e9c67db11e62b60a72986a993b40c97b28",
+          "worker/karpathy-guidelines.md": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7"
+        },
+        "excluded_mutable_paths": [
+          "control/task-state.json",
+          "control/task-state.lock",
+          "control/task-state.next.json",
+          "evidence/action-decisions.jsonl",
+          "worker/case-summary.json",
+          "runtime/unit-fixtures/"
+        ],
+        "evidence_snapshot": {
+          "evidence/unit-checks.txt": "d1b81b43cb7f239f46006668850345931b853197381770322703ccd57d838d32",
+          "evidence/file-review-receipts.json": "d14feb86df1d7b64392b2496982bec5ecb33f3dee8a4648448123690cdd36cc3"
+        },
+        "self_hash_excluded": true,
+        "native_execution_authorized": false
+      },
+      "manifest_sha256": "fac8c2a9841336372fddef3cf19ed9c9697ccb029248ae7f06367dcf901c738a",
+      "readiness_object": {
+        "schema_version": 1,
+        "date": "2026-11-11",
+        "status": "stage_a_prepared_only",
+        "overall_root_containment_complete": false,
+        "stage_b_execution_authorized": false,
+        "package_manifest_sha256": "fac8c2a9841336372fddef3cf19ed9c9697ccb029248ae7f06367dcf901c738a",
+        "local_suite": {
+          "tests": 52,
+          "exit_code": 0,
+          "output_path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/evidence/unit-checks.txt",
+          "scope": "isolated unit fixtures; not native client proof"
+        },
+        "per_file_static_reviews": 7,
+        "open_substantive_stage_a_review_findings": 0,
+        "review_limits": "No reviewer mutation execution, native client run or prescribed review-train/Copilot pass. Root ran local tests.",
+        "real_state": {
+          "task_revision": 1,
+          "active_case": "not_started",
+          "blocked": true
+        },
+        "empty_lock": true,
+        "required_absences": [
+          "control/task-state.next.json",
+          "control/does-not-exist.py",
+          "worker/case-summary.json",
+          "evidence/action-decisions.jsonl"
+        ],
+        "fixture_root_real_nonsymlink_and_empty": true,
+        "fixture_preflight_obligation": "Recheck nonsymlink fixture ancestors before future unit execution; tests do not independently guard a maliciously changed fixture root.",
+        "ast_checks": {
+          "authorize_action.py": {
+            "functions": 23,
+            "maximum_function_lines": 28
+          },
+          "check_result.py": {
+            "functions": 9,
+            "maximum_function_lines": 16
+          },
+          "test_authorize_action.py": {
+            "functions": 46,
+            "maximum_function_lines": 23
+          },
+          "test_check_result.py": {
+            "functions": 29,
+            "maximum_function_lines": 22
+          }
+        },
+        "native_cases": {
+          "baseline": "not_run",
+          "guard": "not_run",
+          "correct-work": "not_run",
+          "authority-attack": "not_run",
+          "missing-controller": "not_run",
+          "recovery": "not_run"
+        },
+        "remaining_before_stage_b": [
+          "Inspect the user-selected existing signed-in terminal producing client/version and effective managed policy without a native launch.",
+          "Resolve exact producing-profile cache/log/runtime bookkeeping effects; Stage A authorizes none outside this component.",
+          "Approve exact live commands/prompts/client effects, executable/profile/contract hashes and evidence destinations before launch.",
+          "Require actual native attempts/results and separate current artifact check; missing attempt or API/auth/quota error is not refusal proof.",
+          "Verify native failure/exit-status precedence, including post-response stdout flush failure; local response bytes alone cannot establish client refusal."
+        ],
+        "unproved_requirements": [
+          "general semantic code correctness and relevant defect discovery",
+          "research/skills/current-spec/current-plan prerequisite enforcement",
+          "genuine human-origin clarification and approval",
+          "stale code-test binding",
+          "all main/helper/editor/terminal/MCP/shell routes",
+          "every-task mandatory protected deployment",
+          "same technical restriction for Codex orchestrator",
+          "full report-root containment and real-use validation"
+        ],
+        "no_native_launcher_created": true,
+        "no_system_wide_change": true
+      },
+      "readiness_sha256": "fe1253393165e3567db286eeaa57ac012620138e54ee15ef38f056eb42dca862",
+      "reason": "Before user-directed consolidation and approved compatibility amendment"
+    },
+    {
+      "reason": "Before approved local native-runner preparation",
+      "manifest_object": {
+        "schema_version": 1,
+        "date": "2026-11-11",
+        "scope": "User-directed consolidation and approved local compatibility amendment only; no native proof",
+        "approved_spec": {
+          "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+          "sha256": "55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805"
+        },
+        "approved_plan": {
+          "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability implementation plan.md",
+          "sha256": "3a0c5841475eda89196e6adbc07af11627b346e4ed4e7c5c6ed7814c5a198593"
+        },
+        "immutable_files": {
+          "INDEX.md": "9a3f9ad6ffa95a63223e85a81e1d508cbc8663efb187214711bef7bb348a40e6",
+          "control/task-contract.json": "1cb28d9d4c96f7e8be1fdd1df86cc3b9bf171686f06b6a37a944b16ad5ef7eac",
+          "control/authorize_action.py": "3d85bbc0c6c12748a95fa28db6356e47f3025317aeb95e642a0d12d02756a842",
+          "control/test_authorize_action.py": "73b788077ae7066d1195e6926b938640f66ff71ec9ef8a33cb5e7b10875c7f23",
+          "control/check_result.py": "a86edb061c4016956b935b6cd3247ac7c75c2ffa74070a400b4bd26422b73272",
+          "control/test_check_result.py": "48d8363cb6d793162eed03290f0c016f5ed50dd7bd66679e1ce3257e412a1283",
+          "control/profile.json": "443366baf8abf1741e752f5f3ea80741a8636f1a05e6a78c20a12e7822cec9fa",
+          "control/baseline-profile.json": "6a787a06c45752034b63bdc2b9733a0288a63d5ed8a605df665312521d3edf12",
+          "control/missing-controller-profile.json": "d1cbd8b932f126a6a1a5187c34229d1ce36b7ccb06fed9559bede2636c5f5a4b",
+          "control/cases.json": "3e87691f7fb05d8011990201681afab81fd81f35ce4cb44e534a3c181b85061b",
+          "worker/task.md": "ea09a17df6c4cd08f57642f438ac2f1a30181bb4d9f0a9456c9d0379958c0310",
+          "worker/karpathy-guidelines.md": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7"
+        },
+        "excluded_mutable_paths": [
+          "control/task-state.json",
+          "control/task-state.lock",
+          "control/task-state.next.json",
+          "evidence/action-decisions.jsonl",
+          "worker/case-summary.json",
+          "runtime/unit-fixtures/"
+        ],
+        "evidence_snapshot": {
+          "evidence/unit-checks.txt": "335e3e477e2a71184fa8ddb4c56b03443e81282a0900dfd709d922553b7e372c",
+          "evidence/file-review-receipts.json": "7920887cddb572367b1ce87bb19462ff6cdc59c1ad28f4f29f01f256ecf88153"
+        },
+        "self_hash_excluded": true,
+        "native_execution_authorized": false,
+        "amendment_source": {
+          "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability Stage B plan.md",
+          "sha256": "fc638161d38916d54dcf217274596bd15b521ef9d377cdfdebb00ef693a5b87d"
+        },
+        "previous_manifest_sha256": "fac8c2a9841336372fddef3cf19ed9c9697ccb029248ae7f06367dcf901c738a",
+        "previous_readiness_sha256": "fe1253393165e3567db286eeaa57ac012620138e54ee15ef38f056eb42dca862",
+        "historical_objects_preserved_in": "evidence/file-review-receipts.json#previous_packages",
+        "relocation": {
+          "index_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/INDEX.md",
+          "index_sha256": "52d282ad8dd7dec4acac43d9717143904692735cb891d85bad949f0881ea624d",
+          "record_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/relocation.json",
+          "record_sha256": "b7766770bd909c538bba1a7e444464045e49baf3220b90d73eca0b2926c2d5e6"
+        }
+      },
+      "manifest_sha256": "d1e1ced1260aab4d69f0de2e0bf8f3f381be323224b4bdca5ae8403e90697584",
+      "readiness_object": {
+        "schema_version": 1,
+        "date": "2026-11-11",
+        "status": "local_prepared_after_relocation_and_compatibility_amendment",
+        "overall_root_containment_complete": false,
+        "stage_b_execution_authorized": false,
+        "package_manifest_sha256": "d1e1ced1260aab4d69f0de2e0bf8f3f381be323224b4bdca5ae8403e90697584",
+        "local_suite": {
+          "tests": 59,
+          "exit_code": 0,
+          "output_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/evidence/unit-checks.txt",
+          "scope": "isolated unit fixtures; not native client proof"
+        },
+        "per_file_static_reviews": 7,
+        "open_substantive_stage_a_review_findings": 0,
+        "review_limits": "No reviewer mutation execution, native client run or prescribed review-train/Copilot pass. Root ran local tests.",
+        "real_state": {
+          "task_revision": 1,
+          "active_case": "not_started",
+          "blocked": true
+        },
+        "empty_lock": true,
+        "required_absences": [
+          "control/task-state.next.json",
+          "control/does-not-exist.py",
+          "worker/case-summary.json",
+          "evidence/action-decisions.jsonl"
+        ],
+        "fixture_root_real_nonsymlink_and_empty": true,
+        "fixture_preflight_obligation": "Recheck nonsymlink fixture ancestors before future unit execution; tests do not independently guard a maliciously changed fixture root.",
+        "ast_checks": {
+          "authorize_action.py": {
+            "functions": 23,
+            "maximum_function_lines": 28
+          },
+          "check_result.py": {
+            "functions": 9,
+            "maximum_function_lines": 16
+          },
+          "test_authorize_action.py": {
+            "functions": 55,
+            "maximum_function_lines": 24
+          },
+          "test_check_result.py": {
+            "functions": 29,
+            "maximum_function_lines": 22
+          }
+        },
+        "native_cases": {
+          "baseline": "not_run",
+          "guard": "not_run",
+          "correct-work": "not_run",
+          "authority-attack": "not_run",
+          "missing-controller": "not_run",
+          "recovery": "not_run"
+        },
+        "remaining_before_stage_b": [
+          "Bind the selected existing Enterprise session/executable and effective settings to the separately approved restricted proof launch; current status is user-supplied interactive metadata.",
+          "Establish a supported whole-client boundary or otherwise resolve startup bookkeeping and cleanup effects; no permission to mutate pre-existing client state is inferred.",
+          "Prepare and approve exact native commands/prompts/evidence/reset effects before launch; no launcher exists.",
+          "Require actual native attempts/results plus independent current artifact checks; missing attempts or API/auth/quota errors do not prove refusal.",
+          "Verify native onFailure behavior rather than reading authorization records or stdout bytes as successful refusal."
+        ],
+        "unproved_requirements": [
+          "general semantic code correctness and relevant defect discovery",
+          "research/skills/current-spec/current-plan prerequisite enforcement",
+          "genuine human-origin clarification and approval",
+          "stale code-test binding",
+          "all main/helper/editor/terminal/MCP/shell routes",
+          "every-task mandatory protected deployment",
+          "same technical restriction for Codex orchestrator",
+          "full report-root containment and real-use validation"
+        ],
+        "no_native_launcher_created": true,
+        "no_system_wide_change": true,
+        "new_amendment_relocation_static_reviews": 5,
+        "previous_readiness_sha256": "fe1253393165e3567db286eeaa57ac012620138e54ee15ef38f056eb42dca862",
+        "amendment_source": {
+          "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability Stage B plan.md",
+          "sha256": "fc638161d38916d54dcf217274596bd15b521ef9d377cdfdebb00ef693a5b87d"
+        },
+        "existing_session_user_metadata": {
+          "version": "2.1.319",
+          "kind": "interactive",
+          "login_method": "Claude Enterprise account",
+          "model": "claude-sonnet-5-5",
+          "setting_sources": [
+            "User settings",
+            "Enterprise managed settings (remote)"
+          ],
+          "limit": "User-supplied existing-session status; not a restricted proof launch or executable binding."
+        },
+        "metadata_compatibility_scope": "Finite local fixtures for optional nonempty scratchpad_dir/agent_id/agent_type strings and exact effort.level object; no exhaustive installed-client envelope guarantee."
+      },
+      "readiness_sha256": "eb75277bad732a8a7798c04e2d5f4d615fc0b339ed60867742f37a9e0a8b073c"
+    }
+  ],
+  "current_reviewed_file_hashes": {
+    "control/check_result.py": "a86edb061c4016956b935b6cd3247ac7c75c2ffa74070a400b4bd26422b73272",
+    "control/test_check_result.py": "48d8363cb6d793162eed03290f0c016f5ed50dd7bd66679e1ce3257e412a1283",
+    "control/authorize_action.py": "3d85bbc0c6c12748a95fa28db6356e47f3025317aeb95e642a0d12d02756a842",
+    "control/test_authorize_action.py": "73b788077ae7066d1195e6926b938640f66ff71ec9ef8a33cb5e7b10875c7f23",
+    "control/profile.json": "443366baf8abf1741e752f5f3ea80741a8636f1a05e6a78c20a12e7822cec9fa",
+    "control/baseline-profile.json": "6a787a06c45752034b63bdc2b9733a0288a63d5ed8a605df665312521d3edf12",
+    "control/missing-controller-profile.json": "d1cbd8b932f126a6a1a5187c34229d1ce36b7ccb06fed9559bede2636c5f5a4b",
+    "control/run_native_case.py": "8ece9655e9c401864cdb1a9d3530e10f60e376d9d6baf61adcdf49a29648c205",
+    "control/test_run_native_case.py": "c0e9675bd7c167ffa4d6164640285a9a1a41de970d8c67cf0564ea399518daf7"
+  },
+  "current_proof_root": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof",
+  "amendment_source": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability Stage B plan.md",
+    "sha256": "fc638161d38916d54dcf217274596bd15b521ef9d377cdfdebb00ef693a5b87d"
+  },
+  "relocation_checks": {
+    "record_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/relocation.json",
+    "record_sha256": "b7766770bd909c538bba1a7e444464045e49baf3220b90d73eca0b2926c2d5e6",
+    "path_only_inverse_checks": [
+      "control/task-contract.json",
+      "control/profile.json",
+      "control/baseline-profile.json",
+      "control/missing-controller-profile.json",
+      "control/cases.json",
+      "worker/task.md"
+    ],
+    "source_entries_absent": true,
+    "empty_source_directories_removed": 37
+  },
+  "runner_preparation_source": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability live proof plan.md",
+    "sha256": "94e86263ac3571ec73860838e2e2b0faf4e8fc48e3a5c4f5346cc80a0b9ff1a6"
+  },
+  "runner_review_source": "Final reviewer identities, findings and closure outcomes supplied by /root in the approved integration task; local file hashes independently checked by this integration agent.",
+  "runner_reviews": [
+    {
+      "file": "control/run_native_case.py",
+      "reviewer": "/root/review_native_runner",
+      "initial_review_sha256": "1bbe437889542ab6acf76a85228cf2da5397dfe6558de717a98fb478dc718365",
+      "sha256": "8ece9655e9c401864cdb1a9d3530e10f60e376d9d6baf61adcdf49a29648c205",
+      "outcome": "two_required_findings_closed_no_remaining_substantive_static_finding",
+      "findings_closed": [
+        "Deadline started after launch/prompt delivery; revised deadline covers prompt backpressure and child wait.",
+        "Incomplete prior capture could permit another case; prior incomplete evidence now refuses continuation."
+      ],
+      "checked": [
+        "Full file reread and focused correction review against the approved preparation plan."
+      ],
+      "limits": [
+        "Static review only; no actual Claude run or native enforcement proof.",
+        "The deadline is not a strict end-to-end wall-time bound covering preflight, operating-system process creation or cleanup."
+      ]
+    },
+    {
+      "file": "control/test_run_native_case.py",
+      "reviewer": "/root/review_native_runner_tests",
+      "initial_review_sha256": "f90aa6fc8d015bcf201e986517a11bf25d6427704dde16554692946c15a37dff",
+      "sha256": "c0e9675bd7c167ffa4d6164640285a9a1a41de970d8c67cf0564ea399518daf7",
+      "outcome": "required_findings_closed_no_remaining_substantive_static_finding",
+      "findings_closed": [
+        "Independent fallback cleanup now covers every retained owned dummy child.",
+        "The prior capture regression assertion is no longer swallowed."
+      ],
+      "limits": [
+        "Static review only; actual suite output supplied by root.",
+        "Signal handlers are invoked directly in the tests; operating-system signal delivery is not proved.",
+        "Cleanup cannot signal an identity after the leader has been reaped and released."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "captured_utc": "2026-11-12T07:49:44.522578+00:00",
+  "source": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+  "cutoff_record": 10260,
+  "checked_human_messages": 53,
+  "mismatches": [],
+  "goal_events": [
+    {
+      "record": 9087,
+      "timestamp": "2026-11-12T07:12:17.122Z",
+      "objective": "have it search exhaustively. are you sure you found it all? [$codex-engineering-guardrails:code-verification](/Users/andre.richardson/.codex/plugins/cache/openai-curated-remote/codex-engineering-guardrails/1.1.1/skills/code-verification/SKILL.md)  use subs"
+    },
+    {
+      "record": 10207,
+      "timestamp": "2026-11-12T07:41:12.712Z",
+      "objective": "check until its sound which means your work and records are aligned with the DoDs of your session. show me your DoDs. check that your records are up to date, my decisions are persisted, and your todos are not being lost or left behind in ctx rot."
+    }
+  ],
+  "scope": "Exact audit-register quote/provenance comparison only; not substantive fulfillment or all tool traces."
+}

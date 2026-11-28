@@ -1,0 +1,33 @@
+.....................FF.F............
+======================================================================
+FAIL: test_every_item_has_fault_and_not_this_text (__main__.KeyHasFaultTexts.test_every_item_has_fault_and_not_this_text)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 306, in test_every_item_has_fault_and_not_this_text
+    self.assertIsInstance(item.get(field), str, f"{set_name}/{item['id']} {field}")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not an instance of <class 'str'> : known-fail/M1 fault
+
+======================================================================
+FAIL: test_fault_matches_fault_descriptions_file (__main__.KeyHasFaultTexts.test_fault_matches_fault_descriptions_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 313, in test_fault_matches_fault_descriptions_file
+    self.assertEqual(item.get("fault"), texts[item["id"]][0], item["id"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'the broken code never trims the dashes a[51 chars]e it' : M1
+
+======================================================================
+FAIL: test_not_this_matches_fault_descriptions_file (__main__.KeyHasFaultTexts.test_not_this_matches_fault_descriptions_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 318, in test_not_this_matches_fault_descriptions_file
+    self.assertEqual(item.get("not_this"), texts[item["id"]][1], item["id"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 'a finding only about the tests (that is N1)' : M1
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.592s
+
+FAILED (failures=3)
+exit=1

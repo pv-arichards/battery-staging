@@ -1,0 +1,5 @@
+14c14,15
+<            "test_copilot_check.py", "test_run_train_tests.py", "test_skill_sheet.py", "test_gate_reviews.py")] + [["node", str(T / "tests" / "workflow.test.js")],
+---
+>            "test_copilot_check.py", "test_run_train_tests.py", "test_skill_sheet.py", "test_gate_reviews.py",
+>            "test_check_rule_pointers.py")] + [["node", str(T / "tests" / "workflow.test.js")],

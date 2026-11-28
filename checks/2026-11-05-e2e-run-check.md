@@ -1,0 +1,19 @@
+# 2026-11-05 e2e run check (separate checker, read-only)
+
+B = /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness
+
+1. PASS. test_train_ledger: Ran 14 OK. test_train_watcher: Ran 42 OK. test_bat_train: Ran 5 OK. test_copilot_check: Ran 65 OK. node tests/workflow.test.js: "all passed (108)". node tests/skill.test.js: "all passed".
+2. PASS. tools/train_ledger.py:37 NEEDS_NEXT = BLOCKED/FAIL/REPLAN; :123-124 refuses missing/blank --next; :125-130 second REPLAN on a run id is refused, logged BLOCKED with next "sent to Jackson", exits 1. Tests: tools/test_train_ledger.py:37 (next required, blank refused, OK needs none) and :56 (second REPLAN refused, one REPLAN row only, other run id still allowed).
+3. PASS with note. Ledger rows for 2026-11-05-c9d13f38 (checks/train-ledger.jsonl): header; review PASS reason CLEAN (verdict CLEAN, rounds 1); copilot-check FAIL next "back to station 3 with Copilot's findings". copilot.json: chosenModel gpt-6-luna is in tools/copilot_models.json allowed_models [mai-code-1.1-flash, gpt-6-luna]; verdict FAIL; C1 MET, C2 MET, C3 NOT MET; premiumRequests 1, attempts 2.
+   Trace output pasted:
+       run: 2026-11-05-c9d13f38
+       project: /private/tmp/claude-501/.../scratchpad/e2e/work
+   NOTE: trace shows only header plus id fields (train_ledger.py:38 TRACE_FIELDS = session_id, agent_id, agent_type, cwd, copilot_session); station/status rows are not printed, and none of these rows carry those ids, so trace shows no helper/session lines for this run. See defect D1.
+4. PASS with notes. All six .claude/agents/jx-*.md have hooks: with PreToolUse, PostToolUseFailure, Stop each calling tools/train_watcher.py. Bodies below the frontmatter are byte-identical to the zip's jx-{finder,refuter,investigator,runner,fixer,council}.md (lengths 3706/2222/2887/1043/3480/2060). ~/.claude/agents/jx-*.md are all symlinks to B/.claude/agents; 0 jxo-* files remain.
+   NOTE: rebuilt-backup/ bodies are the short rebuilt versions (418-692 chars), NOT the originals, as expected (UNDO.txt restores those). The zip is the only copy of the originals besides the installed files.
+5. PASS with defect. 4 rows kind "watcher", agent_type jx-runner (agent a1ffba142e0ed831a, events PreToolUse allow "call 1 of 60", SubagentStop allow "1 tool calls made", PreToolUse allow handing back, SubagentStop allow). Live firing confirmed. See D1: all have "run": null.
+6. PASS. SKILL.md exists; ~/.claude/skills/bat-code-review-workflow is a link to B/.claude/skills/bat-code-review-workflow. Commands exist: train_ledger.py new-run --project, approve --run --words --fingerprint, trace --run (argparse :179-192 match); bat_train.py after-review/after-copilot --run --result and fingerprint FILE... (hand-parsed, usage lines 10-17 match); copilot_check.py prepare --target --request-file --criteria-file --skill --size and run --manifest --train-run (argparse :826-834 match); needs_yes emitted at copilot_check.py:300. Workflow args runId, request, kind, target, root, fix, check, maxAgents, maxLines, trainRunId, models all accepted (workflow.js:3-4, 96-121). Not exercised: "record" flags beyond tests.
+
+## Defects
+D1. Watcher rows are not tied to a train run. tools/train_watcher.py:122 takes run only from env TRAIN_RUN_ID; hook subprocesses inherit no such variable from the Workflow, so every watcher row has run null (4 of 4, 0 non-null of 7 ledger rows total checked). Result: SKILL.md claim "After each helper returns, read its watcher rows in the run log" and "any run can be traced to its ... helpers" cannot be met by run id; trace --run cannot list helpers. Fix: have the workflow/skill export TRAIN_RUN_ID, or have train_watcher.py map session_id/agent_id to the run (join on session_id), and make trace print station rows plus watcher rows for the run.
+D2 (minor). trace omits station and status (train_ledger.py:164-172 prints only TRACE_FIELDS). Fix: also print station, status, next per row.

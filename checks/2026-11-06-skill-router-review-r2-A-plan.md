@@ -1,0 +1,62 @@
+# Round 2 review, part A (Facts) plus script checks S3, S4, S6: plan.md (draft 2)
+
+Reviewed file: /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-06-skill-router/plan.md (read in full, 209 lines).
+Method: read plan.md and review-checklist.md in full; opened every F/ file a Part A fact rests on (env.md, docs.md, probe-logging.md, battery.md, earlier-work.md, prototype.md, claude-help.txt, draft2-selfcheck/commands-run.txt, count_plugin_agents.py, findings-map.md, unlock-research/anthropic.md); re-opened the primary saved docs (D/hooks.md :25 :434 :447 :879 :904 :941-951 :991 :1482 :1557 :2001 :2593 :2746, D/hooks-guide.md :972, D/tools-reference.md :53); re-read the live ~/.claude/settings.json; ran read-only commands (python3 json read of settings hooks; an existence script over every path in plan.md; a re-count of the add-on helper files; ls of ~/.claude/projects). No git, no settings change, no claude run.
+Round-1 A-plan blocking items B1 to B4: confirmed fixed against plan lines I opened (B1 prototype: plan.md:44; B2 plugin name form: plan.md:78; B3 typed /skill: plan.md:36; B4 commands: commands-run.txt). Round-1 minors m1 to m10: status taken from F/draft2-selfcheck/findings-map.md only, not re-verified.
+
+Counts: 5 blocking, 12 minor.
+
+## Blocking
+
+B1. Fact 15, section 5 and H7 describe checks that no longer exist (plan.md:40, :63, :125-131, :199-202; also F/env.md:15-26 is now out of date).
+- Evidence: current ~/.claude/settings.json hooks (python3 json read, this session): Stop = 2 (claude-notifier-on-stop.js; battery-harness/tools/check_commands_run.py with a block fallback), PermissionRequest = 1, PreToolUse = 1 (matcher AskUserQuestion only), UserPromptSubmit = 1, SubagentStop = 1, SessionStart = 1. There is no Write|Edit before-action check and no rubrix reply-end check. Record R:323: "4 rubrix hooks removed from ~/.claude/settings.json"; backup settings.json.before is in J/backups/rubrix-removal-2026-11-06/; MOVED.tsv lists ~/.claude/rubrix-gates/ (the gauntlet-gate.sh folder) as moved, and `ls /Users/andre.richardson/.claude/rubrix-gates` now says No such file or directory.
+- Plan says: fact 15 "five reply-end checks, a before-action check on Write|Edit, and five other checks" (plan.md:40); section 5 rows 1 and 2 (plan.md:128-129) and H7 (plan.md:199-202) ask how to retire a gate and three reply-end checks that are already removed; Piece 10 waits on H7 (plan.md:63).
+- Fix: re-read the settings into a new F file, then rewrite fact 15, section 5 rows 1 and 2, and delete H7 with its Piece 10 wait.
+
+B2. H3 is already answered by Jackson but the plan still holds it open and has no test for the answer (plan.md:51, :57, :145, :165, :184-187).
+- Evidence: R:315: On "Add-on helpers ... What should happen to them?" ... "Both". Add-on helpers that can't call skills are refused and he is told which one got stuck; work moves to Battery and built-in helpers; the refusal names the Battery or built-in helper to use instead. Plan row 145 still says "OPEN: H3"; H3 options A/B/C (plan.md:185-187) are the old ones; Piece 5 waits on "H2, H3" (plan.md:57).
+- Why blocking: a question his words already answer is re-asked (AGENTS.md rule "You are never the client": a question his words already answer is recorded as answered, never asked again; checklist part B), and the new requirement (the refusal text names the Battery or built-in helper to use) has no U item or task: U7 (plan.md:84) tests only the stand-in Battery helpers.
+- Fix: record H3 as answered "Both" (R:315), drop it from Checkpoint A, and add a U7 case plus a task-0.11 line for the refusal that names the helper to use.
+
+B3. Q1 and section 4 say Piece 0 writes only under P, E and one receipt. That is false: every live run writes a session log under ~/.claude/projects (plan.md:74, :166).
+- Evidence: `ls -d /Users/andre.richardson/.claude/projects/*router*` returns .../-private-tmp-claude-501-router-facts-env-proj and .../-private-tmp-claude-501-router-probe-proj; the probe-proj folder holds 04ec40c1-....jsonl, 6352b754-....jsonl, d332ac86-.... and a `memory` subfolder, i.e. one project folder per run folder. F/draft2-selfcheck/commands-run.txt:48 and :53 read those logs from that path. About 60 runs (plan.md:73) would create about 60 such folders, in his Claude settings folder, outside P.
+- Plan says: "It writes only under P, plus E and one receipt in J/checks; no git, no settings" (plan.md:166) and "Files outside P: only E ... and one receipt" (plan.md:74). He is asked to say yes to this sentence.
+- Fix: state the session-log folders (where, how many, who cleans up) in Q1 and plan.md:74.
+
+B4. The U3 pass test cannot pass for three of its own variants, and contradicts fact 7 in the same file (plan.md:80 vs :32).
+- Evidence: U3 pass test "every variant blocks and every control lets the action through", variants include "plain-text answer, empty answer, `{}`". D/hooks.md:941-947 and F/docs.md:49: only a failure to start, an exit other than 0 or 2, a timeout or invalid output counts, and "Plain-text stdout from a command hook isn't a failure". Empty output and `{}` with exit 0 are valid output, so the block setting does not fire. Fact 7 (plan.md:32) itself says "plain-text output is not a failure".
+- Effect: PROCEED needs U3 PASS (plan.md:68), so by the docs it can never be reached for these variants; the PIVOT clause turns it into a certain pivot rather than a test.
+- Fix: split U3 into variants the docs say block and variants they say pass (plain text, empty, `{}`), and pass the second group only if the router script itself exits 2 on them.
+
+B5. Undefined and stale citations (S4, S6): `G/`, `M:` and `B/AGENTS.md:103` (plan.md:23, :129, :165, :199).
+- Evidence: plan.md:129 cites "G/gauntlet-gate.sh:15-16"; no path root G is defined in plan.md's Path roots (plan.md:5-12) or spec.md (spec.md:5-13); the file now lives only in the backup folder (find J/backups/rubrix-removal-2026-11-06 -name 'gauntlet*' returns .../files/Users/andre.richardson/.claude/rubrix-gates/gauntlet-gate.sh). plan.md:23 and :165 cite "M:28 and M:38": no root M is defined; the lines I found are lines 28 and 38 of ~/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/memory/MEMORY.md ("No guesses, ever"; "Questions are multiple choice"), a private-memory file, while AGENTS.md:99 says nothing lives only in private memory. B/AGENTS.md:103 is cited three times (plan.md:129 twice, :199) for "rubrix is retired"; line 103 of AGENTS.md is now the "Split every task into small pieces" rule; "Rubrix is retired" is the heading at line 113, text at line 115.
+- Fix: define M (or cite the rule in AGENTS.md / the record instead), drop the G cite with section 5 (B1), change the three AGENTS.md:103 cites to :115.
+
+## Minor
+
+m1. "Exit 2 ... holds in every permission mode" is over-stated (plan.md:32, :170). F/docs.md:33 itself says "Exit-2 behaviour in bypass mode: not separately stated"; the "every mode" text (D/hooks-guide.md:972) is about `permissionDecision: "deny"`. The link is D/hooks.md:1968 ("blocks by exiting 2 routes the same way as deny"), an inference. Fix: mark it ⁱⁿᶠ and add one U3 run in `bypassPermissions` and `dontAsk` (or move to Q2-style approval).
+
+m2. Fact 14 turns an inferred line into a fact (plan.md:39). F/unlock-research/anthropic.md:16 says "No quote used in this file changed ⁱⁿᶠ" and covers the quotes in anthropic.md, not the docs.md quotes this plan relies on (D/hooks.md :879, :947, :1482 ...). F/docs.md:12 also says the S/ copies carry no fetch date. Fix: write "differences found; whether the quotes this plan uses changed is not checked", or diff those lines.
+
+m3. plan.md:138 "shell-text matching is best effort (F/unlock-research/anthropic.md:89)". The doc line (D/hooks.md:434) says the `if` filter is best-effort. The router's own script matching command text is a different thing. Fix: reword as "the docs call the `if` filter best-effort; the same limit probably applies to text matching ⁱⁿᶠ".
+
+m4. Fact 18's cite for "a hidden skill cannot be called by the agent" is a research note (F/earlier-work.md:246, "Related traps stated elsewhere in REP"), not a doc (plan.md:43). Primary lines exist: S/skills.md:559 ("Claude can't invoke the skill on its own") and :402. Fix: cite those. (The other half, "none is hidden", holds: check_named_skills.py prints "(hidden from the agent skill list)" for hidden ones and none was printed, commands-run.txt:34-41; the tool's code is at tools/check_named_skills.py:183, :228.)
+
+m5. Fact 3 says the session log holds "a row for each agent-made Skill call" (plan.md:28). Evidence is one call in one run (commands-run.txt:48-51). Fix: "for the one call seen"; U9 already tests the rest.
+
+m6. U8 pass test lets NOT ESTABLISHED count as a pass: "each is recorded right or marked NOT ESTABLISHED" (plan.md:85), against the rule that NOT ESTABLISHED never counts as a pass (plan.md:69). U6 has the same shape for headless gaps (plan.md:83, listed as app-only). Fix: pass = recorded right; an item with an app-only part is reported NOT ESTABLISHED for that part and the judge exits 2.
+
+m7. Task inputs are not all produced by a listed dependency (S2/S3). Task 0.8 reads P/run_card.py (task 0.3) but Needs only 0.4 and 0.7 (plan.md:108); tasks 0.9 and 0.11 read plugin and helper stand-ins made by task 0.2 (plan.md:110, :114) but list Needs 0.8 only. Fix: add 0.2 and 0.3 to the Needs of 0.8, 0.9 and 0.11.
+
+m8. S3 pass/fail commands that are not one mechanical command or whose form was never run: task 0.5 compares two `grep -c` counts "equals" (plan.md:101); task 0.2's `grep -L` is read by eye (plan.md:95; the same form exited 1 even when it listed files, commands-run.txt:105-117); the judge form `spike_check.py --evidence ... --item Ux` (plan.md:108-118) and the `... 2>&1 | grep -c 'broken copy caught'` pipe (plan.md:103) have no stand-in run in commands-run.txt. U12 has no task that produces judge evidence, but task 0.14 needs a U12 line (plan.md:89, :119). Fix: use one `test` command per check, run each form once on a stand-in and save it, and name U12's evidence task.
+
+m9. U11 and fact 18 assume the 7 real skills can be called in a practice run, which is not shown (plan.md:88, :117, :43). Practice runs use `--setting-sources project` (plan.md:131); plugin skills such as agent-protocols:* are enabled from user-level settings (enabledPlugins is a top-level key of ~/.claude/settings.json, F/env.md:13). Fact 18 only shows the files exist on disk. Fix: add a U1/U11 precondition that the 7 names show in a project-only run, else load them with `--plugin-dir` or `--settings`, else U11 is NOT ESTABLISHED.
+
+m10. plan.md:72 cites B/AGENTS.md:55 for "no git write, no settings change, nothing outside the named folders". AGENTS.md:55 is only the git-writes rule. Fix: cite :55 for git and say the other two are the plan's own briefing rules.
+
+m11. P is in /private/tmp (plan.md:12, :74) and H6-C offers /private/tmp for the notebook (plan.md:198). The new AGENTS.md rule (:97-99) and his words say nothing should live in temp folders; the plan relies on a copy-out at task 0.14 only. Fix: put P under J/checks (workspace) or ask him; note the three "(mine)" uses of /private/tmp.
+
+m12. plan.md:66 cites the research-spike skill at `:32-35, :58` for "proceed, pivot or stop"; line 58 is only the Proceed row (Pivot and Stop are :59-60). Fix: cite :58-60.
+
+## Confirmed as checked (no finding)
+Facts 1, 2, 4 to 6, 8 to 13, 15 (as of drafting), 16, 17, 19 and 20 match their sources (file and line opened; facts 3, 7, 14 and 18 carry m5, m1, m2 and m4 above): env.md:4,8; probe-logging.md:11-16,27; docs.md:21,24,25,31,35,41,44-46,49,50,58,59,65,68,71,80,89,133-138; anthropic.md:116,150,189; battery.md:98-111; count re-run gives 199 files, none of the two list-form `tools:` files includes Skill, so 125 / 74 holds; prototype.md:18 and r1-G-proto.md:13,26,38; earlier-work.md:194,195,199,206,218. Quotes from R at :253 (plan.md:3), :264, :262, :268, :280, :289, :293, :296, :297, :308, :309, :310 match by fixed-string search. Round-1 fixes: A-plan B1 (prototype), B2 (plugin name form now a U1 item), B3 (typed /skill, plan.md:36), B4 (commands now in commands-run.txt) are fixed. Paths: every path in plan.md exists or is created by a named task (P/ and E/ by tasks 0.1 to 0.14, B/tools/skill_map.json by Piece 1), apart from B5 above. Planning-skill cites (:81, :161) land on the quoted content.

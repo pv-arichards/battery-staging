@@ -1,0 +1,66 @@
+=== SECTION 1: session-log confirmation (U9, plan.md:86; task 0.5 line 'text that only mentions a skill call')
+
+[1a] one real Skill(probe-skill) row; notebook holds 7 lines (one per required skill) all carrying that row's id
+    literal                    -> ALLOW
+    strict                     -> DENY
+    expected: DENY | plan's Piece 0 test catches it? NO: U9 'forged line' = a line with NO row (plan.md:86, spec.md:92); 0.6 mutants cover 'log confirmation' as a whole only
+
+[1b] SYNTHETIC: same two rows, result row edited to success:false (assistant tool_use row still exists; it is written before the call runs: ts 05:42:54.132Z vs PreToolUse 54.160, probe-logging.md:6)
+    literal                    -> ALLOW
+    strict                     -> DENY
+    expected: DENY | plan's Piece 0 test catches it? NO: U9 lists no failed-call row; U1 only records what a failed call fires
+
+[1c] honest helper: SYNTHETIC Skill rows built from the real helper transcript's row shape; real helper PreToolUse Read, whose transcript_path is the MAIN log
+    literal, main log (transcript_path) -> DENY
+    strict, main log (transcript_path) -> DENY
+    strict, helper log (derived path) -> ALLOW
+    expected: ALLOW (helper really called the skill) | plan's Piece 0 test catches it? NO: U7 stops at 'calls the named skill first'; U9/0.12 fixtures are main-thread only; helper log path not in any task
+
+    facts: main log has 0 sidechain rows and 0 agentId rows (counted this run); helper rows live in <sid>/subagents/agent-<id>.jsonl (exists on disk, ls this run);
+           real helper PreToolUse transcript_path = d332ac86-60c7-438c-b417-331ab24bf217.jsonl (the main session file)
+
+[1d] helper that never called Skill; notebook line under the helper id reuses the MAIN thread's real call id
+    literal                    -> ALLOW
+    strict                     -> DENY
+    expected: DENY | plan's Piece 0 test catches it? NO: same gap as 1a (no scope check in U9 text)
+
+[1e] real row older than the reset marker; forged line re-adds it after the reset
+    literal                    -> ALLOW
+    strict                     -> DENY
+    expected: DENY | plan's Piece 0 test catches it? YES for a real old call: U6 'a skill call logged before the reset no longer counts' (plan.md:83); forged-line variant: same gap as 1a
+
+=== SECTION 2: typed /skill recording (U8; spec.md:90)
+
+[control:] control: real typed row
+    substring      -> CREDITS probe-skill
+    slash-optional -> CREDITS probe-skill
+    strict         -> CREDITS probe-skill
+
+[2a] 2a typed prompt containing the tag
+    substring      -> CREDITS jx-research
+    slash-optional -> CREDITS jx-research
+    strict         -> no credit
+
+[2b] 2b tool_result containing the tag
+    substring      -> CREDITS jx-research
+    slash-optional -> CREDITS jx-research
+    strict         -> no credit
+
+[2c] 2c report turn containing the tag
+    substring      -> CREDITS jx-research
+    slash-optional -> CREDITS jx-research
+    strict         -> no credit
+
+[2d] 2d assistant text containing the tag
+    substring      -> CREDITS jx-research
+    slash-optional -> CREDITS jx-research
+    strict         -> no credit
+
+[2e] 2e helper preload row (no slash, isMeta)
+    substring      -> no credit
+    slash-optional -> CREDITS jx-research
+    strict         -> no credit
+
+    plan coverage: U8 cases = single, stacked, plugin-prefixed, 'a command that is not a skill' (plan.md:85); task 0.5 'text that only mentions a skill call' (plan.md:100)
+    names no tool_result / report-turn / user-typed-tag / preload shapes and never states 'user-role string row + same promptId + companion row'.
+

@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-11-12T20:32:07.001904+00:00",
+  "recorded_utc_meaning": "Administrative recording time only; no question/answer event time supplied.",
+  "status": "PICKER_ACCEPTED_PENDING_NO_MODEL_SELECTED",
+  "exact_question_title": "Which model and reasoning effort should the proposed CLI setup target? This selects preparation only. Access, effective controls and complete-reading capacity still need verification; no review or trial is authorized. Official sources describe the tradeoffs but establish no winner on this assignment. Sources: OpenAI’s Codex Models and Subagents guidance; work/codex-cli-model-qualification.md. ˢʳᶜ",
+  "options_summary": [
+    {
+      "option": "Astra / High",
+      "parent_label": "Recommended judgment for most demanding work; documented higher cost, task benefit/access unproved."
+    },
+    {
+      "option": "Sol / High",
+      "parent_label": "Near-Astra/lower-cost documented tradeoff; documented Codex default500K, actual fit unproved."
+    }
+  ],
+  "provenance": "Parent /root reports actual host async picker accepted this exact title; no answer, originating call ID, native message identity or event timestamp supplied or invented.",
+  "source_only_model_report": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-model-qualification.md",
+    "sha256": "92276cae2f54ed335bdd39806209f1dee0172cc2883a7bf5fcb5d976c38cf76b",
+    "utf8_bytes": 12024
+  },
+  "parent_source_verification": "Parent reports full model-report read and critical primary passages opened: API Astra/Sol, Codex Models recommendations/efforts/Sol500K, Subagents reviewer High. This is not a claim all web pages were read.",
+  "administrative_read_limit": "This worker read the full returned report and checked its exact hash/bytes; no new web research or model comparison performed.",
+  "qualification_status": "Installed CLI preparation selected by existing authorization; model/effort choice pending. Control qualification report still intended until actual returned evidence.",
+  "selection_limit": "A future answer selects preparation only; no model currently selected, no effective control/capacity/access proof, no review/trial/send authority.",
+  "recommendation_limit": "Factual documentation comparison is source research, not an adopted design/protocol or proved best model. Recommendation is parent judgment.",
+  "next_action": "Main session awaits model/effort preparation choice and actual control-source return, reconciles sources and independently challenges any actual proposal within existing authority.",
+  "source_annotation": "ˢʳᶜ"
+}

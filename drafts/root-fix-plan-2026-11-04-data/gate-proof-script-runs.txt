@@ -1,0 +1,79 @@
+FILE drafts/root-fix-plan-2026-11-04.v2.md
+marker: MARKED
+TOTAL: 0 FAIL, 0 WARN
+RESULT: no scriptable FAIL; WARN items still need a reader
+script exit code: 0
+
+FILE drafts/guard-piece-2-spec.md
+marker: MARKED
+TOTAL: 11 FAIL, 28 WARN
+[FAIL] P3 line 392: quote directly followed by a citation, but the words are not in the cited lines (altered or wrong source): "shown beneath the answer; the transcript's record is never rewritten"
+[FAIL] P4 line 299: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "Break it up into partitions so that you are working on a small chunk, "
+[FAIL] P4 line 301: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "So you're creating one mod that controls what models sub-agents are op"
+[FAIL] P4 line 303: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "None of this is sounding like a plan…"
+[FAIL] P4 line 310: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "**The mistake:** I started the three readers…"
+[FAIL] P4 line 311: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "**Fixed it:** the page now copies the saved list…"
+[FAIL] P4 line 318: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "**Storyboard:** your Figma storyboard sets the name in Source Sans 3 B"
+[FAIL] P4 line 337: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "…do I leave them, or will you delete them?"
+[FAIL] P4 line 407: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "a user-role row the person does not see as typed … the model reads it"
+[FAIL] X5 line 576: criterion 'no jargon check, no length cap' is named nowhere else (no build step or test points at it)
+[FAIL] R1 line 1: this is draft 4. Rule (plans-three-drafts-max): a plan passes review in 3 drafts at most; draft 3 failing means stop and tell Jackson what is open
+RESULT: FAIL (do not send to review)
+script exit code: 1
+
+FILE drafts/root-fix-plan-2026-11-04-data/c76-toy-draft.md
+marker: MARKED
+TOTAL: 1 FAIL, 1 WARN
+[FAIL] R1 line 0: checks dir not found: /Users/andre.richardson/Documents/jackson-richards/drafts/checks (cannot count review rounds)
+RESULT: FAIL (do not send to review)
+script exit code: 1
+
+FILE drafts/speech-rules-from-record.md
+marker: not
+TOTAL: 9 FAIL, 5 WARN
+[FAIL] S0 line 0: no '# OPEN FOR JACKSON' section: nothing can be matched to (mine) items
+[FAIL] P4 line 90: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "check whether your last response drifted toward agreement ... If so, c"
+[FAIL] P4 line 99: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "how are opts A and B not the same choice? ... dont be dense"
+[FAIL] P4 line 132: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "Every 4th response ... report any violations"
+[FAIL] P4 line 136: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "No file paths ... unless he needs them to decide"
+[FAIL] P4 line 154: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "If you can explain ... I'm not going to understand it"
+[FAIL] P4 line 178: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "Bare doubts ... are noise"
+[FAIL] R1 line 1: 3 reviews already name this draft: stop and tell Jackson what is open
+[FAIL] R2 line 0: no 'Status:' line near the top (project rule: no receipt means UNCHECKED)
+RESULT: FAIL (do not send to review)
+script exit code: 1
+
+FILE drafts/instruction-load-audit-2026-11-04.md
+marker: not
+TOTAL: 4 FAIL, 4 WARN
+[FAIL] S0 line 0: no '# OPEN FOR JACKSON' section: nothing can be matched to (mine) items
+[FAIL] P4 line 40: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "Hooks from settings files... all apply inside subagents"
+[FAIL] M1 line 70: (mine) with no question name: cannot be matched to the Open section
+[FAIL] R2 line 0: no 'Status:' line near the top (project rule: no receipt means UNCHECKED)
+RESULT: FAIL (do not send to review)
+script exit code: 1
+
+FILE drafts/jackson-repeated-asks.md
+marker: not
+TOTAL: 3 FAIL, 3 WARN
+[FAIL] S0 line 0: no '# OPEN FOR JACKSON' section: nothing can be matched to (mine) items
+[FAIL] R1 line 1: 4 reviews already name this draft: stop and tell Jackson what is open
+[FAIL] R2 line 0: no 'Status:' line near the top (project rule: no receipt means UNCHECKED)
+RESULT: FAIL (do not send to review)
+script exit code: 1
+
+FILE drafts/why-drafts-fail-2026-11-04.md
+marker: not
+TOTAL: 9 FAIL, 25 WARN
+[FAIL] S0 line 0: no '# OPEN FOR JACKSON' section: nothing can be matched to (mine) items
+[FAIL] P1 line 62: path does not exist: /Users/andre.richardson/Documents/jackson-richards/tools/predraft_check.py DRAFT.md (also lines -)
+[FAIL] M1 line 44: (mine) with no question name: cannot be matched to the Open section
+[FAIL] M1 line 44: (mine) with no question name: cannot be matched to the Open section
+[FAIL] M1 line 44: (mine: name) has no question titled that in the Open section
+[FAIL] M1 line 44: (mine) with no question name: cannot be matched to the Open section
+[FAIL] M1 line 72: (mine: name) has no question titled that in the Open section
+[FAIL] M1 line 75: (mine) with no question name: cannot be matched to the Open section
+[FAIL] M1 line 111: (mine) with no question name: cannot be matched to the Open section
+RESULT: FAIL (do not send to review)
+script exit code: 1
+

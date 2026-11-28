@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/QAXH92k4+3V9oBsniW7tsr9kAY8</id>
+  <title>arXiv Query: search_query=ti:"How Many Instructions Can LLMs Follow at Once"&amp;id_list=&amp;start=0&amp;max_results=3</title>
+  <updated>2026-11-05T01:26:27Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=ti:%22How+Many+Instructions+Can+LLMs+Follow+at+Once%22&amp;start=0&amp;max_results=3&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>3</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2507.11538v1</id>
+    <title>How Many Instructions Can LLMs Follow at Once?</title>
+    <updated>2025-07-15T17:59:42Z</updated>
+    <link href="https://arxiv.org/abs/2507.11538v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2507.11538v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Production-grade LLM systems require robust adherence to dozens or even hundreds of instructions simultaneously. However, the instruction-following capabilities of LLMs at high instruction densities have not yet been characterized, as existing benchmarks only evaluate models on tasks with a single or few instructions. We introduce IFScale, a simple benchmark of 500 keyword-inclusion instructions for a business report writing task to measure how instruction-following performance degrades as instruction density increases. We evaluate 20 state-of-the-art models across seven major providers and find that even the best frontier models only achieve 68% accuracy at the max density of 500 instructions. Our analysis reveals model size and reasoning capability to correlate with 3 distinct performance degradation patterns, bias towards earlier instructions, and distinct categories of instruction-following errors. Our insights can help inform design of instruction-dense prompts in real-world applications and highlight important performance-latency tradeoffs. We open-source the benchmark and all results for further analysis at https://distylai.github.io/IFScale.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-07-15T17:59:42Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Daniel Jaroslawicz</name>
+    </author>
+    <author>
+      <name>Brendan Whiting</name>
+    </author>
+    <author>
+      <name>Parth Shah</name>
+    </author>
+    <author>
+      <name>Karime Maamari</name>
+    </author>
+  </entry>
+</feed>

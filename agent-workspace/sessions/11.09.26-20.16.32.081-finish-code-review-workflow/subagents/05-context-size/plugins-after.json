@@ -1,0 +1,745 @@
+[
+  {
+    "id": "atomic-agents@claude-plugins-official",
+    "version": "33d2ec94f42d",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/atomic-agents/33d2ec94f42d",
+    "installedAt": "2026-05-27T03:36:18.434Z",
+    "lastUpdated": "2026-09-25T15:07:16.361Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "autofix-bot@claude-plugins-official",
+    "version": "unknown",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/autofix-bot/unknown",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-05-27T03:36:18.434Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "aws-serverless@claude-plugins-official",
+    "version": "1.3.0",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/aws-serverless/1.3.0",
+    "installedAt": "2026-04-28T04:17:31.016Z",
+    "lastUpdated": "2026-07-09T20:22:11.147Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "chrome-devtools-mcp@claude-plugins-official",
+    "version": "1.11.0",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/chrome-devtools-mcp/1.11.0",
+    "installedAt": "2026-05-27T03:36:18.434Z",
+    "lastUpdated": "2026-10-22T03:57:32.252Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "claude-code-setup@claude-plugins-official",
+    "version": "1.0.0",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/claude-code-setup/1.0.0",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-05-27T03:36:18.434Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "claude-md-management@claude-plugins-official",
+    "version": "1.0.0",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/claude-md-management/1.0.0",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-05-27T03:36:18.434Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "claude-obsidian@claude-obsidian-marketplace",
+    "version": "1.6.0",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-obsidian-marketplace/claude-obsidian/1.6.0",
+    "installedAt": "2026-04-28T05:35:02.966Z",
+    "lastUpdated": "2026-05-27T03:36:18.434Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "code-review@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/code-review/1.0.1",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-10-28T12:18:22.541Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "code-simplifier@claude-plugins-official",
+    "version": "1.0.0",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/code-simplifier/1.0.0",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-05-27T03:36:18.434Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "commit-commands@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/commit-commands/1.0.1",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-10-28T12:18:22.552Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "context-mode@context-mode",
+    "version": "1.0.162",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/context-mode/context-mode/1.0.162",
+    "installedAt": "2026-04-28T04:14:50.786Z",
+    "lastUpdated": "2026-06-15T16:15:15.741Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "context7@claude-plugins-official",
+    "version": "dceb15d50832",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/context7/dceb15d50832",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-11-10T05:39:47.690Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "feature-dev@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/feature-dev/1.0.1",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-10-28T12:18:22.555Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "figma@claude-plugins-official",
+    "version": "2.2.157",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/figma/2.2.157",
+    "installedAt": "2026-05-27T03:36:18.434Z",
+    "lastUpdated": "2026-10-22T03:57:31.787Z",
+    "mcpServers": {
+      "figma": {
+        "type": "http",
+        "url": "https://mcp.figma.com/mcp",
+        "headers": {
+          "X-Figma-Plugin-Bundle": "figma_prod@2_2_157"
+        }
+      }
+    },
+    "projectEnabled": false
+  },
+  {
+    "id": "frontend-design@claude-plugins-official",
+    "version": "1.1.1",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-10-28T12:18:22.547Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "github@claude-plugins-official",
+    "version": "dceb15d50832",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/github/dceb15d50832",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-11-10T05:39:47.670Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "learning-output-style@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/learning-output-style/1.0.1",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-10-28T12:18:22.549Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "math-olympiad@claude-plugins-official",
+    "version": "dceb15d50832",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/math-olympiad/dceb15d50832",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-11-10T05:39:47.773Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "nx@nx-claude-plugins",
+    "version": "0.2.34",
+    "scope": "project",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/nx-claude-plugins/nx/0.2.34",
+    "installedAt": "2026-06-01T01:40:08.314Z",
+    "lastUpdated": "2026-06-01T01:40:08.314Z",
+    "projectPath": "/Users/andre.richardson/Desktop/ajcode/pv-pros/web-lightning-ui",
+    "projectEnabled": false
+  },
+  {
+    "id": "playground@claude-plugins-official",
+    "version": "dceb15d50832",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/playground/dceb15d50832",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-11-10T05:39:47.755Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "plugin-dev@claude-plugins-official",
+    "version": "0.1.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/plugin-dev/0.1.1",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-10-28T12:18:22.724Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "pr-review-toolkit@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/pr-review-toolkit/1.0.1",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-10-28T12:18:22.585Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "pv-skills@local",
+    "version": "1.0.0",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/local/pv-skills/1.0.0",
+    "installedAt": "2026-05-19T00:00:00.000Z",
+    "lastUpdated": "2026-05-27T03:36:18.434Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "ralph-loop@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/ralph-loop/1.0.1",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-10-28T12:18:22.609Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "reasoning-services@reasoning-services-marketplace",
+    "version": "2.4.0",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/reasoning-services-marketplace/reasoning-services/2.4.0",
+    "installedAt": "2026-11-02T13:02:56.742Z",
+    "lastUpdated": "2026-11-02T13:02:56.742Z",
+    "mcpServers": {
+      "structured-reflection": {
+        "type": "http",
+        "url": "https://reasoning.services/tools/structured-reflection/mcp"
+      },
+      "decision-matrix": {
+        "type": "http",
+        "url": "https://reasoning.services/tools/decision-matrix/mcp"
+      },
+      "context-switcher": {
+        "type": "http",
+        "url": "https://reasoning.services/tools/context-switcher/mcp"
+      },
+      "sequential-thinking": {
+        "type": "http",
+        "url": "https://reasoning.services/tools/sequential-thinking/mcp"
+      },
+      "graph-of-thought": {
+        "type": "http",
+        "url": "https://reasoning.services/tools/graph-of-thought/mcp"
+      },
+      "devils-advocate": {
+        "type": "http",
+        "url": "https://reasoning.services/tools/devils-advocate/mcp"
+      },
+      "formal-logic": {
+        "type": "http",
+        "url": "https://reasoning.services/tools/formal-logic/mcp"
+      },
+      "hindsight": {
+        "type": "http",
+        "url": "https://reasoning.services/tools/hindsight/mcp"
+      },
+      "iterative-refinement": {
+        "type": "http",
+        "url": "https://reasoning.services/tools/iterative-refinement/mcp"
+      },
+      "free-will": {
+        "type": "http",
+        "url": "https://reasoning.services/tools/free-will/mcp"
+      }
+    },
+    "projectEnabled": false,
+    "hasUserConfig": true
+  },
+  {
+    "id": "remember@claude-plugins-official",
+    "version": "0.43.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/remember/0.43.1",
+    "installedAt": "2026-05-27T03:36:18.434Z",
+    "lastUpdated": "2026-10-22T03:57:32.385Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "security-guidance@claude-plugins-official",
+    "version": "2.0.19",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/security-guidance/2.0.19",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-11-10T05:39:47.842Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "skill-creator@claude-plugins-official",
+    "version": "dceb15d50832",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/skill-creator/dceb15d50832",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-11-10T05:39:47.788Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "slack@claude-plugins-official",
+    "version": "1.4.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/slack/1.4.1",
+    "installedAt": "2026-05-27T03:36:18.434Z",
+    "lastUpdated": "2026-10-22T03:57:31.638Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "superpowers@claude-plugins-official",
+    "version": "7.0.0",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/superpowers/7.0.0",
+    "installedAt": "2026-05-27T03:36:18.434Z",
+    "lastUpdated": "2026-10-22T03:57:31.906Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "typescript-lsp@claude-plugins-official",
+    "version": "1.0.0",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/typescript-lsp/1.0.0",
+    "installedAt": "2026-04-28T04:15:40.430Z",
+    "lastUpdated": "2026-05-27T03:36:18.434Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "ui5-typescript-conversion@claude-plugins-official",
+    "version": "0.1.8",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/ui5-typescript-conversion/0.1.8",
+    "installedAt": "2026-05-27T03:36:18.434Z",
+    "lastUpdated": "2026-09-09T00:15:01.543Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "vercel@claude-plugins-official",
+    "version": "0.50.0",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/andre.richardson/.claude/plugins/cache/claude-plugins-official/vercel/0.50.0",
+    "installedAt": "2026-06-12T12:30:55.577Z",
+    "lastUpdated": "2026-09-25T15:07:16.321Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "pv-skills@synced",
+    "version": "unknown",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/pv-skills"
+  },
+  {
+    "id": "harness-scope@synced",
+    "version": "0.1.3",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/37e770d1-74d7-4c34-8082-f5bdbba14d6e",
+    "hasUserConfig": true
+  },
+  {
+    "id": "better-compact@synced",
+    "version": "4.0.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/126098c7-3d5d-4a76-b445-289b32b310a8"
+  },
+  {
+    "id": "system-design-skills@synced",
+    "version": "0.1.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/fe77f28b-3cf7-4740-88c5-355251a49308"
+  },
+  {
+    "id": "memory-agent@synced",
+    "version": "0.1.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/55175215-7d7a-44a8-b6c8-9b9b87c5c3ea"
+  },
+  {
+    "id": "harness-designing@synced",
+    "version": "3.0.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/6703beba-ebce-4868-88c3-ebb80432e032"
+  },
+  {
+    "id": "handoff-doc@synced",
+    "version": "0.1.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/14706fd2-a588-4522-a04b-0ab6158bd808"
+  },
+  {
+    "id": "harness@synced",
+    "version": "2.1.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/9a37b89a-169b-47b1-b955-3124111faa4c"
+  },
+  {
+    "id": "mindpowers@synced",
+    "version": "0.12.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/bc785679-7e8a-4884-8bc5-a828634f6728"
+  },
+  {
+    "id": "scaffold@synced",
+    "version": "1.0.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/d7c62cb3-03f3-4631-88d0-699bb1c7c7f6"
+  },
+  {
+    "id": "loopify@synced",
+    "version": "1.1.1",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/c2690c59-fa88-4cb6-86b1-b03b222fc303"
+  },
+  {
+    "id": "context-compactor@synced",
+    "version": "1.3.2",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/1bc489ad-ab3a-499b-b84b-7e5df7fbac2c"
+  },
+  {
+    "id": "supercool-sites-decks@synced",
+    "version": "1.0.1",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/49a8b302-f2be-4e59-b1ed-7295271be8b6"
+  },
+  {
+    "id": "obsidian-notes@synced",
+    "version": "0.2.1",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/3cacb896-b02d-4989-a5d5-c71a3d264347"
+  },
+  {
+    "id": "idle-compact@synced",
+    "version": "0.4.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/c6716886-2b23-4505-b380-40ac3f416c9c",
+    "hasUserConfig": true
+  },
+  {
+    "id": "micro-compaction@synced",
+    "version": "0.1.2",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/5b1205f9-6594-4129-ae21-33a4d01caca2"
+  },
+  {
+    "id": "zizi-skills@synced",
+    "version": "0.5.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/11922719-c2b0-4b58-9751-2dd37b3f91f9~g2"
+  },
+  {
+    "id": "supermatt@synced",
+    "version": "0.22.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/eb9bad6a-bfd3-46ad-b064-8555875016cc"
+  },
+  {
+    "id": "superpowers@synced",
+    "version": "6.4.2",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/6ba53849-2ee0-4cf0-957e-31c122ea1dd1"
+  },
+  {
+    "id": "cognee-memory@synced",
+    "version": "1.6.6",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/e855dd5c-9530-43a0-aa8c-3799dbaa2e3b"
+  },
+  {
+    "id": "writing-skills@synced",
+    "version": "0.6.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/bbd4f0fa-ae91-4f6c-bde3-cb4eca0c2e52"
+  },
+  {
+    "id": "glean@synced",
+    "version": "3.4.2",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/0a865e72-01e6-4e49-9194-dfb7e4f8169a"
+  },
+  {
+    "id": "desktop-commander@synced",
+    "version": "0.2.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/8d52a3a6-3a2d-4a54-8d1d-e08585a97642",
+    "mcpServers": {
+      "desktop-commander": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@wonderwhy-er/desktop-commander@latest"
+        ]
+      }
+    }
+  },
+  {
+    "id": "diagrams@synced",
+    "version": "1.0.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/788c2450-fe4e-4524-b77e-0772cba1ee5c"
+  },
+  {
+    "id": "learning-planner@synced",
+    "version": "unknown",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/6b1df642-b81c-422e-82b1-8db52a413a6f"
+  },
+  {
+    "id": "loop-and-gate-foundation@synced",
+    "version": "0.5.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/87e4a78d-b64c-43a2-8f73-3569091c08ba"
+  },
+  {
+    "id": "shazam@synced",
+    "version": "1.0.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/1f453c67-fcd8-42de-be6e-6e0c0da2b01d"
+  },
+  {
+    "id": "alexandria@synced",
+    "version": "1.0.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/0830ba91-8336-4b0d-aff6-823fb4fff394"
+  },
+  {
+    "id": "agentic-harness@synced",
+    "version": "0.9.2",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/0d718fe0-efc7-4815-b786-af91be3f69bb"
+  },
+  {
+    "id": "meeting-ai@synced",
+    "version": "1.0.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/a1ec8e25-0a15-4d3f-a4fc-99c43cc9817a",
+    "mcpServers": {
+      "meeting-ai": {
+        "type": "http",
+        "url": "https://mcp.meeting.ai/mcp"
+      }
+    }
+  },
+  {
+    "id": "harness-architect@synced",
+    "version": "1.0.6",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/ddde7304-0b29-4af8-99a9-63ab5198d664"
+  },
+  {
+    "id": "writing-quality@synced",
+    "version": "0.2.3",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/0ca5b2f5-4f7a-44e6-8f73-2fec17fbff07"
+  },
+  {
+    "id": "10x-Team@synced",
+    "version": "0.4.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/568002b0-dba4-4bd7-866b-51cee8019fac"
+  },
+  {
+    "id": "render-visual-skill@synced",
+    "version": "1.0.5",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/843322d4-6edc-45ae-9785-c3175b06b56d"
+  },
+  {
+    "id": "harnesskit@synced",
+    "version": "0.4.3",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/6495fa18-111a-44e3-9d44-0588e843f2a3"
+  },
+  {
+    "id": "meeting-memory-by-grain@synced",
+    "version": "0.1.2",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/f9ed27eb-3014-4653-b26a-19261f728420"
+  },
+  {
+    "id": "harness-init@synced",
+    "version": "1.1.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/6db0d9d2-5c93-452d-b177-44d4abe4be92"
+  },
+  {
+    "id": "mindmap@synced",
+    "version": "0.3.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/fd6bdacf-4d1a-4c32-b220-d0085e1e1c21"
+  },
+  {
+    "id": "mind-plus-plus@synced",
+    "version": "1.2.5",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/fab74e03-03dd-47d3-8318-4625ed107587"
+  },
+  {
+    "id": "reef@synced",
+    "version": "1.1.4",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/a9929529-a804-4063-92ad-da31c8dee5ec"
+  },
+  {
+    "id": "design-skills@synced",
+    "version": "1.0.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/64191f50-3277-408e-9eca-3ef47f62a254"
+  },
+  {
+    "id": "obsidian-sync@synced",
+    "version": "0.1.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/842c82fd-5376-437a-9d30-b878a508bf5f"
+  },
+  {
+    "id": "vault-anything@synced",
+    "version": "0.1.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/b5e0eda0-42d0-4e0a-a4ae-51f68570fa78"
+  },
+  {
+    "id": "signal-hunter@synced",
+    "version": "2.1.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/584e5ee8-ad33-4aec-a33c-75620893d7d0"
+  },
+  {
+    "id": "bc-harness@synced",
+    "version": "0.2.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/1402e847-bfae-4a0c-8af2-94b5f3c011cc"
+  },
+  {
+    "id": "claude-code-setup@synced",
+    "version": "1.0.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/a382e72d-390f-41fe-bb53-eeb7050ed284"
+  },
+  {
+    "id": "hookify@synced",
+    "version": "0.1.1",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/6459f953-4d1a-44e8-b5af-ae0562830e94~g2"
+  },
+  {
+    "id": "design@synced",
+    "version": "1.2.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/design"
+  },
+  {
+    "id": "engineering@synced",
+    "version": "1.2.0",
+    "scope": "synced",
+    "enabled": true,
+    "installPath": "/Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/engineering"
+  }
+]

@@ -1,0 +1,112 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/google-research/camel-prompt-injection/main/README.md",
+  "time": "2026-11-11T12:45:51",
+  "content_type": "text/plain",
+  "bytes": 2301,
+  "sha256": "8f6152538ff3b72461e04b080010a6a08bcf52b3b6f575d6d2ac0fc6e2f71129",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2503.18813v2",
+  "time": "2026-11-11T12:45:51",
+  "content_type": "text/html",
+  "bytes": 2554808,
+  "sha256": "b862d8afed17e5274ee7faa217a77040e5928d05128c9319c6971bdea0f17b0d",
+  "saved_as": "sources/s2.html"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2406.13352v3",
+  "time": "2026-11-11T12:45:51",
+  "content_type": "text/html",
+  "bytes": 309965,
+  "sha256": "d294f76188b5e04f45d6affb5613e8e5472b3c5e55ff7c3c6b09e8f39cc48258",
+  "saved_as": "sources/s3.html"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://research.nvidia.com/ai-security/assume-misalignment-securing-ai-agents-beyond-prompt-injection",
+  "time": "2026-11-11T12:45:52",
+  "content_type": "text/html",
+  "bytes": 59382,
+  "sha256": "d7acb6aca522bce99ca0cbcbcd6145a033d2d83694d8446f538decb6991c122a",
+  "saved_as": "sources/s4.html"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/ActionProxy/actionproxy/main/README.md",
+  "time": "2026-11-11T12:45:52",
+  "content_type": "text/plain",
+  "bytes": 19905,
+  "sha256": "8630f2accb1ff6c77dba7ae33eab9e975b26953be08f5879c2a5fba75b674dee",
+  "saved_as": "sources/s5.txt"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/google-research/camel-prompt-injection/main/src/camel/security_policy.py",
+  "time": "2026-11-11T12:45:52",
+  "content_type": "text/plain",
+  "bytes": 3318,
+  "sha256": "e7a060e0192314613494d7a24ca660a39ddf5bdf0f0cc6300fb9bf3cd4dd5b65",
+  "saved_as": "sources/s6.txt"
+ },
+ {
+  "id": "S7",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/google-research/camel-prompt-injection/main/src/camel/interpreter/interpreter.py",
+  "time": "2026-11-11T12:45:53",
+  "content_type": "text/plain",
+  "bytes": 100476,
+  "sha256": "a3af5e3f2a3a06e0ae9635214710574b1740d6cab5c8e9d064c0f10bac0b86cb",
+  "saved_as": "sources/s7.txt"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://docs.nvidia.com/openshell/latest/about/architecture.md",
+  "time": "2026-11-11T12:47:04",
+  "content_type": "text/markdown",
+  "bytes": 20616,
+  "sha256": "0171d799b57cadb8b870376472ca2522f7f2aaa5cac496b247a9bc9ae6c049da",
+  "saved_as": "sources/s8.txt"
+ },
+ {
+  "id": "S9",
+  "kind": "web",
+  "address": "https://docs.nvidia.com/openshell/latest/how-it-works/policies/schema.md",
+  "time": "2026-11-11T12:47:04",
+  "content_type": "text/markdown",
+  "bytes": 43470,
+  "sha256": "ccf37efb1d69afb903ed63d954665b2e38e19809e577e9bb6ae1a76c581c6fe0",
+  "saved_as": "sources/s9.txt"
+ },
+ {
+  "id": "S10",
+  "kind": "web",
+  "address": "https://docs.nvidia.com/openshell/latest/security/best-practices.md",
+  "time": "2026-11-11T12:47:04",
+  "content_type": "text/markdown",
+  "bytes": 53228,
+  "sha256": "cff853af9c61319e2a94e12ab7dac73a34d5fc0f697aa834dd81d09a7f201c25",
+  "saved_as": "sources/s10.txt"
+ },
+ {
+  "id": "S11",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/ActionProxy/actionproxy/main/docs/SECURITY_MODEL.md",
+  "time": "2026-11-11T12:47:05",
+  "content_type": "text/plain",
+  "bytes": 21430,
+  "sha256": "cfcfdd4cb5761826601c38745709949b0ff03e7994999b0835d90e8c06701549",
+  "saved_as": "sources/s11.txt"
+ }
+]

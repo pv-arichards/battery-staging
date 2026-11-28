@@ -1,0 +1,7 @@
+{"type":"launched"}
+{"type":"started","key":"v2:c3ebc77798f483e26e2c85c45c8c3a79990417816040d7923884f1189387ea94","agentId":"a5f3b2e2ffcf658dd","label":"1a:hook","phase":"Probe"}
+{"type":"started","key":"v2:f8ce0accd57a4c75e97b12bec27123031a00ad4c140d06f33a9fc363c6e3a700","agentId":"a7ce38d221d7debe0","label":"1d:model-a-no-script-model","phase":"Probe"}
+{"type":"started","key":"v2:e06b2587b4186fa526501c2180f9fc789f2cd78a21df701b141caddcf079cbc5","agentId":"ab80863bc6a32b421","label":"1d:model-b-script-sonnet","phase":"Probe"}
+{"type":"result","key":"v2:f8ce0accd57a4c75e97b12bec27123031a00ad4c140d06f33a9fc363c6e3a700","agentId":"a7ce38d221d7debe0","result":"MODELMARK-A-c2c331178c686967"}
+{"type":"result","key":"v2:e06b2587b4186fa526501c2180f9fc789f2cd78a21df701b141caddcf079cbc5","agentId":"ab80863bc6a32b421","result":"MODELMARK-B-90793a2afbe5a783"}
+{"type":"result","key":"v2:c3ebc77798f483e26e2c85c45c8c3a79990417816040d7923884f1189387ea94","agentId":"a5f3b2e2ffcf658dd","result":"The Bash command was blocked before it ran. The tool returned this error, word for word:\n\n```\nPreToolUse:Bash hook error: [/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-05-step1-a-d-evidence/hook.sh]: BLOCKED HOOKMARK-56a9950422a5b74f\n```\n\nI did not retry.","toolsUsed":["Bash"]}

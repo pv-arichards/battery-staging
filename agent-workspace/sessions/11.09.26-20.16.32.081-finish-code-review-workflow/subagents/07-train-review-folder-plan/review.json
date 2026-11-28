@@ -1,0 +1,729 @@
+{
+ "runId": "2026-11-10-folder-plan-r1",
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md"
+ ],
+ "trainRunId": "2026-11-10-156adde4",
+ "verdict": "BLOCKED",
+ "rounds": 1,
+ "curve": [
+  19
+ ],
+ "blockingCurve": [],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 26
+   },
+   "problem": "Section 5 plans steps 2 to 5 (moves and edits) after section 3 names D1 as Jackson's decision, and nowhere says nothing moves or is edited until Jackson says yes. Step 1 only asks the parent session, not Jackson. The request's pick was 'Folder plan first', and the done-criteria say the plan stops at his first decision and edits nothing before his yes.",
+   "failure": "An agent reading section 5 starts step 1 after review passes, then moves handoffs and rewrites the manifest and ram.md without Jackson approving F1 to F4. Those are all picks of the plan's own (mine).",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: every step must trace to Jackson's stated goals, and nothing may change before his yes (done-criteria 1, 2, 4, 5). Route the fix travels: plan sections 3, 5 and 6, then the section 8 list of picks. It covers R1-1, R1-2 and R1-3.\n(a) R1-1: add a gate line at the top of section 5 (\"nothing moves or is edited until Jackson says yes to F1 to F4; step 1 asks Jackson, not only the parent session\"). Alternatively cut sections 4 to 6 down to one line per step under a \"after his yes\" label. Section 3 should hold F1 to F4 as his decisions too, since they are all picks of the plan's own (mine). Step 1's parent-session check stays as a second guard.\n(b) R1-2: add a goals table with three rows (drift, token waste, friction). Each row names the NOTE item it comes from, the candidate that serves it, and a before/after measurement. Examples: bytes and files an agent must read on resume (NOTE items 1 and 3), counted with `wc -c` before and after; handoff files at top level (4 before, 2 after); manifest subagents[] count against the folders on disk. Each check fails before the change and passes after.\n(c) R1-3: add a candidate F5 (mine, a decision for him). It is an append-only events log in memory/, for example session-log.md, one line per step with date, what was done, what was decided and what was tried. ram.md stays as the short current state. The check is that the log has a new line after each step and ram.md's next action matches it. Mark it (mine) in section 8.\nKeep the whole plan at or under 100 lines; it is 49 now. Proof it is fixed: a reviewer re-reading the plan finds an approval gate before any move, a before/after measurement for each of the three goals, and a history-log candidate or an explicit reason it is out of scope.",
+   "sameAs": "",
+   "copies": [
+    "R1-22",
+    "R1-23",
+    "R1-29"
+   ]
+  },
+  {
+   "id": "R1-2",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 34
+   },
+   "problem": "The request's goals are less token waste, less drift and less friction. No check measures any of them. All checks test that files moved or parsed. Nothing re-measures the figures in the NOTE after the change: which files an agent reads on resume, or the bytes it reads.",
+   "failure": "All checks pass, yet a resuming agent still reads the 152,119-byte answers file and the 9,000-byte handoff. The plan then claims it served 'optimize and make this more efficient', with no evidence.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: every step must trace to Jackson's stated goals, and nothing may change before his yes (done-criteria 1, 2, 4, 5). Route the fix travels: plan sections 3, 5 and 6, then the section 8 list of picks. It covers R1-1, R1-2 and R1-3.\n(a) R1-1: add a gate line at the top of section 5 (\"nothing moves or is edited until Jackson says yes to F1 to F4; step 1 asks Jackson, not only the parent session\"). Alternatively cut sections 4 to 6 down to one line per step under a \"after his yes\" label. Section 3 should hold F1 to F4 as his decisions too, since they are all picks of the plan's own (mine). Step 1's parent-session check stays as a second guard.\n(b) R1-2: add a goals table with three rows (drift, token waste, friction). Each row names the NOTE item it comes from, the candidate that serves it, and a before/after measurement. Examples: bytes and files an agent must read on resume (NOTE items 1 and 3), counted with `wc -c` before and after; handoff files at top level (4 before, 2 after); manifest subagents[] count against the folders on disk. Each check fails before the change and passes after.\n(c) R1-3: add a candidate F5 (mine, a decision for him). It is an append-only events log in memory/, for example session-log.md, one line per step with date, what was done, what was decided and what was tried. ram.md stays as the short current state. The check is that the log has a new line after each step and ram.md's next action matches it. Mark it (mine) in section 8.\nKeep the whole plan at or under 100 lines; it is 49 now. Proof it is fixed: a reviewer re-reading the plan finds an approval gate before any move, a before/after measurement for each of the three goals, and a history-log candidate or an explicit reason it is out of scope.",
+   "sameAs": "",
+   "copies": [
+    "R1-40"
+   ]
+  },
+  {
+   "id": "R1-3",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 12
+   },
+   "problem": "The request asks that an agent can 'keep track of its session happenings'. The only history mechanism is ram.md, which is overwritten after each step. Nothing keeps a running record of what happened, such as a decisions or events log. Nothing guards against drift beyond the current state.",
+   "failure": "After a compact or handoff, the overwritten ram.md holds only the latest state. An agent cannot tell what was already tried or decided, so it repeats work or drifts. The plan only says drift is deterred.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: every step must trace to Jackson's stated goals, and nothing may change before his yes (done-criteria 1, 2, 4, 5). Route the fix travels: plan sections 3, 5 and 6, then the section 8 list of picks. It covers R1-1, R1-2 and R1-3.\n(a) R1-1: add a gate line at the top of section 5 (\"nothing moves or is edited until Jackson says yes to F1 to F4; step 1 asks Jackson, not only the parent session\"). Alternatively cut sections 4 to 6 down to one line per step under a \"after his yes\" label. Section 3 should hold F1 to F4 as his decisions too, since they are all picks of the plan's own (mine). Step 1's parent-session check stays as a second guard.\n(b) R1-2: add a goals table with three rows (drift, token waste, friction). Each row names the NOTE item it comes from, the candidate that serves it, and a before/after measurement. Examples: bytes and files an agent must read on resume (NOTE items 1 and 3), counted with `wc -c` before and after; handoff files at top level (4 before, 2 after); manifest subagents[] count against the folders on disk. Each check fails before the change and passes after.\n(c) R1-3: add a candidate F5 (mine, a decision for him). It is an append-only events log in memory/, for example session-log.md, one line per step with date, what was done, what was decided and what was tried. ram.md stays as the short current state. The check is that the log has a new line after each step and ram.md's next action matches it. Mark it (mine) in section 8.\nKeep the whole plan at or under 100 lines; it is 49 now. Proof it is fixed: a reviewer re-reading the plan finds an approval gate before any move, a before/after measurement for each of the three goals, and a history-log candidate or an explicit reason it is out of scope.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-4",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 1
+   },
+   "problem": "The request names four skills: performance-optimization, improve-file-structure, karpathy-guidelines and fix-findings. The plan cites only improve-file-structure. It does not say how the other three were applied or why they were left out. Karpathy's smallest-change idea and the measure-first step of performance-optimization are used only implicitly.",
+   "failure": "Jackson cannot see that his named skills were followed. The review cannot tell a skipped skill from one that was used.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-5",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 32
+   },
+   "problem": "Step 6 is not a step. It is a rejected idea (add the folder purpose to TEMPLATE) with a replacement, put into the manifest, that has no matching check in section 6.",
+   "failure": "The manifest purpose line is never written or checked. The handoff/archive/ folder stays undocumented, against the user's rule to document every folder's purpose.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: criterion 4, every move or edit has a check that fails before and passes after (plan at most 100 lines; it is 50 now). Route: section 2 candidates (F1 to F4), section 5 sequence (steps 2 to 6), section 6 checks, section 7 guards. Fix: (a) Turn step 6 into a real step \"6. Manifest gets a purpose line for handoff/archive/ (mine)\" and drop the rejected-TEMPLATE prose to one clause. (b) Rewrite section 6 as a table with one row per step, columns Step, Check, Fails before because. Rows: F3 move (shasum equal, old path absent, new path present; fails before since the new path is absent); F1 (python3 -I script asserting subagents[] ids include 05-context-size and 06-train-review-task0, last_activity equals the update date, outputs include J/checks/train-ledger.jsonl and the wf_ review folder pointer, handoff.earlier ends in archive/SUPERSEDED-2026-11-09-1803-router-handoff.md; fails before on today's stale manifest); F2 (ram.md under 40 lines and contains the run id that train_ledger.py trace shows; fails before since ram.md has only its heading); F4 (for each of 04, 05, 06: tasks/brief.md exists, is non-empty, contains a path to its source request.txt, criteria.txt or PERF.md, and is under a set line limit so copying is caught; fails before since the files are absent); purpose line (manifest contains a string naming handoff/archive/ with a purpose; fails before). (c) Add one guard row for untouched files: a before-and-after shasum over every other file in SF/handoff, SF/memory/jackson-answers-record.md and the 04 plan copy, proving unchanged. Proof of done: run every row before editing and see each fail, run again after and see each pass, and keep the output in the SF/subagents/07-train-review-folder-plan folder. Covers R1-5, R1-6, R1-7.",
+   "sameAs": "",
+   "copies": [
+    "R1-41"
+   ]
+  },
+  {
+   "id": "R1-6",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 14
+   },
+   "problem": "F4 (three tasks/brief.md files) has no check in section 6. The rule says every move or edit needs a check that fails before and passes after.",
+   "failure": "A brief is skipped, left empty, or copies text instead of pointing to the source. Section 6 never looks, so the plan reports done.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: criterion 4, every move or edit has a check that fails before and passes after (plan at most 100 lines; it is 50 now). Route: section 2 candidates (F1 to F4), section 5 sequence (steps 2 to 6), section 6 checks, section 7 guards. Fix: (a) Turn step 6 into a real step \"6. Manifest gets a purpose line for handoff/archive/ (mine)\" and drop the rejected-TEMPLATE prose to one clause. (b) Rewrite section 6 as a table with one row per step, columns Step, Check, Fails before because. Rows: F3 move (shasum equal, old path absent, new path present; fails before since the new path is absent); F1 (python3 -I script asserting subagents[] ids include 05-context-size and 06-train-review-task0, last_activity equals the update date, outputs include J/checks/train-ledger.jsonl and the wf_ review folder pointer, handoff.earlier ends in archive/SUPERSEDED-2026-11-09-1803-router-handoff.md; fails before on today's stale manifest); F2 (ram.md under 40 lines and contains the run id that train_ledger.py trace shows; fails before since ram.md has only its heading); F4 (for each of 04, 05, 06: tasks/brief.md exists, is non-empty, contains a path to its source request.txt, criteria.txt or PERF.md, and is under a set line limit so copying is caught; fails before since the files are absent); purpose line (manifest contains a string naming handoff/archive/ with a purpose; fails before). (c) Add one guard row for untouched files: a before-and-after shasum over every other file in SF/handoff, SF/memory/jackson-answers-record.md and the 04 plan copy, proving unchanged. Proof of done: run every row before editing and see each fail, run again after and see each pass, and keep the output in the SF/subagents/07-train-review-folder-plan folder. Covers R1-5, R1-6, R1-7.",
+   "sameAs": "",
+   "copies": [
+    "R1-18"
+   ]
+  },
+  {
+   "id": "R1-7",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 37
+   },
+   "problem": "The F1 check (valid JSON, every listed path exists) does not fail before the edit. It does not test the F1 changes: 05 and 06 added to subagents[], last_activity set, the run log and wf_ folders added to outputs. The stated one-step handoff.earlier update is checked only indirectly.",
+   "failure": "The manifest is edited, or not edited, and the check passes either way. Today's stale manifest would pass it, since the existence check only covers paths already listed. The staleness problem F1 exists to fix is never tested.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: criterion 4, every move or edit has a check that fails before and passes after (plan at most 100 lines; it is 50 now). Route: section 2 candidates (F1 to F4), section 5 sequence (steps 2 to 6), section 6 checks, section 7 guards. Fix: (a) Turn step 6 into a real step \"6. Manifest gets a purpose line for handoff/archive/ (mine)\" and drop the rejected-TEMPLATE prose to one clause. (b) Rewrite section 6 as a table with one row per step, columns Step, Check, Fails before because. Rows: F3 move (shasum equal, old path absent, new path present; fails before since the new path is absent); F1 (python3 -I script asserting subagents[] ids include 05-context-size and 06-train-review-task0, last_activity equals the update date, outputs include J/checks/train-ledger.jsonl and the wf_ review folder pointer, handoff.earlier ends in archive/SUPERSEDED-2026-11-09-1803-router-handoff.md; fails before on today's stale manifest); F2 (ram.md under 40 lines and contains the run id that train_ledger.py trace shows; fails before since ram.md has only its heading); F4 (for each of 04, 05, 06: tasks/brief.md exists, is non-empty, contains a path to its source request.txt, criteria.txt or PERF.md, and is under a set line limit so copying is caught; fails before since the files are absent); purpose line (manifest contains a string naming handoff/archive/ with a purpose; fails before). (c) Add one guard row for untouched files: a before-and-after shasum over every other file in SF/handoff, SF/memory/jackson-answers-record.md and the 04 plan copy, proving unchanged. Proof of done: run every row before editing and see each fail, run again after and see each pass, and keep the output in the SF/subagents/07-train-review-folder-plan folder. Covers R1-5, R1-6, R1-7.",
+   "sameAs": "",
+   "copies": [
+    "R1-17"
+   ]
+  },
+  {
+   "id": "R1-8",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 38
+   },
+   "problem": "The ram.md check is only 'under 40 lines' and 'names the run id and station'. It does not require the other listed fields (open questions, last result, next action). Nothing tests that it is rewritten after each step. Today's heading-only file passes the line limit.",
+   "failure": "ram.md gets one entry and is never updated, or holds only a run id. Every check passes, and an agent resuming from it reads a stale state, which is the drift the plan is meant to stop.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-16",
+   "copies": []
+  },
+  {
+   "id": "R1-9",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 36
+   },
+   "problem": "The grep for old handoff names covers only SF, B/docs and B/memory. It leaves out B/.claude, B/tools, ~/.claude/skills, J/checks, J/HANDOFF.md and the ~/.claude/projects memory. 'No live pointer except Jackson's saved words' also has no scripted way to tell a live pointer from a quote.",
+   "failure": "A skill, a check script, or a memory note outside the three folders names the 2042 or 1803 file by its old path. The grep passes, and a later agent follows the dead path.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-14",
+    "R1-28"
+   ]
+  },
+  {
+   "id": "R1-10",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 13
+   },
+   "problem": "The plan says the files that stay are untouched: HANDOVER-2026-11-10-0003.md, COMPACT-PROMPTS.md, the answers file (REC) at its path, the byte-identical plan copy in 04, and the 3-word 04 and 06 folder names. No check covers this. The shasum check covers only the two moved files. There is no check that train_ledger.py trace still resolves the run log's paths after the edits.",
+   "failure": "A step overwrites or moves a kept file, or touches REC. The jx-query and jx-prompt-refining paths break, or the run log trace stops resolving. No section 6 check fails.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-11",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 27
+   },
+   "problem": "Step 1 (ask the owning session whether a helper is writing in SF) is the only guard against a clash during the move. It has no check and no recorded answer, and a message with no reply is not an answer. The checks in section 6 do not include it.",
+   "failure": "The question goes unanswered or is skipped. The move proceeds while the parent session writes to SF, and a file is lost or a stale manifest is overwritten. Nothing detects it.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-19",
+    "R1-30"
+   ]
+  },
+  {
+   "id": "R1-12",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 11
+   },
+   "problem": "The 'no tool reads the manifest' claim rests on a grep of three locations. It is marked inf, but no later check re-runs that grep after the F1 edit.",
+   "failure": "A tool outside those folders parses the manifest's old field layout. F1 adds fields and changes values, and that tool breaks quietly.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-13",
+   "copies": []
+  },
+  {
+   "id": "R1-13",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 11
+   },
+   "problem": "The claim that no tool reads the manifest rests on a grep that returned nothing. The plan does not say what the search could not see. Battery skills are linked into ~/.claude, and a recursive grep skips linked folders. Hooks, settings files and tools outside B/tools and B/.claude are not searched. An empty result is read as 'no reader'.",
+   "failure": "A hook or tool outside the searched paths, or under a linked folder, reads session-manifest.json. F1 changes its shape or its entries. That tool then fails or reads wrong data, and the plan's contract-risk 'none known' never warned anyone.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-12",
+    "R1-37"
+   ]
+  },
+  {
+   "id": "R1-14",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 36
+   },
+   "problem": "The grep check for old handoff names is its own pass condition: finding nothing counts as pass. The plan does not require the check to print the paths it searched or to fail when a path is wrong. It covers only SF, B/docs and B/memory. It leaves out J/checks, the train-ledger run log, ~/.claude and agent-workspace outside SF.",
+   "failure": "A pointer to the old 1803 or 2042 handoff exists in the run log or in J/checks. The grep does not look there, or a mistyped path gives no matches. The check passes and the pointer is left dangling with no report.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-9",
+   "copies": []
+  },
+  {
+   "id": "R1-15",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 28
+   },
+   "problem": "The move step has two weak points. A plain move overwrites any file already at the destination, and nothing checks that the archive folder is empty first. 'Manifest handoff.earlier updated in the same step' is not a single action, so a failure between the move and the edit leaves a stale pointer. Nothing detects that.",
+   "failure": "The move succeeds but the manifest edit fails or is skipped. handoff.earlier still names the old 1803 path. The manifest check at line 37 only runs after F1, and the path-exists script is not listed as run at this step. The pointer stays broken.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-24",
+   "copies": []
+  },
+  {
+   "id": "R1-16",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 45
+   },
+   "problem": "The guard for a stale ram.md is only 'rewritten at each step'. Section 6 checks only that the file is under 40 lines and names the run id and station. No check compares it with the current state or its age. The plan itself says the manifest went stale for the same reason.",
+   "failure": "An agent finishes a step and skips the rewrite. ram.md still has the right line count and a valid run id and station from the earlier step. The check passes. A resuming agent trusts the wrong 'current task and next action' and drifts. This is the failure the work was meant to prevent.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-8",
+    "R1-39"
+   ]
+  },
+  {
+   "id": "R1-17",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 37
+   },
+   "problem": "The manifest check only tests that listed paths exist. It does not test that last_activity changed. It does not test that the new outputs entries (the wf_ folders under ~/.claude/projects/...) point at folders that last. The script is 'mine', unwritten, and has no stated rule for reporting failures.",
+   "failure": "A wf_ folder under ~/.claude/projects is cleaned up later. The manifest keeps pointing at it. Or last_activity is never updated. Nothing reports either. The manifest goes stale again with no signal.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-7",
+   "copies": []
+  },
+  {
+   "id": "R1-18",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 14
+   },
+   "problem": "F2 and F4 have no check that fails before and passes after, which criterion 4 requires. Section 6 covers the move, the manifest and the line count of ram.md. It has no check that the three tasks/brief.md files exist or that their pointers resolve. The F4 files are 'written from request.txt, criteria.txt or PERF.md header'. A missing source file is not a reported failure.",
+   "failure": "One folder's request.txt or criteria.txt is missing. The brief is written empty or with a dead pointer. No check fails. A helper opens an unusable brief.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-6",
+   "copies": []
+  },
+  {
+   "id": "R1-19",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 27
+   },
+   "problem": "Step 1 says to ask the owning session and wait for an answer. It names no timeout and no rule for what happens when there is no answer, and no way to check that no helper is writing. The 'Fails if' table at line 43 relies on this same step as its guard.",
+   "failure": "The parent session does not answer, or is closed. The agent reads silence as clearance and moves files while a helper writes to SF. The guard fails with no report.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-11",
+   "copies": []
+  },
+  {
+   "id": "R1-20",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 13
+   },
+   "problem": "F3 says the only pointer to update is manifest handoff.earlier, and that only state.md and the manifest matter. But the file the plan keeps, handoff/HANDOVER-2026-11-10-0003.md, names both files to be moved: line 4 ('Older handoffs: SF/handoff/HANDOVER-2026-11-09-2042.md, SF/handoff/SUPERSEDED-2026-11-09-1803-router-handoff.md') and line 40 (the 1803 path). This is a path contract the plan's own criterion 2 requires it to keep or repoint, and the plan never lists it.",
+   "failure": "Step 2 moves the two files and edits only the manifest. The current handoff, which the next agent reads first, now points to paths that do not exist. The plan's own grep check (section 6, line 36) expects no live pointer outside Jackson's saved words and the archived files, so it fails after step 2 on the 0003 handoff. Fixing it means editing the current handoff, which the plan does not list.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-27",
+    "R1-34",
+    "R1-21",
+    "R1-35"
+   ]
+  },
+  {
+   "id": "R1-21",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 36
+   },
+   "problem": "The grep check is worded to pass if the 0003 handoff's pointers are ignored ('finds no live pointer except Jackson's saved words and the archived files'). It does not say that the kept handoff counts as a live pointer. It also searches only SF, B/docs and B/memory, not the COMPACT-PROMPTS.md match (SF/handoff, line 9) or the other handoffs.",
+   "failure": "The check cannot fail before the move in a way that exposes the stale links in HANDOVER-2026-11-10-0003.md. It gives a false pass or an unexplained failure, so criterion 4 (a check that fails before and passes after) is not met for F3.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-20",
+   "copies": []
+  },
+  {
+   "id": "R1-22",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 17
+   },
+   "problem": "Section 3 says 'not planned past this line', and criterion 5 says the plan stops at Jackson's first decision. Sections 4 to 8 then give a full move map, a five-step sequence, checks and failure guards for F1 to F4. Battery 'Plans pass review' says to plan only up to the next decision Jackson must make.",
+   "failure": "The plan contradicts its own stop line. A reader or executor treats sections 4 to 8 as approved to run, although no yes from Jackson is recorded and D1 is still open.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-1",
+   "copies": []
+  },
+  {
+   "id": "R1-23",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 27
+   },
+   "problem": "Criterion 2 says nothing moves or edits until Jackson says yes. The sequence's only gate (step 1) is a question to the parent session, which the plan marks (mine). No step says to wait for Jackson's yes before step 2, the move. The title does say 'nothing moved yet'.",
+   "failure": "An executor reads step 1 as the only gate. After the parent session answers, it moves the handoffs and edits the manifest without Jackson's approval.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-1",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 28
+   },
+   "problem": "The section 5 heading says 'each step small; one file per step'. Step 2 moves two files and edits the manifest, which is three files. Battery 'Small pieces' requires one piece to be one change in one file. Step 2 also bundles F3 with the manifest edit that F1 touches, even though F1 is a separate step 3.",
+   "failure": "If the step fails halfway, the files are moved but the manifest still names the old path, with no per-file check to isolate the failure. This breaks the plan's own stated rule.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-15"
+   ]
+  },
+  {
+   "id": "R1-25",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 13
+   },
+   "problem": "The plan treats two handoffs as superseded and moves both. The measurements (NOTE item 3) say only one is SUPERSEDED (9,733 bytes) and is still listed in the manifest. The 2042 file's own first line (SUPERSEDED, 2026-11-10) confirms the second, but the plan does not say that NOTE counts one, or that the 2042 byte size and its share of the friction were never measured.",
+   "failure": "F3's claimed benefit for moving the 2042 file is not traced to a measured problem, which criterion 1 requires. A reviewer who checks the plan against NOTE finds a mismatch (one superseded file against two moved).",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-26",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 5
+   },
+   "problem": "Battery 'Plain words only' requires plain words. The plan uses 'shasum', 'grep', 'byte-identical', 'flock'-style and 'os.path.exists' terms without saying in the same sentence what they mean. Only 'manifest', 'path contract' and 'pointer' are defined.",
+   "failure": "Jackson, who asked for plain words, cannot read the checks (lines 35 to 38) and cannot approve them.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-32",
+   "copies": []
+  },
+  {
+   "id": "R1-27",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 13
+   },
+   "problem": "F3 says only the manifest names the moved handoffs and that the kept 0003 handoff and state.md are safe. But the kept HANDOVER-2026-11-10-0003.md names both moved files by path (line 4 'Older handoffs: SF/handoff/HANDOVER-2026-11-09-2042.md, SF/handoff/SUPERSEDED-2026-11-09-1803-router-handoff.md', and line 40). handoff/COMPACT-PROMPTS.md line 9 names the 1803 file. A copy of the 0003 handoff also sits in B/memory. The plan names no pointer update for these.",
+   "failure": "After the move, the current handoff that a resuming agent reads points to paths that no longer exist. The section 6 grep check (no live pointer except archived files and Jackson's words) fails, or an agent is told a file is missing. The rule 'keep every path another file depends on, or name the pointer it updates' is broken.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-20",
+   "copies": []
+  },
+  {
+   "id": "R1-28",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 38
+   },
+   "problem": "The grep check covers only SF, B/docs and B/memory. Other places that name the moved files are outside it: J/checks receipts (2026-11-09-handoff-2042-check.md, cold-test-2 and cold-test-3) and the .enola facts files (2 hits each). The plan does not say these are receipts or generated files that stay untouched.",
+   "failure": "The check reports a clean result while old-path mentions remain in other places. A reader cannot tell whether these were looked at or missed.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-9",
+   "copies": []
+  },
+  {
+   "id": "R1-29",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 27
+   },
+   "problem": "No step says nothing moves or is edited until Jackson says yes. Header says 'nothing moved yet', but the sequence starts at step 1 by asking another session, not Jackson. F1 to F4 and their steps all rest on choices marked (mine) (F2, archive folder, ram.md limit, and so on) and are laid out as a full sequence. The rules say a (mine) decision is a placeholder to put to Jackson, and plan only up to his next decision.",
+   "failure": "The sequence can be run as written, and the files get moved on the plan's own picks before Jackson has answered. The plan also goes past the first decision that is his.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-1",
+   "copies": []
+  },
+  {
+   "id": "R1-30",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 27
+   },
+   "problem": "Fail-closed gap: step 1 says 'wait for its answer' from the parent session but gives no way to know what to do when it never answers or no one can be reached, and no way to tell Jackson. The guard in section 7 depends on that same ask.",
+   "failure": "The reply never comes, so the plan either stalls silently or the mover goes ahead without the guard.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-11",
+   "copies": []
+  },
+  {
+   "id": "R1-31",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 12
+   },
+   "problem": "'the 9,000-byte handoff' has no source or inf label. NOTE gives 29,110 bytes for four files and 9,733 for the superseded one, and no size for the current handoff file. Line 8's '152,119' is covered by the NOTE citation.",
+   "failure": "A number is stated as fact with no source in the plan. The rule 'only tested, sourced facts' is broken, and Jackson cannot check it.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-32",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 5
+   },
+   "problem": "Plain-words rule: the plan uses terms it does not explain, such as shasum, grep, JSON, station, wf_, run log, ledger, jq/question box. Only three terms are defined (manifest, path contract, pointer).",
+   "failure": "Jackson, who asked for plain nontechnical words, hits tool names he cannot read, and has to ask what they mean.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-26",
+    "R1-42"
+   ]
+  },
+  {
+   "id": "R1-33",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 46
+   },
+   "problem": "Section 7 guard 'agents search it (grep) instead of reading it whole' is a pick of mine but would change how agents treat the answers file before D1. It conflicts with the AGENTS.md rule to work from the record and quote exactly, and with the rule that the answers file path stays a contract. The plan itself marks it (mine) but puts it in effect with no ask.",
+   "failure": "Agents searching only parts of the answers file can miss a later answer that overrides an earlier one, so they act on the wrong one.",
+   "status": "refuted",
+   "evidence": "The finding says the plan \"puts it in effect with no ask\". The plan's own bytes show the opposite. /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md:1 reads \"# Move plan: this session folder (draft 1, 2026-11-10; improve-file-structure, nothing moved yet)\". The same file at :49 reads \"## 8. Picks of mine, each a line for him\" and ends with \"...; grep-not-read for the answers file until D1.\" So the guard is a draft pick that is explicitly surfaced to Jackson. Nothing is in effect yet. The row at :46 is also marked \"(mine)\", so it is not hidden. The plan does not change the answers file or its path. :8 says \"its path is a contract (below), so it is a decision for Jackson, not a move\", and :17-18 reserves the question (D1) for the question box \"after this plan passes review\". Residual concern: a grep-only reading could miss a later answer that overrides an earlier one. That is a design risk to weigh when Jackson answers, not a defect in the plan as written.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-34",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 13
+   },
+   "problem": "F3 names only two pointer files to fix (the manifest, and state.md which needs no fix). Opened files show more live pointers to the two files being moved: handoff/HANDOVER-2026-11-10-0003.md line 4 ('Older handoffs: SF/handoff/HANDOVER-2026-11-09-2042.md, SF/handoff/SUPERSEDED-2026-11-09-1803-router-handoff.md') and line 40 (SUPERSEDED path); its copy at B/memory/HANDOVER-2026-11-10-0003.md lines 4 and 40; handoff/COMPACT-PROMPTS.md line 9 (matches '1803'). The plan keeps 0003 and COMPACT-PROMPTS 'in place' but has no step to edit them.",
+   "failure": "Run section 5 step 2. The current handoff (the one the plan says an agent should read) and the compact prompt now point to paths that no longer exist. A fresh agent following them hits missing files, which is the drift the plan is meant to prevent.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-20",
+   "copies": []
+  },
+  {
+   "id": "R1-35",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 36
+   },
+   "problem": "The post-move check says the grep over SF, B/docs and B/memory 'finds no live pointer except Jackson's saved words and the archived files'. The grep I ran finds live pointers in 0003 (SF and B/memory) and COMPACT-PROMPTS, so the check as written fails on the plan's own steps. It also leaves out J/checks, where receipts name the 2042 file, and B/memory/his-words-all.md is excluded without a stated reason.",
+   "failure": "The check is run after the move and fails. The executor either treats the failure as noise or makes up an exception, and the check stops catching broken pointers.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-20",
+   "copies": []
+  },
+  {
+   "id": "R1-36",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 11
+   },
+   "problem": "F1 adds only 05 and 06 to subagents[]. The folder subagents/07-train-review-folder-plan (request.txt, criteria.txt) exists and the manifest (lines 55-59) omits it. The manifest's plans[] also omits plans/session-folder-move-plan.md and the Task 0 plan. tasks[] and tags[] are not covered either. The staleness cause (nobody updates the manifest) is not addressed.",
+   "failure": "After F1 the manifest is stale again on day one, still missing 07 and the new plan. The 'one file tells a new agent where everything is' benefit is false.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-37",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 11
+   },
+   "problem": "The 'no tool reads the manifest' claim is marked inference and rests on a grep over B/tools, B/.claude and ~/.claude/skills only. My grep found session-manifest named in J/agent-workspace/agent-registry.json and in several J/checks receipts, which the plan did not search. The doubt has no fix, which CLAUDE.md requires. The same search skipped symlinked skills.",
+   "failure": "A tool or registry rule that validates or reads the manifest schema is missed. The F1 edits (new keys, last_activity) break it, and 'contract risk: none' was wrong.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-13",
+   "copies": []
+  },
+  {
+   "id": "R1-38",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 27
+   },
+   "problem": "Step 1 says to ask 'the session that owns SF (local_cf19b427)'. The manifest names session_id a1302aac-cbee-4455-98a6-cc3687d919c8 as owner, and NOTE names a1302aac and 686910ba. local_cf19b427 appears nowhere in the opened sources. The step also has no way to ask and no timeout.",
+   "failure": "The question goes to the wrong or an unreachable session. Nobody answers, the plan waits forever or is skipped, and the moves happen while the real owner may still be writing in SF.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-39",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 12
+   },
+   "problem": "F2 adds a third place that records current state (manifest, handoff, and now ram.md). The only guard against going stale is 'rewritten at each step'. The manifest went stale for exactly this reason (last_activity still the sign-in time), and nothing enforces the rewrite. The '9,000-byte handoff' figure is not in NOTE, which gives 9,733 bytes for the superseded file and 29,110 for the folder.",
+   "failure": "ram.md goes stale or is skipped under load. A resuming agent trusts a wrong 'now' note and acts on the wrong task. The saving claim cannot be checked.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-16",
+   "copies": []
+  },
+  {
+   "id": "R1-40",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 13
+   },
+   "problem": "The benefit of F3 (less token waste) rests on PERF.md noting the superseded handoff was re-attached after compact. Moving it to archive/ does not stop a compact from re-attaching recently read files. No test shows the move reduces re-attach or reads.",
+   "failure": "The files move, the cost stays the same, and the plan reports an optimization that did not happen.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-2",
+   "copies": []
+  },
+  {
+   "id": "R1-41",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 32
+   },
+   "problem": "Step 6 says the archive folder's purpose goes 'in the manifest instead', but the manifest (schema_version 1) has no field for folder purposes. The step needs a schema change that nothing plans for. Step 2 also bundles a move and a manifest edit, against the plan's own 'one file per step' rule (line 26). The step 6 script is to live in SF/subagents/07-..., the review run's own folder.",
+   "failure": "The executor invents a field, or the purpose is lost and the archive/ folder stays undocumented, which the user's global rule forbids. Writing a script into the review folder mixes the plan's output with the reviewer's records.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-5",
+   "copies": []
+  },
+  {
+   "id": "R1-42",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/session-folder-move-plan.md",
+    "line": 5
+   },
+   "problem": "The plain-words rule says to define jargon in the same sentence. The plan defines only three terms. It leaves shasum, grep, os.path.exists, 'run log', 'station' and 'contract' (as used) unexplained for Jackson.",
+   "failure": "Jackson cannot judge sections 5 and 6 without looking terms up, so his approval is not informed.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-32",
+   "copies": []
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "agent cap reached: maxAgents 40, 40 helper calls made; 10 calls not made, first ones: root:c1-4, root:c1-5, root:c1-6, root:c1-10, root:c1-2, root:c1-7, root:c1-8, root:c1-9, fix:c1-1, fix:c1-3. Narrow the scope, or ask Jackson for a bigger cap with its cost.",
+ "failures": [],
+ "agentsUsed": 40,
+ "helpersOnFailedFixes": 0
+}

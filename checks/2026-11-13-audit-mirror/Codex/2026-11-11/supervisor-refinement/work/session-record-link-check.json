@@ -1,0 +1,11 @@
+{
+  "captured_utc": "2026-11-12T08:10:06.754371+00:00",
+  "scope": "Local inline Markdown target existence only; excludes anchors, URLs, reference-style links, semantic correctness and future freshness.",
+  "file_hashes": {
+    "outputs/SESSION-STATE.md": "38fa090d9c817ddaa4c00b582d4f40848e8a901a320d295632fe2ee16d9f4ff6",
+    "outputs/DECISIONS.md": "c608a1cc96ee4ac3a60002b398f2cd8052747d8a487924c23ba57c2d86e3d30a",
+    "outputs/TODO.md": "313669022e5cdb176deef6dabdb209767d86927e96e9bb8df9538f4b4cfc7884"
+  },
+  "checked": 76,
+  "missing": []
+}

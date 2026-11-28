@@ -1,0 +1,30 @@
+--- a/.claude/skills/jx-audit-tree-shake/reference/verdicts.md
++++ b/.claude/skills/jx-audit-tree-shake/reference/verdicts.md
+@@ -4,7 +4,7 @@
+ 
+ | Verdict | What it means | What the caller does next |
+ |---|---|---|
+-| CLEAN | No finding is open and every piece and lens was read. Every finding that is not a duplicate was refuted or fixed and re-checked; a duplicate follows the finding it repeats. | Report it, with the result file path. Do not claim more than the checks covered. |
++| CLEAN | No finding is open and every piece and lens was read. Built fix runs also require the latest check on the current files to have run and exited 0. Every finding that is not a duplicate was refuted or fixed and re-checked; a duplicate follows the finding it repeats. | Report it, with the result file path. Do not claim more than the checks covered. |
+ | REPORTED | Report-only run (`fix` false). Surviving findings come back with proposals. Nothing was changed. The train cannot produce this verdict: it always runs fix mode. | Show the proposals to Jackson. Re-run with `fix: true` only if Jackson allows edits inside `root`. |
+ | WAITING_ON_OWNER | Every open finding was declined by the fixer and carries a proposal, or (Jackson, 2026-11-06) a fix was declined because it needs a new switch, setting or feature: then the run stops once that round's fix steps are all done, which can be later than the first fix step (no more rounds, no council) and `featureStop` lists the files the fixer changed. A decision or permission is needed. | Put each proposal and the decision it needs in front of Jackson through the question tool (AskUserQuestion): one multiple-choice question per message, as the skill sheet's "Bringing Jackson a decision" section says. Do not apply them yourself. If `featureStop` is not empty, undo the files it lists (the fixer was told to make no edits, but may have) before anything else. |
+ | REPLAN | Fix run (`fix` true). Three rounds ran (the most a fix run makes), the council met, and at least one finding was the same fault in every round: it was still open after the knock in rounds 1, 2 and 3, or it was marked fixed and then raised again each round. The stuck findings are in `stuck`. | Re-plan once: take the `stuck` findings and the `report` back to the plan, change the approach, then run again. If a run after the re-plan still ends REPLAN, stop and put it in front of Jackson. Do not loop. |
+@@ -38,6 +38,9 @@
+ | Field | Meaning |
+ |---|---|
+ | runId | Copied from the input. Check it matches before acting. |
++| kind | Work kind copied from the input; `null` when absent. Valid reviews use `built` or `writing`. |
++| fix | Whether this was a fix run. `true` only when input `fix` was exactly `true`. |
++| check | Latest test proof, shaped as `{ required, command, ran, exitCode }`. `required` is true for built work with a non-empty check command. `command` is that command or `null`. `ran` says whether the latest runner returned a numeric exit code and did not report `ran: false`. `exitCode` is that number or `null`. A fix invalidates earlier proof until a later check runs. |
+ | verdict | One of the verdicts above. |
+ | rounds | Number of find rounds that ran. |
+ | curve | Open findings (every severity) at the end of each round. A curve that does not fall is a warning sign. |
+@@ -54,6 +57,8 @@
+ | agentsUsed | Helper calls started, retries included. On every verdict; 0 when no call was made. |
+ | helpersOnFailedFixes | On every verdict. The number of helper calls spent on causes whose fix ended unresolved or declined (Jackson, 2026-11-06, choice 7: "Check everything"; the field name is (mine)). It counts each such cause's own test-writer, test runs, fix, follow-up, feature-check calls and retries of those. It does not count the next-round reads of their leftovers, because the script cannot tell which reader call was only for them (mine). 0 when no fix ended that way. |
+ 
++For completed-code approval, the routing step requires `kind: 'built'`, `fix: true`, and a required check that ran and exited 0. A report-only code review remains available, including with an explicit failed check, but cannot authorize completed code. Writing reviews need no code test. Older saved CLEAN results lacking the work kind must be reviewed again; the caller cannot infer whether they covered code or writing.
++
+ Every `failures` entry has `kind`, `label` and `detail`, all strings.
+ - `kind` is `call` or `finding`.
+ - `call`: a helper call that threw twice. `label` is the call's label, `detail` is "failed twice", and `errors` (a list of strings) holds the first and second error messages.

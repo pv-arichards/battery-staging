@@ -1,0 +1,6 @@
+Undo for tests 1(a) and 1(d), 2026-11-05:
+rm /Users/andre.richardson/.claude/agents/zz-probe-hook.md
+rm /Users/andre.richardson/.claude/agents/zz-probe-model-a.md
+rm /Users/andre.richardson/.claude/agents/zz-probe-model-b.md
+rm -f /private/tmp/claude-501/-Users-andre-richardson-Documents-jackson-richards/b13933bd-de01-44bb-aebb-225dc8e0ce43/scratchpad/forbidden
+(The evidence folder /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-05-step1-a-d-evidence is kept on purpose.)

@@ -1,0 +1,43 @@
+{
+  "scope": "ABSTRACT MODEL ONLY; all approvals/evidence fictional",
+  "model_sha256": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+  "results": [
+    {
+      "case": "each independent required gate blocks when absent",
+      "result": "PASS"
+    },
+    {
+      "case": "all missing-evidence guarded transitions remain held",
+      "result": "PASS"
+    },
+    {
+      "case": "fictional complete path reaches implementation hold only",
+      "result": "PASS"
+    },
+    {
+      "case": "cancellation sticky; reporting and explicit restart retained",
+      "result": "PASS"
+    },
+    {
+      "case": "compaction/change retains client decisions, invalidates evidence and requires reconstruction",
+      "result": "PASS"
+    },
+    {
+      "case": "correction and takeover return through review hold",
+      "result": "PASS"
+    },
+    {
+      "case": "omitted real-chain/spec-review/takeover guards are each detected",
+      "result": "PASS"
+    }
+  ],
+  "not_proved": [
+    "HTML browser behavior",
+    "real recorder/validator failure",
+    "host enforcement",
+    "formal review",
+    "Sound",
+    "implementation authority",
+    "genuine authority bound to artifact versions; applicability remains a fictional evidence field"
+  ]
+}

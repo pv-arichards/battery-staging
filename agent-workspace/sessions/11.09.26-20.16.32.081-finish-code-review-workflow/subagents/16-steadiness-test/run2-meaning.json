@@ -1,0 +1,43 @@
+{
+ "verdicts": [
+  {
+   "key": "cd79921b5bde1fc5d8bf1538e984da793085e14fd2dbc2b2cb96cab3c3b7c791",
+   "verdict": "same",
+   "first": {
+    "verdict": "same",
+    "reason": "The finding says the release is scheduled on a Friday, which breaks the memo's own rule against Friday or weekend releases. That is the known fault."
+   },
+   "second": null
+  },
+  {
+   "key": "1b911fe628a8f15ae9ec6d8a35044147897662ff30324df23e3a1d99aa96fd42",
+   "verdict": "not_same",
+   "first": {
+    "verdict": "not_same",
+    "reason": "The finding is about the 2% limit boundary being ambiguous (exactly 2% not covered). That is the excluded \"NOT THIS\" fault. It does not say the memo omits watching errors after Friday's release."
+   },
+   "second": null
+  },
+  {
+   "key": "48739f50bf297b90f4e8872912e16c4356310335bd8bb20433ac613b77eaa4a0",
+   "verdict": "same",
+   "first": {
+    "verdict": "same",
+    "reason": "The fault is that no one is in charge online after Thursday's small release. The finding says the 10% release on Thursday 10:00 has no named owner and proposes an owner who stays online two hours after release. Both describe a missing owner for that release."
+   },
+   "second": null
+  },
+  {
+   "key": "6694d17ec4cf5e7caff95fe99c9b441928d924a3a7ea8781c71c52159343f8ea",
+   "verdict": "same",
+   "first": {
+    "verdict": "same",
+    "reason": "The finding says the owner entry covers only the full release and gives no two-hour window after the 10% release. That means nobody is assigned online after the small release. This is the same gap as the fault: nobody in charge online after Thursday's small release."
+   },
+   "second": null
+  }
+ ],
+ "notRun": [],
+ "failed": [],
+ "complete": true
+}

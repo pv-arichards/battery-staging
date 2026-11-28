@@ -1,0 +1,44 @@
+{
+  "run_id": "2026-11-05-ac651ece",
+  "time": "2026-11-05T10:26:39.667326Z",
+  "files": [
+    {
+      "role": "target",
+      "name": "README.md",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/tests/targets/known-pass/README.md",
+      "sha256": "989e303c5494a95a755d6c7967cb2fff6189bb66720a3017eccf64e2284b56eb"
+    },
+    {
+      "role": "target",
+      "name": "slugify.js",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/tests/targets/known-pass/slugify.js",
+      "sha256": "4ceaaeada10d739cb62ef9d24d2c5cd84b07a0a971d99f1782cbd4a43433a91d"
+    },
+    {
+      "role": "target",
+      "name": "slugify.test.js",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/tests/targets/known-pass/slugify.test.js",
+      "sha256": "114efcdd1cf56a0eac5b2843e6336ee553491d79cd3054e23bd9fc19d47f4408"
+    },
+    {
+      "role": "request",
+      "name": "request.txt",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/tests/targets/known-pass-contract/request.txt",
+      "sha256": "fc92e96e20db2b360d04c942afda5a3786e8e2b2b0a31b52cd75f52d4c104946"
+    },
+    {
+      "role": "criteria",
+      "name": "criteria.txt",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/tests/targets/known-pass-contract/criteria.txt",
+      "sha256": "dbb605bf88a98cc0901a32b7a5e8f7d540fe110b47d6b1fa773b63c9e4852550"
+    }
+  ],
+  "skills": [
+    "jx-logic-red-teaming-ideas"
+  ],
+  "size": "small",
+  "tier": "efficiency",
+  "criteria_count": 3,
+  "test_only_when_prepared": true,
+  "yes_rule": "none needed: every file is a test file"
+}

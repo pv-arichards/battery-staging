@@ -1,0 +1,2 @@
+Undo for originals compatibility test (2026-11-05):
+rm ~/.claude/agents/jxo-finder.md ~/.claude/agents/jxo-refuter.md ~/.claude/agents/jxo-investigator.md ~/.claude/agents/jxo-runner.md ~/.claude/agents/jxo-fixer.md ~/.claude/agents/jxo-council.md

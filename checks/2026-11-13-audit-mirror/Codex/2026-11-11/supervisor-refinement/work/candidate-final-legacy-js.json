@@ -1,0 +1,113 @@
+{
+  "scope": "Actual extracted pure HTML reducer only; every approval/evidence fixture fictional",
+  "html_sha256": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+  "extracted_reducer_sha256": "6a8a6c181fb9b5a93a98a43b51a02a4ea9ad06cad912e58d2710cabcb799a283",
+  "results": [
+    {
+      "case": "actual reducer blocks every independently named absent gate",
+      "result": "PASS"
+    },
+    {
+      "case": "actual reducer enforces mandatory takeover and re-review",
+      "result": "PASS"
+    },
+    {
+      "case": "actual reducer keeps cancellation sticky with reporting and scoped restart",
+      "result": "PASS"
+    },
+    {
+      "case": "actual reducer retains decisions but blocks changed-scope applicability",
+      "result": "PASS"
+    },
+    {
+      "case": "replay declared guided case: Changed scope",
+      "result": "PASS"
+    },
+    {
+      "case": "replay declared guided case: Missing gates",
+      "result": "PASS"
+    },
+    {
+      "case": "replay declared guided case: Fictional spec path",
+      "result": "PASS"
+    },
+    {
+      "case": "replay declared guided case: Cancel and resume",
+      "result": "PASS"
+    },
+    {
+      "case": "reset has all future fictional fields false",
+      "result": "PASS"
+    }
+  ],
+  "traces": [
+    {
+      "name": "Changed scope",
+      "phases": [
+        "SPECIFY",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "SPECIFY"
+      ],
+      "final_message": "Fictional transition only. No real permission or proof was created."
+    },
+    {
+      "name": "Missing gates",
+      "phases": [
+        "SPECIFY",
+        "SPECIFY",
+        "SPECIFY",
+        "SPECIFY",
+        "SPEC_REVIEW_HOLD",
+        "SPEC_REVIEW_HOLD"
+      ],
+      "final_message": "HELD: missing Fictional required review route verified and authorized"
+    },
+    {
+      "name": "Fictional spec path",
+      "phases": [
+        "SPECIFY",
+        "SPECIFY",
+        "SPEC_REVIEW_HOLD",
+        "SPEC_REVIEW_HOLD",
+        "SPEC_REVIEW",
+        "SPEC_REVIEW",
+        "CLIENT_SPEC",
+        "CLIENT_SPEC"
+      ],
+      "final_message": "HELD: missing Fictional Jackson approval of complete Sound standard; Fictional Jackson approval of relevant specification"
+    },
+    {
+      "name": "Cancel and resume",
+      "phases": [
+        "CANCELLED",
+        "CANCELLED",
+        "CANCELLED",
+        "CANCELLED",
+        "CANCELLED",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "SPECIFY"
+      ],
+      "final_message": "Fictional transition only. No real permission or proof was created."
+    }
+  ],
+  "not_tested": [
+    "browser rendering",
+    "DOM event binding",
+    "click behavior",
+    "accessibility",
+    "complete Python/JavaScript parity",
+    "real recorder/validator",
+    "native host enforcement",
+    "formal review",
+    "Sound",
+    "genuine actor/artifact/version-bound authority"
+  ],
+  "isolation": "Only local HTML read, pure functions and literal guided-case data evaluated in a VM without browser/DOM/network bindings; no alternate browser access attempted"
+}

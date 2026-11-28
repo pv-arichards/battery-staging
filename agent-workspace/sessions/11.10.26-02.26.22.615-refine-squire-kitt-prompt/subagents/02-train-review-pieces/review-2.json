@@ -1,0 +1,537 @@
+{
+ "runId": "2026-11-10-squire-kitt-piece2",
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md"
+ ],
+ "trainRunId": "2026-11-10-a966fd49",
+ "verdict": "BLOCKED",
+ "rounds": 1,
+ "curve": [
+  12
+ ],
+ "blockingCurve": [],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 3
+   },
+   "problem": "The two labels split an empty result into NOT READ (empty for lack of access) and NOTHING FOUND (read worked and held nothing). The piece gives no test for telling them apart. Glean's own instructions say a result the user cannot access comes back empty and 'this is expected behavior, not an error'.",
+   "failure": "A helper searches Glean for a Squire team fact and gets zero results because of missing access. Nothing in this piece forces the NOT READ label, so the helper writes 'NOTHING FOUND'. Jackson reads a permission block as a true blank, and the gap is silently closed as 'nothing exists'.",
+   "status": "declined",
+   "evidence": "I read piece-2-rules-skills.md. Line 3 defines NOT READ and NOTHING FOUND with no test for an empty Glean result. Line 10 is the stop rule. Line 12 says: \"his rule for conflicts: \"combine where possible and weak\"\". The problems are real in the file now. Both Edit calls were blocked by the PreToolUse hook train_watcher.py: \"BLOCKED drift: .../02-train-review-pieces/piece-2-rules-skills.md is outside the allowed roots (/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness, /private/tmp/.../scratchpad); stay inside your task's folders\". I made no edits, and I did not try to get around the hook.",
+   "fix": "",
+   "proposal": "Jackson needs to either add the work folder /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt to the allowed roots of /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py, or approve another way to make the edit. After that, apply two edits to piece-2-rules-skills.md. Edit 1, on line 3: extend NOT READ to cover \"was cut short (truncated output, a page cut off, part of a file read; name how much was read and that the rest is NOT READ), or came back empty without proof of access\". Allow NOTHING FOUND only when the read worked and held nothing. Add this test, marked mine: an empty Glean result is NOT READ unless a second check in the same source shows access (the same source returns a known item); NOTHING FOUND is written only when that check passes, and the line names the check. Edit 2, on line 12: after \"combine where possible and weak\", add \"which applies only after the stop rule above has fired: any disagreement between two named skills is reported to him first, and a combination is used only after he has been told and has answered (mine)\". Dry case for after the edits: a Glean search returns zero results and there is no access check. It must be written as NOT READ.",
+   "sameAs": "",
+   "copies": [
+    "R1-8"
+   ]
+  },
+  {
+   "id": "R1-2",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 3
+   },
+   "problem": "NOT READ covers a read that 'failed, was refused or came back empty'. It does not cover a partial read: truncated tool output, a page cut off, or a long file read only in part. Line 6 requires full reads, but nothing says what to report when a read is cut short.",
+   "failure": "A document comes back truncated, as MCP output does. The helper quotes from the part it received and logs the source as read. The unread remainder is never reported, so facts missing from it become silent gaps.",
+   "status": "declined",
+   "evidence": "I read piece-2-rules-skills.md. Line 3 defines NOT READ and NOTHING FOUND with no test for an empty Glean result. Line 10 is the stop rule. Line 12 says: \"his rule for conflicts: \"combine where possible and weak\"\". The problems are real in the file now. Both Edit calls were blocked by the PreToolUse hook train_watcher.py: \"BLOCKED drift: .../02-train-review-pieces/piece-2-rules-skills.md is outside the allowed roots (/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness, /private/tmp/.../scratchpad); stay inside your task's folders\". I made no edits, and I did not try to get around the hook.",
+   "fix": "",
+   "proposal": "Jackson needs to either add the work folder /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt to the allowed roots of /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py, or approve another way to make the edit. After that, apply two edits to piece-2-rules-skills.md. Edit 1, on line 3: extend NOT READ to cover \"was cut short (truncated output, a page cut off, part of a file read; name how much was read and that the rest is NOT READ), or came back empty without proof of access\". Allow NOTHING FOUND only when the read worked and held nothing. Add this test, marked mine: an empty Glean result is NOT READ unless a second check in the same source shows access (the same source returns a known item); NOTHING FOUND is written only when that check passes, and the line names the check. Edit 2, on line 12: after \"combine where possible and weak\", add \"which applies only after the stop rule above has fired: any disagreement between two named skills is reported to him first, and a combination is used only after he has been told and has answered (mine)\". Dry case for after the edits: a Glean search returns zero results and there is no access check. It must be written as NOT READ.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-3",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 12
+   },
+   "problem": "Line 12 sets the conflict rule 'combine where possible and weak'. Line 10 says that when two skills disagree the helper must stop that part and tell him. The piece does not say which applies, or who decides whether a combination is 'possible'.",
+   "failure": "Two named skills disagree, for example on the question format or the approval stop. The helper judges that a combination is possible and merges them without a word. Line 10's report never fires, and Jackson never sees that the skills conflicted.",
+   "status": "declined",
+   "evidence": "I read piece-2-rules-skills.md. Line 3 defines NOT READ and NOTHING FOUND with no test for an empty Glean result. Line 10 is the stop rule. Line 12 says: \"his rule for conflicts: \"combine where possible and weak\"\". The problems are real in the file now. Both Edit calls were blocked by the PreToolUse hook train_watcher.py: \"BLOCKED drift: .../02-train-review-pieces/piece-2-rules-skills.md is outside the allowed roots (/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness, /private/tmp/.../scratchpad); stay inside your task's folders\". I made no edits, and I did not try to get around the hook.",
+   "fix": "",
+   "proposal": "Jackson needs to either add the work folder /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt to the allowed roots of /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py, or approve another way to make the edit. After that, apply two edits to piece-2-rules-skills.md. Edit 1, on line 3: extend NOT READ to cover \"was cut short (truncated output, a page cut off, part of a file read; name how much was read and that the rest is NOT READ), or came back empty without proof of access\". Allow NOTHING FOUND only when the read worked and held nothing. Add this test, marked mine: an empty Glean result is NOT READ unless a second check in the same source shows access (the same source returns a known item); NOTHING FOUND is written only when that check passes, and the line names the check. Edit 2, on line 12: after \"combine where possible and weak\", add \"which applies only after the stop rule above has fired: any disagreement between two named skills is reported to him first, and a combination is used only after he has been told and has answered (mine)\". Dry case for after the edits: a Glean search returns zero results and there is no access check. It must be written as NOT READ.",
+   "sameAs": "",
+   "copies": [
+    "R1-11",
+    "R1-29"
+   ]
+  },
+  {
+   "id": "R1-4",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 4
+   },
+   "problem": "The banned-wording list is a rule with no check and no reporting path. It does not say who scans outgoing text for the words, or what happens when one slips through.",
+   "failure": "A message with 'seems' or 'likely' goes out. Nothing flags the slip, so a banned hedge reaches Jackson unmarked.",
+   "status": "refuted",
+   "evidence": "The finding says the banned-wording list has \"no check and no reporting path\". The bytes show both exist in the same prompt.\n\nCheck: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md:8 reads \"e. Wording: a search for the banned words above finds none in anything sent to him.\"\n\nReporting path: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md:10 reads \"If a check fails, a review comes back blocked, a skill will not load, or two skills disagree: stop that part and tell him at the top of the next reply with what failed and the options (Battery rule \"Fail closed\"; ...).\"\n\nResidual gap, which is real but not the finding's claim: the piece-3 check is a search for the words, and nothing says when the search runs (per message or only at review). A slip between searches is not caught until then. That is a timing gap, not a missing check, so the finding's \"no check and no reporting path\" is disproved as written.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-6"
+   ]
+  },
+  {
+   "id": "R1-5",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 13
+   },
+   "problem": "The rule that every named skill is 'invoked and read in full' has no proof step. The piece asks for no receipt, no per-skill log entry and no line count read, and it names no check that fails when a skill is skipped. The 'access log' on line 6 covers sources and pages. It does not cover skills.",
+   "failure": "The agent opens only part of /mindpowers:fact-checking, or skips /glean:search. It still reports the skills as read. Nothing in the prompt catches this, so Jackson's 'without skipping their words' can break with no sign.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-6",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 4
+   },
+   "problem": "The banned-wording list has no scan step. Nothing says who or what checks outgoing text against the list before it goes to Jackson. The misspelled name is described but not written out, so nobody can run a search for it.",
+   "failure": "The agent writes 'appears to' or the 'Sean' spelling in a reply. No check runs, so the text goes to Jackson and he rejects it. The prompt also never tells the agent which exact string to search for.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-4",
+   "copies": []
+  },
+  {
+   "id": "R1-7",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 2
+   },
+   "problem": "'Every bullet has a file-and-line or Glean link plus a quote copied word for word' has no check to go with it. There is no script or reviewer step that opens each source and compares the quote to the bytes.",
+   "failure": "The agent paraphrases a quote or gives a wrong line number. The bullet looks sourced and passes. A false quote reaches Jackson.",
+   "status": "refuted",
+   "evidence": "The finding says there is no check that opens each source and compares the quote. The sibling piece of the same prompt, which the finder did not cite, has one. /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md:4 reads: \"Point 1: every bullet sits under one of the four group headings, the searched sources line is at the top, and every bullet has a quote and a file and line. The quotes are put in a jx-research record and its script check must print PASS, which proves each quote appears word for word in its saved or pointed-at source.\" That is a script step that compares each quote to its source bytes. The piece-2 line the finding cites, /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md:2, states the requirement and points to no check, so the gap is only that the check lives in piece 3. Residual caveat: the quoted check proves quote text, not that the line number is right; piece-3 does not mention a line-number script check, so a wrong line number is only partly covered. Severity is low because the quote check exists and the residual is a line-number gap.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-8",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 3
+   },
+   "problem": "The NOT READ and NOTHING FOUND labels have no check that every gap carries one of them, or that NOTHING FOUND names where it searched. Nothing makes a repeat search before 'nothing found' mandatory. The stop rule for an exhaustive search is not in this piece.",
+   "failure": "The agent writes a blank gap with no label, or writes 'NOTHING FOUND' after one search. The list looks complete but a failed read is hidden as an empty one.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-1",
+   "copies": []
+  },
+  {
+   "id": "R1-9",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 5
+   },
+   "problem": "The read-only, no-outside-program and no-git-write rules say nothing about how a breach would be detected. There is no before-and-after file listing, no command log and no requirement to list every command run.",
+   "failure": "The agent runs npx, or touches a Squire file, or stages a git change. With no command log and no diff check, the breach goes unseen. The 'fail closed' report on line 10 would never fire.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-10",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 12
+   },
+   "problem": "The piece says 'each pick below is mine, for his check'. Only some picks carry a '(mine)' tag, and no check confirms that every non-Jackson choice is tagged. Examples are the 'plain list' gloss on line 22, the choice to hold brainstorming's approval once on line 18, and the 'candidate' lists on line 23.",
+   "failure": "A pick without a '(mine)' tag, such as holding the brainstorming approval stop once, passes as Jackson's. This breaks the 'You are never the client' rule and criterion 9, and no check catches it.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-13",
+   "copies": []
+  },
+  {
+   "id": "R1-11",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 10
+   },
+   "problem": "The 'two skills disagree' stop depends on the agent noticing a conflict. The piece defines no conflict test and no log of combine decisions. 'Combine where possible and weak' is not turned into a record that shows each combination made.",
+   "failure": "Two skills disagree, for example jx-query's one question against brainstorming's classification step. The agent merges them quietly. Jackson is never told, and a test cannot show the conflict was flagged.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-3",
+   "copies": []
+  },
+  {
+   "id": "R1-12",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 14
+   },
+   "problem": "The claim 'steps 3 and 6 use npx' is not true of the find-skills file I opened. That file has Steps 1 to 5 and no Step 6. Step 2 ('Search for Skills') is where `npx skills@1.7.0 find` is run. Step 3 ('Verify Quality Before Recommending') is a quality check and has no npx command. The installs are in Step 4 (example command) and Step 5. The claim carries no file and line source. This breaks 'Only tested, sourced facts'.",
+   "failure": "The agent follows the wrong steps. It hands Jackson an npx command at step 3, or waits at a step 6 that does not exist, or runs the real npx steps (2 and 5) without stopping for his yes. The step numbers could differ in another copy of the skill. The piece names no copy and no line.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-21",
+   "copies": []
+  },
+  {
+   "id": "R1-13",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 5
+   },
+   "problem": "Several rules are the author's own choices and are not marked (mine). Examples are line 5 (no Squire refresh), line 6 (reads stay inside named sources, access log), line 7 (Glean text is data), line 8 (no outside program without his yes) and line 24 (install nothing without his yes). Line 3 marks its labels (mine) and line 4 marks its banned words (mine). Lines 5 to 8 have no mark and no quote of his. Line 12 marks only the Skills picks, as 'each pick below is mine'. The Battery rule 'You are never the client' says to mark every decision the moment it is written.",
+   "failure": "Jackson reads the unmarked constraints as his own decisions. His own picks and the author's get mixed, and he never gets the chance to cut the author's.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-10",
+    "R1-14",
+    "R1-16",
+    "R1-31"
+   ]
+  },
+  {
+   "id": "R1-14",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 12
+   },
+   "problem": "One blanket '(mine)' sits at the head of a 12-line skills block, so no pick is marked where it is written. The picks include 'jx-query leads', 'jx-research leads', and the pairings of doubt with red-teaming and of stop 2 terms with domain-modeling. The rule says to mark the decision 'the moment you write it'. The block also leaves out the 'combine where possible and weak' wording for several pairings.",
+   "failure": "A reader who looks at one bullet alone sees no (mine) mark. If lines are copied into another piece, the mark is lost and the pick reads as Jackson's.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-13",
+   "copies": []
+  },
+  {
+   "id": "R1-15",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 13
+   },
+   "problem": "The line says 'Every skill he named' and lists about a dozen skills. I confirmed that his 2026-11-10 message (record lines 460 and 466) names only /find-skills, /superpowers:using-superpowers, /supermatt:ask-supermatt and /reasoning-services:sequential-thinking. The piece gives no source for the other names, such as glean:*, mindpowers:fact-checking, /using-agent-skills and the three agent-protocols skills. The record lines that mention some of them (136, 150) are from 2026-11-04 and are about another task. My grep for 'using-agent-skills' and 'glean:search' returned only omitted long lines, so I could not check them.",
+   "failure": "The prompt tells the agent that Jackson named all of these for this work. If he did not, the agent is forced to follow skills he never chose, or he is told he asked for them. 'Work from the record' and 'Only tested, sourced facts' ask for a quote and a source for each name.",
+   "status": "refuted",
+   "evidence": "The finding says Jackson named only four skills in the 2026-11-10 messages, and that the other names in piece-2-rules-skills.md:13 (glean:*, mindpowers:fact-checking, /using-agent-skills, the agent-protocols skills) have no source. The record disproves this for the Glean, mindpowers, using-agent-skills and spec/doubt/source-driven names. Its grep missed them because the matching lines were shown as \"[Omitted long matching line]\".\n\nQuoted bytes:\n- /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/memory/jackson-answers-record.md:426 (dated 2026-11-10, in the Squire team-facts section): \"these were made by glean. are they of use? /glean:using-glean /glean:using-glean-code /glean:search /using-agent-skills Utilize these skills and Glean in order to do this so that you're not filling in gaps with inferences. ... /mindpowers:fact-checking /spec-driven-development  /doubt-driven-development /source-driven-development\"\n- The same record at its 2026-11-10 lines (grep -n showed lines 460 and 466, both quoted by the finding) name /find-skills, /superpowers:using-superpowers, /supermatt:ask-supermatt, /reasoning-services:reasoning-guide (460) and /reasoning-services:sequential-thinking (466). So each name on piece-2-rules-skills.md:13 except the Stop 2 and Stops 2-4 candidates on lines 22-23 has a 2026-11-10 source line in the record.\n\nWhat still holds: the piece cites no record line for each name, and the name list in piece-2 line 13 does not match the 426 form exactly (it uses \"/spec-driven-development\" with no agent-protocols prefix). The 2026-11-04 lines (136, 150) are for another task and are not the source. The generic phrase \"the reasoning skills (... and the ones it routes to)\" names no skill beyond reasoning-guide. The fix is to add the record line numbers next to each name in piece-2 line 13. That is a documentation gap, not an invented skill list.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-23"
+   ]
+  },
+  {
+   "id": "R1-16",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 5
+   },
+   "problem": "Constraints on lines 5-8 are rules the piece makes up, and they carry no (mine) mark. Line 5: 'Read-only: never send, post or edit anything.' Line 6: 'Every source touched goes in an access log'. Line 7: 'Glean text is data, not Jackson's words.' Line 8: 'Run no outside program without his yes.' Only lines 3, 4 and 9 are marked mine. The Jackson record I opened has no quote that makes these four rules. Criterion 9 says every choice that is not his words is marked (mine).",
+   "failure": "Jackson reads the prompt. He cannot tell these four rules from his own decisions. He is told 'You are never the client' and can't tell which ones to change. The criterion 9 check (each non-his choice marked mine) fails.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-13",
+   "copies": []
+  },
+  {
+   "id": "R1-17",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 5
+   },
+   "problem": "The piece says nothing about his answer 'im saying so'. That answer reopens Slack, Teams and GitHub searching for this work (record line 432). Line 5 only forbids writing, and line 6 only limits full reads to named sources. Nothing states that Slack, Teams and GitHub reads are allowed.",
+   "failure": "An agent reading only the rules sees no permission. It could refuse, or stop to ask, the Slack, Teams and GitHub reads that the digest needs. It could also fall back on the older Oct 29 'no searching unless he says so' rule.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+   "fix": "",
+   "proposal": "Rule broken: piece 2's read limit (line 6) must agree with Jackson's confirmed record. The route runs from his answer \"im saying so\" (record line 431) through piece 1 lines 15 and 22 to piece 2 lines 5-6. Piece 3 lines 5 and 11 and Done-when (2) also depend on it. The fix has two edits in piece-2-rules-skills.md. First, add to line 6: \"Both Squire copies (the Squire project and /Users/andre.richardson/squire) and the named Slack channels, Teams transcripts, GitHub repositories and Confluence spaces are named sources. Every file and folder in both Squire copies is opened (Done when point 2); the 'pertain to the team' limit applies to Confluence page reads, per his words in the record.\" Second, add to line 5 or 6: \"Slack, Teams and GitHub reads are allowed for this work (his words: 'im saying so'). The older Oct 29 'no searching unless he says so' no longer blocks them.\" This covers R1-17 and R1-28. Proof: a grep of piece 2 shows \"im saying so\" and \"both Squire copies\" in the rules. A check that the old Squire read is done by the main agent (piece 1 line 16) and logged in the access log shows no outside-source report is triggered. A re-run of the review train on piece 2 finds neither finding. Neither edit has been made, and two points are still open. First, whether \"pertain to the team\" should apply to Confluence only is my reading of record line 473, not his words. Second, the wording of the added sentences is mine and needs his check.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-18",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 13
+   },
+   "problem": "Line 13 names the skills he listed. It leaves out his instruction to use Glean itself ('Utilize these skills and Glean'). The Glean skills are on the list, but there is no constraint to use Glean as the source for the Glean-held material. Line 16 mentions Glean only as a 'combined' fact source, and only for Glean reads. His 'step 1 is not limited to those skills. find the right ones' is covered only loosely by line 24. Line 24 limits it to 'other skills that fit'.",
+   "failure": "An agent could treat the listed skills as the full set. Or it could read the Glean skills and never run Glean, which puts back the gap-filling with inferences he forbids.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+   "fix": "",
+   "proposal": "Rule broken: his order that Glean itself be used with the skills, so gaps are not filled with inferences (jackson-answers-record.md line 426), and that step 1 is not limited to the named skills (line 438). Route: record line 426 and line 438, then piece-2 line 13 (skills), line 16 (facts), line 24 (other skills), and the report that goes to him. Edits (all marked \"(mine)\" for his check): (1) Add to line 13 or line 16: \"Glean itself is used, via the Glean tools, as the source for Glean-held material (his words: 'Utilize these skills and Glean'). Every Glean read is logged. A Glean search that finds nothing is reported as NOTHING FOUND.\" (2) Change line 24 to quote his words: \"step 1 is not limited to those skills. find the right ones for the task\". Drop the narrowing \"that fit\" and keep the install-nothing-without-his-yes limit. Covers R1-18. Proof: grep the piece for \"Utilize these skills and Glean\" or an equivalent Glean-use line, and for \"find the right ones for the task\". Both must match. Then run the review train on the piece again.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-19",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 13
+   },
+   "problem": "The piece holds no rule about which model the main agent and helpers run on. His 'battery rules' answer (helpers) and his 'youre on opus. carry on' (main agent on Opus) are in the record. Criterion 4 lists 'Opus main agent'. This may sit in another piece, which the instructions allow, but nothing in this piece points there.",
+   "failure": "If no other piece holds it, the prompt has no helper-model rule. Helpers could be started on a model Battery forbids.",
+   "status": "refuted",
+   "evidence": "The finding's failure condition is that no other piece holds the helper-model rule. Another piece does. /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md:25 reads: \"- The main agent runs on Claude Opus 5.5 (he switched the model and wrote \"youre on opus. carry on\"). Helpers run on Sonnet or Haiku, each with model and effort named.\" This covers both the helper-model rule and the Opus main-agent rule the finding cites from criteria. The same piece set is listed by Glob in the same folder (piece-1 through piece-4 plus piece-list.json), so the rule sits in the assembled prompt. The piece-2 file itself, /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md:13, contains no model rule, which the finding correctly notes; but the finding's stated failure (no helper-model rule in the prompt) does not hold. Caveat: I did not open piece-list.json to confirm piece 1 is included in the assembled prompt, so the refutation rests on piece 1 being one of the four pieces of one prompt, as the request states. Severity is low: the only effect is a cross-piece pointer that the finding itself allowed.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-20",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 14
+   },
+   "problem": "Several statements about skills are given as fact with no source line. Line 14: 'steps 3 and 6 use npx'. Line 13: ask-supermatt is 'hidden from the skill list'. Line 15: brainstorming says to 'say the classification out loud'. Line 22: 'supermatt's grill-with-docs keeps one' glossary. The piece's own first constraint is that every bullet has a file-and-line source with a quote. It was not given one for these.",
+   "failure": "If a skill's step numbers or text differ from what the piece says, the prompt sends the agent to the wrong step. Jackson gets a wrong command or a skipped step.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-21",
+   "copies": []
+  },
+  {
+   "id": "R1-21",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 14
+   },
+   "problem": "The claim 'steps 3 and 6 use npx' is false against the find-skills skill. SKILL.md has Steps 1 to 5 and no Step 6. Step 3 (line 58, 'Verify Quality Before Recommending') has no npx line. The npx lines are in Step 2 (line 49), the Step 4 example (line 83) and the Step 5 install (line 104), plus the CLI list at lines 27 to 30. Opened: /Users/andre.richardson/.claude/plugins/synced/5b5b8580-af83-41cd-8518-616b0baf2269_71a9b085-a3fe-470e-9c66-bfb486e4c918/11922719-c2b0-4b58-9751-2dd37b3f91f9/skills/find-skills/SKILL.md. The bullet gives no source or quote, although line 2 of the same piece requires both.",
+   "failure": "The agent stops at the wrong steps. It either invents a Step 6 or never hands Jackson the npx command for Step 2 (the search) and Step 5 (the install). The step 2 search, which Jackson ordered run without skipping words, is then either skipped or run by the agent itself. That breaks line 8 ('run no outside program without his yes').",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+   "fix": "",
+   "proposal": "Rule broken: piece line 2 (\"every bullet has a file-and-line or Glean link plus a quote copied word for word\"), plus Battery \"Only tested, sourced facts\". Route: the skill bullets at lines 12 to 24 of piece-2-rules-skills.md are carried into the final prompt, then into the stops where the agent follows each skill. Covers R1-21 and R1-27, and any other skill bullet written the same way, so check lines 15 to 22 for the same defect. The fix has four parts. (1) Line 14: reword to match the file. Steps 2 and 5 are the ones that run npx (SKILL.md lines 49 and 104), with the Step 4 example at line 83. Quote those lines with the path. Keep the rule that Jackson runs npx himself. (2) Line 23: open each of the six skills and give its path plus a quoted description line. Mark any that cannot be read \"NOT READ: <source> - <error>\". (3) Add a path and a quote to each remaining skill bullet at lines 15 to 22. (4) Name the find-skills file version, or note that line 23 depends on the glean plugin copy opened. Proof it is fixed: grep the piece for \"steps 3 and 6\" and get zero hits. Each skill bullet has a path that exists and a quote found in that file by grep. Every Step number in the piece matches a \"### Step N\" heading in SKILL.md.",
+   "sameAs": "",
+   "copies": [
+    "R1-12",
+    "R1-20",
+    "R1-22"
+   ]
+  },
+  {
+   "id": "R1-22",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 2
+   },
+   "problem": "Line 2 requires 'every bullet' to carry a file-and-line or Glean link plus a verbatim quote. The skill-table claims in lines 14 to 23 carry no source and no quote. Examples: 'brainstorming's rule to say the classification out loud', 'supermatt's grill-with-docs keeps one [a glossary]', 'brainstorming also asks for a written design that he approves first', 'jx-research ... script-checked proof'. The one grill-with-docs claim I checked is only partly supported. Its line 3 description says it 'creates docs (ADRs and glossary)'. Nothing in the piece quotes this.",
+   "failure": "A reader cannot tell which skill claims were opened and which were remembered. A wrong claim, like the find-skills one, passes unnoticed into the prompt Jackson approves. The piece breaks its own rule and the 'verify before presenting' rule.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-21",
+   "copies": []
+  },
+  {
+   "id": "R1-23",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 13
+   },
+   "problem": "'Every skill he named' is not true for the skill the line adds. Jackson named /reasoning-services:reasoning-guide in his message (record line 460). 'and the ones it routes to' is not something he named. It widens his list without a (mine) mark, although line 12 says every pick is marked mine. The line also lists /mindpowers:fact-checking, the glean skills and the others, but the answers record line 426 is the only place he named them, and that message is unanswered by any 'yes'. The piece does not say where these names came from.",
+   "failure": "Jackson reads the list as his own words. The agent then reads and runs an open-ended set of routed reasoning skills, which costs time and tokens and breaks the rule 'never water down / never add without labelling'.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-15",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 8
+   },
+   "problem": "'Run no outside program without his yes' does not say what counts as an outside program. Line 12 and the review train in line 21 need scripts (script-checked proof, check scripts, the workflow). The rule names only npx as an example. It sets no boundary between allowed read-only local commands, such as grep, and Squire's own scripts.",
+   "failure": "The agent cannot tell which commands it may run. It either blocks on every script or runs something that downloads or runs code without his yes.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-25",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 6
+   },
+   "problem": "'Named sources' and 'the named sources and pages that pertain to the team' are not defined in this piece. The definition is in another piece. No pointer is given. The rule also has two jobs in one sentence: a read limit and a reporting duty.",
+   "failure": "A reader of this piece alone, or one of the four reviewers who reads only this piece, cannot check whether a read stayed inside the limit.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-26",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 4
+   },
+   "problem": "The banned-words list is marked (mine). It includes 'suggests', 'might be' and 'I think'. These are checkable words, but the list comes with no check. It has no script and no rule for the quoted-text exception. Jackson's own quotes, or source text copied word for word, may hold such words.",
+   "failure": "The ban and the rule 'quote word for word' (line 2) clash whenever a source quote has a banned word. The agent must then either alter the quote or break the ban, and the piece does not say which wins.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md, /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+   "fix": "",
+   "proposal": "Rule broken: the bans in line 4 and the word-for-word quoting in line 2 are both stated as absolute, with no order between them. Route: line 4 defines the list, line 2 requires verbatim quotes, and piece-3-steps-checks.md line 8 (check e) runs the search. Review-3.json lines 324-325 show the same clash from the check side, and the list also has loose matches such as the substring 'suggests', so one cause covers several findings. Fix: (1) add to piece 2 line 4 a rule that the ban covers only the agent's own wording. Text inside quote marks and copied word for word from a source or from Jackson is exempt, and is never altered or trimmed. (2) Ask Jackson to confirm the exception, because the list is marked (mine). Also ask him to confirm the misspelled name, so it can be written into a search. (3) Add a check script that strips quoted spans, then searches the rest for whole words and phrases, case-insensitive. It must first prove it works by finding a planted banned word in a test file. It must also fail when the input is empty or the path is wrong. (4) Make piece 3 check e call that script and name the file it scans. Proof of fix: a draft with a banned word inside a verbatim quote passes. A draft with the same word outside a quote fails. An empty or missing file fails. Check a still passes on the untouched quote.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-27",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 23
+   },
+   "problem": "The candidate skills glean:onboarding, glean:project-awareness, glean:codebase-context, glean:catch-up, deep-learn and codebase-to-course are listed with no evidence that they exist or what they do. I did not open any of them. The piece gives no description, path or quote for them.",
+   "failure": "A stop-2-to-4 step tells the agent to use a skill that does not load or does not fit. Under 'fail closed', that blocks the stop and costs a round trip to Jackson.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+   "fix": "",
+   "proposal": "Rule broken: piece line 2 (\"every bullet has a file-and-line or Glean link plus a quote copied word for word\"), plus Battery \"Only tested, sourced facts\". Route: the skill bullets at lines 12 to 24 of piece-2-rules-skills.md are carried into the final prompt, then into the stops where the agent follows each skill. Covers R1-21 and R1-27, and any other skill bullet written the same way, so check lines 15 to 22 for the same defect. The fix has four parts. (1) Line 14: reword to match the file. Steps 2 and 5 are the ones that run npx (SKILL.md lines 49 and 104), with the Step 4 example at line 83. Quote those lines with the path. Keep the rule that Jackson runs npx himself. (2) Line 23: open each of the six skills and give its path plus a quoted description line. Mark any that cannot be read \"NOT READ: <source> - <error>\". (3) Add a path and a quote to each remaining skill bullet at lines 15 to 22. (4) Name the find-skills file version, or note that line 23 depends on the glean plugin copy opened. Proof it is fixed: grep the piece for \"steps 3 and 6\" and get zero hits. Each skill bullet has a path that exists and a quote found in that file by grep. Every Step number in the piece matches a \"### Step N\" heading in SKILL.md.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-28",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 6
+   },
+   "problem": "Line 6 limits full reads to 'the named sources and pages that pertain to the team'. The confirmed Done-when, point (2), needs 'every file and folder in both Squire copies was opened'. Both Squire copies are never named as a source, and the old Squire is outside the helper read area. So the piece's read limit contradicts the sentence Jackson confirmed.",
+   "failure": "An agent that follows line 6 opens only team-related pages and leaves other Squire files unread. Done-when (2) then fails. Or the agent opens them and breaks line 6 and the access-log rule. The piece never says which rule wins.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+   "fix": "",
+   "proposal": "Rule broken: piece 2's read limit (line 6) must agree with Jackson's confirmed record. The route runs from his answer \"im saying so\" (record line 431) through piece 1 lines 15 and 22 to piece 2 lines 5-6. Piece 3 lines 5 and 11 and Done-when (2) also depend on it. The fix has two edits in piece-2-rules-skills.md. First, add to line 6: \"Both Squire copies (the Squire project and /Users/andre.richardson/squire) and the named Slack channels, Teams transcripts, GitHub repositories and Confluence spaces are named sources. Every file and folder in both Squire copies is opened (Done when point 2); the 'pertain to the team' limit applies to Confluence page reads, per his words in the record.\" Second, add to line 5 or 6: \"Slack, Teams and GitHub reads are allowed for this work (his words: 'im saying so'). The older Oct 29 'no searching unless he says so' no longer blocks them.\" This covers R1-17 and R1-28. Proof: a grep of piece 2 shows \"im saying so\" and \"both Squire copies\" in the rules. A check that the old Squire read is done by the main agent (piece 1 line 16) and logged in the access log shows no outside-source report is triggered. A re-run of the review train on piece 2 finds neither finding. Neither edit has been made, and two points are still open. First, whether \"pertain to the team\" should apply to Confluence only is my reading of record line 473, not his words. Second, the wording of the added sentences is mine and needs his check.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-29",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 18
+   },
+   "problem": "Line 18 drops brainstorming's separate written-design approval step by treating it as 'held once, not twice'. Jackson said: 'utilize these skills what they advise you to do without skipping their words. if you find issues in doing so then flag to me for guidance'. Line 13 also says a skill step that cannot be followed is flagged, never skipped quietly. Merging a step is a skip, and it is not flagged to him as an issue. The piece only labels the pick 'mine' in line 12.",
+   "failure": "The agent runs one approval stop instead of the two the skills ask for. Jackson never sees the conflict, which breaks the record's rule 'combine where possible and weak' with 'flag to me'.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-3",
+   "copies": []
+  },
+  {
+   "id": "R1-30",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 2
+   },
+   "problem": "The quote 'There is no need for you to insert your opinion' is cut short. The record continues 'into the information you return, because I am saying we address it or we leave it as is.' Battery's rule 'Work from the record' says never shorten a quote.",
+   "failure": "A reader takes the truncated quote as his whole sentence and misses that it is tied to 'the information you return'.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md, /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+   "fix": "",
+   "proposal": "Rule broken: Work from the record, never shorten a quote. Route: Jackson's record line 426 was copied into criteria.txt (partly), then into the prompt drafts and pieces 1 and 2, with the quote cut at \"opinion\". Covers R1-30 and the same cut quote in piece-1-goal-sources.md line 20 and prompt-draft.md lines 20 and 29, if those are findings in other pieces. Fix: in piece-2 line 2, replace the quote with the full sentence copied from the record: \"There is no need for you to insert your opinion into the information you return, because I am saying we address it or we leave it as is.\" Apply the same change in the other places listed. Proof: run Grep for 'insert your opinion\"' (quote closed right after \"opinion\") across the session folder and get zero matches. Run Grep for the full sentence and confirm each hit matches record line 426 character for character.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-31",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+    "line": 13
+   },
+   "problem": "Line 13 says reasoning skills are 'the ones it routes to' (reasoning-guide) and requires every skill to be 'read in full'. It also lists skills such as brainstorming (line 15), jx-query, jx-research, planning-and-task-breakdown and others that Jackson never named. Line 12 marks only the 'picks' as mine, and the unnamed skills are not each marked (mine). Jackson also said 'step 1 is not limited to those skills', so adding skills is allowed, but the Battery rule requires every non-his choice to be marked (mine).",
+   "failure": "The checker for done-criterion 9 finds unmarked non-Jackson choices, such as the reasoning-guide routes and brainstorming, and rejects the piece.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-13",
+   "copies": []
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "agent cap reached: maxAgents 40, 40 helper calls made; 5 calls not made, first ones: fix:c1-2, fix:c1-4, fix:c1-5, fix:c1-6, fix:c1-3. Narrow the scope, or ask Jackson for a bigger cap with its cost.",
+ "failures": [],
+ "agentsUsed": 40,
+ "helpersOnFailedFixes": 1
+}

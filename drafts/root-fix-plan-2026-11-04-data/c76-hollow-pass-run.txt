@@ -1,0 +1,35 @@
+predraft_check.py  2026-11-04 21:27:05
+draft: /private/tmp/claude-501/-Users-andre-richardson-Documents-jackson-richards/93693643-3fe7-451d-b335-c09587c39f4a/scratchpad/c76/drafts/toy.md (15 lines, sha256 d6b99791a845a1e5)
+
+id   check                                                 FAIL  WARN  PASS  looked
+P1   cited absolute paths exist                               0     0     1       1
+P2   cited file:line exists and is not blank               NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+P3   quoted words are at the cited line                    NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+P4   no quote shortened with an ellipsis                   NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+P5   ˢʳᶜ mark has a locator                                   0     0     0       0
+P6   absence claims show the search                        NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+M1   every (mine) tag has an Open question                 NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+M2   every Open question says what it blocks                  0     0     0       1
+M3   Open questions are independent                           0     0     0       1
+M4   chosen limits carry a source or (mine)                NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+X1   section references resolve                               0     0     0       2
+X2   fail-rule references resolve                          NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+X3   question names resolve                                NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+X4   every receipt finding has a row                       NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+X5   criteria are used and defined                            0     1     0       1
+C1   no codes in Jackson parts                                0     0     0       6
+C2   no banned words in Jackson parts                         0     0     0       6
+C3   no file:line, backticks or numerals in Jackson parts     0     0     0       6
+R1   draft number within 3                                    0     0     0       0
+R2   status and receipt                                       0     0     0       1
+E1   cited lists echoed (hint only)                        NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+
+TOTAL: 0 FAIL, 1 WARN
+
+[INFO] P5 line 5: Part A carries 0 ˢʳᶜ marks; their locators must be in B1 (0 rows). Script cannot match them one to one.
+[WARN] X5 line 0: no 'Success criteria' section found
+[INFO] R1 line 1: title says version 1; 0 receipt(s) in checks/ name this draft: none
+[INFO] R2 line 3: status UNCHECKED (correct while no separate agent has checked this version)
+
+RESULT: no scriptable FAIL; WARN items still need a reader
+script exit code: 0

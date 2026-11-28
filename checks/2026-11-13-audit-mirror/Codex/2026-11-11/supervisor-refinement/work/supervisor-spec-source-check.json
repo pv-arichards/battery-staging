@@ -1,0 +1,208 @@
+{
+  "status": "Source/quote/document-integrity check only; not formal review, Sound approval, host enforcement proof or native defect reproduction",
+  "checked_at_utc": "2026-11-11T23:34:22.414927+00:00",
+  "baselines": {
+    "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md": "a4f27ba3506db8ce6ee480feb8f160be550c739cb0613480b255e17bc0e172c8",
+    "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/memory/jackson-answers-record.md": "d369cdfb7309d914ddcef8e984123d4c82e9c9ffdad1efe30b57675a59ecc2b0",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md": "2736adccb390298b5390e49547cfb7ae163a48399d125a7e6bd4d5b19e31d1b1",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md": "b9d05b4259c14550bbffbaafd8201492129926d37ede716db352c6e4f91b404d",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/context-engineering/SKILL.md": "5ee2929d3aded01587aa24fc9907693c8820f87f807ea0c52a263af718b62d0b",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md": "7c8927361b7f0b4346e10b19e1934ec2e0c7365d6f0f11ff021bb810e003a982",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPERVISOR-EVIDENCE-MAP.md": "bcbcb33c7308b3e323b7d945831c539ca2eefd2f8c438ec300946f28a784a3ac"
+  },
+  "checks": [
+    {
+      "name": "latest exact quote vs supplied conversation",
+      "pass_": true,
+      "detail": "UTF-8 comparison, prefix formatting excluded; only latest message, not full transcripts"
+    },
+    {
+      "name": "latest exact quote vs shared rulings",
+      "pass_": true,
+      "detail": "UTF-8 comparison, prefix formatting excluded"
+    },
+    {
+      "name": "latest exact quote vs prepared append",
+      "pass_": true,
+      "detail": "Prepared local append also retained"
+    },
+    {
+      "name": "preserved Sound criterion 1 \u2014 fresh failing baseline",
+      "pass_": true,
+      "detail": "Exact full question/answer/interpretation block retained"
+    },
+    {
+      "name": "preserved Sound criterion 2 \u2014 real recorder and validator; mandatory protocol steps",
+      "pass_": true,
+      "detail": "Exact full question/answer/interpretation block retained"
+    },
+    {
+      "name": "preserved Sound criterion 3 \u2014 regression sensitivity; source attribution first",
+      "pass_": true,
+      "detail": "Exact full question/answer/interpretation block retained"
+    },
+    {
+      "name": "preserved Sound criterion 4 \u2014 separate test and repair authorship",
+      "pass_": true,
+      "detail": "Exact full question/answer/interpretation block retained"
+    },
+    {
+      "name": "preserved Sound plan estimates \u2014 authorized fallback to relative complexity/risk",
+      "pass_": true,
+      "detail": "Exact full question/answer/interpretation block retained"
+    },
+    {
+      "name": "source path B",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md"
+    },
+    {
+      "name": "source heading B: Work from the record, not from memory",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md"
+    },
+    {
+      "name": "source heading B: Ready to hand off or compact",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md"
+    },
+    {
+      "name": "source heading B: Test what Jackson asked for",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md"
+    },
+    {
+      "name": "source heading B: The main agent plans, delegates, reviews and reports",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md"
+    },
+    {
+      "name": "source heading B: Plans pass review in three rounds at most",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md"
+    },
+    {
+      "name": "source heading B: Check it before you say it",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md"
+    },
+    {
+      "name": "source heading B: Small pieces, never the whole thing at once",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md"
+    },
+    {
+      "name": "source path S",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md"
+    },
+    {
+      "name": "source heading S: The Gated Workflow",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md"
+    },
+    {
+      "name": "source heading S: Phase 1: Specify",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md"
+    },
+    {
+      "name": "source heading S: Phase 2: Plan",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md"
+    },
+    {
+      "name": "source heading S: Phase 3: Tasks",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md"
+    },
+    {
+      "name": "source heading S: Phase 4: Implement",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md"
+    },
+    {
+      "name": "source path C",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/context-engineering/SKILL.md"
+    },
+    {
+      "name": "source heading C: Restartable Session Boundaries",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/context-engineering/SKILL.md"
+    },
+    {
+      "name": "source path INDEX",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md"
+    },
+    {
+      "name": "source path EVIDENCE",
+      "pass_": true,
+      "detail": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPERVISOR-EVIDENCE-MAP.md"
+    },
+    {
+      "name": "internal heading Purpose and boundary",
+      "pass_": true,
+      "detail": "Canonical SPEC heading exists"
+    },
+    {
+      "name": "internal heading Required operating contract",
+      "pass_": true,
+      "detail": "Canonical SPEC heading exists"
+    },
+    {
+      "name": "internal heading Monitoring coverage inherited from the main specification",
+      "pass_": true,
+      "detail": "Canonical SPEC heading exists"
+    },
+    {
+      "name": "internal heading Skills to address in the completed contract",
+      "pass_": true,
+      "detail": "Canonical SPEC heading exists"
+    },
+    {
+      "name": "internal heading Required acceptance subjects \u2014 details still unresolved",
+      "pass_": true,
+      "detail": "Canonical SPEC heading exists"
+    },
+    {
+      "name": "internal heading Open work; no default decisions",
+      "pass_": true,
+      "detail": "Canonical SPEC heading exists"
+    },
+    {
+      "name": "internal heading Specification completeness and SDLC gates",
+      "pass_": true,
+      "detail": "Canonical SPEC heading exists"
+    },
+    {
+      "name": "Sound remains rejected/unapproved",
+      "pass_": true,
+      "detail": "Explicit scope phrases inspected; not a semantic proof over all text"
+    },
+    {
+      "name": "implementation/execution remains held",
+      "pass_": true,
+      "detail": "Explicit current-state hold retained"
+    },
+    {
+      "name": "single SPEC-named file in canonical folder",
+      "pass_": true,
+      "detail": [
+        "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md"
+      ]
+    },
+    {
+      "name": "all prior settled client decisions preserved",
+      "pass_": true,
+      "detail": "Entire Settled client answers section up to latest rejection compared byte-for-byte with first patch proposed snapshot, including cadence, correction, delivery, takeover, continuation, evaluation approvals and individual Sound decisions."
+    }
+  ],
+  "limits": [
+    "Latest conversation message manually transcribed into this check; original session transcript not harvested or certified.",
+    "No native tests, host/model/server runs or Git mutations performed.",
+    "Canonical duplication check is limited to SPEC-named files in the authoritative supervisor folder; local proposed copies are explicitly noncanonical.",
+    "Structural checks do not prove semantic completeness or formal review readiness."
+  ]
+}

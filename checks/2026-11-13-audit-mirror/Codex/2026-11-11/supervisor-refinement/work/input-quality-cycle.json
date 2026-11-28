@@ -1,0 +1,413 @@
+{
+  "recorded_utc": "2026-11-12T19:35:11.649512+00:00",
+  "user_continuation_exact": "go",
+  "continuation_provenance": "Current user message in this chat; this record does not invent a native record ID or message timestamp.",
+  "scope": "Internal preparation-quality checks only; no SESSION-STATE target review/send/execution.",
+  "candidate_sha256": "bf22ff65be6253e0f801713b17f2561f2c06d5203ee8e84aa37c5ca14a84b9a6",
+  "manifest_sha256": "3d99342ab7e44db4f1e35645933d39047feebeabda2b585bc81bf2487932d576",
+  "hypothesis_under_inspection": "The candidate instructions and supplied context are sufficient and internally consistent for the defined one-target preparation purpose. NOT established.",
+  "why_it_matters": "A reviewer must not invent context, authority or missing-source disposition.",
+  "mechanical_checks": {
+    "historical_base_matches": true,
+    "additional_exact_slices_match_sources": 115
+  },
+  "independent_inspections": [
+    "/root/check_input_instructions",
+    "/root/check_input_evidence"
+  ],
+  "instruction_report": "work/input-instruction-quality-findings.md",
+  "instruction_report_sha256": "468cead0fdeace7cd05882f93d84374c4b6f49610e8dfa03be0ae35d89a5b3bb",
+  "evidence_report_status": "Original reports returned; bounded original-finding and two affected-delta dispositions recorded in current sidecar.",
+  "cross_model_offer": "ANSWERED: call_6b43d37cfdfe428c95575cea541f106a selected local findings, correction and independent recheck; no verified different-model challenge or new run authority.",
+  "reconciliation": "Six original input-preparation findings have bounded dispositions; NEW-1 and TEMPORAL-1 corrected and independently rechecked in their assessed deltas. No whole-input or target endorsement.",
+  "limits": "Byte identity is not semantic sufficiency, author/reviewer model variety, target correctness, Sound or formal clearance.",
+  "administrative_updates": [
+    {
+      "recorded_utc": "2026-11-12T19:42:13.830773+00:00",
+      "recorded_utc_meaning": "Actual administrative recording time; no user-message event timestamp or native identity invented.",
+      "previous_status": {
+        "evidence_report_status": "PENDING; not presumed complete.",
+        "cross_model_offer": "Sent through request_user_input_async for this new internal inspection; answer pending. No additional-model run authorized.",
+        "reconciliation": "HELD pending required offer disposition; no reported issue is adopted by this mechanical check."
+      },
+      "source": "Parent administrative assignment and opened root reconciliation; report headings/hashes independently read, no fresh finding adjudication."
+    },
+    {
+      "recorded_utc": "2026-11-12T20:21:09.626735+00:00",
+      "recorded_utc_meaning": "Administrative recording time.",
+      "previous_file_sha256": "e75609a9447fa5ceb226390b78b404aa11dd7983485944ea4ce303770896e94e",
+      "previous_live_fields": {
+        "current_stage": "CORRECTION_IN_PROGRESS_NOT_ENDORSED",
+        "evidence_report_status": "RETURNED; root reconciled in linked exact-answer/disposition record; no target review.",
+        "reconciliation": "ROOT RECONCILED: six distinct valid/actionable input-preparation findings, with II-2/IE-1 one duplicate underlying gap; corrections and independent recheck remain unfinished.",
+        "candidate_path_limit": "Intended v3 paths only. If absent, their preparation remains intended; if present, inspect actual artifacts and identities before any existence/completion/readiness assertion. This update supplies no such assertion.",
+        "remaining_holds": "No endorsement, approval request, different-model coverage, Sound, formal clearance, send, target review, execution, R3 continuation or broader permission. Fixes and independent recheck remain required; v1/v2 exact bytes remain historical."
+      },
+      "current_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "28085de6974512fc203c25041aee4a0b4aba5ecba79bfa94cb65605153dab632",
+        "utf8_bytes": 11955
+      },
+      "scope": "Administrative status update only; earlier fields/history and original v2 assessed hashes retained as snapshots."
+    },
+    {
+      "recorded_utc": "2026-11-12T20:28:45.366836+00:00",
+      "previous_file_sha256": "ac5e06d5044a8b8e59e3fbdf1f3df2676d59ef64eddebdc9cb29b7fdefb3b490",
+      "previous_live_fields": {
+        "current_stage": "BOUNDED_PREPARATION_CORRECTIONS_RECHECKED_NOT_ENDORSED",
+        "current_pending_decision": "Parent-sent async picker pending: choose future route preparation/qualification only; no route selected or run authorized.",
+        "current_disposition": {
+          "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+          "sha256": "28085de6974512fc203c25041aee4a0b4aba5ecba79bfa94cb65605153dab632",
+          "utf8_bytes": 11955
+        }
+      },
+      "qualification_authorization": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-qualification-authorization.json",
+        "sha256": "7d7e9cd1dab2da476edf94a0b72dfe94e238edb1271c7182e2e803dc1ae554f8",
+        "utf8_bytes": 4192
+      },
+      "current_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "7f9b57cc4481138a6583348c0d0b7d57ba398cf5dbe2819db38c43f8df14e838",
+        "utf8_bytes": 14836
+      },
+      "scope": "Actual preparation decision persistence only; previous pending snapshot/history retained."
+    },
+    {
+      "recorded_utc": "2026-11-12T20:32:07.001904+00:00",
+      "previous_file_sha256": "bf221bb0a17f3fdf54d6c681fd7f334e938c1d9f81b18e30403f2e7d83421091",
+      "previous_live_fields": {
+        "current_stage": "CLI_QUALIFICATION_PREPARATION_SELECTED_NOT_ENDORSED",
+        "current_pending_decision": "ANSWERED: installed Codex CLI qualification preparation selected; exact model/effort/controls/run not selected or authorized.",
+        "current_disposition": {
+          "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+          "sha256": "7f9b57cc4481138a6583348c0d0b7d57ba398cf5dbe2819db38c43f8df14e838",
+          "utf8_bytes": 14836
+        }
+      },
+      "model_choice_pending": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-model-choice-pending.json",
+        "sha256": "e25b2b6c61d5dbcffd2fc7f2afba447ec79e55fc053c331326a528492ef38604",
+        "utf8_bytes": 2644
+      },
+      "current_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "bfabae696f8928474dc9fd1ddcb46a7a3c22e308a7be42e3549d15c015c6f507",
+        "utf8_bytes": 16828
+      },
+      "scope": "Model-source return and actual pending picker status only; earlier choices/history retained."
+    },
+    {
+      "recorded_utc": "2026-11-12T20:34:35.155730+00:00",
+      "previous_file_sha256": "b594d0580c1cd696c165573c3db9cfc05ede6a4608f05f2acfdf2d9e87a29634",
+      "previous_live_fields": {
+        "current_stage": "CLI_MODEL_CHOICE_PENDING_NOT_ENDORSED",
+        "current_pending_decision": "Model/effort preparation picker accepted; no answer/model selected. Model report returned SOURCE ONLY; control report still intended.",
+        "current_disposition": {
+          "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+          "sha256": "bfabae696f8928474dc9fd1ddcb46a7a3c22e308a7be42e3549d15c015c6f507",
+          "utf8_bytes": 16828
+        }
+      },
+      "source_qualification_check": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-qualification-source-check.json",
+        "sha256": "d916ff9709f7e1d34052f0e254ea9890da200d6a0811db7a6617a03a49ca7149",
+        "utf8_bytes": 4849
+      },
+      "current_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "91444efef66e33cc48e4242b0f5a729724eab0cf701b4d6213e178a79dc1c0d5",
+        "utf8_bytes": 18776
+      },
+      "scope": "Returned control-source status only; model choice still pending, no new rule/proposal/run."
+    },
+    {
+      "recorded_utc": "2026-11-12T20:35:48.856742+00:00",
+      "previous_file_sha256": "35a67c8d96c90ae8d2c7b54d9c387720a9ac387bc3aefc3cada6c46d593e5838",
+      "previous_live_fields": {
+        "current_stage": "CLI_SOURCE_QUALIFICATION_RETURNED_MODEL_CHOICE_PENDING_NOT_ENDORSED",
+        "current_pending_decision": "Model/effort picker remains pending, no answer/model selected. Both factual qualification reports returned SOURCE ONLY; no runtime or combined-invocation endorsement.",
+        "current_disposition": {
+          "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+          "sha256": "91444efef66e33cc48e4242b0f5a729724eab0cf701b4d6213e178a79dc1c0d5",
+          "utf8_bytes": 18776
+        },
+        "current_model_choice_pending": {
+          "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-model-choice-pending.json",
+          "sha256": "e25b2b6c61d5dbcffd2fc7f2afba447ec79e55fc053c331326a528492ef38604",
+          "utf8_bytes": 2644
+        }
+      },
+      "model_choice": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-model-choice.json",
+        "sha256": "fad7c51827ec906a3d0c909ff73c318f46f537164dcb0dd38ea181667e9e3746",
+        "utf8_bytes": 2833
+      },
+      "current_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "10730ca88d232a2a8ef3dc558fcb1e3d919155b0796aaa2bd772975524cd4abb",
+        "utf8_bytes": 20866
+      },
+      "scope": "Persist actual Sol/High proposal-preparation answer; old pending record/history preserved."
+    },
+    {
+      "recorded_utc": "2026-11-12T20:43:03.081934+00:00",
+      "previous_file_sha256": "65c22117d04c3dd147a4130d9333d6cb74a5d10cef17c22b404a81d7f657c8b1",
+      "previous_live_fields": {
+        "current_stage": "CLI_SOL_HIGH_PROPOSAL_PREPARATION_SELECTED_NOT_ENDORSED",
+        "current_pending_decision": "ANSWERED: Sol/High proposal preparation selected only. Declared-policy metadata and exact input/effective-limit qualification remain; no runtime model or run permission.",
+        "current_disposition": {
+          "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+          "sha256": "10730ca88d232a2a8ef3dc558fcb1e3d919155b0796aaa2bd772975524cd4abb",
+          "utf8_bytes": 20866
+        }
+      },
+      "source_qualification_check": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-qualification-source-check.json",
+        "sha256": "13f29bd5806742bfc737e9e8df6488f2d5b5ffbe47c008355da0491ebd5179fe",
+        "utf8_bytes": 11518
+      },
+      "access_choice_pending": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-access-choice-pending.json",
+        "sha256": "7b588053688ac7edbfc64df25836245d22057becdd7bad27841a7211955338c5",
+        "utf8_bytes": 2398
+      },
+      "current_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "872c92e57494e82c979c72d9c9a6694e6b161f6b614e892fbdc6f1ec19025b62",
+        "utf8_bytes": 23555
+      },
+      "scope": "Bounded source closeout and actual pending billing/access picker only; prior decisions and proof limits unchanged."
+    },
+    {
+      "recorded_utc": "2026-11-12T20:46:31.421354+00:00",
+      "previous_file_sha256": "68709c47fa617b342ded85ba5148589131e7e6d3a0b52c39e839a501ef312c4a",
+      "previous_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "872c92e57494e82c979c72d9c9a6694e6b161f6b614e892fbdc6f1ec19025b62",
+        "utf8_bytes": 23555
+      },
+      "source_return": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-inherited-action-qualification.json",
+        "sha256": "5a5a0835c0f0e34477b42444500470026f8941fdfd94b14966c5d43812a49cdd",
+        "utf8_bytes": 7010
+      },
+      "current_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "3ac30e564cab1ee685af332a2c0163e1fd8f68ef93868ad978a7283f8ecf6952",
+        "utf8_bytes": 24411
+      },
+      "scope": "Source-return pointer only; no client decision, stage or authority change."
+    },
+    {
+      "recorded_utc": "2026-11-12T20:50:52.352663+00:00",
+      "previous_file_sha256": "8b88c7d3560ef7f1209a036c2b429ca197c0693bbb6ec45f76fbe0bcc5e21562",
+      "previous_live_fields": {
+        "current_stage": "CLI_SOL_HIGH_PREPARATION_ACCESS_PATH_PENDING_NOT_ENDORSED",
+        "current_pending_decision": "Access/billing proposal path pending. Sol/High preparation selected; source qualification returned/bounded reviewed, counts null and execution unapproved.",
+        "current_disposition": {
+          "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+          "sha256": "3ac30e564cab1ee685af332a2c0163e1fd8f68ef93868ad978a7283f8ecf6952",
+          "utf8_bytes": 24411
+        },
+        "current_access_choice_pending": {
+          "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-access-choice-pending.json",
+          "sha256": "7b588053688ac7edbfc64df25836245d22057becdd7bad27841a7211955338c5",
+          "utf8_bytes": 2398
+        }
+      },
+      "access_choice": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-access-choice.json",
+        "sha256": "66587b5551850b6dbec18a86eaf2e4f9ea9e01a44ac916f1ca4db8405406a7f2",
+        "utf8_bytes": 4030
+      },
+      "current_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "3b733243d3a53639ff60748af8f2baed2ef1f1d56569494f510102414053576e",
+        "utf8_bytes": 26336
+      },
+      "scope": "Persist actual subscription proposal preference only; original pending record/history retained."
+    },
+    {
+      "recorded_utc": "2026-11-12T21:09:17.634543+00:00",
+      "previous_file_sha256": "d80712f115e6fe7ceb558e16833c875ffe0111fd25bbda34ba041c3bcb6b9de8",
+      "previous_live_fields": {
+        "current_stage": "CLI_SOL_HIGH_SUBSCRIPTION_PROPOSAL_PREPARATION_NOT_ENDORSED",
+        "current_pending_decision": "Access preference ANSWERED: subscription path for Sol/High proposal only; documentation draft/challenge next, no run approved.",
+        "current_disposition": {
+          "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+          "sha256": "3b733243d3a53639ff60748af8f2baed2ef1f1d56569494f510102414053576e",
+          "utf8_bytes": 26336
+        }
+      },
+      "documentation_review_cycle": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/auth-method-read-review-cycle.json",
+        "sha256": "5334d0e9847f2856e5dab65b15dd9ea41d9e43b379aae2da547466503391d27c",
+        "utf8_bytes": 2712
+      },
+      "cross_model_choice_pending": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/auth-method-read-cross-model-choice-pending.json",
+        "sha256": "93e897600b0b9555be51c2219bd2fd4d58b07b81868f1f142a433cf4c5413505",
+        "utf8_bytes": 2070
+      },
+      "current_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "53cd9ade0a1db5efbe42bfcd789cf20d3689f86e69287894766ec9a58e7fcdb1",
+        "utf8_bytes": 29015
+      },
+      "scope": "Returned documentation review and required offer pending only; reported findings not adopted."
+    },
+    {
+      "recorded_utc": "2026-11-12T21:13:20.558676+00:00",
+      "previous_file_sha256": "294f54a8eae509b08455e88b3a2e37a1e30e3d673d6981b4eafe18ec9dadcf72",
+      "previous_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "53cd9ade0a1db5efbe42bfcd789cf20d3689f86e69287894766ec9a58e7fcdb1",
+        "utf8_bytes": 29015
+      },
+      "source_return": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-metadata-capture-source.md",
+        "sha256": "c8b6c965eae3ca29791c3cb723b0c76a4df0bccbdcf5e3aefbf8f3006aa09149",
+        "utf8_bytes": 14510
+      },
+      "current_disposition": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+        "sha256": "6384062cc65c5c72071ca47593dd05654400eaddd56e6b06eba1c9511123fdc0",
+        "utf8_bytes": 30529
+      },
+      "scope": "Metadata source returned; current draft binding updated only, no finding reconciliation or method adoption."
+    },
+    {
+      "recorded_utc": "2026-11-13T02:06:46.495216+00:00",
+      "previous_file_sha256": "c9f31bec1ad44b82562d6764f743255b1e7307041c923a796879433eeec6b8a8",
+      "previous_live_fields": {
+        "current_stage": "AUTH_READ_DOCUMENTATION_REVIEW_OFFER_PENDING_NOT_ENDORSED",
+        "current_pending_decision": "Required local/additional-model review-preparation offer pending; two reported findings unreconciled. Internal docs reviews ran; CLI trial/SESSION-STATE review not run.",
+        "current_disposition": {
+          "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+          "sha256": "12a01ea3007c322b0118c66a13589aea73dab59c614f26057b104e50a927af34",
+          "utf8_bytes": 30529
+        }
+      },
+      "scope": "Primary audit resumed; optional detour wrapped for now, without cancellation, resolution or waiver."
+    }
+  ],
+  "current_stage": "PRIMARY_AUDIT_RESUMED_DETOUR_WRAPPED_FOR_NOW",
+  "evidence_report": "work/input-evidence-quality-findings.md",
+  "evidence_report_sha256": "4d819da81fa962093cdc8bc12b05dadbb079e2c97a5153e3ad9b014e3004defe",
+  "cross_model_answer_source": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-reconciliation.json",
+    "sha256": "79fdd4fa51795bffa7207d0c6be6996ea0b497a88662194d7d223c96a85286e6",
+    "question_call": "call_6b43d37cfdfe428c95575cea541f106a",
+    "selected_answer_field": "user_choice.selected_answer_exact",
+    "provenance_limit": "Exact answer/provenance retained in source; this metadata update does not independently authenticate native transport."
+  },
+  "root_reconciliation": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-reconciliation.json",
+    "sha256": "79fdd4fa51795bffa7207d0c6be6996ea0b497a88662194d7d223c96a85286e6",
+    "raw_reports": [
+      {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-instruction-quality-findings.md",
+        "sha256": "468cead0fdeace7cd05882f93d84374c4b6f49610e8dfa03be0ae35d89a5b3bb"
+      },
+      {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-evidence-quality-findings.md",
+        "sha256": "4d819da81fa962093cdc8bc12b05dadbb079e2c97a5153e3ad9b014e3004defe"
+      }
+    ],
+    "distinct_finding_count": 6,
+    "dispositions": [
+      {
+        "id": "II-1",
+        "classification": "valid + actionable",
+        "root_source_verification": "Only detailed procedure is inside a wholly historical block; no explicit current active body or candidate revision binding.",
+        "correction": "One delimited current contract, stable task/current revision, exact current manifest pointer; all old instructions inert."
+      },
+      {
+        "id": "II-2 / IE-1",
+        "classification": "valid + actionable (duplicate underlying gap)",
+        "root_source_verification": "S-only questions/debts say originals absent although added N/B/V source slices are present; no precise per-question/per-subgap map.",
+        "correction": "Current Q1–Q8 and debt crosswalk with exact IDs, source limits and resolved versus remaining proof jobs."
+      },
+      {
+        "id": "II-3",
+        "classification": "valid + actionable; inherited proposed-format ambiguity",
+        "root_source_verification": "Step1 maps contradiction to INPUT_INCOMPLETE, Step6 maps conflict to hold, CONTEXT_REQUIRED undefined. No live consumer or execution is proven.",
+        "correction": "Clarify deterministic reporting conditions for existing labels in internal current contract; preserve all blocking reasons/holds, no new Sound/permission criteria or activation."
+      },
+      {
+        "id": "IE-2",
+        "classification": "valid + actionable, bounded to original request-context job",
+        "root_source_verification": "Prior exact request body is absent from candidate. Root opened original3343-byte wrapper with current-versus-historical/authority/scope instructions and bound its exact source. Q1 does not authorize adjudicating B-01 merits.",
+        "correction": "Include exact wrapper via input-quality-additional-source-context.json, retain unexamined enclosed old packets as explicit limit; no need blindly duplicate entire619080-byte input."
+      },
+      {
+        "id": "IE-3",
+        "classification": "valid + actionable, separate proof jobs",
+        "root_source_verification": "Selected native records cannot prove complete55-message enumeration or past-author conduct. Availability of current source text is not proof of historical reading.",
+        "correction": "Bound original enumeration through10708 and later authority separately; locate necessary historical tool evidence or retain precise unresolved conduct job and incomplete-verdict hold. Sourceworker preparing actual evidence."
+      },
+      {
+        "id": "IE-4",
+        "classification": "valid + actionable",
+        "root_source_verification": "Capture/read limits and investigated historical/current comparisons are outside self-contained candidate; source paths/hashes alone omit that account.",
+        "correction": "Embed compact source-bound read/version ledger and precise reused-ID aliases; do not treat current matches as historical proof."
+      }
+    ],
+    "classification_limit": "Copied root dispositions only; administrative worker makes no new classification or target verdict."
+  },
+  "correction_owner": "/root/correct_input_contract",
+  "native_context_owner": "/root/check_input_evidence",
+  "intended_candidate_paths": [
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-state-review-assignment-candidate-v3.md",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-state-review-assignment-candidate-v3-manifest.json"
+  ],
+  "candidate_path_limit": "Current saved candidate/manifest identities are bound by current_disposition. Original top-level candidate_sha256/manifest_sha256 remain the original v2 assessment snapshot, not current identities.",
+  "remaining_holds": "NOT ENDORSED; approval request remains withdrawn; NOT SENT; TARGET REVIEW NOT RUN; DISPATCH BLOCKED. Existing criteria, source/proof, route/control/capacity, product/R3, formal and Sound holds remain.",
+  "current_disposition": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+    "sha256": "050c63a7dae1ebc8a8127bd424ab388d7402c4cbaffa56cffb9f7c23e11fe4bd",
+    "utf8_bytes": 31921
+  },
+  "current_pending_decision": "No new client decision is required for primary audit resumption. Optional auth-read offer remains pending solely for that proposal if resumed.",
+  "route_qualification_authorization": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-qualification-authorization.json",
+    "sha256": "7d7e9cd1dab2da476edf94a0b72dfe94e238edb1271c7182e2e803dc1ae554f8",
+    "utf8_bytes": 4192
+  },
+  "source_qualification_check": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-qualification-source-check.json",
+    "sha256": "3e245034027b1903ebf780ebbaef761b65fadb7767382bb3ec72c45a8d344d46",
+    "utf8_bytes": 26718
+  },
+  "current_model_choice": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-model-choice.json",
+    "sha256": "fad7c51827ec906a3d0c909ff73c318f46f537164dcb0dd38ea181667e9e3746",
+    "utf8_bytes": 2833
+  },
+  "current_access_choice": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-access-choice.json",
+    "sha256": "66587b5551850b6dbec18a86eaf2e4f9ea9e01a44ac916f1ca4db8405406a7f2",
+    "utf8_bytes": 4030
+  },
+  "current_documentation_review_cycle": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/auth-method-read-review-cycle.json",
+    "sha256": "1f7d5998d3d9f57d9d64dea08da4dfdebec918d3cfc742508d3409419712ee61",
+    "utf8_bytes": 3252
+  },
+  "current_cross_model_review_choice_pending": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/auth-method-read-cross-model-choice-pending.json",
+    "sha256": "93e897600b0b9555be51c2219bd2fd4d58b07b81868f1f142a433cf4c5413505",
+    "utf8_bytes": 2070
+  },
+  "primary_task_ref": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md",
+    "heading": "Entire-supervisor completeness audit — contract",
+    "todo_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/TODO.md",
+    "todo_heading": "SESSION-03 Finish-package-audit"
+  },
+  "primary_audit_status": "RESUMED",
+  "detour_status": "WRAPPED_FOR_NOW_WITH_UNRESOLVED_ITEMS_RETAINED",
+  "next_action": "Main resumes the entire-supervisor completeness audit: read existing baseline, coverage, findings and requirements, then identify bounded remaining audit work from current evidence. No new CLI/auth research for record synchronization."
+}

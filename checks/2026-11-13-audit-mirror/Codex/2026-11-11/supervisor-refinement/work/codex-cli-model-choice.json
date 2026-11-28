@@ -1,0 +1,29 @@
+{
+  "recorded_utc": "2026-11-12T20:35:48.856742+00:00",
+  "recorded_utc_meaning": "Administrative recording time, not user-answer time.",
+  "state": "SOL_HIGH_PROPOSAL_PREPARATION_SELECTED_ONLY",
+  "question_call": "call_236277d1041b4ef6ab264ace88337114",
+  "question_exact": "Which model and reasoning effort should the proposed CLI setup target? This selects preparation only. Access, effective controls and complete-reading capacity still need verification; no review or trial is authorized. Official sources describe the tradeoffs but establish no winner on this assignment. Sources: OpenAI’s Codex Models and Subagents guidance; work/codex-cli-model-qualification.md. ˢʳᶜ",
+  "selected_answer_exact": "GPT-6.1 Sol / High. How it works: target Sol with High reasoning effort in the proposal. Pros: OpenAI describes near-Astra performance at lower cost and recommends Sol for demanding agents. Cons: its documented Codex default is 500,000 tokens; this assignment’s fit and review quality remain unproved. Fixes: verify the effective limit and exact input accounting; preserve complete-read checks and obtain separate trial approval. Source: https://learn.chatgpt.com/docs/models?surface=cli and https://developers.openai.com/api/docs/models/gpt-6.1-sol. ˢʳᶜ",
+  "requested_model": "gpt-6.1-sol",
+  "requested_reasoning_effort": "high",
+  "purpose": "Proposal preparation only; not a runtime setting, access assertion or trial/review/send permission.",
+  "provenance": "Parent /root supplied actual current user picker reply and exact answer. Question copied from unchanged original pending record. No native message identity or answer timestamp independently authenticated or invented.",
+  "previous_pending_record": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-model-choice-pending.json",
+    "sha256": "e25b2b6c61d5dbcffd2fc7f2afba447ec79e55fc053c331326a528492ef38604",
+    "utf8_bytes": 2644
+  },
+  "original_cli_qualification_authorization": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-qualification-authorization.json",
+    "sha256": "7d7e9cd1dab2da476edf94a0b72dfe94e238edb1271c7182e2e803dc1ae554f8",
+    "utf8_bytes": 4192
+  },
+  "model_source_report": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-model-qualification.md",
+    "sha256": "92276cae2f54ed335bdd39806209f1dee0172cc2883a7bf5fcb5d976c38cf76b",
+    "utf8_bytes": 12024
+  },
+  "remaining_holds": "Effective model/account limit, exact input accounting, access, actual allowed actions/loaded context, runtime identity, controls and complete-reading proof unresolved. No combined proposal endorsed, model/trial/review run or send authorized.",
+  "source_annotation": "ˢʳᶜ"
+}

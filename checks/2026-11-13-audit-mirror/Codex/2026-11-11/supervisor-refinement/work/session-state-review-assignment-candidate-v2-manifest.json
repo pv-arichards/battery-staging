@@ -1,0 +1,1212 @@
+{
+  "recorded_utc": "2026-11-12T19:21:12.779464+00:00",
+  "status": "INTERNAL_CORRECTION_NOT_FOR_APPROVAL_NOT_ENDORSED",
+  "candidate": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-state-review-assignment-candidate-v2.md",
+    "sha256": "bf22ff65be6253e0f801713b17f2561f2c06d5203ee8e84aa37c5ca14a84b9a6",
+    "utf8_bytes": 808421
+  },
+  "same_assignment_task_id": "REVIEW-29-CURRENT-d18efcaf46b6-v1",
+  "historical_base": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE-REVIEW-ASSIGNMENT.md",
+    "sha256": "b2647814472dd5c7efeeb0f18457b5ada88ab3264807461a2f5b11b33a16784c",
+    "candidate_start_byte": 1174,
+    "candidate_end_byte": 367419
+  },
+  "additional_exact_context_slices": [
+    {
+      "id": "N1794",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 6625268,
+      "source_end_byte": 6626916,
+      "included_sha256": "d2ff6f325ea7fdbdc6eedc39ec0cf7049b287f47369422a8e49179e3b4429a91",
+      "candidate_start_byte": 367990,
+      "candidate_end_byte": 369638,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N1826",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 6677987,
+      "source_end_byte": 6679931,
+      "included_sha256": "e6a321803b976b5e8b6f9e46877e86a6b800407850f342b935b5097528569921",
+      "candidate_start_byte": 370149,
+      "candidate_end_byte": 372093,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N1898",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 6850032,
+      "source_end_byte": 6851957,
+      "included_sha256": "17b0c0ecb20b0c318f98618b849043b721ed274711ed002f17eca71ed7885b99",
+      "candidate_start_byte": 372604,
+      "candidate_end_byte": 374529,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N1919",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 6890865,
+      "source_end_byte": 6892983,
+      "included_sha256": "e851f6ff8a4a9070b4bd47fb9e0e4ea418aa8abaedf537ad96de6515239f7766",
+      "candidate_start_byte": 375040,
+      "candidate_end_byte": 377158,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N1993",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 7050865,
+      "source_end_byte": 7052666,
+      "included_sha256": "75bda28b7522e0121e2d3c23d6f1a022d10a585041aac3a70c70898e7bdff30a",
+      "candidate_start_byte": 377669,
+      "candidate_end_byte": 379470,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N2002",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 7063207,
+      "source_end_byte": 7065310,
+      "included_sha256": "ba3c83df9fc0860fcff4a99d92c0c5f709e624c8f7089f08e4f7fbae29a380bb",
+      "candidate_start_byte": 379981,
+      "candidate_end_byte": 382084,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3068",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 10071429,
+      "source_end_byte": 10073243,
+      "included_sha256": "1c399e223853b1a10b98d7896173877b6e35072e0fa4cd8b2d8bc0b7a52f6990",
+      "candidate_start_byte": 382595,
+      "candidate_end_byte": 384409,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3083",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 10104659,
+      "source_end_byte": 10106693,
+      "included_sha256": "896de509f6323ca1200b67943966a7755804a37cc61f49a76e07b59bcc05cd4e",
+      "candidate_start_byte": 384920,
+      "candidate_end_byte": 386954,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3133",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 10333168,
+      "source_end_byte": 10335079,
+      "included_sha256": "c884a201e97cb0cf7501e9427c0a36581f8d95d5ce3861a94f881aa4a3e6343d",
+      "candidate_start_byte": 387465,
+      "candidate_end_byte": 389376,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3146",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 10357447,
+      "source_end_byte": 10359423,
+      "included_sha256": "de8467aa25db2d342e82ce8ae0cb7922f5eb7a3635669be25acb71a94b3cb647",
+      "candidate_start_byte": 389887,
+      "candidate_end_byte": 391863,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3201",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 10642589,
+      "source_end_byte": 10644513,
+      "included_sha256": "a589602445ced0bb6520ebe482d57bdd8283863379e609f8f9045f08c9e73d8e",
+      "candidate_start_byte": 392374,
+      "candidate_end_byte": 394298,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3214",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 10666731,
+      "source_end_byte": 10668602,
+      "included_sha256": "69a3d82685f5ddc27b1b11101e6a0e6147e3c70c49de26aaca8b0cec00631d80",
+      "candidate_start_byte": 394809,
+      "candidate_end_byte": 396680,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3262",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 10860201,
+      "source_end_byte": 10862144,
+      "included_sha256": "ece254a580a4dfb45855c719933d859991a81bf3e460c54b586bb272d510f199",
+      "candidate_start_byte": 397191,
+      "candidate_end_byte": 399134,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3277",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 10893832,
+      "source_end_byte": 10896082,
+      "included_sha256": "7c5de4a61606e1a78c8559edd8e06e91e60a9dfdd77b504c3749a841f6ea39d1",
+      "candidate_start_byte": 399645,
+      "candidate_end_byte": 401895,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3325",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 11091442,
+      "source_end_byte": 11093552,
+      "included_sha256": "81d48b80841e91dcaf2b4117fbb172f2d0e8224516fb8e41f6a05ed8aa5cb965",
+      "candidate_start_byte": 402406,
+      "candidate_end_byte": 404516,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3340",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 11122813,
+      "source_end_byte": 11124542,
+      "included_sha256": "d338588fb24d56c354cc6de60dca97acde7bc17fe67630d43e352cf4e4da6fc6",
+      "candidate_start_byte": 405027,
+      "candidate_end_byte": 406756,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3380",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 11279029,
+      "source_end_byte": 11281573,
+      "included_sha256": "a105485ceac78e2fd3526b0070203059671254f2742ea0d6637a3e4c045f67c9",
+      "candidate_start_byte": 407267,
+      "candidate_end_byte": 409811,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N3401",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 11326031,
+      "source_end_byte": 11329524,
+      "included_sha256": "16396e562134923ecc11040ccfbc6dc5566b286536df43f20c2f2ce3c4513ebd",
+      "candidate_start_byte": 410322,
+      "candidate_end_byte": 413815,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N9103",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 29052667,
+      "source_end_byte": 29053690,
+      "included_sha256": "41b918aa3c9660650cd8ff89886d4d47ab40df53e48a21610ec78423501c5c81",
+      "candidate_start_byte": 414326,
+      "candidate_end_byte": 415349,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N9120",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 29153924,
+      "source_end_byte": 29156357,
+      "included_sha256": "c30398fc06101284b8dbc9b628a3bdbbdae7f2d87c944905832ffeef1f9c606b",
+      "candidate_start_byte": 415860,
+      "candidate_end_byte": 418293,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N9443",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 30593706,
+      "source_end_byte": 30595032,
+      "included_sha256": "f1cf918ca43cb79c5a647fa66dd4023429c47fd7f1c4a3ba465b60ddedc96812",
+      "candidate_start_byte": 418804,
+      "candidate_end_byte": 420130,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N9486",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 30873833,
+      "source_end_byte": 30876612,
+      "included_sha256": "02e51a2a4caf232e169d5c1972389cbe0d7390aa31df7d8c720cc0fd8ce14f0e",
+      "candidate_start_byte": 420641,
+      "candidate_end_byte": 423420,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N9931",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 31861363,
+      "source_end_byte": 31863329,
+      "included_sha256": "aece735f6354a82fc8f56333978b116ba0a0412fea0f297a3ec421d9e9f2c409",
+      "candidate_start_byte": 423931,
+      "candidate_end_byte": 425897,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N9985",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 31928206,
+      "source_end_byte": 31931236,
+      "included_sha256": "15c7c6ea2897189617901925fe02f6367f86967bc73338f2bef6c9f9fe6f2b85",
+      "candidate_start_byte": 426408,
+      "candidate_end_byte": 429438,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N10207",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 32294043,
+      "source_end_byte": 32294638,
+      "included_sha256": "6f4388eaf7fd0f0ba518d6edf64709f3ce50b633493c1a1074acf05332dff976",
+      "candidate_start_byte": 429951,
+      "candidate_end_byte": 430546,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N10687",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 33511772,
+      "source_end_byte": 33513805,
+      "included_sha256": "0f554a4d5d6b926ec9a31a7b5da615cab3ff4f159034e18ee7839941c71a8f5b",
+      "candidate_start_byte": 431060,
+      "candidate_end_byte": 433093,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N10708",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 33633172,
+      "source_end_byte": 33636306,
+      "included_sha256": "23097f673a794bca5eeb7f1d4c7797e7fbb594135ada0a6907d9b9b114ddca67",
+      "candidate_start_byte": 433607,
+      "candidate_end_byte": 436741,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N11581",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 36037381,
+      "source_end_byte": 36039382,
+      "included_sha256": "a6657bf9e5e1968e6604901534945e53c66c28996c2658e3b07a2d256466c5f9",
+      "candidate_start_byte": 437255,
+      "candidate_end_byte": 439256,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N11598",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 36075902,
+      "source_end_byte": 36079099,
+      "included_sha256": "d5b841ef0e097a9bb8de2469a0422aaf6046aa57477e123a52cc926ff020fd5d",
+      "candidate_start_byte": 439770,
+      "candidate_end_byte": 442967,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N11775",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 38463437,
+      "source_end_byte": 38465519,
+      "included_sha256": "abe00a1858d35657d533149402f72e360a561d4507571c46d71586fe224090f2",
+      "candidate_start_byte": 443481,
+      "candidate_end_byte": 445563,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N11802",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 38514069,
+      "source_end_byte": 38516919,
+      "included_sha256": "9b8b2b7bd8397ec0f73b786fd0a4d00c66d76a2823e389c5be4a77ddbdd574f0",
+      "candidate_start_byte": 446077,
+      "candidate_end_byte": 448927,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N12144",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 39363032,
+      "source_end_byte": 39365139,
+      "included_sha256": "1862a45d002dbb00ba4967aef5fe6a2ebfcedc7a2e9e7794ef9a94d152b9aef4",
+      "candidate_start_byte": 449441,
+      "candidate_end_byte": 451548,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N12163",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 39432066,
+      "source_end_byte": 39435353,
+      "included_sha256": "3f418754a66dcf3beada4ccc2ed0c9b394daa3314f0997531b8f4f994ef99cb9",
+      "candidate_start_byte": 452062,
+      "candidate_end_byte": 455349,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N12391",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 39858046,
+      "source_end_byte": 39860350,
+      "included_sha256": "64a0a165df96dfe6777f53849af1e9cfeacd355f52f9d047f8e5cd3e16fecf19",
+      "candidate_start_byte": 455863,
+      "candidate_end_byte": 458167,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N12434",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 39929969,
+      "source_end_byte": 39933515,
+      "included_sha256": "5833a8281c4dffdd4a616b396f87a254c6f460395d36cd570744f18a469d5afe",
+      "candidate_start_byte": 458681,
+      "candidate_end_byte": 462227,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "N12834",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "source_start_byte": 40972883,
+      "source_end_byte": 40975092,
+      "included_sha256": "b30b6925c3516c7beb8d310d12e17180f0f720e21bf778e946d19e80304b81ea",
+      "candidate_start_byte": 462741,
+      "candidate_end_byte": 464950,
+      "captured_source_identity": "Exact native record; fixed prefix through record12834 6f8425006e1141b55e5ba62775a82051d87247e27da0b17e9aa4d3778e21fefd"
+    },
+    {
+      "id": "B-BC-M1",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "source_start_byte": 485,
+      "source_end_byte": 2081,
+      "included_sha256": "1fe028239683ab629efb128b7ee4ac3dec7c4db371752315b168ec3997d4114c",
+      "candidate_start_byte": 465435,
+      "candidate_end_byte": 467031,
+      "captured_source_identity": "89d37e2f3331d2023b6daf42e74622502bc082fd93c4be235b63acd776f1a6cc"
+    },
+    {
+      "id": "B-BC-M2",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "source_start_byte": 3199,
+      "source_end_byte": 10213,
+      "included_sha256": "c05a3db770f3ecf5f762d9cbd56eacef7b727bb544577f47efea7b74494792de",
+      "candidate_start_byte": 467515,
+      "candidate_end_byte": 474529,
+      "captured_source_identity": "89d37e2f3331d2023b6daf42e74622502bc082fd93c4be235b63acd776f1a6cc"
+    },
+    {
+      "id": "B-BC-M3",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "source_start_byte": 15433,
+      "source_end_byte": 16961,
+      "included_sha256": "cf8311509590a7c8398f9adf40a88a98053ec7e461a6c5926babac2d47d7f86e",
+      "candidate_start_byte": 474985,
+      "candidate_end_byte": 476513,
+      "captured_source_identity": "89d37e2f3331d2023b6daf42e74622502bc082fd93c4be235b63acd776f1a6cc"
+    },
+    {
+      "id": "B-BC-C1",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md",
+      "source_start_byte": 0,
+      "source_end_byte": 7068,
+      "included_sha256": "e286dfc5a03ccc4e0018169b5eb75520368f763c6c38d1b7b9b5d38370466668",
+      "candidate_start_byte": 476971,
+      "candidate_end_byte": 484039,
+      "captured_source_identity": "e286dfc5a03ccc4e0018169b5eb75520368f763c6c38d1b7b9b5d38370466668"
+    },
+    {
+      "id": "B-BC-T1",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-todo-audit.md",
+      "source_start_byte": 1028,
+      "source_end_byte": 4657,
+      "included_sha256": "0f47a94612a4e086b6f335c7289313514e93f262a78f51fd2d350dc0cb6d0cd8",
+      "candidate_start_byte": 484466,
+      "candidate_end_byte": 488095,
+      "captured_source_identity": "28506afd01872941da7060184d666ae4f66986829af0975ca1857e60baf2de78"
+    },
+    {
+      "id": "B-BC-T2",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-todo-audit.md",
+      "source_start_byte": 4657,
+      "source_end_byte": 8759,
+      "included_sha256": "7a793f490486761a10c318fa0b07695887d549e1a6b79a24ce902a3f07817a02",
+      "candidate_start_byte": 488513,
+      "candidate_end_byte": 492615,
+      "captured_source_identity": "28506afd01872941da7060184d666ae4f66986829af0975ca1857e60baf2de78"
+    },
+    {
+      "id": "B-BC-T3",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-todo-audit.md",
+      "source_start_byte": 8759,
+      "source_end_byte": 21350,
+      "included_sha256": "8c4d5bebd234d1073e5abac05e29aa81278e2f35f4992f440c46d7dee926368c",
+      "candidate_start_byte": 493079,
+      "candidate_end_byte": 505670,
+      "captured_source_identity": "28506afd01872941da7060184d666ae4f66986829af0975ca1857e60baf2de78"
+    },
+    {
+      "id": "B-BC-R3",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/R3-STOP-REPORT.md",
+      "source_start_byte": 0,
+      "source_end_byte": 6054,
+      "included_sha256": "761df549cf745783436e91db35d5bf26f0f542a6fa686b45d1d6e36af0bab7b7",
+      "candidate_start_byte": 506184,
+      "candidate_end_byte": 512238,
+      "captured_source_identity": "761df549cf745783436e91db35d5bf26f0f542a6fa686b45d1d6e36af0bab7b7"
+    },
+    {
+      "id": "B-BC-REQ1",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-requirements.md",
+      "source_start_byte": 0,
+      "source_end_byte": 7496,
+      "included_sha256": "d9e0a338016ee2d2afd3cefa13930a407c991e5ab451b80981a2711abdc0d1f6",
+      "candidate_start_byte": 512678,
+      "candidate_end_byte": 520174,
+      "captured_source_identity": "a48c1d7926ea493be293f002f148fd66b8f629dd520b4e7639ad4a890d337bd0"
+    },
+    {
+      "id": "B-BC-REQ2",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-requirements.md",
+      "source_start_byte": 30729,
+      "source_end_byte": 46881,
+      "included_sha256": "ab72759b9ae686b4de458756ea39c6db3248d3de9dcc1c0e16d0356c59189fec",
+      "candidate_start_byte": 520711,
+      "candidate_end_byte": 536863,
+      "captured_source_identity": "a48c1d7926ea493be293f002f148fd66b8f629dd520b4e7639ad4a890d337bd0"
+    },
+    {
+      "id": "B-BC-F1",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-flow.md",
+      "source_start_byte": 0,
+      "source_end_byte": 2697,
+      "included_sha256": "97eb9f8345fa39db32c9f0c94832a39747b731dea5fb27c010737787b539c228",
+      "candidate_start_byte": 537301,
+      "candidate_end_byte": 539998,
+      "captured_source_identity": "4026c83ea1722d725ebf1d6e434991620932d92c9eeaa16b80edeb10121543c1"
+    },
+    {
+      "id": "B-BC-F2",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-flow.md",
+      "source_start_byte": 17984,
+      "source_end_byte": 29022,
+      "included_sha256": "783d6656119d52568953f4a251735473a3c9f99461b1b1052efdd9fa7892d843",
+      "candidate_start_byte": 540488,
+      "candidate_end_byte": 551526,
+      "captured_source_identity": "4026c83ea1722d725ebf1d6e434991620932d92c9eeaa16b80edeb10121543c1"
+    },
+    {
+      "id": "B-BC-CAP1",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-capabilities.md",
+      "source_start_byte": 0,
+      "source_end_byte": 10753,
+      "included_sha256": "f85c5462e0a10b4c1a0039d3006fe4a2549e84da97a2bdd6d12d2dcc992721e6",
+      "candidate_start_byte": 552051,
+      "candidate_end_byte": 562804,
+      "captured_source_identity": "bc311454b02fc27e87b5f3b3c28ea530fea3259f76e21f324c9336734aaa931a"
+    },
+    {
+      "id": "B-BC-CAP2",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-capabilities.md",
+      "source_start_byte": 23767,
+      "source_end_byte": 34980,
+      "included_sha256": "4c0944d7d6e530597f3f57e23c2ed65766738da4b1efbb756cc6c558c1c79f9b",
+      "candidate_start_byte": 563342,
+      "candidate_end_byte": 574555,
+      "captured_source_identity": "bc311454b02fc27e87b5f3b3c28ea530fea3259f76e21f324c9336734aaa931a"
+    },
+    {
+      "id": "B-BC-COV",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-coverage.md",
+      "source_start_byte": 0,
+      "source_end_byte": 7895,
+      "included_sha256": "b69b222388de6e9a2ff98aee224f461ee4b8a23121326aa737d700176f5ecf64",
+      "candidate_start_byte": 575094,
+      "candidate_end_byte": 582989,
+      "captured_source_identity": "b69b222388de6e9a2ff98aee224f461ee4b8a23121326aa737d700176f5ecf64"
+    },
+    {
+      "id": "B-BC-H1",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-host-source-closure.md",
+      "source_start_byte": 0,
+      "source_end_byte": 20305,
+      "included_sha256": "667097231f87893af001b9641e1b45ccacd3458df417a836db285c7f18da4930",
+      "candidate_start_byte": 583508,
+      "candidate_end_byte": 603813,
+      "captured_source_identity": "45dd97d4695ae36c5ec59a5f0397ccba0c8419b4f7c56d3f06de0e5f76f05431"
+    },
+    {
+      "id": "B-BC-H2",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-host-source-closure.md",
+      "source_start_byte": 34621,
+      "source_end_byte": 36593,
+      "included_sha256": "28ff7ed046dc9bfd9ceb52424606579167455dc4efcb7eb4d737d52ea7431df3",
+      "candidate_start_byte": 604287,
+      "candidate_end_byte": 606259,
+      "captured_source_identity": "45dd97d4695ae36c5ec59a5f0397ccba0c8419b4f7c56d3f06de0e5f76f05431"
+    },
+    {
+      "id": "B-BC-CP",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-checkpoint.md",
+      "source_start_byte": 0,
+      "source_end_byte": 15370,
+      "included_sha256": "9930c55039f454f37423da8ece4dac697346684d6e435e0c9bd273fd7ade04a0",
+      "candidate_start_byte": 606774,
+      "candidate_end_byte": 622144,
+      "captured_source_identity": "9930c55039f454f37423da8ece4dac697346684d6e435e0c9bd273fd7ade04a0"
+    },
+    {
+      "id": "B-BC-PY",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-python-results.json",
+      "source_start_byte": 0,
+      "source_end_byte": 1259,
+      "included_sha256": "965c218e08b8e2637dc51d2f5031524af75e071d19eb536979c4e01888f42149",
+      "candidate_start_byte": 622668,
+      "candidate_end_byte": 623927,
+      "captured_source_identity": "965c218e08b8e2637dc51d2f5031524af75e071d19eb536979c4e01888f42149"
+    },
+    {
+      "id": "B-BC-NODE",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-node-results.json",
+      "source_start_byte": 0,
+      "source_end_byte": 3176,
+      "included_sha256": "81cb22087b8ce63cdba6700564f75f53616b0f155dbbe4bbccaf48540ae23fe9",
+      "candidate_start_byte": 624453,
+      "candidate_end_byte": 627629,
+      "captured_source_identity": "81cb22087b8ce63cdba6700564f75f53616b0f155dbbe4bbccaf48540ae23fe9"
+    },
+    {
+      "id": "V-V001",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+      "source_start_byte": 41936,
+      "source_end_byte": 41955,
+      "included_sha256": "d67936f4e74dec258642ba05d36e5dd9eaff17b884825377072b80bfcc3f0495",
+      "candidate_start_byte": 628023,
+      "candidate_end_byte": 628042,
+      "captured_source_identity": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad"
+    },
+    {
+      "id": "V-V002",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+      "source_start_byte": 38339,
+      "source_end_byte": 38637,
+      "included_sha256": "3480243ba6381510afad2885ef96799d7eb9123fb57ba6072e38d76129789b52",
+      "candidate_start_byte": 628434,
+      "candidate_end_byte": 628732,
+      "captured_source_identity": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad"
+    },
+    {
+      "id": "V-V003",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+      "source_start_byte": 39619,
+      "source_end_byte": 41934,
+      "included_sha256": "fac09f9325e10c0190062efbeff432dd0bec9534a2cfcd3f7bb60efa1d3120c3",
+      "candidate_start_byte": 629139,
+      "candidate_end_byte": 631454,
+      "captured_source_identity": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad"
+    },
+    {
+      "id": "V-V004",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+      "source_start_byte": 37903,
+      "source_end_byte": 38337,
+      "included_sha256": "e6cea747f9f64ffd8f8ddf671e873abd18d5b5d38243fb28c554b490bd33b4f3",
+      "candidate_start_byte": 631857,
+      "candidate_end_byte": 632291,
+      "captured_source_identity": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad"
+    },
+    {
+      "id": "V-V005",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+      "source_start_byte": 37001,
+      "source_end_byte": 37771,
+      "included_sha256": "b370299ab3f160c4fee94029fa403f19b005157c727c75df8324d997ea73d71c",
+      "candidate_start_byte": 632691,
+      "candidate_end_byte": 633461,
+      "captured_source_identity": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad"
+    },
+    {
+      "id": "V-V006",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+      "source_start_byte": 38639,
+      "source_end_byte": 39617,
+      "included_sha256": "8390109a247abb66975b158f8f2f82328855bc7d98cdbc6cca7bb5d7cbdc0527",
+      "candidate_start_byte": 633858,
+      "candidate_end_byte": 634836,
+      "captured_source_identity": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad"
+    },
+    {
+      "id": "V-V007",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+      "source_start_byte": 41957,
+      "source_end_byte": 42930,
+      "included_sha256": "a7e4a045c7ca96d704a256f98566f5d70fc693216a05ede115bf170f3a7c1abf",
+      "candidate_start_byte": 635232,
+      "candidate_end_byte": 636205,
+      "captured_source_identity": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad"
+    },
+    {
+      "id": "V-V008",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+      "source_start_byte": 36287,
+      "source_end_byte": 36947,
+      "included_sha256": "df081196ddec8c35cffcb24c9d9f915d1f1560dbe55033a33b359c0fa69fb46b",
+      "candidate_start_byte": 636627,
+      "candidate_end_byte": 637287,
+      "captured_source_identity": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad"
+    },
+    {
+      "id": "V-V009",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+      "source_start_byte": 15625,
+      "source_end_byte": 16429,
+      "included_sha256": "7e9d68a5b4acbd013af35668d9b152823e3cd2f6d8417278a944a3be69f6f2b9",
+      "candidate_start_byte": 637693,
+      "candidate_end_byte": 638497,
+      "captured_source_identity": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad"
+    },
+    {
+      "id": "V-V010",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+      "source_start_byte": 34874,
+      "source_end_byte": 36228,
+      "included_sha256": "700589c81cbbbba66e4692aa3ffff94e1deed6c997dddf907d9aff50c15be995",
+      "candidate_start_byte": 638903,
+      "candidate_end_byte": 640257,
+      "captured_source_identity": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad"
+    },
+    {
+      "id": "V-B-U001",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+      "source_start_byte": 14380,
+      "source_end_byte": 37011,
+      "included_sha256": "495b04e3eb3d4e4f0690965e26f3d977d9a80c582ddb0b2efc3de885a82db53b",
+      "candidate_start_byte": 640684,
+      "candidate_end_byte": 663315,
+      "captured_source_identity": "f7d7b3fb64f54f5ecbb7fe80bb34310a5b4d34b68a25cad19a690c7de123b458"
+    },
+    {
+      "id": "V-V012",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+      "source_start_byte": 13546,
+      "source_end_byte": 14380,
+      "included_sha256": "3ddc9b09b4f4bda068311d25d905a6010cfa6117148a47c2ca47c555798d3ced",
+      "candidate_start_byte": 663721,
+      "candidate_end_byte": 664555,
+      "captured_source_identity": "f7d7b3fb64f54f5ecbb7fe80bb34310a5b4d34b68a25cad19a690c7de123b458"
+    },
+    {
+      "id": "V-V013",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+      "source_start_byte": 0,
+      "source_end_byte": 1467,
+      "included_sha256": "c4ddc0bb4f4b3522abab913359518daf6d7fd01d94ccca900d1d55f1038c7b85",
+      "candidate_start_byte": 664944,
+      "candidate_end_byte": 666411,
+      "captured_source_identity": "f7d7b3fb64f54f5ecbb7fe80bb34310a5b4d34b68a25cad19a690c7de123b458"
+    },
+    {
+      "id": "V-V014",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+      "source_start_byte": 1467,
+      "source_end_byte": 2535,
+      "included_sha256": "11f5e4408699e09795e47cb0d691d989fe1930ddea64957b3123be402f2dab2b",
+      "candidate_start_byte": 666819,
+      "candidate_end_byte": 667887,
+      "captured_source_identity": "f7d7b3fb64f54f5ecbb7fe80bb34310a5b4d34b68a25cad19a690c7de123b458"
+    },
+    {
+      "id": "V-V015",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+      "source_start_byte": 2535,
+      "source_end_byte": 4774,
+      "included_sha256": "9369abb28547539d5ddb7f3e91354b2f2e6d0ea00121ad0cade75dd7c0b62db0",
+      "candidate_start_byte": 668295,
+      "candidate_end_byte": 670534,
+      "captured_source_identity": "f7d7b3fb64f54f5ecbb7fe80bb34310a5b4d34b68a25cad19a690c7de123b458"
+    },
+    {
+      "id": "V-B-U019",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+      "source_start_byte": 212906,
+      "source_end_byte": 216468,
+      "included_sha256": "2df88fec6eaa7168e80f4855a2d69007a1475d65aff3725e6391cc8afcb13094",
+      "candidate_start_byte": 670987,
+      "candidate_end_byte": 674549,
+      "captured_source_identity": "f7d7b3fb64f54f5ecbb7fe80bb34310a5b4d34b68a25cad19a690c7de123b458"
+    },
+    {
+      "id": "V-B-U041",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+      "source_start_byte": 408122,
+      "source_end_byte": 408391,
+      "included_sha256": "482a7ea8e239ec57b6c172b1e39b7f4cb4e999170b77392211820c3154dce71b",
+      "candidate_start_byte": 675004,
+      "candidate_end_byte": 675273,
+      "captured_source_identity": "f7d7b3fb64f54f5ecbb7fe80bb34310a5b4d34b68a25cad19a690c7de123b458"
+    },
+    {
+      "id": "V-V018",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-binding-check.json",
+      "source_start_byte": 0,
+      "source_end_byte": 945,
+      "included_sha256": "62b8d13d40bd8362de9c61433a5709749bfe7fdd0fb739608aa213917b484e04",
+      "candidate_start_byte": 675686,
+      "candidate_end_byte": 676631,
+      "captured_source_identity": "62b8d13d40bd8362de9c61433a5709749bfe7fdd0fb739608aa213917b484e04"
+    },
+    {
+      "id": "V-V019",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-packet-integrity.json",
+      "source_start_byte": 0,
+      "source_end_byte": 403,
+      "included_sha256": "2d13947f3dfebe82371249985e3265018ea60e24990d2adf9f1182551833d237",
+      "candidate_start_byte": 677039,
+      "candidate_end_byte": 677442,
+      "captured_source_identity": "2d13947f3dfebe82371249985e3265018ea60e24990d2adf9f1182551833d237"
+    },
+    {
+      "id": "V-V021",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+      "source_start_byte": 0,
+      "source_end_byte": 2271,
+      "included_sha256": "b5ad501fb5e54254f63a7f8cb801d84e126ac308598d59e170659dbbc44f25b9",
+      "candidate_start_byte": 677864,
+      "candidate_end_byte": 680135,
+      "captured_source_identity": "289e1e55755c7251b8cac393014e34c2197feff8fb286774cd90d48a941d38ab"
+    },
+    {
+      "id": "V-V022",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-final-state-status.patch",
+      "source_start_byte": 0,
+      "source_end_byte": 20768,
+      "included_sha256": "33859f9a15734aeb8fe51a6e3f26b8fae6351bd5da79c288b91f042db2af02a3",
+      "candidate_start_byte": 680559,
+      "candidate_end_byte": 701327,
+      "captured_source_identity": "33859f9a15734aeb8fe51a6e3f26b8fae6351bd5da79c288b91f042db2af02a3"
+    },
+    {
+      "id": "V-V023",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-final-decisions-status.patch",
+      "source_start_byte": 0,
+      "source_end_byte": 10259,
+      "included_sha256": "f3fe5173291fb16d8ef22caec7a118271da1c1848717d99f9ee5b357a41011f5",
+      "candidate_start_byte": 701755,
+      "candidate_end_byte": 712014,
+      "captured_source_identity": "f3fe5173291fb16d8ef22caec7a118271da1c1848717d99f9ee5b357a41011f5"
+    },
+    {
+      "id": "V-V024",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-final-todo-status.patch",
+      "source_start_byte": 0,
+      "source_end_byte": 15975,
+      "included_sha256": "792b7af35c75342b73df16eecb84de385431ad10e37f204bb52c5a0bf90389f0",
+      "candidate_start_byte": 712437,
+      "candidate_end_byte": 728412,
+      "captured_source_identity": "792b7af35c75342b73df16eecb84de385431ad10e37f204bb52c5a0bf90389f0"
+    },
+    {
+      "id": "V-V026",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-final-todo-delta-check.md",
+      "source_start_byte": 0,
+      "source_end_byte": 12545,
+      "included_sha256": "f4c226636e597da3cd6364f93ffd7b335b7436eb64d14a5fd75d4eecc5786434",
+      "candidate_start_byte": 728837,
+      "candidate_end_byte": 741382,
+      "captured_source_identity": "f4c226636e597da3cd6364f93ffd7b335b7436eb64d14a5fd75d4eecc5786434"
+    },
+    {
+      "id": "V-V028",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-state-verification.md",
+      "source_start_byte": 0,
+      "source_end_byte": 510,
+      "included_sha256": "239b049b34d1e4069cf14cd3ac9a1b52a7dae5689029727dd782ded70269f634",
+      "candidate_start_byte": 741780,
+      "candidate_end_byte": 742290,
+      "captured_source_identity": "c6beea426aebf6376bd1e990a43dd9ffa71dfd4e9fb5c27763300be962b324bd"
+    },
+    {
+      "id": "V-V029",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-state-verification.md",
+      "source_start_byte": 510,
+      "source_end_byte": 2947,
+      "included_sha256": "96af564c8c1b4ac6781caa4ca71c2a7ae6f89c8b1c3284b1d4f8a91f8ec028e3",
+      "candidate_start_byte": 742695,
+      "candidate_end_byte": 745132,
+      "captured_source_identity": "c6beea426aebf6376bd1e990a43dd9ffa71dfd4e9fb5c27763300be962b324bd"
+    },
+    {
+      "id": "V-V030",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-state-verification.md",
+      "source_start_byte": 9940,
+      "source_end_byte": 12407,
+      "included_sha256": "f1731d3f865facfa5973d6506712ab60ae3b8b0706eb8821061d1c65612cc302",
+      "candidate_start_byte": 745519,
+      "candidate_end_byte": 747986,
+      "captured_source_identity": "c6beea426aebf6376bd1e990a43dd9ffa71dfd4e9fb5c27763300be962b324bd"
+    },
+    {
+      "id": "V-V031",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/INDEX.md",
+      "source_start_byte": 0,
+      "source_end_byte": 1762,
+      "included_sha256": "c57f2b6d5cbc5ee92104152ff728f800c75ef02d7e35a9810c6eb2cd7c0bca81",
+      "candidate_start_byte": 748396,
+      "candidate_end_byte": 750158,
+      "captured_source_identity": "e108a79e9c68c710ba13baee9d4fd58e28639d7007eba8c20592cf736790807b"
+    },
+    {
+      "id": "V-V032",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/INDEX.md",
+      "source_start_byte": 1762,
+      "source_end_byte": 2432,
+      "included_sha256": "296c7c7f4a33c85db9c24f293fb770135527b88dcbd0314e09d5525639366144",
+      "candidate_start_byte": 750555,
+      "candidate_end_byte": 751225,
+      "captured_source_identity": "e108a79e9c68c710ba13baee9d4fd58e28639d7007eba8c20592cf736790807b"
+    },
+    {
+      "id": "V-V033",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md",
+      "source_start_byte": 0,
+      "source_end_byte": 761,
+      "included_sha256": "9af99a9ca4be8c3e3751103cb858cafaa0a0a8824b01f795f26fcb7b780867b1",
+      "candidate_start_byte": 751652,
+      "candidate_end_byte": 752413,
+      "captured_source_identity": "e286dfc5a03ccc4e0018169b5eb75520368f763c6c38d1b7b9b5d38370466668"
+    },
+    {
+      "id": "V-V034",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md",
+      "source_start_byte": 53,
+      "source_end_byte": 723,
+      "included_sha256": "296c7c7f4a33c85db9c24f293fb770135527b88dcbd0314e09d5525639366144",
+      "candidate_start_byte": 752827,
+      "candidate_end_byte": 753497,
+      "captured_source_identity": "e286dfc5a03ccc4e0018169b5eb75520368f763c6c38d1b7b9b5d38370466668"
+    },
+    {
+      "id": "V-V035",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-checkpoint.md",
+      "source_start_byte": 0,
+      "source_end_byte": 1006,
+      "included_sha256": "3c01c87334225e8fdc5acbb3579ce9b784827f4d9f2dca23f460e21fa2718d5d",
+      "candidate_start_byte": 753926,
+      "candidate_end_byte": 754932,
+      "captured_source_identity": "9930c55039f454f37423da8ece4dac697346684d6e435e0c9bd273fd7ade04a0"
+    },
+    {
+      "id": "V-V036",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-checkpoint.md",
+      "source_start_byte": 59,
+      "source_end_byte": 729,
+      "included_sha256": "296c7c7f4a33c85db9c24f293fb770135527b88dcbd0314e09d5525639366144",
+      "candidate_start_byte": 755348,
+      "candidate_end_byte": 756018,
+      "captured_source_identity": "9930c55039f454f37423da8ece4dac697346684d6e435e0c9bd273fd7ade04a0"
+    },
+    {
+      "id": "V-V037",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "source_start_byte": 0,
+      "source_end_byte": 1030,
+      "included_sha256": "831907c780914044f0e74e7256f01ee5c78e4e618b7ee961bb5ef02678397349",
+      "candidate_start_byte": 756447,
+      "candidate_end_byte": 757477,
+      "captured_source_identity": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7"
+    },
+    {
+      "id": "V-V039",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/INDEX.md",
+      "source_start_byte": 0,
+      "source_end_byte": 973,
+      "included_sha256": "32fbb0416f47382ae28b65fb432d3cbc3f4433765ed490887bd18c6aab6f8c92",
+      "candidate_start_byte": 757907,
+      "candidate_end_byte": 758880,
+      "captured_source_identity": "9dba611fe2b225aa7a00e709bd6ff6bed30bd501185f817b8f610795d620d03e"
+    },
+    {
+      "id": "V-V040",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/INDEX.md",
+      "source_start_byte": 35,
+      "source_end_byte": 705,
+      "included_sha256": "296c7c7f4a33c85db9c24f293fb770135527b88dcbd0314e09d5525639366144",
+      "candidate_start_byte": 759297,
+      "candidate_end_byte": 759967,
+      "captured_source_identity": "9dba611fe2b225aa7a00e709bd6ff6bed30bd501185f817b8f610795d620d03e"
+    },
+    {
+      "id": "V-V041",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md",
+      "source_start_byte": 0,
+      "source_end_byte": 1154,
+      "included_sha256": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "candidate_start_byte": 760393,
+      "candidate_end_byte": 761547,
+      "captured_source_identity": "9ec4d3d0da0bc8d3b0ca2731fc66c8d6e046804c79a0e5b2e1fbf96e6e27978c"
+    },
+    {
+      "id": "V-V042",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md",
+      "source_start_byte": 52,
+      "source_end_byte": 722,
+      "included_sha256": "296c7c7f4a33c85db9c24f293fb770135527b88dcbd0314e09d5525639366144",
+      "candidate_start_byte": 761960,
+      "candidate_end_byte": 762630,
+      "captured_source_identity": "9ec4d3d0da0bc8d3b0ca2731fc66c8d6e046804c79a0e5b2e1fbf96e6e27978c"
+    },
+    {
+      "id": "V-V043",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPPLEMENTARY-REVIEW.md",
+      "source_start_byte": 0,
+      "source_end_byte": 1154,
+      "included_sha256": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "candidate_start_byte": 763071,
+      "candidate_end_byte": 764225,
+      "captured_source_identity": "eb8ff447eed56f9e12688e6bf55b349f4be970a04fb56230732fdf3c7ceac622"
+    },
+    {
+      "id": "V-V044",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPPLEMENTARY-REVIEW.md",
+      "source_start_byte": 52,
+      "source_end_byte": 722,
+      "included_sha256": "296c7c7f4a33c85db9c24f293fb770135527b88dcbd0314e09d5525639366144",
+      "candidate_start_byte": 764653,
+      "candidate_end_byte": 765323,
+      "captured_source_identity": "eb8ff447eed56f9e12688e6bf55b349f4be970a04fb56230732fdf3c7ceac622"
+    },
+    {
+      "id": "V-V045",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/OPEN-PATHS.md",
+      "source_start_byte": 0,
+      "source_end_byte": 903,
+      "included_sha256": "46672da37ed144cfe941b253f75de9420fe0760be34bccc9f9ed4b46d200e1fa",
+      "candidate_start_byte": 765754,
+      "candidate_end_byte": 766657,
+      "captured_source_identity": "b772d8ab6e1cc64eff1122aea6c7b4d792220918853a203c65e9f7d78aad33df"
+    },
+    {
+      "id": "V-V046",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/OPEN-PATHS.md",
+      "source_start_byte": 29,
+      "source_end_byte": 699,
+      "included_sha256": "296c7c7f4a33c85db9c24f293fb770135527b88dcbd0314e09d5525639366144",
+      "candidate_start_byte": 767075,
+      "candidate_end_byte": 767745,
+      "captured_source_identity": "b772d8ab6e1cc64eff1122aea6c7b4d792220918853a203c65e9f7d78aad33df"
+    },
+    {
+      "id": "V-V047",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPERVISION-PROBE-INTERFACE-RESPONSE.md",
+      "source_start_byte": 0,
+      "source_end_byte": 1374,
+      "included_sha256": "b94fbe094fdad6d2b04bf614f789738f7d24a5dc28816ed14536868861084306",
+      "candidate_start_byte": 768202,
+      "candidate_end_byte": 769576,
+      "captured_source_identity": "6c2ffa960c96948b4f55bca07c994cab51942ff9011ec5931da3ce68481d8ad8"
+    },
+    {
+      "id": "V-V048",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPERVISION-PROBE-INTERFACE-RESPONSE.md",
+      "source_start_byte": 67,
+      "source_end_byte": 737,
+      "included_sha256": "296c7c7f4a33c85db9c24f293fb770135527b88dcbd0314e09d5525639366144",
+      "candidate_start_byte": 770020,
+      "candidate_end_byte": 770690,
+      "captured_source_identity": "6c2ffa960c96948b4f55bca07c994cab51942ff9011ec5931da3ce68481d8ad8"
+    },
+    {
+      "id": "V-V049",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "source_start_byte": 0,
+      "source_end_byte": 919,
+      "included_sha256": "29c8edf2c7cbe9de16bdb844aa015a134261cf9016186c98087a9e3e9e85ae83",
+      "candidate_start_byte": 771122,
+      "candidate_end_byte": 772041,
+      "captured_source_identity": "89d37e2f3331d2023b6daf42e74622502bc082fd93c4be235b63acd776f1a6cc"
+    },
+    {
+      "id": "V-V050",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "source_start_byte": 17986,
+      "source_end_byte": 18225,
+      "included_sha256": "bf8bada357359d1a786e76b91a730bf7420a8825d99b1bc6c01a050f664e2212",
+      "candidate_start_byte": 772437,
+      "candidate_end_byte": 772676,
+      "captured_source_identity": "89d37e2f3331d2023b6daf42e74622502bc082fd93c4be235b63acd776f1a6cc"
+    },
+    {
+      "id": "V-V051",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/REVIEW-ROUTE-STATUS.md",
+      "source_start_byte": 0,
+      "source_end_byte": 3562,
+      "included_sha256": "2df88fec6eaa7168e80f4855a2d69007a1475d65aff3725e6391cc8afcb13094",
+      "candidate_start_byte": 773112,
+      "candidate_end_byte": 776674,
+      "captured_source_identity": "2df88fec6eaa7168e80f4855a2d69007a1475d65aff3725e6391cc8afcb13094"
+    },
+    {
+      "id": "V-V052",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/COPILOT-ROLE-AUTHORITY.md",
+      "source_start_byte": 0,
+      "source_end_byte": 3772,
+      "included_sha256": "8f8ea58965e34580cb01092b5e0b95fba9ef94a743f49f063e0084ff1899a71e",
+      "candidate_start_byte": 777115,
+      "candidate_end_byte": 780887,
+      "captured_source_identity": "8f8ea58965e34580cb01092b5e0b95fba9ef94a743f49f063e0084ff1899a71e"
+    },
+    {
+      "id": "V-V053",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/SUPERVISION-PROBE-CONTRACT.md",
+      "source_start_byte": 0,
+      "source_end_byte": 3428,
+      "included_sha256": "1054db612d9485ab66a3b857d87ff6afaabf08c5644af8b0c47fdfc400d5898e",
+      "candidate_start_byte": 781313,
+      "candidate_end_byte": 784741,
+      "captured_source_identity": "dc444940d0e7096b64842cf8bb21c6e08113e90db93316521e3fd9a43113f300"
+    },
+    {
+      "id": "V-V054",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/SUPERVISION-PROBE-CONTRACT.md",
+      "source_start_byte": 19077,
+      "source_end_byte": 21480,
+      "included_sha256": "9985f7e94748420f2aebb1258d213ba03afb4d914d4088c8cd6d29625e7acee4",
+      "candidate_start_byte": 785159,
+      "candidate_end_byte": 787562,
+      "captured_source_identity": "dc444940d0e7096b64842cf8bb21c6e08113e90db93316521e3fd9a43113f300"
+    },
+    {
+      "id": "V-BLUEPRINT-N2771",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T16-26-41-01a1cc81-7fbf-7f72-a4be-6e1f82a8bed7.jsonl",
+      "source_start_byte": 17271614,
+      "source_end_byte": 17273786,
+      "included_sha256": "d96fa8bfb315c9eaccf43d0b2628500c38ec1bf8d0c8ee2a8d13ba918bfaddcf",
+      "candidate_start_byte": 788013,
+      "candidate_end_byte": 790185,
+      "captured_source_identity": "2df6bcbc9d9ba63333a801647fa265910cb15099ed0ec3f3e2b2c001788b7458"
+    },
+    {
+      "id": "V-BLUEPRINT-N2772",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T16-26-41-01a1cc81-7fbf-7f72-a4be-6e1f82a8bed7.jsonl",
+      "source_start_byte": 17273786,
+      "source_end_byte": 17274322,
+      "included_sha256": "c6bb5a9c031bfc49824cd93a1668afd573a3d4bef8504a88822e86f82abd03d3",
+      "candidate_start_byte": 790647,
+      "candidate_end_byte": 791183,
+      "captured_source_identity": "2df6bcbc9d9ba63333a801647fa265910cb15099ed0ec3f3e2b2c001788b7458"
+    },
+    {
+      "id": "V-BLUEPRINT-N2817",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T16-26-41-01a1cc81-7fbf-7f72-a4be-6e1f82a8bed7.jsonl",
+      "source_start_byte": 17424962,
+      "source_end_byte": 17426355,
+      "included_sha256": "83d0184b022542cbae09014d002d16243ad8e93dccc8cfe320077726668c3610",
+      "candidate_start_byte": 791645,
+      "candidate_end_byte": 793038,
+      "captured_source_identity": "2df6bcbc9d9ba63333a801647fa265910cb15099ed0ec3f3e2b2c001788b7458"
+    },
+    {
+      "id": "V-BLUEPRINT-N2832",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T16-26-41-01a1cc81-7fbf-7f72-a4be-6e1f82a8bed7.jsonl",
+      "source_start_byte": 17452382,
+      "source_end_byte": 17455352,
+      "included_sha256": "31510fd441ef925153dd1913ca53a181d442310b828f6aa8271877755f441cbb",
+      "candidate_start_byte": 793500,
+      "candidate_end_byte": 796470,
+      "captured_source_identity": "2df6bcbc9d9ba63333a801647fa265910cb15099ed0ec3f3e2b2c001788b7458"
+    },
+    {
+      "id": "V-BLUEPRINT-N2833",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T16-26-41-01a1cc81-7fbf-7f72-a4be-6e1f82a8bed7.jsonl",
+      "source_start_byte": 17455352,
+      "source_end_byte": 17456686,
+      "included_sha256": "d9b3dfcae022da995f7ad873e13233b2bf2073360acbe0c2ff597651efc9a88e",
+      "candidate_start_byte": 796932,
+      "candidate_end_byte": 798266,
+      "captured_source_identity": "2df6bcbc9d9ba63333a801647fa265910cb15099ed0ec3f3e2b2c001788b7458"
+    },
+    {
+      "id": "V-BLUEPRINT-N2854",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T16-26-41-01a1cc81-7fbf-7f72-a4be-6e1f82a8bed7.jsonl",
+      "source_start_byte": 17528600,
+      "source_end_byte": 17530147,
+      "included_sha256": "64acd2d229f52fbceb8864325c1a3cc5d79d11265bfaaa44cd4d46a161f67a07",
+      "candidate_start_byte": 798728,
+      "candidate_end_byte": 800275,
+      "captured_source_identity": "2df6bcbc9d9ba63333a801647fa265910cb15099ed0ec3f3e2b2c001788b7458"
+    },
+    {
+      "id": "V-BLUEPRINT-N2867",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T16-26-41-01a1cc81-7fbf-7f72-a4be-6e1f82a8bed7.jsonl",
+      "source_start_byte": 17551942,
+      "source_end_byte": 17555015,
+      "included_sha256": "cc18d8afc8f3e556b0be6aa01e9b096a9d5f0aaa4dae7d3a7d539a15972fb65e",
+      "candidate_start_byte": 800737,
+      "candidate_end_byte": 803810,
+      "captured_source_identity": "2df6bcbc9d9ba63333a801647fa265910cb15099ed0ec3f3e2b2c001788b7458"
+    },
+    {
+      "id": "V-BLUEPRINT-N2868",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T16-26-41-01a1cc81-7fbf-7f72-a4be-6e1f82a8bed7.jsonl",
+      "source_start_byte": 17555015,
+      "source_end_byte": 17556453,
+      "included_sha256": "eae5589f0da9963656ebc37b01b6171be05b17f0d4654fcdcae6437d7cad156c",
+      "candidate_start_byte": 804272,
+      "candidate_end_byte": 805710,
+      "captured_source_identity": "2df6bcbc9d9ba63333a801647fa265910cb15099ed0ec3f3e2b2c001788b7458"
+    },
+    {
+      "id": "CURRENT-SIGNOFF",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "source_start_byte": 5770,
+      "source_end_byte": 7660,
+      "included_sha256": "3b508666f18c59e9a3aca198d4bc85d70322a04ed84206d5a807ee9102a085ce",
+      "candidate_start_byte": 806140,
+      "candidate_end_byte": 808030,
+      "captured_source_identity": "08ec846a291005c1602cee57c408fc6249953c7374c7d1093ae3565ed3b1af12"
+    }
+  ],
+  "reused_identical_context": [
+    {
+      "id": "V-V020",
+      "reason": "Exact source-version range already embedded in historical base; no new semantic credit.",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-record-pointer-application.json"
+    },
+    {
+      "id": "V-V025",
+      "reason": "Exact source-version range already embedded in historical base; no new semantic credit.",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-final-state-delta-check.md"
+    },
+    {
+      "id": "V-V027",
+      "reason": "Exact source-version range already embedded in historical base; no new semantic credit.",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-12-0742-supervisor-session-records-check.md"
+    },
+    {
+      "id": "V-V038",
+      "reason": "Exact source-version range already embedded in historical base; no new semantic credit.",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md"
+    }
+  ],
+  "source_context_artifacts": [
+    {
+      "path": "work/session-state-assignment-native-context.json",
+      "sha256": "8f859c1ccd7bebbc15cb2c822735ebea880bb3be58c5493110db6a43b253d7f3"
+    },
+    {
+      "path": "work/session-state-assignment-boundary-context.json",
+      "sha256": "d55739af046be9827c9ac1a65e382ed4e73bb2b262d98f2b6f3f771c3d987eb8"
+    },
+    {
+      "path": "work/session-state-assignment-version-context.json",
+      "sha256": "0120a74cacbd0bf813b9885ff28980c2cba6c86eb8221b9c7dbb048e6df285b3"
+    }
+  ],
+  "scope": "Source integration and byte checks only; no target review or readiness endorsement.",
+  "remaining_holds": [
+    "Input-context sufficiency and active-instruction consistency checking",
+    "Full native inventory/historical author conduct/whole-mission closure not established",
+    "Selected route/model/effort and actual controls/capacity unverified",
+    "Target review/send not authorized; formal/product/R3/Sound holds retained"
+  ],
+  "next_action": "Keep internal; complete input-quality checks and report genuine unmet authority without requesting approval of unendorsed work."
+}

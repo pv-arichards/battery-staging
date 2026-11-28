@@ -1,0 +1,23 @@
+{
+  "recheck-model-r2-early-phase-probe.py": "933c58ddcb187b70b4afe62c16975eb0b46e55119bc46c52e3ec524efded444d",
+  "recheck-model-r2-early-phase-results.json": "2f312f3d64a97e466e8248c143dc950c9ac67ff0cfb640c9a5587fb774f315af",
+  "recheck-model-r2-fresh-source-check.json": "97f9da3e936f6e9908bd380269422bca69e1107c391fb12421ddaad568ca06e8",
+  "recheck-model-r2-held-origin-probe.py": "c03ed566815b4736c3ac6b7d31d112d17556b81335feeaa0c2d63fcad137fd98",
+  "recheck-model-r2-held-origin-results.json": "6f4949456a597b6fe4631d0ec5ee2a830796aa931dc8c72c2318ad9d964d904a",
+  "recheck-model-r2-js-probe-results.json": "0c7b7986191a72457e166e7bb988bf86a6adc0bcc661c0445f84e22f7d6fece4",
+  "recheck-model-r2-js-probe.js": "462c6da91bb32d6b0ee823c765148336ea0383d69b84ffc264732b8ef422e914",
+  "recheck-model-r2-probe-results.json": "9574d94d1be0f4f560974ef825292c4e79c20a8652b3fc798a1f6a60e856d4c3",
+  "recheck-model-r2-probe.py": "435b5d573ee90de05435920370ac1c2e51a5bc483b23f7acce3cdc1c61349232",
+  "recheck-model-r2-reconstruction-applicability-results.json": "224ca7ec161d2ee4c481ca26e57476265e442d14e775dbc689484fc8da1dec91",
+  "recheck-model-r2.md": "782ba7ba4cd2173c9a95a7f7eaf58de4953786da722a10efc6f44f0bb5a5e0dd",
+  "recheck-walkthrough-r2-probe-results.json": "4549f1ac4179aee2d024b289a7f55e2ec7cb20499a3eb2d6f33361159c008036",
+  "recheck-walkthrough-r2-probe.js": "669aa4a8bd4ee337d84d6b756e617f1412a49aa0078ed18d92ce853913f07b55",
+  "recheck-walkthrough-r2.md": "b6bcd473f5ad1b80247947a041883b4bf95bbd84ab05b102a2764cce83def775",
+  "regression-blind-author-receipt-20261111.md": "f876d521e9338c7db6d81395fb010374a1dc8d21324a99eed5c48e6c4e7f7e1a",
+  "regression-blind-independent-verification-20261111.json": "ea4cb85329f041684b7f04e2f868b5c9023c2c15a4f91e5d7c5c2a2641dbe12c",
+  "regression-blind-independent-verification-20261111.md": "388271d2972cb9d501e88202f5ac6c760b7238fb42d16c34c00debbc4c5c8895",
+  "regression-blind-original-red-explicit-fixtures-20261111.json": "4fc3ce25251caf8d09d638ed4f467f0fe35619a78996b8001acb71a6c2e66581",
+  "regression-blind-protocol-20261111.py": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+  "regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a",
+  "regression-blind-sensitivity-receipt-20261111.json": "de529c8844a4beb8086a839802434b86b2a7aca954475899d6df36bc95bcca87"
+}

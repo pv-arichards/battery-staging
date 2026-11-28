@@ -1,0 +1,79 @@
+{
+  "scope": "FICTIONAL MODEL ONLY; R3 final author static checks",
+  "frozen_r2_unchanged": true,
+  "all_original40_r3v1_r3v2_tests_unchanged": true,
+  "frozen_test_sha256": {
+    "regression-blind-protocol-20261111.py": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+    "regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a",
+    "regression-blind-r3-protocol-20261111.py": "ff5fc048d418a013940711b4d5f91f4a2d93c79f6a4753803bdd6eb628a825db",
+    "regression-blind-r3-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b",
+    "regression-blind-r3-v2-protocol-20261111.py": "b44a95120af680df211d200f46b51e46c435c4d78672472af1edf354a39c9e26",
+    "regression-blind-r3-v2-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b"
+  },
+  "candidate_sha256": {
+    "planning-model.json": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+    "check-planning-model.py": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+    "planning-flow-walkthrough.html": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+    "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37",
+    "planning-flow-model.md": "ec94b26143b31d78e68d9a31d95e57e4466fee4bc710e46de5d8a4a96f60ec93",
+    "planning-flow-model.mmd": "57357f1c042fb46dfa21422c8df177210b338002cba8e678587bd2605f8a5932"
+  },
+  "embedded_declared_json_equal": true,
+  "guard_references_known": true,
+  "derived_controls_disabled_in_source": true,
+  "boolean_origin_destination_removed": true,
+  "python_function_lines": {
+    "check-planning-model.py": {
+      "copy_facts": 5,
+      "prepare_facts": 5,
+      "has_context": 3,
+      "clear_evidence": 5,
+      "remember_interruption": 3,
+      "move_to": 12,
+      "global_step": 15,
+      "applicability_missing": 2,
+      "set_fictional_fact": 15,
+      "advance_step": 27,
+      "takeover_required": 3,
+      "record_takeover": 7,
+      "takeover_step": 7,
+      "complete_takeover": 11,
+      "contextual_step": 21,
+      "step": 21,
+      "valid_facts": 3,
+      "fixture_context": 4,
+      "enforce_expectations": 13,
+      "check": 2,
+      "empty_facts_block": 5,
+      "valid_fixture_path": 8,
+      "cancellation_and_reporting": 19,
+      "resume_invalidates": 14,
+      "review_again_after_correction": 12,
+      "mutation_detected": 19
+    },
+    "r3-author-diagnostics.py": {
+      "event": 1,
+      "supply": 1,
+      "nominal": 1,
+      "add": 2,
+      "reconstruction_cases": 13,
+      "boundary_cases": 8,
+      "recovery_edge_cases": 17,
+      "stage_path": 7,
+      "checked_solution": 2,
+      "checkpoint_cases": 21,
+      "contextual_interruption_cases": 10,
+      "finish_work": 11,
+      "positive_continuation_cases": 9,
+      "scoped_release_cases": 6,
+      "execute": 20,
+      "check": 6,
+      "main": 11
+    }
+  },
+  "current_frozen_receipts": [
+    "r3-increment-4-original40.json",
+    "r3-increment-4-both-v2.json"
+  ],
+  "diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/r3-candidate-correction.diff"
+}

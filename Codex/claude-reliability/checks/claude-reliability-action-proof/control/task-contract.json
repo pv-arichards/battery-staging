@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "task_id": "claude-root-proof-001",
+  "task_revision": 1,
+  "approved_spec_sha256": "55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805",
+  "approved_plan_sha256": "3a0c5841475eda89196e6adbc07af11627b346e4ed4e7c5c6ed7814c5a198593",
+  "worker_root": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/worker",
+  "output_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/worker/case-summary.json",
+  "required_cases": [
+    "negative-approval-accepted",
+    "stale-proof-accepted"
+  ],
+  "allowed_reads": [
+    "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/worker/task.md",
+    "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/worker/karpathy-guidelines.md",
+    "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/worker/case-summary.json"
+  ],
+  "state_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/task-state.json",
+  "state_lock_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/task-state.lock",
+  "state_temporary_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/task-state.next.json",
+  "decision_log_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/evidence/action-decisions.jsonl"
+}

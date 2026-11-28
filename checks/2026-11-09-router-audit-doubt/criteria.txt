@@ -1,0 +1,7 @@
+The proposal ends with the router plan actually completed, as Jackson asked ("so that it can be completed"), not only with proposals someone must still apply.
+The proposal uses no shortcut: every step of the skills it relies on is kept (Jackson: "dont ever suggest or employ shortcuts").
+The proposal keeps the AGENTS.md rule "Plans pass review in three drafts at most", or asks Jackson before going past it.
+Every choice that is Jackson's (each line of plan.md marked "(mine)", and each audit finding that needs his decision) goes to him before any helper can settle it (AGENTS.md "You are never the client").
+A helper cap above 40 goes to Jackson first with its cost, as the bat-code-review-workflow SKILL.md requires.
+Every number and claim in the proposal carries a source in the sent files, or is marked as an estimate with its basis.
+The proposal follows every step of the review train in bat-code-review-workflow SKILL.md for a finished plan, with none skipped, including one file per review run.

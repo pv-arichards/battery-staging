@@ -1,0 +1,174 @@
+{
+ "schema_version": 1,
+ "description": "Sign-in sheet for agent sessions. Append one entry per session to 'entries'; never edit or delete another agent's entry. Each entry's 'session_folder' (relative to this file) is a directory under sessions/ created with mkdir, which fails when the name already exists, so a clash cannot overwrite. This file is append-only: facts that change (status, tasks, handoff) live in the session's own session-manifest.json, which only its owner edits. Append under an exclusive flock on agent-workspace/, write a temp file, then atomically replace this file. 'session_template' defines the folder layout and 'glossary' the terms. An entry's 'contents' counts are a snapshot taken at sign-in; the manifest holds the current state.",
+ "entries": [
+  {
+   "session_id": "136fd5a5-589c-4c69-9122-c5a11a2ba4f5",
+   "app_session_name": "Supermatt skills setup",
+   "app_session_ref": "c989f9",
+   "model": "claude-sonnet-5-5",
+   "harness": "Claude Code (Claude desktop app, Code tab)",
+   "role": "orchestrator; delegated research and checking to subagents",
+   "objective": "Customize the supermatt skills setup to Andre's needs: research, verify, interview",
+   "objective_slug": "customize-supermatt-setup-needs",
+   "signed_in_at": "2026-10-08T00:03:25-04:00",
+   "session_started_at": "2026-10-07T22:04:21-04:00",
+   "session_folder": "sessions/10.08.26-00.03.25.584-customize-supermatt-setup-needs",
+   "workspace": "/Users/andre.richardson/Documents/jackson-richards",
+   "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5.jsonl",
+   "contents": {
+    "reports": 1,
+    "research-notes": 15,
+    "check-receipts": 9,
+    "memory": 4,
+    "user-prompts": 3,
+    "handoff": 1,
+    "plans": 1,
+    "tasks": 16
+   },
+   "moved_from": [
+    "research_notes/",
+    "reports/",
+    "checks/2026-10-07-*.md"
+   ],
+   "state_at_sign_in": "paused: user said STOP EVERYTHING; background agents killed; awaiting instruction",
+   "notes": [
+    "Report links were repointed to this folder. Receipts, the revision log and report_v1_unrevised.md were moved byte-identical, so old absolute paths inside them are historical (see moved_from).",
+    "checks/2026-10-07-2344-r2-external-83-111.md was written by an agent that was then stopped; it may be partial. The other round-2 receipts were never written."
+   ],
+   "manifest": "sessions/10.08.26-00.03.25.584-customize-supermatt-setup-needs/session-manifest.json",
+   "renamed_from": {
+    "research_notes/": "research-notes/",
+    "checks/": "check-receipts/",
+    "scratch/": "memory/ram.md"
+   },
+   "tags": [
+    "customize-supermatt-setup-needs"
+   ]
+  },
+  {
+   "session_id": "a1302aac-cbee-4455-98a6-cc3687d919c8",
+   "app_session_name": "Battery code review workflow",
+   "model": "claude-opus-5-5",
+   "harness": "Claude Code (Claude desktop app, Code tab)",
+   "role": "orchestrator; delegated research and checking to helpers",
+   "objective": "Finish the code review workflow (bat-code-review-workflow) tonight, then the skill router",
+   "objective_slug": "finish-code-review-workflow",
+   "signed_in_at": "2026-11-09T20:16:32-05:00",
+   "session_folder": "sessions/11.09.26-20.16.32.081-finish-code-review-workflow",
+   "workspace": "/Users/andre.richardson/Documents/jackson-richards",
+   "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/a1302aac-cbee-4455-98a6-cc3687d919c8.jsonl",
+   "contents": {
+    "handoff": 1,
+    "memory": 3,
+    "tasks": 6,
+    "plans": 0,
+    "user-prompts": 0,
+    "reports": 0,
+    "research-notes": 0,
+    "verification-receipts": 0,
+    "subagents": 0
+   },
+   "moved_from": [
+    "/Users/andre.richardson/.claude/plans/battery-skill-suite.md"
+   ],
+   "state_at_sign_in": "active: build order picked; locked settings file next",
+   "manifest": "sessions/11.09.26-20.16.32.081-finish-code-review-workflow/session-manifest.json"
+  },
+  {
+   "session_id": "cf6a3d03-27fc-40dd-bfdc-b1b4f825bcbf",
+   "app_session_name": "Squire KITT prompt refining",
+   "model": "claude-opus-5-5",
+   "harness": "Claude Code (Claude desktop app, Code tab)",
+   "role": "coordinator; refines Jackson's Squire team prompt with him",
+   "objective": "Refine the prompt for the Squire KITT list, context run, digest and onboarding, and get it reviewed",
+   "objective_slug": "refine-squire-kitt-prompt",
+   "signed_in_at": "2026-11-10T02:26:22-05:00",
+   "session_folder": "sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt",
+   "workspace": "/Users/andre.richardson/Documents/jackson-richards",
+   "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/cf6a3d03-27fc-40dd-bfdc-b1b4f825bcbf.jsonl",
+   "contents": {
+    "handoff": 0,
+    "memory": 0,
+    "tasks": 0,
+    "plans": 0,
+    "user-prompts": 0,
+    "reports": 0,
+    "research-notes": 0,
+    "verification-receipts": 0,
+    "subagents": 0
+   },
+   "moved_from": [],
+   "state_at_sign_in": "active: Done when confirmed; prompt going to review train",
+   "manifest": "sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/session-manifest.json"
+  },
+  {
+   "session_id": "dbd0ca46-348c-4d76-a2c3-ba182046e7f4",
+   "app_session_name": "Continue Squire KITT prompt review",
+   "model": "claude-opus-5-5",
+   "harness": "Claude Code (Claude desktop app, Code tab)",
+   "role": "main agent; runs stop 1 of the Squire KITT prompt",
+   "objective": "Bring Jackson the bulleted list of Squire's functions about KITT, with reachable marks (stop 1)",
+   "objective_slug": "list-squire-kitt-functions",
+   "signed_in_at": "2026-11-10T03:48:57-05:00",
+   "session_folder": "sessions/11.10.26-03.48.57.307-list-squire-kitt-functions",
+   "workspace": "/Users/andre.richardson/Documents/jackson-richards",
+   "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/dbd0ca46-348c-4d76-a2c3-ba182046e7f4.jsonl",
+   "contents": {
+    "handoff": 0,
+    "memory": 0,
+    "tasks": 0,
+    "plans": 0,
+    "user-prompts": 0,
+    "reports": 0,
+    "research-notes": 0,
+    "verification-receipts": 0,
+    "subagents": 0
+   },
+   "moved_from": [],
+   "state_at_sign_in": "active: stop 1 starting on his yes",
+   "manifest": "sessions/11.10.26-03.48.57.307-list-squire-kitt-functions/session-manifest.json"
+  }
+ ],
+ "session_template": {
+  "session_folder_name": "MM.DD.YY-HH.MM.SS.mmm-<four-hyphen-words> (local time). Known flaw: MM.DD.YY does not sort chronologically across a year boundary; sort by signed_in_at.",
+  "naming_rule": "Each word in a name earns its place: it adds information the others do not, and the whole name is distinct enough to search for. Session names and task names are exactly four hyphenated words.",
+  "tags": "A session's tags are its four-word name and the four-word names of its tasks (manifest.tags). Approved by Andre for later, not enacted until a constellation setup exists: job-growth, team-kitt, project-portfolio-intelligence, company-planview, workspace-harness.",
+  "required_files": {
+   "session-manifest.json": "index of the session: pointers to context, memory, tasks, plans, handoff, outputs; status; tags"
+  },
+  "folders": {
+   "handoff/": "the handoff record: direct pass for post-compact resume and for a successor",
+   "memory/": "ram.md (temporary) and rom.md (permanent), plus one file per permanent note",
+   "user-prompts/": "verbatim user prompts tied to a task, one file each, named <prompt time>-<task-name>.md",
+   "plans/": "plans, including Plan-mode plans",
+   "tasks/": "one file per task or backorder, named by its four-word name, plus task-order.md",
+   "reports/": "deliverables for the user",
+   "research-notes/": "sourced notes behind the deliverables",
+   "verification-receipts/": "receipts from independent checks",
+   "subagents/": "one folder per subagent, NN-<four-hyphen-words>: tasks/ (its brief and definition of done), memory/, and research-notes/, verification-receipts/ or reports/ for its outputs"
+  },
+  "prompt_file_name": "MM.DD.YY-HH.MM.SS.mmm-<task-name>.md (time of the prompt)",
+  "init_command": "pv-agent-init (not built yet; task build-pv-agent-init)",
+  "lookup": {
+   "context": "manifest.context.transcript",
+   "memory": "manifest.memory",
+   "tasks": "manifest.tasks",
+   "plans": "manifest.plans",
+   "handoff": "manifest.handoff.file",
+   "outputs": "manifest.outputs",
+   "status": "manifest.status",
+   "tags": "manifest.tags"
+  },
+  "subagents": "Subagents register in the parent manifest's subagents[] and nest under subagents/<NN>-<four-hyphen-words>/ with research-notes/, memory/ (ram.md and rom.md, written when it has something to keep) and tasks/ (task list and definition of done). Details to confirm; see plans/subagent-tree-session-layout.md."
+ },
+ "glossary": {
+  "task": "Anything that requires the agent to complete something by the close of its session, or to pass to its successor to finish. (Andre, 10.08.26)",
+  "backorder": "A task queued behind all current tasks; next when no current task remains. Its order changes only on Andre's authorization. Hooks are Backorders. (Andre's wording; reading to be confirmed)",
+  "handoff": "A direct pass from the outgoing agent to the post-compact agent or to the direct successor. The receiver reads it as written and derives no summary of its own predecessor.",
+  "session name": "The four-hyphen-word objective in the session folder name; also a tag.",
+  "ram": "Temporary memory: memory/ram.md. Swept at session end. (Andre)",
+  "rom": "Permanent memory: memory/rom.md. (Andre)",
+  "subagent": "A subagent. It registers in its main agent's subagents[] list and nests its folder under the parent, with its own research, memory and task list including the definition of done. (Andre's design; folder details to confirm)"
+ }
+}

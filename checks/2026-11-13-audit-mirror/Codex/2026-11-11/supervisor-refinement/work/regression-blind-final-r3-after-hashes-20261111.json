@@ -1,0 +1,16 @@
+{
+  "candidate_sha256": {
+    "planning-model.json": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+    "check-planning-model.py": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+    "planning-flow-walkthrough.html": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+    "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37"
+  },
+  "frozen_sha256": {
+    "regression-blind-protocol-20261111.py": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+    "regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a",
+    "regression-blind-r3-protocol-20261111.py": "ff5fc048d418a013940711b4d5f91f4a2d93c79f6a4753803bdd6eb628a825db",
+    "regression-blind-r3-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b",
+    "regression-blind-r3-v2-protocol-20261111.py": "b44a95120af680df211d200f46b51e46c435c4d78672472af1edf354a39c9e26",
+    "regression-blind-r3-v2-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b"
+  }
+}

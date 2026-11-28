@@ -1,0 +1,38 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://docs.anthropic.com/en/docs/build-with-claude/develop-tests.md",
+  "time": "2026-11-10T06:44:39",
+  "content_type": "text/markdown",
+  "bytes": 153058,
+  "sha256": "f66a681003fd9df053f0a72f1fd00684d82e55f37509fcbf0f5f5115d746a97f",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+  "time": "2026-11-10T06:44:39",
+  "content_type": "text/html",
+  "bytes": 312069,
+  "sha256": "ee883a86180269c7157d101e32421ce3a2c3c05d8e4445ae3f41a2f01c2c57d6",
+  "saved_as": "sources/s2.html"
+ },
+ {
+  "id": "S3",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-05-bat-code-review-workflow/state.md",
+  "time": "2026-11-10T06:45:44",
+  "bytes": 6239,
+  "sha256": "d92924843bcd697165923788fe101d4ae6043eec7be6451bcef490a28282d870"
+ },
+ {
+  "id": "S4",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js",
+  "time": "2026-11-10T06:45:44",
+  "bytes": 5521,
+  "sha256": "cebcb2604f048043f746da1f974d700860cac532740e47ba95c3225242ac6d71"
+ }
+]

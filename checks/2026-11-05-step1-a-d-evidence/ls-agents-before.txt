@@ -1,0 +1,12 @@
+total 24
+drwxr-xr-x  11 andre.richardson  staff   352 Nov  5 02:05:28 2026 .
+drwxr-xr-x  66 andre.richardson  staff  2112 Nov  5 01:59:03 2026 ..
+lrwxr-xr-x   1 andre.richardson  staff   108 Nov  5 01:20:49 2026 jx-council.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-council.md
+lrwxr-xr-x   1 andre.richardson  staff   107 Nov  5 01:20:49 2026 jx-finder.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-finder.md
+lrwxr-xr-x   1 andre.richardson  staff   106 Nov  5 01:20:49 2026 jx-fixer.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-fixer.md
+lrwxr-xr-x   1 andre.richardson  staff   113 Nov  5 01:20:49 2026 jx-investigator.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-investigator.md
+lrwxr-xr-x   1 andre.richardson  staff   108 Nov  5 01:20:49 2026 jx-refuter.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-refuter.md
+lrwxr-xr-x   1 andre.richardson  staff   107 Nov  5 01:20:49 2026 jx-runner.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-runner.md
+-rw-r--r--   1 andre.richardson  staff   505 Nov  5 02:05:28 2026 zz-probe-hook.md
+-rw-r--r--   1 andre.richardson  staff   226 Nov  5 02:05:28 2026 zz-probe-model-a.md
+-rw-r--r--   1 andre.richardson  staff   226 Nov  5 02:05:28 2026 zz-probe-model-b.md

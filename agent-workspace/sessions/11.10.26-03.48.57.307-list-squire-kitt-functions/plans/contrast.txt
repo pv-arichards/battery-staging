@@ -1,0 +1,17 @@
+WCAG 2 contrast ratio (formula: (L1+0.05)/(L2+0.05)); text-on-background
+text #0B1620 on #E3EDF0: 15.34:1
+text #0B1620 on #FFFFFF: 18.26:1
+text #183346 on #E3EDF0: 11.02:1
+text #E3EDF0 on #0B1620: 15.34:1
+text #E3EDF0 on #183346: 11.02:1
+text #9AB7C1 on #0B1620: 8.62:1
+text #9AB7C1 on #183346: 6.20:1
+text #2A5367 on #E3EDF0: 6.97:1
+text #537B8E on #E3EDF0: 3.84:1
+text #537B8E on #0B1620: 3.99:1
+text #0B1620 on #C5C7CC: 10.80:1
+text #142834 on #C5C7CC: 8.98:1
+text #142834 on #B0B2B8: 7.16:1
+text #45505C on #E3EDF0: 6.90:1
+text #686D77 on #E3EDF0: 4.36:1
+text #E3EDF0 on #293B47: 9.74:1

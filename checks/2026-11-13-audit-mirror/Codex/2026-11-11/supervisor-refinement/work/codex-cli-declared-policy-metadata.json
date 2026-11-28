@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "scope": "Declared policy metadata only; no effective runtime control, access, capacity or target-review conclusion.",
+  "collected_at_utc": "2026-11-12T20:37:16.884119+00:00",
+  "source_annotation": "ˢʳᶜ applies to direct sanitized observations; no source configuration was written.",
+  "official_sources_opened": [
+    {
+      "url": "https://learn.chatgpt.com/docs/config-file/config-basic",
+      "sections": [
+        "Codex configuration file",
+        "Configuration precedence"
+      ],
+      "read_spans": "955-989; current web documentation, not installed binary provenance"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/enterprise/managed-configuration",
+      "sections": [
+        "Locations and precedence",
+        "Precedence and layering",
+        "Locations"
+      ],
+      "read_spans": "1556-1564,1650-1665; current web documentation"
+    }
+  ],
+  "schema_whitelist": {
+    "exact_top_level_enums": {
+      "sandbox_mode": [
+        "read-only",
+        "workspace-write",
+        "danger-full-access"
+      ],
+      "approval_policy": [
+        "on-request",
+        "never",
+        "untrusted",
+        "on-failure"
+      ],
+      "approvals_reviewer": [
+        "user",
+        "auto_review"
+      ],
+      "model_reasoning_effort": [
+        "none",
+        "minimal",
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max",
+        "ultra"
+      ],
+      "web_search": [
+        "disabled",
+        "cached",
+        "indexed",
+        "live"
+      ]
+    },
+    "exact_top_level_numeric_keys": [
+      "model_context_window",
+      "model_auto_compact_token_limit",
+      "model_post_turn_compact_threshold_percent"
+    ],
+    "exact_feature_booleans": [
+      "shell_tool",
+      "hooks",
+      "multi_agent",
+      "memories"
+    ],
+    "presence_and_direct_entry_count_only": [
+      "mcp_servers",
+      "hooks",
+      "notify"
+    ],
+    "forbidden_output": [
+      "raw TOML",
+      "model",
+      "provider",
+      "profile contents or names",
+      "MCP names, values, URLs, args, env",
+      "hook names, commands or values",
+      "notify commands or values",
+      "credentials",
+      "arbitrary fields",
+      "exception messages"
+    ],
+    "unexpected_values": "withheld; no repr or raw parse exception text",
+    "enum_scope": "Output sanitizer allowlist only; these lists do not assert all labels are accepted by installed 0.167.1."
+  },
+  "discovery": {
+    "CODEX_HOME_environment_present": false,
+    "user_path_basis": "default ~/.codex/config.toml; CODEX_HOME absent in metadata-only check",
+    "project_search_boundary": "/Users/andre.richardson/Documents/Codex",
+    "project_root_and_trust_not_resolved": true,
+    "profiles_not_enumerated_or_read": true,
+    "no_selected_future_profile_established": true
+  },
+  "files": [
+    {
+      "path": "/Users/andre.richardson/.codex/config.toml",
+      "layer_candidate": "user",
+      "present": true,
+      "content_read": true,
+      "bytes": 4952,
+      "sha256": "8990a9e75e5760fb7fd51a8ca8c1bbae2f6d91745a70bc267076ffb08326dc52",
+      "parse_success": true,
+      "top_level_policy": {
+        "sandbox_mode": {
+          "declared": false
+        },
+        "approval_policy": {
+          "declared": false
+        },
+        "approvals_reviewer": {
+          "declared": false
+        },
+        "model_reasoning_effort": {
+          "declared": true,
+          "value": "medium",
+          "annotation": "ˢʳᶜ"
+        },
+        "web_search": {
+          "declared": false
+        }
+      },
+      "top_level_context_numeric": {
+        "model_context_window": {
+          "declared": false
+        },
+        "model_auto_compact_token_limit": {
+          "declared": false
+        },
+        "model_post_turn_compact_threshold_percent": {
+          "declared": false
+        }
+      },
+      "selected_features": {
+        "shell_tool": {
+          "declared": false,
+          "value_withheld": false
+        },
+        "hooks": {
+          "declared": false,
+          "value_withheld": false
+        },
+        "multi_agent": {
+          "declared": false,
+          "value_withheld": false
+        },
+        "memories": {
+          "declared": false,
+          "value_withheld": false
+        }
+      },
+      "presence_counts": {
+        "mcp_servers": {
+          "present": true,
+          "values_names_and_contents_withheld": true,
+          "direct_entry_count": 4
+        },
+        "hooks": {
+          "present": false
+        },
+        "notify": {
+          "present": true,
+          "values_names_and_contents_withheld": true,
+          "direct_entry_count": 2
+        }
+      },
+      "unchanged_hash_after_read": true
+    },
+    {
+      "path": "/etc/codex/config.toml",
+      "layer_candidate": "system-defaults",
+      "present": false
+    },
+    {
+      "path": "/etc/codex/managed_config.toml",
+      "layer_candidate": "legacy-managed",
+      "present": false
+    },
+    {
+      "path": "/etc/codex/requirements.toml",
+      "layer_candidate": "system-requirements",
+      "present": false
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/.codex/config.toml",
+      "layer_candidate": "bounded-project-candidate",
+      "present": false
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/.codex/config.toml",
+      "layer_candidate": "bounded-project-candidate",
+      "present": false
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/.codex/config.toml",
+      "layer_candidate": "bounded-project-candidate",
+      "present": false
+    }
+  ],
+  "read_limits": [
+    "One existing config was parsed in full by tomllib solely to extract this whitelist; excluded content was not emitted or semantically audited.",
+    "Missing means absent only at the exact paths listed in this receipt at collection time. No broad home crawl or repository discovery was performed.",
+    "Project discovery is bounded to the supplied Codex workspace ancestor candidates. Actual project root, trust and higher ancestors remain unresolved; no claim of complete effective project discovery.",
+    "No profile, MDM, cloud cache, remote policy, auth file, keyring, environment secret file or credential loader was read or invoked.",
+    "Counts describe immediate TOML table/list entries, not enabled servers, active tool inventory, hook execution count or runtime availability.",
+    "No unset declaration establishes a built-in default. No file declaration establishes effective runtime policy.",
+    "Current docs describe layers; exact installed 0.167.1 layer resolution was not executed or completely traced.",
+    "Only this output artifact was created; config hashes were compared after read, not an audit of all filesystem effects."
+  ],
+  "unresolved_next_steps": [
+    {
+      "gap": "Effective policy and tool inventory remain unproved.",
+      "next_action": "Parent reconcile these declarations with the tagged-source control report and separately qualify necessary controls before any model trial."
+    },
+    {
+      "gap": "MDM, cloud, selected profiles and project-root/trust layers remain uninspected.",
+      "next_action": "Identify the exact needed layer and a safe nonsecret extraction method before any further content read; do not invoke config/auth loaders."
+    },
+    {
+      "gap": "Proposed GPT-6.1 Sol / High is a future preparation choice, not this configuration or account access.",
+      "next_action": "Preserve the proposed choice separately; retain existing trial/send/control holds."
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+# Independent check — SESSION-STATE.md
+
+Assessed target: `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md`, SHA-256 `674d0c076d6b49abdd341a34e6b7d74e7e6bf2140dff0aba79bf1ea5f2145aea`, 70 lines. Direct Python byte/hash inspection matched the assigned identity. This is an independent source-fidelity check of that one record, not a formal review-train pass, complete session alignment, native enforcement clearance or approved product Sound verdict. ˢʳᶜ
+
+## Finding SS-1 — refresh the separate owner's current status
+
+Severity: Low. Confidence: High. Location: “Product requirements and holds carried forward,” adaptation bullet. The current record states:
+
+> The owner’s [route status](/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/REVIEW-ROUTE-STATUS.md) reports a one-use internal writing-review pass, with outside review and final approval pending.
+
+The directly reopened owner source `/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/REVIEW-ROUTE-STATUS.md`, SHA-256 `14cff102c2a2af9c943afcaf02f994a3f30fd7ecc3bf3c2ac595fe65ad017034`, now opens with these complete sentences:
+
+> **NOT READY FOR OTHER REVIEWS; current adaptation not Sound.** A historical one-use internal writing run occurred, but later independent audits identify open fidelity, reporting, guard/evidence and outside-proposal issues. Its recorded CLEAN is not overall clearance.
+
+The original internal result is historical evidence, while the current owner account retains additional substantive defects. The target correctly retains “not ready” and requires a fresh owner inspection, so this does not release execution. Its current dependency summary nevertheless omits the owner's current substantive blockers and presents the pass without marking it historical. The linked current TODO's DEP-01 already carries “outside/final and later conduct gaps retained.” These are direct record comparisons; this check does not adopt the separate owner's underlying audit conclusions as independently proven. ˢʳᶜ
+
+Exact fix: replace that sentence with: “The owner’s current route status retains a historical one-use internal writing-review result and later open fidelity, reporting, guard/evidence and outside-proposal issues; it explicitly says the adaptation is not Sound or ready for other reviews. Outside response and final approval remain pending.” Retain the existing instruction to inspect current owner evidence and the prohibition on transferring its one-use exception. Reopen the source immediately before applying this wording; a later owner change invalidates this observed snapshot. ˢʳᶜ
+
+No other material defect was established in the bounded comparisons below. That statement is not a universal claim that every linked original source or every session instruction is fully verified. ˢʳᶜ
+
+## Requirement → evidence → status
+
+| Requirement | Directly inspected evidence | Status / limit |
+|---|---|---|
+| Preserve exact current goal and its native origin | Native record G10207, timestamp `2026-11-12T07:41:12.712Z`, `thread_goal_updated` objective compared with the target quote | Exact wording matches; goal event is distinguished from typed chat. ˢʳᶜ |
+| Retain whole-package audit scope | Native D9120 exact selected answer; target “Exact current goal”; retained audit contract scope | Scope remains open; not reduced to records or the capability map. ˢʳᶜ |
+| Show existing session obligations without inventing product acceptance | Native D3401 rejection/succession wording; Battery “Verify before presenting,” “Work from the record, not from memory,” “Ready to hand off or compact”; target six-row table | Rows organize existing duties and explicitly disclaim new product criteria and green status. Full completion of those duties remains pending. ˢʳᶜ |
+| Preserve decisions, tasks and integration status honestly | Target table; DECISIONS current entries and later-message register; TODO current-session and maintenance sections; native receipt cutoff | Target says new decision/task checking is pending and does not turn the earlier quote-only receipt into final proof. Full DECISIONS/TODO correctness belongs to their separate checks. ˢʳᶜ |
+| Retain selected new-record addendum and exact prerequisite order | Native D10708 full question/answer, message `msg_01a1cec2-8c03-7270-8c35-935067899889`, call `call_7221a203f6e94cbf8d7ef74f5c1ee848`; target addendum paragraph and next action | Local checks precede separate freezing; manual return/model identity remain pending; no automatic run/send/auth or repeated route question. ˢʳᶜ |
+| Distinguish new records from the old frozen manual packet | Native D9486/D9985; packet opening; existing integrity receipt; direct packet hash and name-presence comparison | Frozen packet remains 207177 bytes / SHA-256 `289e1e55755c7251b8cac393014e34c2197feff8fb286774cd90d48a941d38ab`. New state/decision/task/application filenames and host-closure report filename are absent from it. This is byte/name inspection, not proof of semantic coverage of every embedded text. ˢʳᶜ |
+| Carry exact current step, owner, dependencies and next permitted action | Target “Work now and dependencies” and “Next permitted action”; TODO SESSION-01/02/04/06 and maintenance | Root owns final reconciliation and addendum delegation; named separate author roles are retained; waits do not block authorized independent records work. Current independent checks are honestly pending at the assessed snapshot. ˢʳᶜ |
+| Inspect actual applied pointer integration | `work/session-record-pointer-application.json`; direct SHA-256 comparison of all ten listed actual files, plus their current entry text | All ten actual files match recorded postimages. Applicable entries direct recovery to SESSION-STATE; this is identity/pointer support, not a new semantic review of ten targets. ˢʳᶜ |
+| Retain individual repair criteria, rejected consolidated standard and estimate qualification | Native D2973/D3083/D3146/D3214/D3277/D3340/D3401 full user texts/questions; canonical SPEC named criterion/estimate/rejection sections | Four criteria retained, full standard unapproved, execution separate. Estimate paragraph preserves conditional time support and relative fallback. The exact offered numbered estimate options were not independently reconstructed from their original tool-call payload in this check; canonical explanation is the maintained source. ˢʳᶜ |
+| Retain three future evaluations without execution permission | Native D1826/D1919/D2002 full questions/answers; canonical Required acceptance subjects; target bullet | Comparisons and their independent-outcome requirements remain future/unrun; no routine double review or run authority is created. ˢʳᶜ |
+| Keep R3 stop and manuscript/native proof separate | R3 stop report, canonical “Supplementary round 3 administrative stop,” actual mutable entry pointers; target R3/evidence paragraphs | Both retained abstract-model blockers and all operational/formal holds remain. Historical passing cases do not clear them. No test/model/browser action was performed by this check. ˢʳᶜ |
+| Preserve current operating actors without erasing original mission | Target actor bullet; maintained blueprint proof contract “Purpose and actual readiness”; canonical Purpose and boundary; attributed requirements-report dependency follow-up | Claude operating worker/orchestrator and Codex supervisor/reviewer are kept separate from original Codex self-application. Canonical reconciliation stays open. Original blueprint native turns were not reopened here; target explicitly discloses that limitation in its own author account. ˢʳᶜ |
+| Retain contextual platform/role ambiguity | Native D7946/D9001; canonical “Platform choice”; target platform bullet | Exact statement names no model; no exclusive Copilot role, gate removal or model/effort selection is invented. ˢʳᶜ |
+| Keep separate owner's status current | Direct current owner route-status body and target adaptation bullet | SS-1: historical pass should be labeled historical and current additional blockers retained. ˢʳᶜ |
+| Avoid false formal handoff/completion | Target last paragraph; Battery handoff gates; checkpoint opening | Explicitly no ready-to-compact declaration. This check does not execute or clear the ten formal handoff gates. ˢʳᶜ |
+
+## Attempts to break the record
+
+- Tried treating D10708 as authority to run/send or silently rebuild the old packet: the addendum paragraph and next-action order expressly prohibit those interpretations. Native D10708 supports only the selected separate manual preparation after local checks. ˢʳᶜ
+- Tried treating the 53-message quote check as proof of the later 55-message register and task fulfillment: both target decisions/evidence rows distinguish the old bounded proof and pending append/integration checks. The native integrity receipt itself retains cutoff 10260 and 53 checked messages. ˢʳᶜ
+- Tried reviving the stopped R3 correction loop through old mutable entry points: actual inspected live pointers direct to the current state; the state carries the stop. Frozen historical evidence remains separate. ˢʳᶜ
+- Tried substituting blueprint roles or restricted tools for original mission and complete runtime proof: the actor paragraph retains original self-application, open reconciliation, actual withholding and valid-work requirements. Its attribution/read limit prevents native-source certification by implication. ˢʳᶜ
+- Tried mistaking local helper agreement, source hashes or manuscript records for formal Sound: the opening, evidence table, product holds and final paragraph reject that result. Exact model identities remain outside the evidence this check establishes. ˢʳᶜ
+
+## Read ledger and conduct limits
+
+Fully inspected target: the exact 70-line SESSION-STATE snapshot identified above. Skill applied: installed `codex-engineering-guardrails:code-verification` and its verification-matrix reference, using one-target scope, direct source comparison, requirement mapping, evidence limits and finding grading. No repair, new test/probe, model/service execution, browser/server, authentication, send, installation or Git action was performed. Only this requested report was written. ˢʳᶜ
+
+Direct sources inspected: supplied Global Contract; Battery AGENTS and its current-client-directions/shared-work-contract sources; canonical SPEC named current phase, supplementary approval/resumption/R3 stop, purpose, platform, acceptance, individual criteria, estimate and rejection sections; original native records listed in the matrix and D90/D109/D656/D1629/D10651; current DECISIONS and TODO relevant bodies; native integrity receipt; pointer application receipt and all ten actual files' current entry text/bytes; frozen packet opening/bytes; packet integrity receipt; checkpoint relevant opening/manual-route/host-accounting sections; R3 stop report; full current adaptation route status; blueprint proof-contract opening/actor/tool boundary; requirements-report dependency follow-up as an attributed original-source account. Native prefix through 10708 hashes to `a84ae8691b9df9ce0af933e021419fd817ab45b80e585efa458217c483baaf66`, matching DECISIONS. ˢʳᶜ
+
+Read limits: large grouped reads of canonical/related documents and baseline skills were truncated by tool output. This report claims only the named visible sections, not complete reads of all linked source bodies or full baseline-skill execution. No later new reviewer's findings file, parent hypothesis or sibling check conclusion was used as the expected answer. The current adaptation status is a supporting owner source, not an adopted independent verdict on that owner. Existing historical reports remain attributed inputs. No all-message harvest, complete original blueprint-history review, operational enforcement experiment, formal train or full handoff was performed. ˢʳᶜ
+
+Next action: root reconciles SS-1 against the current owner source, makes any authorized target correction, and obtains current-state rechecking before claiming integrated record alignment or freezing the selected manual addendum. No new client choice is required by this finding. ˢʳᶜ
+
+## Questions for you
+
+No questions.

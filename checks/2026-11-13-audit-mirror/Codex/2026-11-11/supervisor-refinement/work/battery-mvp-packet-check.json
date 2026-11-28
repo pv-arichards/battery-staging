@@ -1,0 +1,25 @@
+{
+  "kind": "administrative source/assembly check only",
+  "checks": {
+    "target_identity": true,
+    "export_exact": true,
+    "packet_identity": true,
+    "complete_target_present": true,
+    "all_ecosystem_ids_present": true,
+    "source_identity:bat_train.py": true,
+    "excerpts_present:bat_train.py": true,
+    "source_identity:train_ledger.py": true,
+    "excerpts_present:train_ledger.py": true,
+    "source_identity:train_watcher.py": true,
+    "excerpts_present:train_watcher.py": true,
+    "source_identity:copilot_check.py": true,
+    "excerpts_present:copilot_check.py": true,
+    "balanced_fences:MVP-REUSE-ASSESSMENT.md": true,
+    "balanced_fences:MVP-PEER-CHALLENGE.md": true,
+    "source_note_indexed": true,
+    "stale_scout_checkpoint_removed": true
+  },
+  "passed": true,
+  "independent_review": false,
+  "runtime_tests": false
+}

@@ -1,0 +1,5 @@
+# Backend (Python, for now)
+
+- `server.py` serves `backend/site/` and JSON from `sq-private/data/` on 127.0.0.1 only. `refresh.sh` → `refresh.py` runs one refresh (collect → summarize → write `sq-private/data/`), logging to `sq-private/logs/`.
+- Settings come from `sq-private/config.local.json` (`config.py`); `config.example.json` at the root is the template. `DASH_DIR` overrides the root in tests.
+- Keep new backend work small: the backend moves to C# and .NET later (decision 47).

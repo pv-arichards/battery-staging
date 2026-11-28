@@ -1,0 +1,1 @@
+# Decision matrix pure-moon-294 (2026-11-10): trials per set. Criteria (mine): trustworthy proof 5, cost 3, clear pass rule 2. Totals (computed): three trials, all must pass 79; one trial 60; three trials, report count 55. Two runs identical.

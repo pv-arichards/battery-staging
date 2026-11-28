@@ -1,0 +1,7 @@
+{
+  "answer": "Approve one Copilot review",
+  "scope": "One direct Copilot requirements review using the unchanged prepared manifest; no automatic retry/login/install/global change.",
+  "manifest_sha256": "550548e4e6a2eff34d4d38e4cc6bb780a29ac3c048404b2c051711fb89cfd8d6",
+  "source": "Current question-box response to call_846bf594860b4f0ca7268a1bdafd7343; not a harvested Claude-log message or a prescribed train approval.",
+  "checks": "All eleven input hashes and prompt hash match; relevant inherited override names unchanged."
+}

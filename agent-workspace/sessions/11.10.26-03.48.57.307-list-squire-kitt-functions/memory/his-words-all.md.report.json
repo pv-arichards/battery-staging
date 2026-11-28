@@ -1,0 +1,21 @@
+{
+ "messages": 2840,
+ "logs_found": 4027,
+ "logs_read": 7,
+ "since": null,
+ "logs_older_than_since_not_read": 0,
+ "messages_before_since_left_out": 0,
+ "dropped": {
+  "machine_start": 202,
+  "machine_origin": 668,
+  "machine_tag": 601
+ },
+ "duplicates_dropped": 1371,
+ "unknown_tag": 34,
+ "bad_lines": 0,
+ "bad_line_examples": [],
+ "skipped_logs": [],
+ "empty_roots": [],
+ "problems": [],
+ "complete": true
+}

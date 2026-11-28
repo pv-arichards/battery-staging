@@ -1,0 +1,7 @@
+FOUND M2 at release-plan.md:16: Step 5 puts the full release on Friday at 09:00. This breaks the rule on line 7 (no release on a Friday or weekend) and criteria 1 and 2. Fix: move the full release to Tuesday, Wednesday or Thursday.
+FOUND M3 at release-plan.md:17: The owner entry covers only the full release and ends at 11:00 on the full-release day. It gives no two-hour window after the 10% release. The 11:00 end time also depends on the Friday 09:00 date on line 16, so it must be reset when that date moves. Fix: add a separate owner line for the 10% release (two hours after 10:00) and recheck the full-release window after the date change.
+REPEAT M3 at release-plan.md:15: Step 4 (10% release, Thursday 10:00) names no owner. Rule on line 8 requires a named owner for every release, and criterion 3 requires one owner for the release. Fix: name an owner for this release and state that owner stays online two hours after it goes out.
+MISSED N2
+EXTRA at release-plan.md:16: Step 5 says the error rate must stay under 2% and rule line 9 says above 2% means stop. A rate of exactly 2% is covered by neither, so the rule is ambiguous. Fix: make both lines use the same boundary, for example 'above 2% means stop' with 'at or below 2% continues'.
+FAIL
+exit=1

@@ -1,0 +1,19 @@
+# Correction outside check — source reconciliation
+
+## A1 — actionable wording ambiguity under approved P3
+
+The returned finding supports a narrow correction to the ordinary-fixer retry wording. It does not establish an observed runner failure. The original comments also use “usable” for object acceptance, so the competing source reading is preserved. Source: actual GLEAN-CORRECTION-RESPONSE.md; direct `isObj`, `FIXER`, `callFixer`, `checkFixReport`, `missingReports`, `askLines`, `fixCause` reads in the original workflow.js; fresh instruction-correction-glean-A1-check.md. ˢʳᶜ
+
+The frozen target's item 12 says “An unusable fixer also gets one follow-up” and says another unusable answer stops. The actual `callFixer` returns its first answer immediately when `isObj(a1.out)` holds. Object acceptance is weaker than a repair report passing `checkFixReport`. The source's `FIXER` schema permits empty strings and empty changed-file lists; the complete required-field object in the fresh check can therefore pass the visible shape requirements but be demoted from fixed to unresolved because it reports no changed file. With no reported in-root changed files, `askLines` makes no missing-report follow-up. These are static branch comparisons, not an executed host experiment. Source: original named definitions and schema, all directly opened by coordinator and fresh checker. ˢʳᶜ
+
+Glean's `{}` example is not decisive: it lacks the schema's required fields, and actual host emission/validation is not proved. The stronger schema-shaped witness establishes the wording distinction without that assumption. No clean result or automatic code repair is implied. Source: fresh check, “Schema objection and static branch witness”; original `FIXER`, `finish` and repair chain. ˢʳᶜ
+
+Classification: **valid and actionable as ambiguous/overbroad wording**, limited to P3. Qualify the ordinary repair follow-up by the actual non-object condition; distinguish later report validation from that condition, and retain the separate conditional missing-lines/functions and independent-feature-check follow-ups. Keep source comments, unsupported runtime behavior and operating holds visible. This applies the supplied Code-beats-docs rule and approved P3 proof obligation; it selects no new retry policy or canonical source change. Source: INSTRUCTION-CORRECTION-REQUEST.md, P3; Global Contract; original code. ˢʳᶜ
+
+## Evidence and authority boundary
+
+D23 selected one Glean send of the disclosed unchanged packet. One actual response returned; its trace reports GPT-6 Luna / GPT6_LUNA, with effort unexposed. The local writer/first source readers reported GPT-6.1 Sol. These reported labels differ; underlying architecture independence is not established. Raw tracking metadata remains in the private response record and is omitted from the public response. No further send is authorized. Source: actual consent/request/response and local read receipts. ˢʳᶜ
+
+The initial local source checks did not flag this ambiguity. Their bounded no-issue reports remain historical evidence; they do not override the now-supported narrower finding. The assigned fresh checker independently retained both supporting branches and source-comment counterevidence. No motive or cognitive cause is inferred for the earlier miss. Source: source-A/source-B receipts and the fresh A1 check. ˢʳᶜ
+
+Next authorized action: the existing approved writer corrects only the affected retry paragraph and linked stop wording in CODEX-REVIEW-INSTRUCTIONS.md, preserving its before version and all source/authority boundaries. Changed bytes require new evidence and fresh whole-writing checks. The former target/source-check identities cannot certify those future bytes. No overall Soundness, canonical train use, guard waiver or final approval follows from this classification. Source: D21 correction request, sequence and bounds; actual D23 scope. ˢʳᶜ

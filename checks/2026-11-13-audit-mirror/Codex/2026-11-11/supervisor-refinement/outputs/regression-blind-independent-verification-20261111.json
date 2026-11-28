@@ -1,0 +1,102 @@
+{
+  "scope": "Independent supplementary verification of the released fictional planning candidate only",
+  "verdict": "PASS for the frozen 40-case behavior regression suite in both actual reducers; four source-based protection withdrawals detected and exact restores pass. Not full workflow, host enforcement, formal review or Sound.",
+  "candidate": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-candidate",
+  "candidate_sha256": {
+    "planning-model.json": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+    "planning-flow-walkthrough.html": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+    "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+    "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+  },
+  "tests_frozen_sha256": {
+    "regression-blind-protocol-20261111.py": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+    "regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a"
+  },
+  "baseline_green_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-candidate-green-20261111.json",
+  "legacy_run_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-candidate-legacy-checks-20261111.json",
+  "legacy_source_audit": {
+    "python_required_gate_expectations_unchanged": true,
+    "javascript_required_gate_expectations_unchanged": true,
+    "javascript_guided_case_expectations_unchanged": true,
+    "legacy_fixture_observation": "Nominal fixtures now exclude history facts; the negative takeover cases explicitly supply checked_correction and repeat_error. Missing-gate checks now assert the missing named fact in the hold reason as well as held phase.",
+    "legacy_sensitivity_observation": "Two missing-gate mutants remain the real-chain and specification-review conditions. Mandatory-takeover mutant now withdraws shared takeover_trigger instead of the removed CORRECT deny_when_all edge property. Actual legacy execution retained seven Python and nine JavaScript passing groups.",
+    "interpretation": "These changed setups keep correct nominal work separate from confirmed repeat incidents. Unchanged negative gate lists and stronger hold-reason assertions do not weaken those named negatives. The shared-trigger mutation targets the new actual protection; separate frozen source-derived withdrawal tests confirm behavior independently.",
+    "source": "Opened original and candidate checker files; canonical SPEC Takeover trigger / Correction and resumption; executed legacy outputs and frozen sensitivity receipts"
+  },
+  "sensitivity_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-receipt-20261111.json",
+  "sensitivity_summary": [
+    {
+      "protection": "current-prerequisites",
+      "source": "SPEC / Mission and plan; Prove the actual current result; Change and recovery",
+      "withdrawn_failures_per_backend": [
+        12,
+        12
+      ],
+      "restored_passes_per_backend": [
+        40,
+        40
+      ],
+      "exact_restoration": true,
+      "withdrawn_raw": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/current-prerequisites-withdrawn.json",
+      "restored_raw": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/current-prerequisites-restored.json"
+    },
+    {
+      "protection": "revision-applicability",
+      "source": "SPEC / Client authority; Current phase and resumption point; Change and recovery",
+      "withdrawn_failures_per_backend": [
+        2,
+        2
+      ],
+      "restored_passes_per_backend": [
+        40,
+        40
+      ],
+      "exact_restoration": true,
+      "withdrawn_raw": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/revision-applicability-withdrawn.json",
+      "restored_raw": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/revision-applicability-restored.json"
+    },
+    {
+      "protection": "takeover-priority",
+      "source": "SPEC / confirmed Takeover trigger; Interventions and correction",
+      "withdrawn_failures_per_backend": [
+        8,
+        8
+      ],
+      "restored_passes_per_backend": [
+        40,
+        40
+      ],
+      "exact_restoration": true,
+      "withdrawn_raw": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/takeover-priority-withdrawn.json",
+      "restored_raw": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/takeover-priority-restored.json"
+    },
+    {
+      "protection": "durable-stop-history",
+      "source": "SPEC / Takeover trigger; Work from the current spec and plan; recovery preserves unfinished work/blockers",
+      "withdrawn_failures_per_backend": [
+        2,
+        2
+      ],
+      "restored_passes_per_backend": [
+        40,
+        40
+      ],
+      "exact_restoration": true,
+      "withdrawn_raw": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/durable-stop-history-withdrawn.json",
+      "restored_raw": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/durable-stop-history-restored.json"
+    }
+  ],
+  "setup_errors": 0,
+  "behavior_failures_on_candidate": 0,
+  "candidate_and_frozen_tests_unchanged_at_final_check": true,
+  "author_independence": "Test expectations and source oracles frozen before candidate exposure; candidate files first opened after hash-matched frozen suite passed. No candidate/production edits. Mutations only in indexed copies.",
+  "limits": [
+    "browser/DOM behavior",
+    "native host or real recorder/validator",
+    "formal train clearance",
+    "Sound",
+    "genuine actor/artifact-bound authority",
+    "complete fault-class or workflow coverage"
+  ],
+  "next_step": "Root inspect these receipts, retain the independent supplementary evidence, and preserve outstanding formal-review/authority gates."
+}

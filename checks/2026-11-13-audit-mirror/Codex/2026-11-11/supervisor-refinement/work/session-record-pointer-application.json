@@ -1,0 +1,57 @@
+{
+  "captured_utc": "2026-11-12T07:57:42.937491+00:00",
+  "scope": "Records-only exact reviewed patch; all preimages checked before any sequential write. No frozen packet/model/test/manifest/other-owner file changed.",
+  "patch_sha256": "5d96afcf2ffef6eb5050f1a7279df34076334cfc7dc29addb53b5306faf1a2ee",
+  "targets": [
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/INDEX.md",
+      "before": "7a56c99622267687b1ac0c47807d5396e2e6da060293b7b9377dac2d8fd01caa",
+      "after": "11b0499c108c935c165be749efffc68fd064f6e3f444de4b8a434e9f396c9fd9"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md",
+      "before": "3358043e89012572703f18b432e8a3c37ea37ef5739e0376a0c056e4b5e588fd",
+      "after": "e286dfc5a03ccc4e0018169b5eb75520368f763c6c38d1b7b9b5d38370466668"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-checkpoint.md",
+      "before": "0b5226ace664992717d7bf98a4a139ed9e3109cb947d32fb104cd711f8295062",
+      "after": "9930c55039f454f37423da8ece4dac697346684d6e435e0c9bd273fd7ade04a0"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "before": "94e04f0d47dc22f03e6c8d7fad620472a241250ff303b702ada901dd1fd52aa9",
+      "after": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/INDEX.md",
+      "before": "1da746b0b2f52feb3e48ba5d389c96e9318a95b5e5271c2f937d04bb41230ee2",
+      "after": "9dba611fe2b225aa7a00e709bd6ff6bed30bd501185f817b8f610795d620d03e"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md",
+      "before": "6d9c0de052b3aeaaa11082f0282a481babbddd4993f48fbe3d0a97fcadab9aba",
+      "after": "9ec4d3d0da0bc8d3b0ca2731fc66c8d6e046804c79a0e5b2e1fbf96e6e27978c"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPPLEMENTARY-REVIEW.md",
+      "before": "bca92b852a1ab59e4869482cf2274ec70fe51ad853644ca306d7572f4dd06704",
+      "after": "eb8ff447eed56f9e12688e6bf55b349f4be970a04fb56230732fdf3c7ceac622"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/OPEN-PATHS.md",
+      "before": "6a6d6776a276daa7feff4079c1046655670e9a3be76f45d8c2feb0333d3713d1",
+      "after": "b772d8ab6e1cc64eff1122aea6c7b4d792220918853a203c65e9f7d78aad33df"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPERVISION-PROBE-INTERFACE-RESPONSE.md",
+      "before": "516c6ab0bb883503a215c2d69191829c1cca848ca5d42c6e2a42811c108103f6",
+      "after": "6c2ffa960c96948b4f55bca07c994cab51942ff9011ec5931da3ce68481d8ad8"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "before": "55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805",
+      "after": "89d37e2f3331d2023b6daf42e74622502bc082fd93c4be235b63acd776f1a6cc"
+    }
+  ]
+}

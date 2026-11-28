@@ -1,0 +1,6 @@
+      77    5723 /Users/andre.richardson/.claude/CLAUDE.md
+     133   24259 /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md
+      23    2020 /Users/andre.richardson/Documents/jackson-richards/CLAUDE.md
+      41    5770 /Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/memory/MEMORY.md
+       1      11 /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/CLAUDE.md
+     275   37783 total

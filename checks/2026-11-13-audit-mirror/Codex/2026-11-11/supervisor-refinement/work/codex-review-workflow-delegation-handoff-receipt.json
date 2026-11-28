@@ -1,0 +1,24 @@
+{
+  "scope": "Bounded delegation handoff only; no adaptation implementation or full compact readiness claim",
+  "output": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/HANDOVER-CODEX-REVIEW-WORKFLOW.md",
+  "temporary_exact_copy": "/private/tmp/supervisor-to-codex-review-workflow-handoff.md",
+  "sha256": "059419d38cee6c66b59b3ab1855a92be5667322f3b76c9598bdff0ca0c2d3c19",
+  "line_count": 81,
+  "exact_latest_quote_matches_shared_record": true,
+  "copies_byte_equal": true,
+  "source_reads": [
+    "WORKFLOW-INSTRUCTIONS-SOURCE-MAP.md fully",
+    "Current canonical supervisor SPEC fully in bounded reads, truncated output reopened; latest delegation subsection reopened after concurrent root update",
+    "Shared answers relevant exact first-pass/draft-limit/writing-reread/split-by-kind/latest directive entries; not full 757+line history",
+    "Shared agent contract fully; baseline skill path table retained",
+    "session-handoff and jx-handoff bodies; all three resolved handoff skill bodies fully",
+    "OpenAI Docs body and skill-creator relevant introductory principles; receiving agent must apply complete relevant skills"
+  ],
+  "limits": [
+    "No current official-runtime documentation research performed by this handoff author; that is the receiving adaptation agent\u2019s first factual task.",
+    "No native Workflow tool, host compatibility, model whitelist adaptation, installation, external run, validation pass, approval or completed port asserted.",
+    "No Git/production/native/model-service tests or adaptation code changes. Root supplied repository state must be rechecked.",
+    "Combined jx-handoff harvest/process/test/compact/readiness stages not executed: explicit parent scope is bounded delegation and no ten-criterion pass claim."
+  ],
+  "next_step": "Root check handoff, create the user-requested separate chat on app-default Codex model, persist latest instruction/chat identity and supply handoff path. Receiving chat owns adaptation spec and client discussion."
+}

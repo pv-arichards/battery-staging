@@ -1,0 +1,12 @@
+{
+  "source": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor",
+  "candidate": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-candidate",
+  "sha256": {
+    "planning-model.json": "d5f2e92be1f10ab3b60bff3f07a808455b6b273ea64c1b119113839e668eee27",
+    "check-planning-model.py": "646f1f6083fb569b08bae754e36c641a41ac9e06d15b13f2da6f40e053d5e90e",
+    "planning-flow-walkthrough.html": "e4b6296b73375166a3d8ff61807921535d3cf7de6fa1d774e26a38cb10031292",
+    "check-planning-html-reducer.js": "3ed77c7b5e17251243729e136c1917b6957622cd3439fc3eef47b5e56497cb2a",
+    "planning-flow-model.md": "21e84b5aee62d0bd214e115cd65bda9bf43a073d06f3ce98fd9ec5081168c9d5",
+    "planning-flow-model.mmd": "5c42b5dfebdc40221847320747c1cd40c1f09dcbd9d6267d8dde467cc9a33be2"
+  }
+}

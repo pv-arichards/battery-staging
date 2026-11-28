@@ -1,0 +1,89 @@
+.FF..F.................F........
+======================================================================
+FAIL: test_finding_that_is_not_an_object_exits_2 (__main__.CommandLine.test_finding_that_is_not_an_object_exits_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 218, in test_finding_that_is_not_an_object_exits_2
+    self.check_bad_result_exits_2([bad])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 212, in check_bad_result_exits_2
+    self.assertEqual(p.returncode, 2, f"{findings!r}\n{p.stdout}{p.stderr}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : ['just a string']
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/score_review.py", line 88, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/score_review.py", line 76, in main
+    r = score(key, argv[1], findings)
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/score_review.py", line 43, in score
+    pairing = best_pairing(items, findings)
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/score_review.py", line 28, in best_pairing
+    choices = [[None] + [j for j, fd in enumerate(findings) if matches(it, fd)] for it in items]
+                                                               ~~~~~~~^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/score_review.py", line 17, in matches
+    where = finding.get("where") or {}
+            ^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+
+
+======================================================================
+FAIL: test_key_item_missing_fields_exits_2 (__main__.CommandLine.test_key_item_missing_fields_exits_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 235, in test_key_item_missing_fields_exits_2
+    self.assertEqual(p.returncode, 2, f"{bad_key!r}\n{p.stdout}{p.stderr}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : {'sets': {'known-fail': [{'id': 'M1', 'kind': 'planted', 'lines': [['slugify.js', 7]]}]}}
+MISSED M1
+FAIL
+
+
+======================================================================
+FAIL: test_where_or_problem_of_the_wrong_kind_exits_2 (__main__.CommandLine.test_where_or_problem_of_the_wrong_kind_exits_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 221, in test_where_or_problem_of_the_wrong_kind_exits_2
+    self.check_bad_result_exits_2([{"where": ["slugify.js", 7], "problem": "x"}])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 212, in check_bad_result_exits_2
+    self.assertEqual(p.returncode, 2, f"{findings!r}\n{p.stdout}{p.stderr}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : [{'where': ['slugify.js', 7], 'problem': 'x'}]
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/score_review.py", line 88, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/score_review.py", line 76, in main
+    r = score(key, argv[1], findings)
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/score_review.py", line 43, in score
+    pairing = best_pairing(items, findings)
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/score_review.py", line 28, in best_pairing
+    choices = [[None] + [j for j, fd in enumerate(findings) if matches(it, fd)] for it in items]
+                                                               ~~~~~~~^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/score_review.py", line 18, in matches
+    name = os.path.basename(str(where.get("path", "")))
+                                ^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+
+
+======================================================================
+FAIL: test_float_or_true_is_not_line_7_or_1 (__main__.LineMustBeAnInteger.test_float_or_true_is_not_line_7_or_1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 166, in test_float_or_true_is_not_line_7_or_1
+    self.assertEqual(ids(r, "missed"), ["M1"], bad)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != ['M1']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'M1'
+
+- []
++ ['M1'] : 7.0
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.283s
+
+FAILED (failures=4)

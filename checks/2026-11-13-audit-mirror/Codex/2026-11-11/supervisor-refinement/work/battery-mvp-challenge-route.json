@@ -1,0 +1,53 @@
+{
+  "kind": "exact client selection and bounded interpretation",
+  "date": "2026-11-13",
+  "source": "Current chat request_user_input_async reply, call_42af8dcf6933469aa4cf29411bf783b6, question item 0",
+  "question": "Which route may challenge the saved MVP packet? This is one supplementary source-and-scope challenge; it will not replace formal review or the unavailable native reasoning services.",
+  "exact_answer": "Manual Sonnet challenge. How it works: you give the saved packet to Sonnet with tools off and return its raw findings and model identity. Pros: uses the permitted model family. Cons: needs your action; source access is limited to embedded excerpts; it also needs an exception from the normal review route. Fixes: retain the raw response, disclose unread sources and keep formal/native-service gates held. Source: Battery AGENTS.md, the prepared packet and the retained manual-review precedent.",
+  "interpretation": "Jackson selected user-managed manual Sonnet review of the fixed prepared packet, with tools off, returning raw findings and model identity. The exception is this supplementary challenge only.",
+  "packet": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE.md",
+  "packet_sha256": "40f45a3402847eea86c9fa62fb8031191072a06c0a3058873e91dd8d5dd530be",
+  "target_sha256": "30812bb9ae9e035c837f48245d832a8ff53b7e87c845aaabc0d4a88259976d65",
+  "assistant_dispatch": "not authorized by this selection and not performed",
+  "review_result": "returned findings reconciled against source; author corrections saved; corrected target has no independent re-review",
+  "retained_holds": [
+    "formal review",
+    "native reasoning-service substitution",
+    "MVP acceptance",
+    "folder or framework selection",
+    "implementation",
+    "runtime trials beyond their specific grants",
+    "activation",
+    "Sound"
+  ],
+  "later_authority": [
+    {
+      "uuid": "933ec17e-6611-47bc-acc2-d0d3995b2952",
+      "timestamp": "2026-11-13T22:44:05.453Z",
+      "sessionId": "c20ffbe9-bd17-422e-9ce8-55b3b9544e62",
+      "turnOrigin": "human",
+      "origin": {
+        "kind": "human"
+      },
+      "role": "user",
+      "text": "yes it counts. yes you are the reviewer for this. put your response in a file alongside the file i gave you"
+    },
+    {
+      "uuid": "552948b9-40be-4d76-b542-3cc620a8a222",
+      "timestamp": "2026-11-13T22:46:15.412Z",
+      "sessionId": "c20ffbe9-bd17-422e-9ce8-55b3b9544e62",
+      "turnOrigin": "human",
+      "origin": {
+        "kind": "human"
+      },
+      "role": "user",
+      "text": "Yes, open them"
+    }
+  ],
+  "actual_logged_reviewer": {
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "session": "c20ffbe9-bd17-422e-9ce8-55b3b9544e62",
+    "evidence": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-review-source-record.json"
+  }
+}

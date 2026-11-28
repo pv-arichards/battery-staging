@@ -1,0 +1,3 @@
+{"marker":"HOOKMARK-56a9950422a5b74f","input":{"tool_name":"Bash","tool_input":{"command":"echo hi"}}}
+{"marker":"HOOKMARK-56a9950422a5b74f","input":{"tool_name":"Bash","tool_input":{"command":"touch /x/forbidden"}}}
+{"marker":"HOOKMARK-56a9950422a5b74f","event":"blocked"}

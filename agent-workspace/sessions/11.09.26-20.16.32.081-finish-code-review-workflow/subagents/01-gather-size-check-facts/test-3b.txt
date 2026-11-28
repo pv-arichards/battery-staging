@@ -1,0 +1,7 @@
+functions: 286 over 25 : 6
+FunctionDeclaration start=150 end=185 lines=36
+FunctionDeclaration start=445 end=472 lines=28
+FunctionDeclaration start=538 end=564 lines=27
+FunctionDeclaration start=655 end=680 lines=26
+FunctionDeclaration start=910 end=947 lines=38
+FunctionDeclaration start=999 end=1027 lines=29

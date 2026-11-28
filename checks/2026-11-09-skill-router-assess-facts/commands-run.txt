@@ -1,0 +1,102 @@
+# commands-run.txt (2026-11-09, read-only; run for plan draft 1)
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/test_check_named_skills.py
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 2.824s
+
+OK
+exit=0
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/test_check_commands_run.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.008s
+
+OK
+exit=0
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/test_proto.py
+test_record_fail_closed_missing_helper (__main__.T.test_record_fail_closed_missing_helper) ... ok
+test_session_start_clears (__main__.T.test_session_start_clears) ... ok
+test_skill_call_allowed (__main__.T.test_skill_call_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.193s
+
+OK
+exit=0
+
+$ claude --version
+2.1.319 (Claude Code)
+
+# check-command dry run, 2026-11-09 (scratch fixtures in /private/tmp/claude-501/router-assess-scratch/dryrun-1794218134; good must exit 0, bad must not)
+## good
+-- T1 non-empty+no MISSING
+exit=0
+-- T2 five replay outputs
+exit=0
+-- T3 at least 12 T-rows
+exit=0
+-- T4 recheck lines equal cited lines
+exit=0
+-- T5 read line + five labels
+exit=0
+## bad
+-- T1 non-empty+no MISSING
+exit=1
+-- T2 five replay outputs
+exit=1
+-- T3 at least 12 T-rows
+exit=1
+-- T4 recheck lines equal cited lines
+exit=1
+-- T5 read line + five labels
+exit=1
+
+# fact commands, run 2026-11-09 for plan draft 2
+
+$ wc -l (prototype and Battery scripts)
+      33 /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/gate.py
+      83 /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/record.py
+      24 /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/common.py
+      72 /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/test_proto.py
+     245 /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/check_named_skills.py
+     162 /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/check_commands_run.py
+     619 total
+
+$ ls B/tools/skill_map.json; ls router scripts in B/tools
+ls: /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/skill_map.json: No such file or directory
+(grep exit=1; 1 means no router script)
+
+$ grep -c router in ~/.claude/settings.json
+0
+
+$ hooks in ~/.claude/settings.json (event | script)
+Stop | ode "/Users/andre.richardson/.claude/hooks/claude-notifier-on-stop.js"
+Stop | tf '{"decision":"block","reason":"check_commands_run.py did not run"}'
+Stop | sage":"judge_one_reason.py did not run; this reply was not checked."}'
+PermissionRequest | Users/andre.richardson/.claude/hooks/claude-notifier-on-permission.js"
+PreToolUse | "/Users/andre.richardson/.claude/hooks/claude-notifier-on-question.js"
+UserPromptSubmit | e "/Users/andre.richardson/.claude/hooks/claude-notifier-on-prompt.js"
+UserPromptSubmit | n; the one-reason reminder is missing from this prompt. Tell Jackson.'
+SubagentStop | rs/andre.richardson/.claude/hooks/claude-notifier-on-subagent-stop.js"
+SessionStart | "/Users/andre.richardson/.claude/.claude-manager/session-start-tap.js"
+total 9
+
+$ grep -L Skill tool on the 11 helper files (printed = lacks Skill)
+.claude/agents/jx-council.md
+.claude/agents/jx-finder.md
+.claude/agents/jx-fixer.md
+.claude/agents/jx-investigator.md
+.claude/agents/jx-refuter.md
+.claude/agents/jx-runner.md
+.claude/agents/station-build.md
+.claude/agents/station-challenge.md
+.claude/agents/station-check.md
+.claude/agents/station-plan.md
+.claude/agents/station-research.md
+
+$ grep gate_reviews in settings.json and run_train_tests.py
+0
+14:           "test_copilot_check.py", "test_run_train_tests.py", "test_skill_sheet.py", "test_gate_reviews.py")] + [["node", str(T / "tests" / "workflow.test.js")],

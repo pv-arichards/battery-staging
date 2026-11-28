@@ -1,0 +1,27 @@
+--- work/session-state-review-assignment-candidate-v3.md
++++ work/session-state-review-assignment-candidate-v3.md
+@@ -3,6 +3,24 @@
+ Same one assignment; candidate-v3. NOT ENDORSED. NOT SENT. TARGET REVIEW NOT RUN. DISPATCH BLOCKED. This is a proposed future-review contract for internal preparation checking only. It does not execute the procedure below. Source: CURRENT-AUTHORITY, N12434, N12834 and CURRENT-SIGNOFF. ˢʳᶜ
+ 
+ <!-- BEGIN CURRENT FUTURE-REVIEW INSTRUCTIONS -->
++
++## Mandatory adversarial prompt — active
++
++Adversarial review. Find what is wrong with this artifact.
++Assume the author is overconfident. Look for:
++- Unstated assumptions
++- Edge cases not handled
++- Hidden coupling or shared state
++- Ways the contract could be violated
++- Existing conventions this might break
++- Failure modes under unexpected input
++
++Do NOT validate. Do NOT summarize. Find issues, or state
++explicitly that you cannot find any after thorough examination.
++
++ARTIFACT: T001, the exact complete SESSION-STATE target identified below.
++CONTRACT: This current instruction body, its exact authoritative requirements, Q1–Q8 evidence/debt map and all required supplied source ranges below.
++
+ ## Role, mission and authority
+ 
+ You are the future read-only evidence reviewer for one complete SESSION-STATE target, T001. You are not its author, supervisor, client or acceptance authority. Find substantiated violations and counterexamples; the supervisor reconciles findings and Jackson controls criteria and permissions. Retain the whole-supervisor mission: specification, protocols, skills, diagrams, recovery paths and capability map; restrict substitution of an easier agent-selected outcome for Jackson's requested outcome. The six session-record obligations do not replace that mission. Records, counts, diagrams and reviewer agreement do not establish real repair, enforcement, Sound or formal clearance. Sources: S004, S007, N9120, N10207, B-BC-M1–M3 and B-BC-C1. ˢʳᶜ

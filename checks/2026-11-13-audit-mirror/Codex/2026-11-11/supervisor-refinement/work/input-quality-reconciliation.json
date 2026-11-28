@@ -1,0 +1,67 @@
+{
+  "recorded_utc": "2026-11-12T19:38:58.763012+00:00",
+  "user_choice": {
+    "question_call": "call_6b43d37cfdfe428c95575cea541f106a",
+    "selected_answer_exact": "Continue with the local findings (Recommended). How it works: check each reported gap against sources, correct the internal assignment, then independently recheck the changes. Pros: addresses the concrete instruction and evidence issues already reported. Cons: adds no verified different-model challenge. Fixes: retain that limitation and keep all readiness and execution holds until their own requirements are met. Source: inspection report and the skill’s skip option. Recommendation is judgment. ⁱⁿᶠ Fix: verify each correction rather than treating reviewer agreement as proof.",
+    "provenance": "Actual current user question reply; no invented native record ID/timestamp."
+  },
+  "scope": "Internal one-assignment preparation only; no target review or stopped Glean finding adjudication.",
+  "assessed_candidate_sha256": "bf22ff65be6253e0f801713b17f2561f2c06d5203ee8e84aa37c5ca14a84b9a6",
+  "raw_reports": [
+    {
+      "path": "work/input-instruction-quality-findings.md",
+      "sha256": "468cead0fdeace7cd05882f93d84374c4b6f49610e8dfa03be0ae35d89a5b3bb",
+      "root_read": "Full returned report opened before these dispositions; findings rechecked against actual current wrapper/base instructions, manifests and exact source scopes."
+    },
+    {
+      "path": "work/input-evidence-quality-findings.md",
+      "sha256": "4d819da81fa962093cdc8bc12b05dadbb079e2c97a5153e3ad9b014e3004defe",
+      "root_read": "Full returned report opened before these dispositions; findings rechecked against actual current wrapper/base instructions, manifests and exact source scopes."
+    }
+  ],
+  "dispositions": [
+    {
+      "id": "II-1",
+      "classification": "valid + actionable",
+      "root_source_verification": "Only detailed procedure is inside a wholly historical block; no explicit current active body or candidate revision binding.",
+      "correction": "One delimited current contract, stable task/current revision, exact current manifest pointer; all old instructions inert."
+    },
+    {
+      "id": "II-2 / IE-1",
+      "classification": "valid + actionable (duplicate underlying gap)",
+      "root_source_verification": "S-only questions/debts say originals absent although added N/B/V source slices are present; no precise per-question/per-subgap map.",
+      "correction": "Current Q1–Q8 and debt crosswalk with exact IDs, source limits and resolved versus remaining proof jobs."
+    },
+    {
+      "id": "II-3",
+      "classification": "valid + actionable; inherited proposed-format ambiguity",
+      "root_source_verification": "Step1 maps contradiction to INPUT_INCOMPLETE, Step6 maps conflict to hold, CONTEXT_REQUIRED undefined. No live consumer or execution is proven.",
+      "correction": "Clarify deterministic reporting conditions for existing labels in internal current contract; preserve all blocking reasons/holds, no new Sound/permission criteria or activation."
+    },
+    {
+      "id": "IE-2",
+      "classification": "valid + actionable, bounded to original request-context job",
+      "root_source_verification": "Prior exact request body is absent from candidate. Root opened original3343-byte wrapper with current-versus-historical/authority/scope instructions and bound its exact source. Q1 does not authorize adjudicating B-01 merits.",
+      "correction": "Include exact wrapper via input-quality-additional-source-context.json, retain unexamined enclosed old packets as explicit limit; no need blindly duplicate entire619080-byte input."
+    },
+    {
+      "id": "IE-3",
+      "classification": "valid + actionable, separate proof jobs",
+      "root_source_verification": "Selected native records cannot prove complete55-message enumeration or past-author conduct. Availability of current source text is not proof of historical reading.",
+      "correction": "Bound original enumeration through10708 and later authority separately; locate necessary historical tool evidence or retain precise unresolved conduct job and incomplete-verdict hold. Sourceworker preparing actual evidence."
+    },
+    {
+      "id": "IE-4",
+      "classification": "valid + actionable",
+      "root_source_verification": "Capture/read limits and investigated historical/current comparisons are outside self-contained candidate; source paths/hashes alone omit that account.",
+      "correction": "Embed compact source-bound read/version ledger and precise reused-ID aliases; do not treat current matches as historical proof."
+    }
+  ],
+  "correction_owner": "/root/correct_input_contract",
+  "native_context_owner": "/root/check_input_evidence",
+  "new_candidate_paths": [
+    "work/session-state-review-assignment-candidate-v3.md",
+    "work/session-state-review-assignment-candidate-v3-manifest.json"
+  ],
+  "no_endorsement_or_execution": true
+}

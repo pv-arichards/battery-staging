@@ -1,0 +1,488 @@
+{
+ "runId": "2026-11-09-x3-watcher-review",
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py"
+ ],
+ "trainRunId": "2026-11-09-971ca97d",
+ "verdict": "BLOCKED",
+ "rounds": 3,
+ "curve": [
+  19,
+  19,
+  19
+ ],
+ "blockingCurve": [
+  {
+   "round": 1,
+   "high": 0,
+   "medium": 3,
+   "blocking": 3
+  },
+  {
+   "round": 2,
+   "high": 0,
+   "medium": 3,
+   "blocking": 3
+  },
+  {
+   "round": 3,
+   "high": 0,
+   "medium": 3,
+   "blocking": 3
+  }
+ ],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 52
+   },
+   "problem": "The module docstring (lines 1-67) is stale for the X3 change. It says SubagentStop only 'blocks ... a helper that stops after 0 tool calls', and it says state lives in TRAIN_WATCH_DIR. It does not mention that SubagentStop now also clears the helper's running marks (code at line 613). It does not mention the bash-running and copilot-moving mark folders (lines 377 and 427), or that dead Copilot moving marks are removed.",
+   "failure": "A reader or maintainer relies on the header, does not know SubagentStop deletes marks, and misses that path when debugging a stuck Copilot wait or a missing mark. The header is the only overview, and for these behaviours it disagrees with the code.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-5"
+   ]
+  },
+  {
+   "id": "R1-2",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 134
+   },
+   "problem": "state_key gives the identity 'main-None' when a payload has neither agent_id nor session_id. All such events then share one state file, so their call counts, failure counts and Bash fingerprints are mixed together.",
+   "failure": "Two unrelated sessions that send payloads with no session_id share one counter. One session then hits WASTE or LOOP because of the other session's calls, or reads the other's fingerprint for a tool_use_id.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: each helper or session must own its own state. Route: state_key at line 131 feeds the state and lock files (lines 644-648), the .errstops file (line 674) and any other caller of state_key; the fingerprints map in new_state (line 142) is stored inside the state file, so it is shared along with the counters. Fix: in state_key, when agent_id is empty and session_id is not a non-empty string, do not return a shared name. Either raise an error so the existing fail-closed path reports it, or build a key that is unique to the caller. The fix must add no switch, setting, option, environment read or feature, per done-criterion 4. This fix covers R1-2 and the .errstops and fingerprint sharing that comes from the same key. Proof: add a test that sends two payloads with neither agent_id nor session_id. It should show that they never share a state file, or that the call fails loudly. Run the existing watcher tests to show nothing else changed. Also test that payloads with an agent_id, and payloads with only a session_id, still map to the same keys as before. Note that the main-<session_id> branch is also risky when session_id is a non-string, because str() hides that. Check that case in the same test.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-3",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 290
+   },
+   "problem": "locked_reason calls locked_places() on every changing-tool call. That function rebuilds about 25 paths and runs realpath on each. It also repeats the abspath and expanduser path resolution that resolve_path (line 244) already does, in lines 292-295. The same default_state_dir() and TRAIN_WATCH_DIR env lookup is repeated at lines 260, 358, 377, 427, 642 and 672.",
+   "failure": "This adds filesystem work on every Edit or Write hook call, which is needless overhead. The duplicated path logic can drift: a future fix to one copy, such as case handling, is missed in the other.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: one fact should be decided in one place. Route: every caller of the state folder, the ledger path and the \"make absolute\" step. Smallest behavior-preserving change, working in the scratch copy only. (1) Add state_dir() returning os.environ.get(\"TRAIN_WATCH_DIR\") or default_state_dir(), and ledger_path() returning os.environ.get(\"TRAIN_LEDGER\") or default_ledger(). Swap them in at lines 209, 258, 260, 358, 359, 377, 427, 642 and 672. These read the same two env names that are read today, so no new env read is added. (2) Add absolute_path(raw, cwd), which does expanduser plus join with cwd or os.getcwd(), and no realpath. Make resolve_path return realpath(absolute_path(...)). In locked_reason, use absolute_path and then check both abspath(p) and realpath(p), as now. (3) Do NOT cache locked_places(). At most, hoist it so it is computed once per locked_reason call, which it already is. Skip micro-optimising. Covers R1-3 and its drift concern. Done-criteria 1 to 3 are untouched, because clear_agent_marks and the moving-mark code are not edited. Done-criterion 4 holds because there is no new switch, setting or env name. Proof: (a) run the existing watcher test suite before and after, with the same results. (b) Grep shows exactly one occurrence of each of the strings TRAIN_WATCH_DIR and TRAIN_LEDGER inside code (not docstrings) apart from the two helpers. (c) A new test feeds relative paths, \"..\", ~ and a symlink to a locked file, and checks the same block/allow answers as before. (d) A diff review confirms that no new os.environ names appear.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-4",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 86
+   },
+   "problem": "DEFAULT_READ_ROOTS and the docstring (lines 19-21) hard-code /Users/andre.richardson/... paths. The work folder shows these skills came from another laptop and are being adapted to this Mac.",
+   "failure": "If the harness is copied to a machine with a different home folder or workspace location, reading tools are limited to cwd and scratchpad_dir, and the 'both folders' rule silently stops applying. Nothing says so.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: the file should not hard-code a machine's home or workspace path when it can derive them. Route: DEFAULT_READ_ROOTS (line 86) -> allowed_roots() line 127 (realpath of each root) -> DRIFT check for Read, Grep and Glob. Fix: replace the literal tuple with a function, for example default_read_roots(), that returns (workspace_root(), os.path.expanduser(\"~/.claude\")). Call it at line 127. Do not read any new environment variable and add no setting (done-criterion 4). Rewrite docstring lines 19-21 to say \"the workspace folder (three levels above tools/) and ~/.claude\" without a literal path. Update the READING_TOOLS comment on line 84, which mentions DEFAULT_READ_ROOTS. Check that nothing else references DEFAULT_READ_ROOTS (grep in tools/ and tests). Covers R1-4 only. Proof: (1) grep -n \"/Users/\" on the file returns nothing. (2) Run allowed_roots({\"cwd\": \"/tmp/x\"}, \"Read\") with TRAIN_ALLOWED_ROOTS unset and confirm it returns cwd plus the realpath of the workspace and of ~/.claude. (3) Run the same with a copy of the harness placed under a different parent folder and with HOME changed, and confirm the roots follow the copy and the new HOME. (4) Confirm Write and Edit still get only cwd and scratchpad_dir. (5) Run the existing watcher tests with no change in results. Note for the caller: the other mirror-copy findings about marks (done-criteria 1-3) are separate, and this fix does not touch them.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-5",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 52
+   },
+   "problem": "The header describes SubagentStop as only blocking a helper that stops after 0 calls. The code at line 613 (decide_stop) now also clears every running mark the helper left. Line 441 describes the removal of dead Copilot move marks only inside a function docstring. The header's account of each event and of what the watcher does is now wrong.",
+   "failure": "A reader who trusts the header (lines 49-56) believes SubagentStop never touches the bash-running folder. They would not look at decide_stop when a mark disappears when a helper stops, and would misjudge the 'only this helper's marks' rule (criterion 1).",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-1",
+   "copies": []
+  },
+  {
+   "id": "R1-6",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 6
+   },
+   "problem": "The header says 'Five events are watched' but lists four: PreToolUse, PostToolUseFailure, PostToolUse and SubagentStop. DECIDERS at line 623 also has four.",
+   "failure": "A reader counting events from the header expects a fifth handler that does not exist.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-7",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 447
+   },
+   "problem": "Criterion 2 needs a dead process's mark removed and a live process's mark kept. process_alive (line 430) catches only ProcessLookupError and PermissionError. For a mark named like 'run-99999999999999999999' (all digits, so the isdigit check passes), os.kill raises OverflowError, which nothing catches. A tail of unicode digits such as '\u00b2' passes isdigit but makes int() raise ValueError. This is my reading of the code and I did not run it.",
+   "failure": "One malformed mark name in copilot-moving makes copilot_moving() raise. Every Bash PreToolUse then fails with a watcher error (line 581 clears the call's mark and re-raises), until the file is removed by hand. The mark is neither removed nor waited on.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-13",
+   "copies": []
+  },
+  {
+   "id": "R1-8",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 402
+   },
+   "problem": "clear_agent_marks keeps a mark whose JSON has no agent field, or whose agent is null. Marks written before X3 had only {\"call\": ...} (mark_running comment, line 384). The code treats these as unreadable-or-foreign and leaves them. Nothing else ever clears them except that call's own after-check.",
+   "failure": "A mark left by a helper that stopped before the X3 code ran is never cleared. Criterion 1 says every mark the helper left must be cleared. That mark keeps blocking the Copilot move step until the move step's wait runs out and the run stops and goes to Jackson.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-12"
+   ]
+  },
+  {
+   "id": "R1-9",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 613
+   },
+   "problem": "Criterion 1 (clear every running mark a stopping helper left) is done only inside decide_stop, after process() has already run load_state(path). If the helper's state file is damaged or cannot be read or saved, process() raises before decide_stop runs. main() then goes to the SubagentStop error path (lines 706-713), which never calls clear_agent_marks. The helper's marks stay in bash-running/. A mark whose after-check never ran is the case X3 was meant to fix, and a damaged state file is likely to coincide with it. Also, if clear_running raises an OSError other than FileNotFoundError (e.g. PermissionError) at line 406, the loop aborts and the helper's remaining marks are not cleared.",
+   "failure": "A helper's state file is corrupt, for example not valid JSON. The helper has a Bash call that was running when it stopped. SubagentStop arrives, load_state raises, and the error path blocks or returns without clearing marks. The helper's bash-running mark stays. copilot_check.py's move step waits on it until it runs out of time and the run goes to Jackson, so criterion 1 does not hold on that path. No test is shown covering this path; the round check only reports 119 tests passing.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: criterion 1 (clear every mark the stopping helper left, only that helper's) and criterion 3 (a mark that cannot be read or removed is kept, waited on and reported, never passed silently).\n\nRoute today: main (line 698) -> process (line 626) -> load_state (line 649) -> DECIDERS[\"SubagentStop\"] = decide_stop (line 612) -> clear_agent_marks (line 396) -> bash_calls_running (line 414) -> clear_running (line 389). Any exception on this route lands in main's except (lines 706-715). The SubagentStop branch there (lines 710-713) never clears marks. Line 613 is the only call site of clear_agent_marks (confirmed by grep).\n\nFix, with no new switch, setting, option, environment read or feature:\n1. Make clear_agent_marks fault-isolated.\n   - Wrap the bash_calls_running listing in try/except OSError. If the listing fails, write a plain stderr line and return. The marks stay and the move step waits.\n   - Wrap each per-mark removal in try/except OSError. On failure, write a plain stderr line naming the mark and keep going to the next mark. Do not skip silently.\n   - Keep the existing rule that an unreadable mark is kept.\n2. Move the clearing out of the state load. Either of these works.\n   - (a) Call clear_agent_marks(payload.get(\"agent_id\")) in process() for event == \"SubagentStop\", before os.open of the lock and load_state, and delete it from decide_stop.\n   - (b) Keep it in decide_stop and also call it in main's except branch when event == \"SubagentStop\", before error_stop_may_block.\n   Option (a) is the smaller route because it has one call site. Check that the clearing needs no state lock. Each mark is its own file, the owner check reads before removing, and the agent id is unique to the helper, so it should not need the lock. Confirm this against how mark_running (line 380) writes the files.\n3. Guard against an empty or missing agent id. clear_agent_marks already skips when agent is falsy (line 405). Keep that, so no other helper's mark is cleared.\n\nFindings covered: R1-9 (the damaged state file path and the remaining-marks-skipped path) and R1-11 (the OSError at line 406 aborting decide_stop).\n\nProof of fix, all tests to be written to fail before the change:\n- Test A: write a corrupt state JSON for the helper, create a bash-running mark whose owner is that helper, send SubagentStop, and assert the mark is gone. It currently fails.\n- Test B: create two marks for helper X and one for helper Y, make the first of X's marks unremovable (patch os.remove to raise PermissionError for it), send SubagentStop for X, and assert three things. X's second mark is cleared, X's unremovable mark and Y's mark remain, and the stop still gets its normal decision with stderr text naming the failed mark.\n- Test C: make os.listdir on bash-running raise, and assert that SubagentStop is not turned into an error-stop block by this alone.\n- Test D: a Copilot move mark with a dead pid is removed and one with a live pid keeps holding (criterion 2). This guards against a regression.\n- Test E: assert the diff adds no os.environ read, option or setting. Run the full existing suite, which reported 119 passing, and confirm the new tests pass.",
+   "sameAs": "",
+   "copies": [
+    "R1-10"
+   ]
+  },
+  {
+   "id": "R1-10",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 613
+   },
+   "problem": "clear_agent_marks runs only inside decide_stop, which process() calls after load_state(path) (line 649). If the helper's state file is damaged, load_state raises ValueError or JSON error. The decider never runs, and main()'s SubagentStop error branch (lines 710-713) does not clear marks either.",
+   "failure": "A helper's state .json is corrupt, or its keys are missing. The helper stops mid-Bash. load_state raises, so its bash-running mark stays. Copilot's move step then waits on a dead helper's mark. This breaks done-criterion (1), that a stopped helper leaves no mark. It happens exactly when the state is already broken.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-9",
+   "copies": []
+  },
+  {
+   "id": "R1-11",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 613
+   },
+   "problem": "The call to clear_agent_marks is unguarded. clear_running (line 389) catches only FileNotFoundError. A PermissionError or other OSError on os.remove, or an os.listdir error in bash_calls_running (line 417), propagates out of decide_stop. This skips the remaining marks and the calls==0 and stop_blocks logic, and the state is not saved. Criterion (3) says a mark that cannot be removed is kept and waited on. Here the failure instead aborts the stop handling, and other marks of the same helper are not tried.",
+   "failure": "One of the helper's marks is not removable (read-only file). The first remove raises. Later marks of that helper are never cleared. decide_stop raises, so main() takes the error path and emits an error-stop block. The helper is sent back to work for a reason unrelated to its work.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: criterion 1 (clear every mark the stopping helper left, only that helper's) and criterion 3 (a mark that cannot be read or removed is kept, waited on and reported, never passed silently).\n\nRoute today: main (line 698) -> process (line 626) -> load_state (line 649) -> DECIDERS[\"SubagentStop\"] = decide_stop (line 612) -> clear_agent_marks (line 396) -> bash_calls_running (line 414) -> clear_running (line 389). Any exception on this route lands in main's except (lines 706-715). The SubagentStop branch there (lines 710-713) never clears marks. Line 613 is the only call site of clear_agent_marks (confirmed by grep).\n\nFix, with no new switch, setting, option, environment read or feature:\n1. Make clear_agent_marks fault-isolated.\n   - Wrap the bash_calls_running listing in try/except OSError. If the listing fails, write a plain stderr line and return. The marks stay and the move step waits.\n   - Wrap each per-mark removal in try/except OSError. On failure, write a plain stderr line naming the mark and keep going to the next mark. Do not skip silently.\n   - Keep the existing rule that an unreadable mark is kept.\n2. Move the clearing out of the state load. Either of these works.\n   - (a) Call clear_agent_marks(payload.get(\"agent_id\")) in process() for event == \"SubagentStop\", before os.open of the lock and load_state, and delete it from decide_stop.\n   - (b) Keep it in decide_stop and also call it in main's except branch when event == \"SubagentStop\", before error_stop_may_block.\n   Option (a) is the smaller route because it has one call site. Check that the clearing needs no state lock. Each mark is its own file, the owner check reads before removing, and the agent id is unique to the helper, so it should not need the lock. Confirm this against how mark_running (line 380) writes the files.\n3. Guard against an empty or missing agent id. clear_agent_marks already skips when agent is falsy (line 405). Keep that, so no other helper's mark is cleared.\n\nFindings covered: R1-9 (the damaged state file path and the remaining-marks-skipped path) and R1-11 (the OSError at line 406 aborting decide_stop).\n\nProof of fix, all tests to be written to fail before the change:\n- Test A: write a corrupt state JSON for the helper, create a bash-running mark whose owner is that helper, send SubagentStop, and assert the mark is gone. It currently fails.\n- Test B: create two marks for helper X and one for helper Y, make the first of X's marks unremovable (patch os.remove to raise PermissionError for it), send SubagentStop for X, and assert three things. X's second mark is cleared, X's unremovable mark and Y's mark remain, and the stop still gets its normal decision with stderr text naming the failed mark.\n- Test C: make os.listdir on bash-running raise, and assert that SubagentStop is not turned into an error-stop block by this alone.\n- Test D: a Copilot move mark with a dead pid is removed and one with a live pid keeps holding (criterion 2). This guards against a regression.\n- Test E: assert the diff adds no os.environ read, option or setting. Run the full existing suite, which reported 119 passing, and confirm the new tests pass.",
+   "sameAs": "",
+   "copies": [
+    "R1-14",
+    "R1-20"
+   ]
+  },
+  {
+   "id": "R1-12",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 613
+   },
+   "problem": "Marks are cleared before the decision, even when decide_stop then blocks the stop (lines 614-619) and the helper goes back to work. The helper's in-flight state is not considered. This is harmless only because a stop implies no Bash is running. Also, a mark written by an older watcher has no agent field or is not JSON. It is skipped (line 404) and never cleared, so it waits until the wait runs out.",
+   "failure": "A leftover mark from before X3 (written without an agent field) for a helper that has since stopped is never matched. The move step waits the full runner/move wait and then goes to Jackson.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-8",
+   "copies": []
+  },
+  {
+   "id": "R1-13",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 447
+   },
+   "problem": "copilot_moving passes any all-digit tail to process_alive with no guard. os.kill raises OverflowError for a huge number, and int() raises ValueError for non-ASCII digits such as '\u00b2' (which isdigit() accepts). Neither is caught. Pid 0 also passes isdigit, and os.kill(0,0) signals the caller's own process group, so it reports alive and the mark is never removed.",
+   "failure": "A mark named 'run-99999999999999999999' or 'run-0' makes copilot_moving raise or stay held forever. The exception escapes wait_for_move_step. decide_pre's except clause clears the running mark and re-raises, so every runner Bash call breaks or waits until the wait limit. Criterion 2 is only met for well-formed pids.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-7",
+    "R1-21"
+   ]
+  },
+  {
+   "id": "R1-14",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 396
+   },
+   "problem": "clear_agent_marks gives up on the first non-FileNotFound error. clear_running re-raises PermissionError or other OSError from os.remove, so the loop aborts and the remaining marks of that helper are not cleared. The exception then escapes decide_stop. The 'unreadable or cannot be removed: keep and wait' rule (criterion 3) is only applied to the read step, not the remove step.",
+   "failure": "A helper stops with two marks. Removing the first fails with EPERM. decide_stop raises and the second mark is left behind. The move step waits on a mark that is never cleared, and the stop handler errors instead of reporting the kept mark clearly.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-11",
+   "copies": []
+  },
+  {
+   "id": "R1-15",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 478
+   },
+   "problem": "wait_for_move_step resets the full runner_wait_seconds limit on each outer iteration. Each wait is below the 600 s hook cutoff, but a series of back-to-back move steps can run past the cutoff in total. The docstring and HOOK_CUTOFF_SECONDS imply a single bounded wait.",
+   "failure": "Several Copilot move steps start one after another. The runner waits limit seconds for each one, so the total passes 600 s. The hook is cancelled with no decision, which is the case the cutoff constant was meant to prevent.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-16",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 430
+   },
+   "problem": "process_alive treats a recycled pid as the old process. It cannot tell a dead Copilot step from an unrelated process that was given the same pid. This errs toward waiting, but nothing says so.",
+   "failure": "A Copilot step is killed and its pid is reused by another process. The stale mark is kept and Bash calls wait until the limit expires, then the run goes to Jackson. The failure is safe but the docstring does not mention it.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-17",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 405
+   },
+   "problem": "clear_agent_marks calls clear_running(name), which runs safe_name a second time on a name that is already a file name. This works because the function is idempotent, but it is indirect. The listing is also taken before the loop, so a mark created during the loop is missed.",
+   "failure": "A helper's final Bash mark is written while stop is being handled. It is not cleared, which is a narrow race. The stop handler cannot see it.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-18",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 403
+   },
+   "problem": "clear_agent_marks swallows OSError, ValueError and AttributeError from reading a running mark with a bare `continue`. Nothing is written to the ledger or stderr. The comment says the move step will wait and then go to Jackson. Nothing at the stop itself reports that a mark was left.",
+   "failure": "A helper stops while its running mark is corrupt or unreadable, for example a half-written JSON file. SubagentStop returns allow or allow-at-cap with the usual reason, and the ledger row never mentions the stuck mark. The next Copilot move step waits out move_wait_seconds on a mark nobody was told about. Done-criterion 3 says an unreadable mark must never be passed silently. The mark is kept, but the stop reports nothing.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-19",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 447
+   },
+   "problem": "copilot_moving deletes a Copilot move mark whose process is gone and records nothing. No ledger row, no stderr, and no change to the decision reason. A killed move step may have left a half-written checks/copilot-runs/ behind, and removing the mark lets runner Bash calls carry on as if nothing had happened.",
+   "failure": "The Copilot move step is killed partway through writing into checks/copilot-runs/. The next runner Bash call finds the dead PID, silently removes the mark, and proceeds. The ledger row says only \"call N of M\". The partial move is never surfaced to Jackson, and the Bash before/after compare leaves the main_agent_files places out. A crash is therefore turned into a pass.",
+   "status": "refuted",
+   "evidence": "The finding describes the behavior Jackson asked for. Done-criterion (2) says \"a Copilot moving mark whose process is gone is removed, one whose process is alive keeps holding the call\". Criterion (4) says \"the change adds no new switch, setting, option, environment read or feature\". A new ledger row or stderr report for a dead mark would be a new feature, and criterion (4) forbids it. The code matches criterion (2) at /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py:447: `if tail.isdigit() and not process_alive(int(tail)):`. The next lines remove the mark. The docstring at line 441 states the intent: \"X3: a mark named <run>-<pid> whose process is gone (a killed Copilot step) is removed.\" Criterion (3) is met. Marks that cannot be removed are kept and waited on, at line 451: `live.append(name)  # cannot remove it: keep waiting on it (fail closed)`. The finding also assumes a killed move step leaves a half-written checks/copilot-runs/. I did not find the code that writes the marks or does the move. A grep of the tools folder for the mark name and \"stage\" matched only train_watcher.py and test_train_watcher.py. So I could not confirm that this watcher is the place where a half-move should be reported. Jackson's earlier ruling, quoted at line 425, is \"Stage, then move in\". Residual risk: removing a dead mark leaves no trace. If Jackson wants dead-mark removals recorded, that is a separate decision for him, and it would go beyond the four done-criteria.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-20",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 398
+   },
+   "problem": "clear_agent_marks removes marks one at a time and records nothing about which ones it cleared. clear_running only ignores FileNotFoundError. Any other OSError, such as a permission error, escapes mid-loop and leaves the remaining marks of that helper in place. The error path then lets the stop through after 2 blocks with only the error text in the ledger.",
+   "failure": "A helper stops, and removing the first of its marks raises PermissionError. The remaining marks are left, SubagentStop is blocked twice with the error text, and then it is allowed at the cap. Marks stay behind with no row naming them. The tests do not cover a removal that fails.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-11",
+   "copies": []
+  },
+  {
+   "id": "R1-21",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 446
+   },
+   "problem": "The mark name is parsed with `tail.isdigit()` and then `int(tail)`. A tail like \"\u00b2\" passes isdigit but makes int() raise ValueError. A very long digit tail makes os.kill raise OverflowError. A tail of \"0\" makes os.kill(0, 0) signal the caller's own process group, so it reads as alive. A bad mark name therefore crashes every Bash PreToolUse call, or is never removed.",
+   "failure": "A mark named run-0 (or run-\u00b2) is placed in copilot-moving. With run-0 the mark is treated as a live process forever, and runners wait out the full limit on every call. With run-\u00b2 every Bash call fails closed with a watcher error. The cause is hidden behind a generic message, and the mark is never cleaned.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-13",
+   "copies": []
+  },
+  {
+   "id": "R1-22",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 401
+   },
+   "problem": "Done-criterion 3 (a running mark that cannot be read is kept and waited on) has no test. clear_agent_marks skips marks on OSError, ValueError or AttributeError. The only stop test (test_X3_a_helpers_stop_clears_its_own_running_marks_only) uses two well-formed marks. No test writes a mark that is corrupt JSON, is JSON but not an object (a list gives AttributeError), or has no agent field.",
+   "failure": "Change the except branch to remove the mark, or to treat an unreadable mark as owned, and all 119 tests still pass. A damaged mark would then be cleared silently and the move step would write mid-call.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: each done-criterion needs a test that fails when its keep or fail-closed branch is removed (the work-folder rule \"Test what Jackson asked for\"). Route: the hook for SubagentStop calls clear_agent_marks. A Bash PreToolUse calls copilot_moving, which calls process_alive. mark_running re-sets the mark with the agent id after a wait. Covers R1-22 to R1-26.\n\nAdd tests in test_train_watcher.py near line 859:\n1. R1-22: write running marks that are corrupt JSON, a JSON list, and an object with no agent field. Stop agent-1 and assert the three marks remain.\n2. R1-23: make the dead-pid mark undeletable, for example a directory named run-99999999 holding a file, so os.remove raises OSError. Assert the call still waits and blocks.\n3. R1-24: add a non-numeric tail such as 'x-abc' and assert it is kept. Add an oversize pid such as 'run-99999999999999999999' and assert the watcher does not crash. Make that case pass by catching OverflowError in process_alive. A catch that treats an unparsable pid as alive keeps the mark and waits on it, which is fail closed.\n4. R1-25: test an agentless stop (agent None) and assert it clears nothing. Test a helper with two marks and assert both are cleared. Test a mark with owner None and assert it survives a helper's stop. Read the mark's JSON after a wait and assert its agent field equals the agent id.\n5. R1-26: for the helper's stop, assert the returned decision, assert a ledger row is written, and assert marks are cleared when the stop is blocked for 0 calls.\n\nProof of fix: each new test must fail when the matching mutation is applied (the except branch removed, live.append dropped, isdigit removed, `agent and` dropped, the agent argument dropped, clear_agent_marks moved after the calls==0 check). All tests must pass on the unmutated code. The change adds no new switch, setting, option, environment read or feature (done-criterion 4). The OverflowError catch is the only change to the watcher. Make the edits in the scratch copy and copy back after Jackson's yes.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-23",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 449
+   },
+   "problem": "Done-criterion 3, the removal half (a move mark that cannot be removed is kept and waited on), is untested. The copilot_moving branch that appends to live on OSError is never run. The two X3 move tests cover only a dead pid whose mark is removed and a live pid whose mark is kept.",
+   "failure": "Replace the OSError handler with pass, or drop the live.append, and every test still passes. A dead-pid mark that cannot be deleted would then be passed silently instead of waited on.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: each done-criterion needs a test that fails when its keep or fail-closed branch is removed (the work-folder rule \"Test what Jackson asked for\"). Route: the hook for SubagentStop calls clear_agent_marks. A Bash PreToolUse calls copilot_moving, which calls process_alive. mark_running re-sets the mark with the agent id after a wait. Covers R1-22 to R1-26.\n\nAdd tests in test_train_watcher.py near line 859:\n1. R1-22: write running marks that are corrupt JSON, a JSON list, and an object with no agent field. Stop agent-1 and assert the three marks remain.\n2. R1-23: make the dead-pid mark undeletable, for example a directory named run-99999999 holding a file, so os.remove raises OSError. Assert the call still waits and blocks.\n3. R1-24: add a non-numeric tail such as 'x-abc' and assert it is kept. Add an oversize pid such as 'run-99999999999999999999' and assert the watcher does not crash. Make that case pass by catching OverflowError in process_alive. A catch that treats an unparsable pid as alive keeps the mark and waits on it, which is fail closed.\n4. R1-25: test an agentless stop (agent None) and assert it clears nothing. Test a helper with two marks and assert both are cleared. Test a mark with owner None and assert it survives a helper's stop. Read the mark's JSON after a wait and assert its agent field equals the agent id.\n5. R1-26: for the helper's stop, assert the returned decision, assert a ledger row is written, and assert marks are cleared when the stop is blocked for 0 calls.\n\nProof of fix: each new test must fail when the matching mutation is applied (the except branch removed, live.append dropped, isdigit removed, `agent and` dropped, the agent argument dropped, clear_agent_marks moved after the calls==0 check). All tests must pass on the unmutated code. The change adds no new switch, setting, option, environment read or feature (done-criterion 4). The OverflowError catch is the only change to the watcher. Make the edits in the scratch copy and copy back after Jackson's yes.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 446
+   },
+   "problem": "The mark-name rules in copilot_moving are untested. A name whose tail is not digits must be kept. The W2 tests use 'copilot-1', which has a digit tail, and 'x'. There is no test that a non-numeric tail is kept, and none for a pid too large for os.kill (OverflowError, which is not caught). The dead-pid test uses a fixed pid, 99999999.",
+   "failure": "Remove the isdigit check, or make an unparsable name count as dead, and the tests still pass. Marks of unknown format would then be deleted. A name like 'run-99999999999999999999' crashes the watcher with an uncaught OverflowError inside copilot_moving. That blocks every Bash call, and nothing tests it.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: each done-criterion needs a test that fails when its keep or fail-closed branch is removed (the work-folder rule \"Test what Jackson asked for\"). Route: the hook for SubagentStop calls clear_agent_marks. A Bash PreToolUse calls copilot_moving, which calls process_alive. mark_running re-sets the mark with the agent id after a wait. Covers R1-22 to R1-26.\n\nAdd tests in test_train_watcher.py near line 859:\n1. R1-22: write running marks that are corrupt JSON, a JSON list, and an object with no agent field. Stop agent-1 and assert the three marks remain.\n2. R1-23: make the dead-pid mark undeletable, for example a directory named run-99999999 holding a file, so os.remove raises OSError. Assert the call still waits and blocks.\n3. R1-24: add a non-numeric tail such as 'x-abc' and assert it is kept. Add an oversize pid such as 'run-99999999999999999999' and assert the watcher does not crash. Make that case pass by catching OverflowError in process_alive. A catch that treats an unparsable pid as alive keeps the mark and waits on it, which is fail closed.\n4. R1-25: test an agentless stop (agent None) and assert it clears nothing. Test a helper with two marks and assert both are cleared. Test a mark with owner None and assert it survives a helper's stop. Read the mark's JSON after a wait and assert its agent field equals the agent id.\n5. R1-26: for the helper's stop, assert the returned decision, assert a ledger row is written, and assert marks are cleared when the stop is blocked for 0 calls.\n\nProof of fix: each new test must fail when the matching mutation is applied (the except branch removed, live.append dropped, isdigit removed, `agent and` dropped, the agent argument dropped, clear_agent_marks moved after the calls==0 check). All tests must pass on the unmutated code. The change adds no new switch, setting, option, environment read or feature (done-criterion 4). The OverflowError catch is the only change to the watcher. Make the edits in the scratch copy and copy back after Jackson's yes.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-25",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+    "line": 405
+   },
+   "problem": "Done-criterion 1 says no other helper's mark is cleared. Tests cover only two helpers with one mark each. Nothing tests a stop with no agent_id or agent_id None (the main session). Nothing tests a helper with several marks, or a mark whose owner is None, which `agent and owner == agent` guards. Nothing tests that the mark's agent id survives mark_running's re-set after a wait.",
+   "failure": "Change `if agent and owner == agent` to `if owner == agent`, and an agentless stop clears every mark whose owner is None, other helpers' included. Drop the agent argument in wait_for_move_step's mark_running(call, agent), and a call that waited leaves a mark with agent None that its helper's stop never clears. The W2 wait test checks only the mark's file name, not its content. All tests still pass.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: each done-criterion needs a test that fails when its keep or fail-closed branch is removed (the work-folder rule \"Test what Jackson asked for\"). Route: the hook for SubagentStop calls clear_agent_marks. A Bash PreToolUse calls copilot_moving, which calls process_alive. mark_running re-sets the mark with the agent id after a wait. Covers R1-22 to R1-26.\n\nAdd tests in test_train_watcher.py near line 859:\n1. R1-22: write running marks that are corrupt JSON, a JSON list, and an object with no agent field. Stop agent-1 and assert the three marks remain.\n2. R1-23: make the dead-pid mark undeletable, for example a directory named run-99999999 holding a file, so os.remove raises OSError. Assert the call still waits and blocks.\n3. R1-24: add a non-numeric tail such as 'x-abc' and assert it is kept. Add an oversize pid such as 'run-99999999999999999999' and assert the watcher does not crash. Make that case pass by catching OverflowError in process_alive. A catch that treats an unparsable pid as alive keeps the mark and waits on it, which is fail closed.\n4. R1-25: test an agentless stop (agent None) and assert it clears nothing. Test a helper with two marks and assert both are cleared. Test a mark with owner None and assert it survives a helper's stop. Read the mark's JSON after a wait and assert its agent field equals the agent id.\n5. R1-26: for the helper's stop, assert the returned decision, assert a ledger row is written, and assert marks are cleared when the stop is blocked for 0 calls.\n\nProof of fix: each new test must fail when the matching mutation is applied (the except branch removed, live.append dropped, isdigit removed, `agent and` dropped, the agent argument dropped, clear_agent_marks moved after the calls==0 check). All tests must pass on the unmutated code. The change adds no new switch, setting, option, environment read or feature (done-criterion 4). The OverflowError catch is the only change to the watcher. Make the edits in the scratch copy and copy back after Jackson's yes.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-26",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/test_train_watcher.py",
+    "line": 859
+   },
+   "problem": "The X3 stop test does not check the stop's own result. It does not check that the stop still returns its normal decision (allow, or block when 0 calls) or that a ledger row is written. It does not check that marks are cleared when the helper's stop is blocked for 0 calls (clear_agent_marks runs first, before the calls==0 branch).",
+   "failure": "Move clear_agent_marks after the calls==0 check, or make it raise on a bad mark, and a stop could be blocked or the watcher could crash. The test checks only the remaining mark names and passes.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "Rule broken: each done-criterion needs a test that fails when its keep or fail-closed branch is removed (the work-folder rule \"Test what Jackson asked for\"). Route: the hook for SubagentStop calls clear_agent_marks. A Bash PreToolUse calls copilot_moving, which calls process_alive. mark_running re-sets the mark with the agent id after a wait. Covers R1-22 to R1-26.\n\nAdd tests in test_train_watcher.py near line 859:\n1. R1-22: write running marks that are corrupt JSON, a JSON list, and an object with no agent field. Stop agent-1 and assert the three marks remain.\n2. R1-23: make the dead-pid mark undeletable, for example a directory named run-99999999 holding a file, so os.remove raises OSError. Assert the call still waits and blocks.\n3. R1-24: add a non-numeric tail such as 'x-abc' and assert it is kept. Add an oversize pid such as 'run-99999999999999999999' and assert the watcher does not crash. Make that case pass by catching OverflowError in process_alive. A catch that treats an unparsable pid as alive keeps the mark and waits on it, which is fail closed.\n4. R1-25: test an agentless stop (agent None) and assert it clears nothing. Test a helper with two marks and assert both are cleared. Test a mark with owner None and assert it survives a helper's stop. Read the mark's JSON after a wait and assert its agent field equals the agent id.\n5. R1-26: for the helper's stop, assert the returned decision, assert a ledger row is written, and assert marks are cleared when the stop is blocked for 0 calls.\n\nProof of fix: each new test must fail when the matching mutation is applied (the except branch removed, live.append dropped, isdigit removed, `agent and` dropped, the agent argument dropped, clear_agent_marks moved after the calls==0 check). All tests must pass on the unmutated code. The change adds no new switch, setting, option, environment read or feature (done-criterion 4). The OverflowError catch is the only change to the watcher. Make the edits in the scratch copy and copy back after Jackson's yes.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-27",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-x3-review/mirror/jackson-richards/pv-arichards/battery-harness/tools/test_train_watcher.py",
+    "line": 1
+   },
+   "problem": "Done-criterion 4 (no new switch, setting, option, environment read or feature) has no test. Nothing checks which environment variables the watcher reads, such as a set equal to TRAIN_MAX_CALLS, TRAIN_ALLOWED_ROOTS, TRAIN_LEDGER, TRAIN_WATCH_DIR, TRAIN_RUN_ID and TRAIN_WAITS.",
+   "failure": "Someone adds a new os.environ read for X3, for example an environment switch for the pid check, and the round check passes.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "agent cap reached: maxAgents 40, 40 helper calls made; 59 calls not made, first ones: root:c1-4, root:c1-6, root:c1-7, root:c1-8, root:c1-9, newtest:c1-10, newtest:c1-5, newtest:c1-3, newtest:c1-2, check:r2, refute:R1-8:1, refute:R1-15:1, refute:R1-27:1, refute:R1-2:1, refute:R1-3:1, refute:R1-4:1, refute:R1-9:1, refute:R1-11:1, refute:R1-22:1, refute:R1-23:1. Narrow the scope, or ask Jackson for a bigger cap with its cost.",
+ "failures": [],
+ "agentsUsed": 40,
+ "helpersOnFailedFixes": 1
+}

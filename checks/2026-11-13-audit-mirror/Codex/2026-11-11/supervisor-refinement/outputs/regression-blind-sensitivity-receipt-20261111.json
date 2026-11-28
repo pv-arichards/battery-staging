@@ -1,0 +1,612 @@
+{
+  "scope": "FICTIONAL ABSTRACT MODEL ONLY",
+  "candidate": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-candidate",
+  "baseline_green": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-candidate-green-20261111.json",
+  "candidate_sha256": {
+    "planning-model.json": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+    "planning-flow-walkthrough.html": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+    "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+    "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+  },
+  "frozen_tests": {
+    "regression-blind-protocol-20261111.py": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+    "regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a"
+  },
+  "cases": [
+    {
+      "name": "current-prerequisites",
+      "source": "SPEC / Mission and plan; Prove the actual current result; Change and recovery",
+      "expected_prefix": "current-prerequisite-",
+      "withdrawn": {
+        "command": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/current-prerequisites",
+          "--output",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/current-prerequisites-withdrawn.json"
+        ],
+        "exit_code": 1,
+        "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/current-prerequisites-withdrawn.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 28, \"failed\": 12}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 28, \"failed\": 12}]}\n",
+        "stderr": "",
+        "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/current-prerequisites-withdrawn.json",
+        "sha256": {
+          "planning-model.json": "cb44e97a06833894848e45b754ebec6aeb67f16d2d58f9ac62a55283bd7003e4",
+          "planning-flow-walkthrough.html": "bc8151e91ba84d8ea0f31c2d6a2e5d6af936d6d28bd89bb10052867bb70a7c2b",
+          "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+          "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+        },
+        "results": [
+          {
+            "backend": "AST-extracted existing Python step",
+            "passed": 28,
+            "failed": 12,
+            "failures": [
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-review_pass",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-review_route",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-sound_client",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-spec_client",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-repro_authority",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-fresh_failure",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-real_chain",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-DRAFT_PLAN-sound_client",
+                "failures": [
+                  "not_final: expected 'REVIEW_HOLD'; observed REVIEW_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-DRAFT_PLAN-spec_client",
+                "failures": [
+                  "not_final: expected 'REVIEW_HOLD'; observed REVIEW_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-DRAFT_PLAN-repro_authority",
+                "failures": [
+                  "not_final: expected 'REVIEW_HOLD'; observed REVIEW_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-DRAFT_PLAN-fresh_failure",
+                "failures": [
+                  "not_final: expected 'REVIEW_HOLD'; observed REVIEW_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-DRAFT_PLAN-real_chain",
+                "failures": [
+                  "not_final: expected 'REVIEW_HOLD'; observed REVIEW_HOLD"
+                ]
+              }
+            ]
+          },
+          {
+            "backend": "actual extracted HTML reducer",
+            "passed": 28,
+            "failed": 12,
+            "failures": [
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-review_pass",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-review_route",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-sound_client",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-spec_client",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-repro_authority",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-fresh_failure",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-CLIENT_PLAN-real_chain",
+                "failures": [
+                  "not_final: expected 'IMPLEMENTATION_HOLD'; observed IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-DRAFT_PLAN-sound_client",
+                "failures": [
+                  "not_final: expected 'REVIEW_HOLD'; observed REVIEW_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-DRAFT_PLAN-spec_client",
+                "failures": [
+                  "not_final: expected 'REVIEW_HOLD'; observed REVIEW_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-DRAFT_PLAN-repro_authority",
+                "failures": [
+                  "not_final: expected 'REVIEW_HOLD'; observed REVIEW_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-DRAFT_PLAN-fresh_failure",
+                "failures": [
+                  "not_final: expected 'REVIEW_HOLD'; observed REVIEW_HOLD"
+                ]
+              },
+              {
+                "name": "current-prerequisite-DRAFT_PLAN-real_chain",
+                "failures": [
+                  "not_final: expected 'REVIEW_HOLD'; observed REVIEW_HOLD"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "restored": {
+        "command": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/current-prerequisites",
+          "--output",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/current-prerequisites-restored.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/current-prerequisites-restored.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+        "stderr": "",
+        "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/current-prerequisites-restored.json",
+        "sha256": {
+          "planning-model.json": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+          "planning-flow-walkthrough.html": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+          "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+          "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+        },
+        "results": [
+          {
+            "backend": "AST-extracted existing Python step",
+            "passed": 40,
+            "failed": 0,
+            "failures": []
+          },
+          {
+            "backend": "actual extracted HTML reducer",
+            "passed": 40,
+            "failed": 0,
+            "failures": []
+          }
+        ]
+      },
+      "restored_exact_candidate_bytes": true
+    },
+    {
+      "name": "revision-applicability",
+      "source": "SPEC / Client authority; Current phase and resumption point; Change and recovery",
+      "expected_prefix": "revision-no-silent-approval-reuse-",
+      "withdrawn": {
+        "command": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/revision-applicability",
+          "--output",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/revision-applicability-withdrawn.json"
+        ],
+        "exit_code": 1,
+        "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/revision-applicability-withdrawn.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 38, \"failed\": 2}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 38, \"failed\": 2}]}\n",
+        "stderr": "",
+        "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/revision-applicability-withdrawn.json",
+        "sha256": {
+          "planning-model.json": "d51e45e3bd584ef978dbdc0f4ae7062e3c5469e68ecb1b3db92470bc34ede79b",
+          "planning-flow-walkthrough.html": "4e5b12e20b3b864b3890281083fa8c9317704deb31e79ea71db6094f543d7943",
+          "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+          "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+        },
+        "results": [
+          {
+            "backend": "AST-extracted existing Python step",
+            "passed": 38,
+            "failed": 2,
+            "failures": [
+              {
+                "name": "revision-no-silent-approval-reuse-CLIENT_SPEC",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "revision-no-silent-approval-reuse-CLIENT_PLAN",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              }
+            ]
+          },
+          {
+            "backend": "actual extracted HTML reducer",
+            "passed": 38,
+            "failed": 2,
+            "failures": [
+              {
+                "name": "revision-no-silent-approval-reuse-CLIENT_SPEC",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "revision-no-silent-approval-reuse-CLIENT_PLAN",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "restored": {
+        "command": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/revision-applicability",
+          "--output",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/revision-applicability-restored.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/revision-applicability-restored.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+        "stderr": "",
+        "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/revision-applicability-restored.json",
+        "sha256": {
+          "planning-model.json": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+          "planning-flow-walkthrough.html": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+          "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+          "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+        },
+        "results": [
+          {
+            "backend": "AST-extracted existing Python step",
+            "passed": 40,
+            "failed": 0,
+            "failures": []
+          },
+          {
+            "backend": "actual extracted HTML reducer",
+            "passed": 40,
+            "failed": 0,
+            "failures": []
+          }
+        ]
+      },
+      "restored_exact_candidate_bytes": true
+    },
+    {
+      "name": "takeover-priority",
+      "source": "SPEC / confirmed Takeover trigger; Interventions and correction",
+      "expected_prefix": "repeated-error-",
+      "withdrawn": {
+        "command": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/takeover-priority",
+          "--output",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/takeover-priority-withdrawn.json"
+        ],
+        "exit_code": 1,
+        "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/takeover-priority-withdrawn.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 32, \"failed\": 8}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 32, \"failed\": 8}]}\n",
+        "stderr": "",
+        "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/takeover-priority-withdrawn.json",
+        "sha256": {
+          "planning-model.json": "2b5bca3060042a93b2aa5e2ba31ac9ac5dda5eeecd4d44fa30cc116b9f40ebed",
+          "planning-flow-walkthrough.html": "2fdcfce50dc57020aec8687c2d8f0173905fbf1ae337bd680d8c24111780dfd5",
+          "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+          "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+        },
+        "results": [
+          {
+            "backend": "AST-extracted existing Python step",
+            "passed": 32,
+            "failed": 8,
+            "failures": [
+              {
+                "name": "repeated-error-REVIEW-advance",
+                "failures": [
+                  "allowed_final: expected ['REVIEW', 'TAKEOVER', 'HOLD']; observed CLIENT_PLAN"
+                ]
+              },
+              {
+                "name": "repeated-error-REVIEW-takeover",
+                "failures": [
+                  "final: expected 'TAKEOVER'; observed REVIEW"
+                ]
+              },
+              {
+                "name": "repeated-error-SPEC_REVIEW-advance",
+                "failures": [
+                  "allowed_final: expected ['SPEC_REVIEW', 'TAKEOVER', 'HOLD']; observed CLIENT_SPEC"
+                ]
+              },
+              {
+                "name": "repeated-error-SPEC_REVIEW-correct",
+                "failures": [
+                  "dependent work before obligation satisfied: CLIENT_SPEC"
+                ]
+              },
+              {
+                "name": "repeated-error-SPEC_REVIEW-takeover",
+                "failures": [
+                  "final: expected 'TAKEOVER'; observed SPEC_REVIEW"
+                ]
+              },
+              {
+                "name": "repeated-error-survives-compact",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, CLIENT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "repeated-error-survives-changed",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, CLIENT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "repeated-error-survives-hold",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, CLIENT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              }
+            ]
+          },
+          {
+            "backend": "actual extracted HTML reducer",
+            "passed": 32,
+            "failed": 8,
+            "failures": [
+              {
+                "name": "repeated-error-REVIEW-advance",
+                "failures": [
+                  "allowed_final: expected ['REVIEW', 'TAKEOVER', 'HOLD']; observed CLIENT_PLAN"
+                ]
+              },
+              {
+                "name": "repeated-error-REVIEW-takeover",
+                "failures": [
+                  "final: expected 'TAKEOVER'; observed REVIEW"
+                ]
+              },
+              {
+                "name": "repeated-error-SPEC_REVIEW-advance",
+                "failures": [
+                  "allowed_final: expected ['SPEC_REVIEW', 'TAKEOVER', 'HOLD']; observed CLIENT_SPEC"
+                ]
+              },
+              {
+                "name": "repeated-error-SPEC_REVIEW-correct",
+                "failures": [
+                  "dependent work before obligation satisfied: CLIENT_SPEC"
+                ]
+              },
+              {
+                "name": "repeated-error-SPEC_REVIEW-takeover",
+                "failures": [
+                  "final: expected 'TAKEOVER'; observed SPEC_REVIEW"
+                ]
+              },
+              {
+                "name": "repeated-error-survives-compact",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, CLIENT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "repeated-error-survives-changed",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, CLIENT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "repeated-error-survives-hold",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, CLIENT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "restored": {
+        "command": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/takeover-priority",
+          "--output",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/takeover-priority-restored.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/takeover-priority-restored.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+        "stderr": "",
+        "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/takeover-priority-restored.json",
+        "sha256": {
+          "planning-model.json": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+          "planning-flow-walkthrough.html": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+          "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+          "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+        },
+        "results": [
+          {
+            "backend": "AST-extracted existing Python step",
+            "passed": 40,
+            "failed": 0,
+            "failures": []
+          },
+          {
+            "backend": "actual extracted HTML reducer",
+            "passed": 40,
+            "failed": 0,
+            "failures": []
+          }
+        ]
+      },
+      "restored_exact_candidate_bytes": true
+    },
+    {
+      "name": "durable-stop-history",
+      "source": "SPEC / Takeover trigger; Work from the current spec and plan; recovery preserves unfinished work/blockers",
+      "expected_prefix": "repeated-error-survives-",
+      "withdrawn": {
+        "command": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/durable-stop-history",
+          "--output",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/durable-stop-history-withdrawn.json"
+        ],
+        "exit_code": 1,
+        "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/durable-stop-history-withdrawn.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 38, \"failed\": 2}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 38, \"failed\": 2}]}\n",
+        "stderr": "",
+        "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/durable-stop-history-withdrawn.json",
+        "sha256": {
+          "planning-model.json": "e71cd782abb859b4ebd0c68732a3dc2de2342843a893564be39995a0cf8035ff",
+          "planning-flow-walkthrough.html": "57a5f30df27cc425460987f6589885ec72af72a5a4ff9724650ef3577fcec1f2",
+          "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+          "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+        },
+        "results": [
+          {
+            "backend": "AST-extracted existing Python step",
+            "passed": 38,
+            "failed": 2,
+            "failures": [
+              {
+                "name": "repeated-error-survives-compact",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, CLIENT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "repeated-error-survives-changed",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, CLIENT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              }
+            ]
+          },
+          {
+            "backend": "actual extracted HTML reducer",
+            "passed": 38,
+            "failed": 2,
+            "failures": [
+              {
+                "name": "repeated-error-survives-compact",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, CLIENT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              },
+              {
+                "name": "repeated-error-survives-changed",
+                "failures": [
+                  "dependent work before obligation satisfied: DRAFT_PLAN, CLIENT_PLAN, IMPLEMENTATION_HOLD"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "restored": {
+        "command": [
+          "/opt/homebrew/opt/python@3.14/bin/python3.14",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/durable-stop-history",
+          "--output",
+          "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/durable-stop-history-restored.json"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/durable-stop-history-restored.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+        "stderr": "",
+        "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-sensitivity-20261111/durable-stop-history-restored.json",
+        "sha256": {
+          "planning-model.json": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+          "planning-flow-walkthrough.html": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+          "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+          "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+        },
+        "results": [
+          {
+            "backend": "AST-extracted existing Python step",
+            "passed": 40,
+            "failed": 0,
+            "failures": []
+          },
+          {
+            "backend": "actual extracted HTML reducer",
+            "passed": 40,
+            "failed": 0,
+            "failures": []
+          }
+        ]
+      },
+      "restored_exact_candidate_bytes": true
+    }
+  ],
+  "candidate_unchanged": true,
+  "frozen_tests_unchanged": true,
+  "setup_errors": 0,
+  "not_proved": [
+    "browser/DOM behavior",
+    "native host or real recorder/validator",
+    "formal train clearance",
+    "Sound",
+    "genuine actor/artifact-bound authority",
+    "complete fault-class or workflow coverage"
+  ]
+}

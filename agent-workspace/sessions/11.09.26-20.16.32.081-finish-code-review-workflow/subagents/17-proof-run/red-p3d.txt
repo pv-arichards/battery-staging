@@ -1,0 +1,123 @@
+FFFFFFF./Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py:134: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpvmq6b7jf/m1.json' mode='r' encoding='utf-8'>
+  data = json.load(open(self.m1))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...FF
+======================================================================
+FAIL: test_built_page_passes_check (__main__.TestBuildAndCheck.test_built_page_passes_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 75, in test_built_page_passes_check
+    self.build()
+    ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 59, in build
+    self.assertEqual(code, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/calibration_page.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_changed_reason_word_fails (__main__.TestBuildAndCheck.test_changed_reason_word_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 96, in test_changed_reason_word_fails
+    self.build()
+    ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 59, in build
+    self.assertEqual(code, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/calibration_page.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_deleted_entry_fails_and_is_named (__main__.TestBuildAndCheck.test_deleted_entry_fails_and_is_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 86, in test_deleted_entry_fails_and_is_named
+    self.build()
+    ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 59, in build
+    self.assertEqual(code, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/calibration_page.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_extra_entry_fails_count (__main__.TestBuildAndCheck.test_extra_entry_fails_count)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 103, in test_extra_entry_fails_count
+    self.build()
+    ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 59, in build
+    self.assertEqual(code, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/calibration_page.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_page_has_three_entries_and_texts (__main__.TestBuildAndCheck.test_page_has_three_entries_and_texts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 80, in test_page_has_three_entries_and_texts
+    self.build()
+    ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 59, in build
+    self.assertEqual(code, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/calibration_page.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_second_answer_is_shown (__main__.TestBuildAndCheck.test_second_answer_is_shown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 109, in test_second_answer_is_shown
+    self.build()
+    ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 59, in build
+    self.assertEqual(code, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/calibration_page.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_second_answer_removed_fails (__main__.TestBuildAndCheck.test_second_answer_removed_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 115, in test_second_answer_removed_fails
+    self.build()
+    ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 59, in build
+    self.assertEqual(code, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/calibration_page.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_unreadable_file (__main__.TestExitTwo.test_unreadable_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 143, in test_unreadable_file
+    self.build()
+    ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 59, in build
+    self.assertEqual(code, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/calibration_page.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_real_candidates_and_run1 (__main__.TestRealFiles.test_real_candidates_and_run1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 161, in test_real_candidates_and_run1
+    self.assertEqual(code, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/calibration_page.py': [Errno 2] No such file or directory
+
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.507s
+
+FAILED (failures=9)
+exit=1 (red: script absent)

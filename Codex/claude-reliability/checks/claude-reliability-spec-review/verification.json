@@ -1,0 +1,41 @@
+{
+  "scope": "Document/source/input checks only, not implementation or enforcement tests.",
+  "specification_sha256": "a0b9779bd45991beeb9cd0ddc641d7105dd490040c8c982d400de789582554b6",
+  "result": "PASS",
+  "checks": {
+    "reviewed_spec_hash_unchanged": true,
+    "required_document_sections_present": true,
+    "cited_local_sources_readable_utf8": true,
+    "named_skill_rule_pointers_found": true,
+    "criteria_count": 19,
+    "request_includes_selected_verbatim_quality_reasoning_skills_refinement_and_confirmed_answers": true
+  },
+  "message_fidelity_limit": "Root manually compared the selected later-message text with the original messages visible in this chat. This is not an independent transcript export or script verification of chat history.",
+  "independent_review_limit": "GPT review checked requirements, not implementation; original-message source completion was performed by root after that review.",
+  "sources": {
+    "report": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/reports/Claude root fault report.md",
+      "sha256": "dfa7d811a024abb4b65844eb8950c5d5fc112f2f47c2213af149d11116d7ca11"
+    },
+    "battery_rules": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "sha256": "f4fb6451b3c4781a948cd7d3fc313aaf7ad63e89c4753a20071d13750b56f4b6"
+    },
+    "spec_skill": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md",
+      "sha256": "b9d05b4259c14550bbffbaafd8201492129926d37ede716db352c6e4f91b404d"
+    },
+    "refinement_skill": {
+      "path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/refining-iteratively/SKILL.md",
+      "sha256": "56ca4726e485a02538fd1f34304eac91bb62fab4e951377d9bef806b91f41d80"
+    },
+    "wayfinder_skill": {
+      "path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/wayfinder/SKILL.md",
+      "sha256": "0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f"
+    },
+    "karpathy_skill": {
+      "path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/karpathy-guidelines/SKILL.md",
+      "sha256": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+Verdict: BLOCKING (3 items)
+
+What changed: nothing edited; read-only review of plans/minimal-loop-plan.md (draft 1) against the practice sets, trial-plan.md, task_plan.md, state.md and the answers record.
+
+## What checked out (opened this session)
+- Facts 1-5: line counts 14 / 10 / 21 match `wc -l` (known-pass/slugify.js, known-fail/slugify.js, release-plan.md). Near-miss wording and the form text match the b13933bd session log word for word. "Near-misses are required too" is trial-plan.md:220, "Exact line only" is :221, answer-key table :23-26, "Any extra fails" task_plan.md:309, state.md:11 (plan elides "the train" with "..."; harmless).
+- Key lines: M1 known-fail/slugify.js:7 is `.replace(/[^a-z0-9]+/g, '-');` and the chain ends with no trim. M2 release-plan.md:16 is "release to everyone on Friday at 09:00"; rule at :7. M3 :15 is the Thursday 10% release, :17 is the owner "on the day of the full release", rule at :8. N2 :9 is the one-hour watch rule, :16 the full release. N1 slugify.test.js lines 5-11 hold the cases, line 10 is `['', '']`.
+- His answers: "Yes, plan it", "Either named line (Recommended)", "Bootstrap on planted mistakes", "Sonnet reviewer plus your read" are in jackson-answers-record.md lines 482-487. The question box offered "line 10" for N1 (session log 686910ba), so line 10 is his option, not an invention.
+- M3's two lines are marked (mine) at plan line 27. Piece 1 has exactly 3 done-points and its test is written first and seen failing (done-point 1).
+
+## Blocking
+
+1. Matching rule is not defined, so the scorer can pass a wrong result or fail a right one. Plan lines 23-30. Two pairs share a line: M1 and N1 both allow slugify.js:7; M2 and N2 both allow release-plan.md:16. The plan never says one finding may match only one item. Case A: a single finding at slugify.js:7 that names dashes and the tests counts for M1 and N1, so a review that missed the test-file problem passes. Case B: two separate findings at the same line, one per item, may be marked one FOUND and one EXTRA, so a correct review fails. Also a duplicate finding on the same mistake is not said to be extra or ignored. Fix: add to the plan one sentence: each finding matches at most one item; items are filled in order M first, then N, picking the finding whose words fit; a finding left over is EXTRA (his "Any extra fails"). Add tests for case A and case B.
+
+2. The "words the finding must contain" are not written down (plan line 23 and 35 say only "mine"). The checks "must name the dashes", "names the tests", and the watch rule for N2 and the Thursday-owner rule for M3 have no stated words. A scorer with no fixed words either matches on location alone (a finding at line 7 about anything passes) or on words nobody approved. Fix: list the exact words per item in the plan, marked (mine), and add a test where a finding on the right line with the wrong problem is scored MISSED plus EXTRA.
+
+3. No test ties the key to the real files, and path matching is undefined. The tests (done-point 2) run the scorer against a key the same builder wrote, so a key line that is wrong (or drifts if a practice file is edited) still passes everything. Also the existing finding shape uses absolute paths (workflow.js:121 requires an absolute path), while the proof run uses scratch copies (trial-plan.md lines 33-56) in a different folder; the key's "file and line" would never match those paths. Fix: (a) add a test that opens each practice file and checks the key's line holds the expected text (for example slugify.js:7 contains `replace(/[^a-z0-9]+/g`); (b) state that the scorer matches on file name plus line, not full path, with a test using a scratch-copy path.
+
+## Not blocking (for Jackson's read)
+- trial-plan.md:26 let a finding at README.md:7 count for M1 when it names the untrimmed dashes. The plan drops that without saying so, so such a finding would be EXTRA and fail the set. His "Exact line only" (:221) replaced only the 15-17 range. Fix: add a line to "Picks of mine" and ask him, or keep README.md:7 in the key, marked (mine).
+- Plan line 3 writes the state.md quote with "..."; to match exactly, quote it whole (state.md:11 starts "The trial passes: ... the train finds every planted mistake").
+- Fact 4 says the near-misses are "written nowhere"; the form text in the b13933bd log does write them (without lines). Fix: reword to "no line numbers written anywhere".

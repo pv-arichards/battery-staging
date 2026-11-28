@@ -1,0 +1,26 @@
+{
+  "scope": "Continuation/blocker accounting only; not substantive goal progress or a live-process wait.",
+  "entries": [
+    {
+      "checked_utc": "2026-11-12T08:33:56.795740+00:00",
+      "previous_goal_turn": "progress: frozen addendum delivered and actual source binding verified",
+      "current_turn": "no progress after revalidation; no live review job/session was started or polled",
+      "blocker": "Selected manual review responses and model identification have not been supplied in this chat or identified review-output locations. No automatic run/send is authorized.",
+      "consecutive_goal_turns_with_this_blocker": 2,
+      "revalidation": "Packet hash and all three owned source hashes still match FROZEN manifest; inspected outputs/work review-result filename candidates.",
+      "next_action": "Receive the already-selected manual reviews and model identification, then reconcile against frozen artifacts.",
+      "goal_status": "active; blocked threshold not yet met"
+    },
+    {
+      "checked_utc": "2026-11-12T08:34:37.121194+00:00",
+      "previous_goal_turn": "no progress; revalidation only, not a live-process wait",
+      "current_turn": "no progress after current-state revalidation",
+      "blocker": "Selected manual review responses and model identification remain unavailable in this chat and identified workspace review-output locations; no automatic model/run/send authority.",
+      "consecutive_goal_turns_with_this_blocker": 3,
+      "evidence": "FROZEN packet and three required live records still match; current TODO SESSION-03/04/06 requires selected outside responses before reconciliation. SESSION-06 packaging branch is satisfied; no rebuild is authorized or needed.",
+      "independent_action_audit": "No remaining ready records task changes the next action; repeated hash checks/status edits would not advance the goal. No live external review handle exists to poll.",
+      "next_action": "User returns the selected raw reviews and model identification; then reconcile actual findings against the frozen inputs.",
+      "goal_status": "blocked threshold met; request authoritative blocked status next"
+    }
+  ]
+}

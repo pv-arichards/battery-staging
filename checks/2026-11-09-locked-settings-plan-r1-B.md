@@ -1,0 +1,18 @@
+Verdict FAIL. Blocking: 2. Minor: 6.
+Reviewer: Sonnet, medium, fresh. Part B (his words). Plan: plans/locked-settings-plan.md (46 lines). Record read: memory/jackson-answers-record.md lines 370-409 (2026-11-09 entries from "Locked settings, then small pieces" on).
+
+S4 quote check (by eye against REC): every quote in plan lines 3, 7-12 matches the record exactly ("Locked settings, then small pieces (Recommended)", the company-wide quote, "User settings, move later (Recommended)", "Block names + report files (Recommended)", "Hook checks each launch (Recommended)", "Block writes, keep reading (Recommended)", "Turn it off (Recommended)", "Keep the order"). No quote problem.
+
+Traced and kept (no finding): company account not used (line 7 + fact 1); rules in user settings (line 7, Task 4); name-block hook (Task 1 guard_private_folders, Task 2); change report on US (Task 1 report script); model hook incl. no-model launches (Task 1, 2); bypass off (Task 2); old memory keeps loading (stated only as an accept-by-design, see minor 2); Sonnet/Haiku helpers (line 23, Task 3); notes in SF (Task 1 folder).
+
+BLOCKING
+1. Part B, plan line 25 ("the two deny rules"). The two deny rules are never named, and the plans-folder deny is not his decision. His "Old memory" answer blocks writes to the private memory folder only; "Script gap" has the hook refuse commands naming memory or plan folders and report changes, not a write ban on plans. A write deny on the plans folder is the author's extension (and fact 7 says it may break plan mode) but is not marked (mine) and is not in Questions. Fix: name both deny paths in Task 2, mark the plans deny (mine), and add it as a question to Jackson (or drop it and rely on the name hook plus report).
+2. Part B, plan lines 24-25 (Task 1/2 report check). His "Script gap" pick: "a check at session start and in the full test set reports any new or changed file there." The plan wires the report only to a SessionStart hook; the full-test-set part is dropped. Fix: add a step putting report_private_changes.py into the full test set (via the train's copy-back, after his yes), or list it as a later task in section 4.
+
+MINOR
+1. Plan line 29-30 (section 4). His answer "Why should it not cover work started by a / command directly?..." and "locked settings file" for the size check: the later-piece line says "Size checks (piece 2) add to the same hooks" but does not say slash-command starts are covered. Fix: add "including work started by a typed / command (his words)" to that line.
+2. Plan lines 25-26 (tests). "Block writes, keep reading": no test shows old notes still load while writes are blocked. Fix: add a Task 2 case that reads an existing memory note under the deny rule and must succeed.
+3. Plan line 4 and lines 26-27: "J" (J/checks, J/backups) is used but not defined in the short names. Fix: define J = /Users/andre.richardson/Documents/jackson-richards.
+4. Plan line 41 ("saved in git with his yes"): where the approved fingerprint state lives is the author's choice and a git write; not marked (mine), not in Questions. Fix: mark (mine) and add to question list (home of the approved state).
+5. Plan line 24 (guard_helper_model "sonnet or haiku"): how model names are matched (alias only, or full ids like claude-sonnet-5-5) is the author's choice, unmarked. Fix: mark (mine) and list under "Picks of mine".
+6. Plan lines 43-46: question 2 (test cost) is not offered as a multiple-choice question, and "Where scripts live" is marked mine but the default is also an unlisted pick on the order (scripts installed in the same piece). Fix: give each question options, as his rule "Each item that is a decision also goes to him in the question box as multiple choice" requires.

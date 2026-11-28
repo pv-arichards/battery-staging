@@ -1,0 +1,6 @@
+-rw-r--r--   1 andre.richardson  staff  2451 Nov  5 04:43:40 2026 jxo-council.md
+-rw-r--r--   1 andre.richardson  staff  4038 Nov  5 04:43:40 2026 jxo-finder.md
+-rw-r--r--   1 andre.richardson  staff  3847 Nov  5 04:43:40 2026 jxo-fixer.md
+-rw-r--r--   1 andre.richardson  staff  3327 Nov  5 04:43:40 2026 jxo-investigator.md
+-rw-r--r--   1 andre.richardson  staff  2536 Nov  5 04:43:40 2026 jxo-refuter.md
+-rw-r--r--   1 andre.richardson  staff  1331 Nov  5 04:43:40 2026 jxo-runner.md

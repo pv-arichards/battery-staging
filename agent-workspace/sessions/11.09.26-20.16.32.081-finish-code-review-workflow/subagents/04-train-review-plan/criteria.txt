@@ -1,0 +1,6 @@
+Every task in the plan traces to one of Jackson's quoted picks or words above, and every choice that is not his is marked (mine) and listed as a question for him.
+The plan writes nothing to ~/.claude/settings.json, to git, or to any real private folder (~/.claude/plans, ~/.claude/projects/*/memory) before Jackson says yes to each line at the checkpoint.
+Every fact the plan states names its source (research record claim or saved page line), or is marked ⁱⁿᶠ with the reason it could not be sourced.
+Each task holds one task with at most 3 done-points, a check that can fail, and its dependencies; every section is at most 100 lines.
+Every way a guard can break and refuse every command has a way back written in the plan and tested on a scratch copy before install.
+Plan mode writes plan files only inside agent-workspace, and reading stays allowed everywhere, per his words.

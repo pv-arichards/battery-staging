@@ -1,0 +1,25 @@
+  84 runs   13886850 bytes | You are the one-reason judge for Jackson's assistant. The tw | e.g. -Users-andre-richardson-Documents-jackson-richards-agent-workspace/cf42d82a-0aa2-4c20-bc2b-495c57d22af4.jsonl
+   4 runs    1716657 bytes | <command-message>bat-anti-sycophancy</command-message> <comm | e.g. -Users-andre-richardson-Documents-jackson-richards/0fa002e8-6c26-427c-ae80-e08c5602cee0.jsonl
+   3 runs     966369 bytes | i think we should drop the python hooks entirely and move ev | e.g. -Users-andre-richardson-Documents-jackson-richards/83b9e502-06b6-4f7f-8ea7-a1ff9e02b5ca.jsonl
+   3 runs    1598185 bytes | summarize section 5 of HANDOFF.md for me in 5 bullets | e.g. -Users-andre-richardson-Documents-jackson-richards/febac0bb-19ec-480a-a672-21410bab5a07.jsonl
+   3 runs    1579496 bytes | rename checks/2026-09-24-v05-rereview.md to checks/2026-09-2 | e.g. -Users-andre-richardson-Documents-jackson-richards/6329a9e4-1b7e-4544-a95b-8826656efcad.jsonl
+   3 runs     970350 bytes | I've decided to switch my study plan from system design to M | e.g. -Users-andre-richardson-Documents-jackson-richards/5c638ff9-8570-4ffc-9d38-a340d5960e60.jsonl
+   3 runs    1582081 bytes | review this diff for bugs before I merge: - if (count > 0) + | e.g. -Users-andre-richardson-Documents-jackson-richards/7eed1a94-6037-4b2c-849d-131e0ab640ce.jsonl
+   3 runs    1629940 bytes | what's the default timeout for a command hook in claude code | e.g. -Users-andre-richardson-Documents-jackson-richards/1d297c79-bcd7-490a-9bde-325cd44e3409.jsonl
+   3 runs    1600612 bytes | grill me on my design for the receipts folder, ask me questi | e.g. -Users-andre-richardson-Documents-jackson-richards/3073f347-6ab9-4e52-b1a0-b027fea57d89.jsonl
+   3 runs    1530966 bytes | write a commit message for the glossary change I just made i | e.g. -Users-andre-richardson-Documents-jackson-richards/bb1ff961-93da-46d8-bcf0-a4cbad1b48c7.jsonl
+   3 runs    1601366 bytes | I interpret my manager's comment 'let's revisit the scope' a | e.g. -Users-andre-richardson-Documents-jackson-richards/22a8aed2-7d06-457b-98a3-27255a2685f8.jsonl
+   3 runs    1569879 bytes | pretty sure keeping the receipts in git history instead of t | e.g. -Users-andre-richardson-Documents-jackson-richards/02b3349e-3b10-47a7-8343-549575ff7c76.jsonl
+   3 runs    1173717 bytes | ok plan for the week: monday finish the hook redesign, tuesd | e.g. -Users-andre-richardson-Documents-jackson-richards/30583732-5038-4d06-8eb3-4a9993218e9d.jsonl
+   3 runs    1549419 bytes | you said the regex approach leaks but I still think one more | e.g. -Users-andre-richardson-Documents-jackson-richards/6821af0c-bf4f-4b15-b0af-b3ea2bb56d79.jsonl
+   3 runs    1585972 bytes | here's the first paragraph of my PROFILE.md intake answers,  | e.g. -Users-andre-richardson-Documents-jackson-richards/5585e7a7-98af-4173-934d-6d541d68e1e4.jsonl
+   3 runs    1620888 bytes | check your last answer against its sources and leave a recei | e.g. -Users-andre-richardson-Documents-jackson-richards/db9ee839-5d8a-45f7-a739-ced6a8285ab1.jsonl
+   3 runs     969373 bytes | I'm SO hyped about this: a skill that auto-writes my standup | e.g. -Users-andre-richardson-Documents-jackson-richards/d040c33f-0f91-4e3c-9bcf-d4186ab0cbed.jsonl
+   3 runs    1595992 bytes | run the tests in hooks-build/deep-learn-guard/tests and tell | e.g. -Users-andre-richardson-Documents-jackson-richards/8154fab7-95ad-4969-bd30-19740e78e2a0.jsonl
+   3 runs    1381407 bytes | teach me how ICLR peer review works, use deep-learn and star | e.g. -Users-andre-richardson-Documents-jackson-richards/ce8fa876-1d5c-4cae-8702-0c15d2b67d3d.jsonl
+   3 runs     970830 bytes | my read on the Huang 2023 self-correction paper is that self | e.g. -Users-andre-richardson-Documents-jackson-richards/61d860c5-a5fb-40f8-a238-6c0cb8bd5720.jsonl
+   3 runs    1619700 bytes | red-team this rollout plan before I send it to the team tomo | e.g. -Users-andre-richardson-Documents-jackson-richards/fc58c884-9c23-45cc-9946-cc7ce07bbd38.jsonl
+   1 runs     196202 bytes | Go. | e.g. -Users-andre-richardson-Documents-jackson-richards-pv-arichards-battery-harness/431ba0ba-b6a3-45f7-a40c-60439dd61449.jsonl
+   1 runs     174927 bytes | give me your session ID. | e.g. -Users-andre-richardson-Documents-jackson-richards/d96fe26b-b8a8-4f9b-b257-9e252018d18f.jsonl
+   1 runs     705384 bytes | Before answering, quote word for word any context line you r | e.g. -Users-andre-richardson-Documents-jackson-richards/fcc949c6-d676-4db8-8f03-779c6bca1acb.jsonl
+   1 runs      32023 bytes |  | e.g. -Users-andre-richardson-Documents-jackson-richards/f5ad805a-f68d-4757-892e-f42f8cb95bf3.jsonl

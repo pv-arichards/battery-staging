@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-candidate/check-planning-model.py", line 124, in <module>
+    check('fictional complete path reaches implementation hold only',valid_fixture_path)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-candidate/check-planning-model.py", line 105, in check
+    body(); results.append({'case':name,'result':'PASS'})
+    ~~~~^^
+  File "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-candidate/check-planning-model.py", line 122, in valid_fixture_path
+    assert state=='IMPLEMENTATION_HOLD', state
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: SPECIFY

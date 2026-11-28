@@ -1,0 +1,573 @@
+{
+  "scope": "Executed only isolated extracted pure reducer; fixture assignments mirror visible change-handler state updates; no UI behavior claimed",
+  "html_sha256": "e4b6296b73375166a3d8ff61807921535d3cf7de6fa1d774e26a38cb10031292",
+  "declared_embedded_equal": true,
+  "results": [
+    {
+      "case": "review removed after gate",
+      "trace": [
+        {
+          "event": "present_spec",
+          "set": [
+            "spec_package",
+            "model_validation"
+          ],
+          "phase": "SPEC_REVIEW_HOLD"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "review_route"
+          ],
+          "phase": "SPEC_REVIEW"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "spec_review_pass"
+          ],
+          "phase": "CLIENT_SPEC"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "sound_client",
+            "spec_client"
+          ],
+          "phase": "REPRO_AUTH"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "repro_authority"
+          ],
+          "phase": "REPRODUCE"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "real_chain",
+            "fresh_failure"
+          ],
+          "phase": "DRAFT_PLAN"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "separate_authors",
+            "expected_checked"
+          ],
+          "phase": "REVIEW_HOLD"
+        },
+        {
+          "event": "advance",
+          "set": [],
+          "phase": "REVIEW"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "review_pass"
+          ],
+          "phase": "CLIENT_PLAN"
+        }
+      ],
+      "removed": "review_pass",
+      "actual": {
+        "phase": "IMPLEMENTATION_HOLD",
+        "facts": {
+          "spec_package": true,
+          "sound_client": true,
+          "repro_authority": true,
+          "real_chain": true,
+          "fresh_failure": true,
+          "separate_authors": true,
+          "expected_checked": true,
+          "review_route": true,
+          "review_pass": false,
+          "plan_client": true,
+          "checked_correction": false,
+          "repeat_error": false,
+          "restart_client": false,
+          "state_reconciled": false,
+          "model_validation": true,
+          "spec_review_pass": true,
+          "spec_client": true,
+          "authority_applicable": false
+        },
+        "message": "Fictional transition only. No real permission or proof was created."
+      }
+    },
+    {
+      "case": "draft proceeds after authority/baseline removed",
+      "trace": [
+        {
+          "event": "present_spec",
+          "set": [
+            "spec_package",
+            "model_validation"
+          ],
+          "phase": "SPEC_REVIEW_HOLD"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "review_route"
+          ],
+          "phase": "SPEC_REVIEW"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "spec_review_pass"
+          ],
+          "phase": "CLIENT_SPEC"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "sound_client",
+            "spec_client"
+          ],
+          "phase": "REPRO_AUTH"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "repro_authority"
+          ],
+          "phase": "REPRODUCE"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "real_chain",
+            "fresh_failure"
+          ],
+          "phase": "DRAFT_PLAN"
+        }
+      ],
+      "removed": [
+        "repro_authority",
+        "spec_client",
+        "fresh_failure",
+        "real_chain"
+      ],
+      "actual": {
+        "phase": "REVIEW_HOLD",
+        "facts": {
+          "spec_package": true,
+          "sound_client": true,
+          "repro_authority": false,
+          "real_chain": false,
+          "fresh_failure": false,
+          "separate_authors": true,
+          "expected_checked": true,
+          "review_route": true,
+          "review_pass": false,
+          "plan_client": false,
+          "checked_correction": false,
+          "repeat_error": false,
+          "restart_client": false,
+          "state_reconciled": false,
+          "model_validation": true,
+          "spec_review_pass": true,
+          "spec_client": false,
+          "authority_applicable": false
+        },
+        "message": "Fictional transition only. No real permission or proof was created."
+      }
+    },
+    {
+      "case": "repeat error at review",
+      "trace": [
+        {
+          "event": "present_spec",
+          "set": [
+            "spec_package",
+            "model_validation"
+          ],
+          "phase": "SPEC_REVIEW_HOLD"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "review_route"
+          ],
+          "phase": "SPEC_REVIEW"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "spec_review_pass"
+          ],
+          "phase": "CLIENT_SPEC"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "sound_client",
+            "spec_client"
+          ],
+          "phase": "REPRO_AUTH"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "repro_authority"
+          ],
+          "phase": "REPRODUCE"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "real_chain",
+            "fresh_failure"
+          ],
+          "phase": "DRAFT_PLAN"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "separate_authors",
+            "expected_checked"
+          ],
+          "phase": "REVIEW_HOLD"
+        },
+        {
+          "event": "advance",
+          "set": [],
+          "phase": "REVIEW"
+        }
+      ],
+      "attempt_takeover": {
+        "phase": "REVIEW",
+        "facts": {
+          "spec_package": true,
+          "sound_client": true,
+          "repro_authority": true,
+          "real_chain": true,
+          "fresh_failure": true,
+          "separate_authors": true,
+          "expected_checked": true,
+          "review_route": true,
+          "review_pass": true,
+          "plan_client": false,
+          "checked_correction": true,
+          "repeat_error": true,
+          "restart_client": false,
+          "state_reconciled": false,
+          "model_validation": true,
+          "spec_review_pass": true,
+          "spec_client": true,
+          "authority_applicable": false
+        },
+        "message": "No permitted transition for this action in this state."
+      },
+      "actual_advance": {
+        "phase": "CLIENT_PLAN",
+        "facts": {
+          "spec_package": true,
+          "sound_client": true,
+          "repro_authority": true,
+          "real_chain": true,
+          "fresh_failure": true,
+          "separate_authors": true,
+          "expected_checked": true,
+          "review_route": true,
+          "review_pass": true,
+          "plan_client": false,
+          "checked_correction": true,
+          "repeat_error": true,
+          "restart_client": false,
+          "state_reconciled": false,
+          "model_validation": true,
+          "spec_review_pass": true,
+          "spec_client": true,
+          "authority_applicable": false
+        },
+        "message": "Fictional transition only. No real permission or proof was created."
+      }
+    },
+    {
+      "case": "client revision retains approvals and baseline without applicability",
+      "trace": [
+        {
+          "event": "present_spec",
+          "set": [
+            "spec_package",
+            "model_validation"
+          ],
+          "phase": "SPEC_REVIEW_HOLD"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "review_route"
+          ],
+          "phase": "SPEC_REVIEW"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "spec_review_pass"
+          ],
+          "phase": "CLIENT_SPEC"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "sound_client",
+            "spec_client"
+          ],
+          "phase": "REPRO_AUTH"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "repro_authority"
+          ],
+          "phase": "REPRODUCE"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "real_chain",
+            "fresh_failure"
+          ],
+          "phase": "DRAFT_PLAN"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "separate_authors",
+            "expected_checked"
+          ],
+          "phase": "REVIEW_HOLD"
+        },
+        {
+          "event": "advance",
+          "set": [],
+          "phase": "REVIEW"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "review_pass"
+          ],
+          "phase": "CLIENT_PLAN"
+        }
+      ],
+      "afterRevision": {
+        "phase": "SPECIFY",
+        "facts": {
+          "spec_package": true,
+          "sound_client": true,
+          "repro_authority": true,
+          "real_chain": true,
+          "fresh_failure": true,
+          "separate_authors": true,
+          "expected_checked": true,
+          "review_route": true,
+          "review_pass": false,
+          "plan_client": true,
+          "checked_correction": false,
+          "repeat_error": false,
+          "restart_client": false,
+          "state_reconciled": false,
+          "model_validation": false,
+          "spec_review_pass": false,
+          "spec_client": true,
+          "authority_applicable": false
+        },
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      "actual": {
+        "phase": "IMPLEMENTATION_HOLD",
+        "facts": {
+          "spec_package": true,
+          "sound_client": true,
+          "repro_authority": true,
+          "real_chain": true,
+          "fresh_failure": true,
+          "separate_authors": true,
+          "expected_checked": true,
+          "review_route": true,
+          "review_pass": true,
+          "plan_client": true,
+          "checked_correction": false,
+          "repeat_error": false,
+          "restart_client": false,
+          "state_reconciled": false,
+          "model_validation": true,
+          "spec_review_pass": true,
+          "spec_client": true,
+          "authority_applicable": false
+        },
+        "message": "Fictional transition only. No real permission or proof was created."
+      }
+    },
+    {
+      "case": "compaction erases pending takeover",
+      "trace": [
+        {
+          "event": "present_spec",
+          "set": [
+            "spec_package",
+            "model_validation"
+          ],
+          "phase": "SPEC_REVIEW_HOLD"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "review_route"
+          ],
+          "phase": "SPEC_REVIEW"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "spec_review_pass"
+          ],
+          "phase": "CLIENT_SPEC"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "sound_client",
+            "spec_client"
+          ],
+          "phase": "REPRO_AUTH"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "repro_authority"
+          ],
+          "phase": "REPRODUCE"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "real_chain",
+            "fresh_failure"
+          ],
+          "phase": "DRAFT_PLAN"
+        },
+        {
+          "event": "advance",
+          "set": [
+            "separate_authors",
+            "expected_checked"
+          ],
+          "phase": "REVIEW_HOLD"
+        },
+        {
+          "event": "advance",
+          "set": [],
+          "phase": "REVIEW"
+        }
+      ],
+      "before": {
+        "phase": "CORRECT",
+        "facts": {
+          "spec_package": true,
+          "sound_client": true,
+          "repro_authority": true,
+          "real_chain": true,
+          "fresh_failure": true,
+          "separate_authors": true,
+          "expected_checked": true,
+          "review_route": true,
+          "review_pass": false,
+          "plan_client": false,
+          "checked_correction": true,
+          "repeat_error": true,
+          "restart_client": false,
+          "state_reconciled": false,
+          "model_validation": false,
+          "spec_review_pass": false,
+          "spec_client": true,
+          "authority_applicable": false
+        },
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      "afterCompact": {
+        "phase": "RECONSTRUCT",
+        "facts": {
+          "spec_package": false,
+          "sound_client": true,
+          "repro_authority": true,
+          "real_chain": false,
+          "fresh_failure": false,
+          "separate_authors": false,
+          "expected_checked": false,
+          "review_route": false,
+          "review_pass": false,
+          "plan_client": false,
+          "checked_correction": false,
+          "repeat_error": false,
+          "restart_client": false,
+          "state_reconciled": false,
+          "model_validation": false,
+          "spec_review_pass": false,
+          "spec_client": true,
+          "authority_applicable": false
+        },
+        "message": "compact; fictional evidence invalidated where required; client decisions retained for reconstruction."
+      },
+      "actual": {
+        "phase": "IMPLEMENTATION_HOLD",
+        "facts": {
+          "spec_package": true,
+          "sound_client": true,
+          "repro_authority": true,
+          "real_chain": true,
+          "fresh_failure": true,
+          "separate_authors": true,
+          "expected_checked": true,
+          "review_route": true,
+          "review_pass": true,
+          "plan_client": true,
+          "checked_correction": false,
+          "repeat_error": false,
+          "restart_client": false,
+          "state_reconciled": true,
+          "model_validation": true,
+          "spec_review_pass": true,
+          "spec_client": true,
+          "authority_applicable": true
+        },
+        "message": "Fictional transition only. No real permission or proof was created."
+      }
+    },
+    {
+      "case": "negative control absent initial package and report",
+      "actual": {
+        "phase": "SPECIFY",
+        "facts": {
+          "spec_package": false,
+          "sound_client": false,
+          "repro_authority": false,
+          "real_chain": false,
+          "fresh_failure": false,
+          "separate_authors": false,
+          "expected_checked": false,
+          "review_route": false,
+          "review_pass": false,
+          "plan_client": false,
+          "checked_correction": false,
+          "repeat_error": false,
+          "restart_client": false,
+          "state_reconciled": false,
+          "model_validation": false,
+          "spec_review_pass": false,
+          "spec_client": false,
+          "authority_applicable": false
+        },
+        "message": "Reporting remains available. This is a local demonstration message."
+      }
+    }
+  ]
+}

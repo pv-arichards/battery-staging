@@ -1,0 +1,53 @@
+predraft_check.py  2026-11-04 22:22:17
+draft: /Users/andre.richardson/Documents/jackson-richards/drafts/root-fix-plan-2026-11-04.md (718 lines, sha256 5be29136a1d9f0af)
+
+id   check                                                 FAIL  WARN  PASS  looked
+P1   cited absolute paths exist                               0     0    30      30
+P2   cited file:line exists and is not blank                  0     0   283     283
+P3   quoted words are at the cited line                       0     0     7       7
+P4   no quote shortened with an ellipsis                   NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+P5   ˢʳᶜ mark has a locator                                   0     0     0       0
+P6   absence claims show the search                        NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+M1   every (mine) tag has an Open question                 NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+M2   every Open question says what it blocks                  0     0     0      20
+M3   Open questions are independent                           0     0     0      20
+M4   chosen limits carry a source or (mine)                NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+X1   section references resolve                               0     0     0     164
+X2   fail-rule references resolve                          NOT RUN (found nothing to check; a check that looked at nothing is not a pass)
+X3   question names resolve                                   0     0     0      20
+X4   every receipt finding has a row                          0     0     1       1
+X5   criteria are used and defined                            0     0     0       8
+C1   no codes in Jackson parts                                0     0     0     213
+C2   no banned words in Jackson parts                         0     0     0     213
+C3   no file:line, backticks or numerals in Jackson parts     0     0     0     213
+R1   draft number within 3                                    1     0     0       1
+R2   status and receipt                                       0     0     0       1
+E1   cited lists echoed (hint only)                           0     0     0      31
+
+TOTAL: 1 FAIL, 0 WARN
+
+[INFO] P5 line 7: Part A carries 25 ˢʳᶜ marks; their locators must be in B1 (32 rows). Script cannot match them one to one.
+[INFO] R1 line 1: title says version 3; 3 receipt(s) in checks/ name this draft: 2026-11-04-root-fix-plan-doubt.md, 2026-11-04-root-fix-plan-v2-claims.md, 2026-11-04-root-fix-plan-v2-doubt.md
+[FAIL] R1 line 1: 3 reviews already name this draft: stop and tell Jackson what is open
+[INFO] R2 line 3: status UNCHECKED (correct while no separate agent has checked this version)
+[INFO] E1 line 249: cites audit:89-98, which holds 10 list items; 10 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 287: cites hooks:1909-1912, which holds 4 list items; 1 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 290: cites hooks:3499-3506, which holds 4 list items; 1 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 299: cites hooks:1909-1912, which holds 4 list items; 4 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 302: cites hooks:1909-1912, which holds 4 list items; 4 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 310: cites audit:104-113, which holds 8 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 310: cites audit:28-35, which holds 8 list items; 7 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 310: cites audit:108-113, which holds 6 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 312: cites audit:9-15, which holds 7 list items; 5 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 314: cites drafts-fail:7-9, which holds 3 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 325: cites hooks:1909-1912, which holds 4 list items; 4 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 326: cites hooks:3499-3506, which holds 4 list items; 1 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 327: cites spec1:11-19, which holds 6 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 328: cites hooks:1909-1912, which holds 4 list items; 4 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 360: cites audit:9-12, which holds 4 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 369: cites hooks:1474-1478, which holds 3 list items; 1 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 446: cites hooks:2918-2924, which holds 5 list items; 1 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 494: cites drafts-fail:38-49, which holds 12 list items; 12 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 529: cites audit:13-15, which holds 3 list items; 2 show no word echoed on this line (check nothing was left out)
+
+RESULT: FAIL (do not send to review)

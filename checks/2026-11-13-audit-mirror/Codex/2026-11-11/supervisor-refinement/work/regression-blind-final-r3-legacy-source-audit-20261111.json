@@ -1,0 +1,35 @@
+{
+  "source": "Opened R2 and final R3 model/checker sources, canonical SPEC recovery/correction contract, and root-approved oracle reconciliation",
+  "unchanged_checks": {
+    "python_EXPECTED_unchanged": true,
+    "python_empty_missing_gate_checks_unchanged": true,
+    "python_valid_fixture_path_unchanged": true,
+    "python_mutation_checks_unchanged": true,
+    "javascript_required_gate_list_unchanged": true,
+    "javascript_guided_expected_traces_unchanged": true,
+    "model_phase_requires_unchanged": true,
+    "model_dependent_evidence_unchanged": true,
+    "model_global_events_unchanged": true,
+    "model_takeover_trigger_unchanged": true,
+    "model_takeover_invalidate_unchanged": true,
+    "every_prior_edge_requires_and_invalidate_unchanged": true
+  },
+  "changed_legacy_fixture_context": {
+    "python": "fixture_context() explicitly supplies _workflow origins for synthetic CORRECT/TAKEOVER and interruption states; ordinary checkpoints derive context from actual phase, not a boolean fallback. Assertions about missing gate reasons, cancellation, client grants and invalidated evidence remain.",
+    "javascript": "fakeState() explicitly supplies matching temporary _workflow origins only for nonordinary synthetic fixture states.",
+    "limit": "Synthetic legacy fixture metadata is not proof of actual history; independent R3 tests traverse the real abstract reducer from initial all-false facts."
+  },
+  "changed_restoration_expectations": {
+    "python": "resume_invalidates(): REVIEW \u2192 compact/changed \u2192 reconstruction now expects REVIEW, followed by an explicit no-advance assertion while proof remains invalidated. Former SPECIFY expectation was a default reset that lost interrupted origin.",
+    "javascript": "changed CLIENT_PLAN reconstruction now expects CLIENT_PLAN, followed by explicit no-advance assertion while proof remains invalidated. Former SPECIFY default lost origin.",
+    "authority": "Root-approved source interpretation of SPEC Current phase/resumption, Work from current spec/plan and Change/recovery; no new user criterion."
+  },
+  "changed_reset_expectation": {
+    "before": "Object.values(reset.facts).every(value=>value===false)",
+    "after": "Object.keys(model.facts).every(key=>reset.facts[key]===false)",
+    "reason": "Every declared boolean fact, including history, must reset false; _workflow is retained nonfact context metadata, not an approval/evidence boolean. No declared fact is excluded."
+  },
+  "source_verdict": "No weakening found in the inspected legacy changes: gate lists/mutations/invalidations preserved; synthetic setup now explicit; restored-phase expectations preserve actual interrupted work and add no-advance checks. This finite audit is not formal clearance.",
+  "legacy_execution_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-legacy-checks-20261111.json",
+  "exact_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-legacy-exact-diff-20261111.patch"
+}

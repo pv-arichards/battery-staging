@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "session_key": "11.10.26-03.48.57.307-list-squire-kitt-functions",
+ "session_id": "dbd0ca46-348c-4d76-a2c3-ba182046e7f4",
+ "session_ids_seen": [
+  "dbd0ca46-348c-4d76-a2c3-ba182046e7f4"
+ ],
+ "registry": "../../agent-registry.json",
+ "status": "active",
+ "status_updated_at": "2026-11-10T03:48:57-05:00",
+ "last_activity": "2026-11-10T03:48:57-05:00",
+ "tags": [
+  "list-squire-kitt-functions"
+ ],
+ "context": {
+  "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/dbd0ca46-348c-4d76-a2c3-ba182046e7f4.jsonl",
+  "format": "JSONL, one event per line"
+ },
+ "memory": [],
+ "tasks": [],
+ "notes": "Stop 1 of the Squire KITT prompt (pieces in pv-arichards/battery-harness/workspace/reviews/2026-11-10-squire-kitt-prompt/), run on Jackson's 'Yes, run stop 1 (Recommended)'. Answers: ../11.09.26-20.16.32.081-finish-code-review-workflow/memory/jackson-answers-record.md."
+}

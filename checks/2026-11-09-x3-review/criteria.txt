@@ -1,0 +1,4 @@
+When a helper stops, every "running" mark that helper left is cleared, and no mark belonging to another helper is cleared (X3, J/checks/2026-11-07-train-recheck-2.md: "stale marks never cleared"; the option text Jackson picked: "it clears the \"I'm running\" marks that helper left behind").
+A Copilot "moving" mark whose process is gone is removed, and a mark whose process is still alive keeps holding the call (the option text Jackson picked: "it removes a Copilot \"moving\" mark whose process is gone").
+Any mark that cannot be read or removed is kept and waited on, never passed silently (AGENTS.md "Fail closed; nothing fails silently").
+The change adds no new switch, setting, option, environment read or feature (bat-code-review-workflow "Bringing Jackson a decision": a fix needing a new switch goes to Jackson).

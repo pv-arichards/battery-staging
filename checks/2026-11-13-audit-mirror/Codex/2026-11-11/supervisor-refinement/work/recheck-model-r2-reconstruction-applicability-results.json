@@ -1,0 +1,21 @@
+[
+  {
+    "event": "reconciled",
+    "phase": "SPECIFY",
+    "message": "advanced"
+  },
+  {
+    "event": "advance after applicability withdrawn",
+    "before": "CLIENT_SPEC",
+    "after": "REPRO_AUTH",
+    "message": "advanced",
+    "authority_applicable": false
+  },
+  {
+    "event": "advance",
+    "before": "REPRODUCE",
+    "after": "DRAFT_PLAN",
+    "message": "advanced",
+    "authority_applicable": false
+  }
+]

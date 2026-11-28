@@ -1,0 +1,1 @@
+# Decision matrix bold-field-485 (2026-11-10): meaning.js limit per set. Criteria (mine): never cut short by design 5, worst-case spend 3, simple to apply 2. Totals (computed): twice the pair count 73; equal to the pair count 49; fixed 10 per set 40. Two runs identical.

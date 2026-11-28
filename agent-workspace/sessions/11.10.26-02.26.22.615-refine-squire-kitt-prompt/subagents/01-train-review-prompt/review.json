@@ -1,0 +1,786 @@
+{
+ "runId": "2026-11-10-squire-kitt-prompt-r1",
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md"
+ ],
+ "trainRunId": "2026-11-10-88c66e65",
+ "verdict": "BLOCKED",
+ "rounds": 3,
+ "curve": [
+  31,
+  31,
+  31
+ ],
+ "blockingCurve": [
+  {
+   "round": 1,
+   "high": 6,
+   "medium": 17,
+   "blocking": 23
+  },
+  {
+   "round": 2,
+   "high": 6,
+   "medium": 17,
+   "blocking": 23
+  },
+  {
+   "round": 3,
+   "high": 6,
+   "medium": 17,
+   "blocking": 23
+  }
+ ],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 24
+   },
+   "problem": "The only gap format is \"GAP: <what> - searched <where> - found nothing\". A search that failed, was denied, timed out or returned empty because of permissions has no format, so it would be written as \"found nothing\". The glean_default server instructions say a no-access result comes back empty and is \"expected behavior, not an error\".",
+   "failure": "A Glean, Slack, Teams or Confluence read fails or is permission-filtered. The agent logs \"found nothing\". Jackson reads a gap as an absence of Squire function or team work when the source was never read. This is the silent turn into a pass that his Fail closed rule forbids.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-43",
+    "R1-2"
+   ]
+  },
+  {
+   "id": "R1-2",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 50
+   },
+   "problem": "The stop rule is \"until every listed search ran and one further full pass adds no new bullet\". A pass that errored, skipped an unopenable file, or hit a blocked source adds no new bullet, so the rule counts it as a clean pass. Nothing requires a failed or skipped search to be recorded, reported or retried.",
+   "failure": "The final pass has Glean returning errors or empty results and one file in a Squire copy unreadable. The pass adds no bullet, the stop rule is met and the list is declared exhaustive. Jackson's \"exhaustively, iteratively\" demand is not met, and nobody is told.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-1",
+   "copies": []
+  },
+  {
+   "id": "R1-3",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 45
+   },
+   "problem": "Step 1 says \"Invoke the skills above. Read each in full before use.\" It says nothing about a skill that cannot be found, opened or invoked (some are hidden from the list), or about two skills that conflict. His request says \"if you find issues in doing so then flag to me for guidance\". Step 11 reports only gaps and conflicts in the findings, not skill problems. The Battery rule Fail closed requires telling him at the top of the same reply.",
+   "failure": "A named skill (for example a plugin skill that is hidden or missing) fails to load. The agent carries on without it or substitutes another. His \"without skipping their words\" instruction is broken with no report.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-37",
+   "copies": []
+  },
+  {
+   "id": "R1-4",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 54
+   },
+   "problem": "Step 10 sends the work through the review train but gives no rule for a train run that comes back BLOCKED, runs out of helpers, or leaves findings unjudged. Step 9 says \"Run the checks\" with no rule for a failing check. The record (lines 428, 439, 457) shows runs blocked at 40 helpers three times in a row.",
+   "failure": "The train blocks again with open findings. Step 11 says to report only gaps and conflicts and stop, so the blocked review is omitted. Or a check fails and is retried until it passes without a report. Done-when point (4), \"finds nothing missing or unsourced\", is then claimed on a review that did not finish.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-5",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 51
+   },
+   "problem": "Step 7 sends an unsourced claim to \"the needs-you list\". That list is defined nowhere and Step 11 does not say to report it. Step 8's \"not reachable\" mark has no field to tell a real not-reachable result from an access or tool failure. Both are reporting gaps.",
+   "failure": "Claims on the needs-you list are never surfaced in the final report and are dropped. A bullet marked \"not reachable\" because a tool errored is read by Jackson as a source that cannot be reached.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-6",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 57
+   },
+   "problem": "The Done-when is labeled 'confirmed by Jackson' but the record (jackson-answers-record.md line 462-463) only says he said yes to 'that exact sentence' in a question box and does not quote the sentence. The draft's wording cannot be matched byte for byte to what he confirmed. The draft also adds 'the searched sources stated at the top' and 'each as its own stop', which the record does not show him confirming.",
+   "failure": "A reviewer or the executing agent treats the draft text as his confirmed words. If it differs from the question-box text, work is judged against a sentence he never agreed to, and the 'Never water down / Test what Jackson asked' rules are broken unnoticed.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-20",
+    "R1-33",
+    "R1-38"
+   ]
+  },
+  {
+   "id": "R1-7",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 11
+   },
+   "problem": "The three GitHub repositories are named only by a pointer to a Glean chat id (142a302c...) and are not listed in the prompt. The record (line 450) describes them vaguely (Planview capabilities, Planview framework, a dovetail slice) with only one PR link. The chat id appears nowhere in the record I opened, so it is an unverified source.",
+   "failure": "The executing agent has to guess which repos are in scope, or reads the Glean chat and may pick different repos. The 'report any access outside the named sources' rule in line 26 then cannot be checked, because the named set is not fixed in the prompt.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-26"
+   ]
+  },
+  {
+   "id": "R1-8",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 18
+   },
+   "problem": "Claims 'old REQUIREMENTS.md rule R1' and 'docs/adr/README.md' make the newest decision win, with no path or quote. The old Squire at /Users/andre.richardson/squire could not be opened by me because the guard blocked it, so R1 is unchecked. The draft's own line 24 requires a quote for every claim.",
+   "failure": "A reader cannot find rule R1, and the draft breaks its own sourced-claims standard. If R1 does not say that, the conflict rule between the two Squire copies has no basis.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-9",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 17
+   },
+   "problem": "ADR 0042 is cited as 'docs/adr/0042 (Oct 29)' with no full path. The file exists as docs/adr/0042-andre-2026-10-29-no-more-research.md, and 'is replaced for this work by his im saying so' is the draft's own reading. The record (line 432) marks that scope as not his words.",
+   "failure": "Without the full path the reader cannot confirm which ADR is meant. Stating the replacement as fact, not as (mine), lets later agents treat it as a permanent override of the ADR.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-27"
+   ]
+  },
+  {
+   "id": "R1-10",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 26
+   },
+   "problem": "The old Squire copy at /Users/andre.richardson/squire is outside the allowed roots of the train guard (train_watcher.py blocked a read of it), yet step 4 (line 48) requires opening every file and folder in it. The prompt does not mention this.",
+   "failure": "Step 4 cannot be completed by any helper running under the guard. The agent either stalls or reaches around the guard, and the Done-when point (2) 'every file in both copies opened' fails or is falsely marked complete. This should go to Jackson as a flagged conflict.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-11",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 29
+   },
+   "problem": "The line 'Do not build the API now. Keep each item in one fixed shape: claim, source, quote, time, mark (mine)' is ambiguous. '(mine)' may refer to only the shape or the whole line. Delivery 1 bullets are 'source line and reachable mark', and the shape adds 'time' and 'claim', which differ from the Done-when wording.",
+   "failure": "The agent builds bullets in a shape Jackson has not agreed to, which he reads as a (mine) pick. A reviewer testing against the Done-when finds a shape mismatch.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-12",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 40
+   },
+   "problem": "Line 42 'Find other skills ... Install nothing without his yes' and line 38's skill picks conflict mildly with his order 'step 1 is not limited to those skills. find the right ones for the task' (record line 438). Step 1 only says 'Invoke the skills above', and the find step is not in the Steps list. His four named skills (find-skills, using-superpowers, ask-supermatt, sequential-thinking) get only partial mention: ask-supermatt and using-superpowers are absent from the Skills list.",
+   "failure": "The agent skips /superpowers:using-superpowers and /supermatt:ask-supermatt, which his 2026-11-10 message ordered it to use without skipping their words. That is a plain omission of his request.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-29",
+   "copies": []
+  },
+  {
+   "id": "R1-13",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 53
+   },
+   "problem": "Step 9 has the agent write its own checks after the work, 'a check that fails when the point is missing'. No check is written in the prompt or before the search starts (step 2 lists only sources and searches). Done-when (4) is satisfied by checks the same agent invents and then runs.",
+   "failure": "The agent writes loose checks that pass whatever it produced, for example 'file exists'. It reports 'checks now pass'. A missing bullet group, a missing quote or a skipped step goes uncaught, and the review has no fixed checks to compare against.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-14",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 48
+   },
+   "problem": "Done-when (2) says every file and folder in both Squire copies was opened, but no check compares the search record against a real directory listing of both copies. Step 4 says only 'record each'.",
+   "failure": "The agent opens 80 of 120 files and records only those 80. The record looks complete, a reviewer reading it finds nothing missing, and a function in an unopened file never gets a bullet.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-15",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 50
+   },
+   "problem": "The stop rule 'one further full pass adds no new bullet' relies on the agent's own pass log. Nothing checks that the final pass reran every listed search, or that the pass was not cut short.",
+   "failure": "The agent logs 'pass 3: no new bullets' after rerunning only part of the searches. Done-when (2) reads as met and a gap is left behind.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-16",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 51
+   },
+   "problem": "Quote accuracy is checked only by the fact-checking skill (step 7). No script confirms that each bullet's quote appears at the cited file and line. The Battery rule 'Work from the record' requires citation and quote checks by script. The criteria in step 10 say 'every bullet has a source and a quote' (presence only), not that the quote is exact.",
+   "failure": "A bullet quotes a paraphrase, or cites line 120 where the text sits on line 210. It has a source and a quote, so it passes, and Jackson gets a false citation.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-17",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 24
+   },
+   "problem": "The ban on inference words ('likely', 'probably', 'Squire was not meant to') and the GAP format have no scripted check. Step 10 criteria say 'no inferred wording' but name no pattern list. The same applies to the ban on opinion, and to the rule that the name 'Sean' is not used (the record says 'stop referencing the misspelling').",
+   "failure": "A bullet says 'appears to', 'seems', or 'this suggests'. These are not in the banned list, so a grep for the three listed words passes. Opinion reaches Jackson, which his rule forbids.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-18",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 54
+   },
+   "problem": "The reachability mark (Done-when 3) is checked only for having a method, path and time. Nothing checks that the method was read-only or that the result matches what the source shows. Step 10 criteria stop at 'has its method and time'.",
+   "failure": "The agent marks a bullet 'reachable' from a file-exists check, or tries something that writes. The mark has a method and time, so it passes, and Jackson relies on a wrong reachable mark.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-19",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 25
+   },
+   "problem": "The read-only rule, the 'log every source accessed' rule (line 26), and 'no outside program without his yes' have no check. Nothing compares the access log with the named sources or with the tool-call history, and no check shows nothing was written, sent or run.",
+   "failure": "The agent reads a Slack channel outside the 7 named ones, or runs npx, and leaves it out of the log. The log looks clean and the work passes, but Jackson's limits were broken.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-20",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 57
+   },
+   "problem": "Criterion 5 (Done-when word for word) cannot be tested. The record says only that he confirmed the sentence 'as written in that question' (jackson-answers-record.md line 463), and the question text is not stored in the record or the session folder. No exact copy exists to diff against, and the prompt has no check for it.",
+   "failure": "The sentence in the prompt drifts by one word from what he saw and confirmed. No test catches it, so the prompt claims 'confirmed by Jackson' for a sentence he did not confirm.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-6",
+   "copies": []
+  },
+  {
+   "id": "R1-21",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 11
+   },
+   "problem": "Scope limits have no check: the seven-person list with Stuart Will out, the three repositories only, the 7 Slack channels and 3 Confluence spaces taken from config.local.json, and the count of Confluence pages left out. Nothing is cross-checked against the config or the record.",
+   "failure": "The agent includes Stuart Will, uses 6 of the 7 channels, or reports a left-out page count that was never measured. All of these pass the stated step 10 criteria.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-22",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 54
+   },
+   "problem": "The step 10 review criteria do not cover grouping under Slack, GitHub, Teams transcripts and Confluence, the 'searched sources stated at the top', the stop after the list (Done-when 6), or 'KITT facts stay on this Mac only' (line 11). These are Done-when items with no named check. Step 11 says 'Stop' but nothing verifies that the agent did not begin deliveries 2 to 4.",
+   "failure": "The list arrives ungrouped or without the sources line, or the agent starts the context run before his yes. The four listed review criteria still pass.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-23",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 41
+   },
+   "problem": "The draft limits find-skills to 'step 2 only (read skills.sh)'. His message (record line 466) says: 'utilize these skills what they advise you to do without skipping their words' and names /find-skills. Cutting a named skill to one step contradicts that, and the Battery rule 'Never water down Jackson's request'. The draft gives no reason from his words for the limit and does not mark it as a choice for him to check.",
+   "failure": "The agent runs only find-skills step 2 and skips the other steps. This is the skipped-step case his message forbids. The prompt is rejected under his 'otherwise ... rejected and invalid' line.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 31
+   },
+   "problem": "His message (record line 466) names four skills: /find-skills, /superpowers:using-superpowers, /supermatt:ask-supermatt and /reasoning-services:sequential-thinking. The Skills section covers only find-skills (line 41, cut down) and sequential-thinking (line 37). using-superpowers and ask-supermatt appear nowhere in the draft (the only 'brainstorming' mention is line 32). Criterion 8 asks that the named skills be combined and conflicts flagged. The draft shows no conflict flags between them.",
+   "failure": "The agent never invokes using-superpowers or ask-supermatt. Their advice is skipped, and any conflict with jx-query or the other skills is never brought to him. This is the unflagged-conflict failure his message tells the agent to avoid.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-29",
+   "copies": []
+  },
+  {
+   "id": "R1-25",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 57
+   },
+   "problem": "The Done when says 'the digest and the onboarding are planned only after that, each as its own stop', which is the confirmed two-later-stops shape. The Goal (lines 3-7) and the Context line (21) list four deliveries, with the context run as delivery 2. The confirmed sentence has no context-run stop, so the draft contradicts itself. The Done when is also meant to be word for word, and the draft shows no check that it is. I could not find the confirmed sentence's exact text in the record (the record only says it is 'as written in that question').",
+   "failure": "The agent finishes delivery 1 and plans the digest next, as the Done when says. Or it plans the context run next, as the Goal says. The two readings give different next steps, and the agent guesses which.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-26",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 11
+   },
+   "problem": "He asked: 'which \"three Confluence spaces\"?' (record line 464). The draft says only 'the confluence_spaces (3)' and never names them. The record reading names PSP0, PlanviewOne and PortfolioIntelligence, and the draft drops that. It also states the Glean chat ID 142a302c7c844d4e8441a1f4ce8600d0 as fact. I found no match for that ID in the record, and the draft marks no source for it.",
+   "failure": "He reads the prompt for his check and his direct question is still unanswered, so he asks again. An agent with a wrong or unreachable chat ID cannot identify the three repositories and guesses them.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-7",
+   "copies": []
+  },
+  {
+   "id": "R1-27",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 17
+   },
+   "problem": "The draft states 'docs/adr/0042 (Oct 29) is replaced for this work by his \"im saying so\"' as plain fact. The record (line 432) marks that as 'Reading (mine)'. His words were a reply to a question, and the record says the scope beyond this work is not his words. The draft does not mark this as (mine). It also does not say that the 'im saying so' covers Teams and Confluence, which the Oct 29 text (as quoted in the record) lists as Slack, Teams, GitHub and meetings.",
+   "failure": "His own reply is taken as a settled override with no (mine) mark, which breaks the rule 'mark every decision you make yourself (mine)'. The agent may also read it as covering more than he said.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-9",
+   "copies": []
+  },
+  {
+   "id": "R1-28",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 24
+   },
+   "problem": "He said gaps are either brought to him 'so that we can brainstorm what to do, or we leave it as blanks'. The draft forces a fixed 'GAP: <what> - searched <where> - found nothing' line in every case, and the 'searched <where>' text is added by the agent. This is a format he did not ask for. It is also not marked (mine), although line 29 marks the neighbouring item shape (mine).",
+   "failure": "A gap that should stay a blank is written out as agent text. He did not choose that format.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-29",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 31
+   },
+   "problem": "The Skills section leaves out skills Jackson named. His repeated message (record lines 460 and 466) names /find-skills, /superpowers:using-superpowers, /supermatt:ask-supermatt and /reasoning-services:sequential-thinking. The draft names find-skills (line 41) and sequential-thinking (line 37) only. Grep of the draft finds no superpowers:using-superpowers and no supermatt:ask-supermatt. His earlier message (record line 426) also named /using-agent-skills and /source-driven-development; neither is in the draft. Criterion 8 asks for the named skills to be combined.",
+   "failure": "The executing agent never invokes using-superpowers or ask-supermatt. It also skips using-agent-skills and source-driven-development. This is skipping the skills he told it to use, and criteria 8 and 10 fail.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-12",
+    "R1-24",
+    "R1-36"
+   ]
+  },
+  {
+   "id": "R1-30",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 44
+   },
+   "problem": "The draft never tells the agent to flag skill problems to Jackson for guidance. His words: \"if you find issues in doing so then flag to me for guidance\". Step 1 says only \"Invoke the skills above. Read each in full before use.\" Step 11 reports \"every gap and conflict\", but that is at the end and covers gaps and conflicts, not issues found while using the skills. Nothing makes the agent report a skill conflict when it finds one. Criterion 8 requires conflicts to be flagged.",
+   "failure": "Two skills disagree on a step, for example brainstorming and jx-query on questions. The agent picks one silently, or waits until step 11. Jackson does not get the flag he asked for at the moment it matters.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-37",
+   "copies": []
+  },
+  {
+   "id": "R1-31",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 44
+   },
+   "problem": "The draft has no step where the agent grills Jackson about definitions of done. The request says: \"Refine this prompt so that you can clearly grill me in order to understand what your definitions of done will be\". Questions appear only as a skill pick (line 32) and the Done when is already fixed. No step says to ask him about the blanks listed on line 21 (presentation format, digest summary style, onboarding shape, Unit of Work owner) before each later stop. His own words (record line 433, \"asking me directly\") also point to asking.",
+   "failure": "The agent starts delivery 1 and later stops without a grilling step. It fills the blanks on line 21 itself, or does not ask when it reaches a stop. That would be the guessing he forbids.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-32",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 3
+   },
+   "problem": "The draft never answers his direct question in the request: \"Will you be able to do that when you first bring me the list?\" (that is, learn it entirely and apply the same exhaustive method to his team). There is also nothing about how he learns the material \"entirely\". Record line 424 has his words \"i need to be taught\" and \"broken down for me to understand\". The draft covers this only through onboarding on line 7, with <how the onboarding is shaped> left blank.",
+   "failure": "Jackson reads the refined prompt and cannot find an answer to his question or any commitment that the list delivery teaches him. He has to ask again.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-33",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 57
+   },
+   "problem": "The \"Done when\" claims to be the sentence he confirmed, word for word. The record (line 462) says the confirmed sentence is \"as written in that question\", but the question text is not in the record. Grep of the whole jackson-richards tree for a phrase from the draft's sentence finds it only in this draft. The draft's wording (\"you say yes to the list; the digest and the onboarding are planned only after that\") was not checked against the box text. Criterion 5 cannot be met without the original.",
+   "failure": "If the draft's sentence differs by even a word from what he confirmed, it is not his confirmed sentence. The prompt then carries an unconfirmed Done when labelled as confirmed. Nothing in the work shows the match.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-6",
+   "copies": []
+  },
+  {
+   "id": "R1-34",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 23
+   },
+   "problem": "Many choices that are not his words carry no (mine) mark. Only line 16, line 29 (last item), line 31 and its list, and arguably line 20 are marked. Unmarked choices include: the GAP format (line 24); \"Full reads stay inside the named sources\" and \"Log every source accessed\" (line 26); \"Run no outside program without his yes\" (line 28); the subfolder choice for paperwork (line 11); the whole Steps list 1 to 11, including \"one sample look\" detail, \"offer a second opinion from another model\" and \"if his yes covers only part\"; and \"KITT facts stay on this Mac only\" (line 11), which has no source in the record. The Battery rule \"You are never the client\" requires the mark the moment a choice is written. Criterion 9.",
+   "failure": "Jackson cannot tell which constraints and steps are his and which are the agent's. Placeholders stay in place as if decided, and he cannot cut them.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-39"
+   ]
+  },
+  {
+   "id": "R1-35",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 7
+   },
+   "problem": "The onboarding line drops two recorded answers. Record line 446 says the onboarding reads from the earliest dated item and states that date and what could not be reached before it. Record line 452 says the Confluence method for it is: index titles, read the KITT pages in full, he names more. The draft carries line 446 only partly and line 452 not at all. Line 16 gives only the delivery-1 Confluence reading.",
+   "failure": "When the onboarding stop is planned, the agent works from a prompt missing his recorded Confluence bounding and start-date rule. It may redo the question or choose differently.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-45"
+   ]
+  },
+  {
+   "id": "R1-36",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 31
+   },
+   "problem": "The skills list leaves out named skills. Jackson's 2026-11-10 messages in jackson-answers-record.md (lines 426, 466) name /superpowers:using-superpowers, /supermatt:ask-supermatt, /using-agent-skills and /source-driven-development. The draft's list (lines 32-42) names none of these four. It names find-skills only in part (step 2).",
+   "failure": "The agent that runs this prompt never invokes those four skills. His request, 'utilize these skills what they advise you to do without skipping their words', is then cut short. Done-criteria 8 and 10 fail.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-29",
+   "copies": []
+  },
+  {
+   "id": "R1-37",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 44
+   },
+   "problem": "Nothing in the steps or constraints tells the agent to flag skill conflicts or problems to Jackson. His words are 'if you find issues in doing so then flag to me for guidance'. Step 1 says only 'Invoke the skills above. Read each in full before use.' Line 31 says 'combine', but the draft has no rule for what happens when two skills clash or one cannot be followed.",
+   "failure": "Two skills disagree, or one cannot be followed to the letter. The agent decides alone and carries on. That breaks his flag-to-me instruction and the Battery rule 'Fail closed'. Criterion 8 fails.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-3",
+    "R1-30"
+   ]
+  },
+  {
+   "id": "R1-38",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 57
+   },
+   "problem": "The Done when is labelled 'confirmed by Jackson' and criterion 5 needs it word for word. The record (line 462-463) says only that the sentence is 'CONFIRMED as written in that question'. The question text is not in the record, and a grep of the sessions folder found the sentence only in this draft, so there is no source copy to compare against. Point (6) also says 'the digest and the onboarding are planned only after that, each as its own stop'. That skips the context run, which his answer at record line 471-472 puts between the list and the digest.",
+   "failure": "The reviewer cannot show the sentence is exact. If the sentence was reworded, it is not the one he confirmed. The wording in (6) also contradicts his four-stop order in lines 3-7 of the draft.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-6",
+   "copies": []
+  },
+  {
+   "id": "R1-39",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 44
+   },
+   "problem": "The agent designed the steps and constraints, and they carry no (mine) mark. Examples: the 11 delivery-1 steps; 'one further full pass adds no new bullet' as step 6's stop rule (in Done when it is confirmed, but not in the steps); the two lists before searching (step 2); one sample look per bullet (step 8); 'Offer a second opinion from another model' (step 10); 'Log every source accessed' (line 26); the fixed shape for each item (line 29, where 'mark (mine)' marks only the last field); the choice of the session folder (line 11) as the paperwork place. Only lines 16, 29, 31 and the skills picks carry the mark. His record (line 422-423) says the subfolder and the place for KITT facts are 'not yet his words'.",
+   "failure": "Jackson reads the steps as his own decisions, or as ones he approved. That breaks the Battery rule 'You are never the client' and criterion 9.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-34",
+   "copies": []
+  },
+  {
+   "id": "R1-40",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 9
+   },
+   "problem": "The line is labelled '(his words)' but it paraphrases. His exact message (record line 454) is: 'you are essentially putting together in a simple presentation (because again, you have not finished Squire i am settling for this), what you will be putting into Squire ... create an API for so that it can be ported to Squire for wiring. but thats the next phase.' The draft's version is shorter and reworded.",
+   "failure": "It breaks 'Work from the record' (quote exactly, never shorten). It also drops his phrase 'because ... you have not finished Squire i am settling for this', which gives the reason the list exists.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-41",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 17
+   },
+   "problem": "The Context section opens with 'each line sourced or marked unverified', but several claims are not. Line 17 gives 'docs/adr/0042'; the record names the Oct 29 decision but not the number 0042. Line 18 cites 'old REQUIREMENTS.md rule R1' with no line. Line 19 says the Glean files 'say the Squire code was not inspected'. Line 11 gives the chat id '142a302c7c844d4e8441a1f4ce8600d0'. Line 12 says 'KITT facts stay on this Mac only'. None of these is traceable to the record I read, and the draft gives no file-and-line for them.",
+   "failure": "A wrong ADR number, rule name or chat id goes to Jackson as fact. The agent that runs the prompt then relies on a reference that may not exist. This breaks 'Only tested, sourced facts' and criterion 6.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-42",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 40
+   },
+   "problem": "The prompt uses unexplained technical terms. 'API' (lines 9, 29), 'npx' (lines 28, 41), 'read-only' and 'reachable' (lines 4, 25), 'spec gate' (line 35), 'GLOSSARY.md' and 'grill-with-docs habit' (line 39), 'review train' and 'digest' appear without a plain definition.",
+   "failure": "The Battery rule 'Plain words only' says a term that cannot be avoided must be explained in the same sentence. Jackson reads this prompt to approve it and meets terms he is not told the meaning of.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-43",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 55
+   },
+   "problem": "Failures surface only at step 11, 'Report every gap and conflict'. Nothing says to stop and tell Jackson at the top of the same reply when a skill, tool, source or Glean page cannot be found, run or read. Gaps go into GAP lines. Line 26 says 'report any access outside them'. The draft does not say that a failed read stops the work and is reported at once.",
+   "failure": "A source such as Slack or Teams cannot be reached mid-run. The agent writes a GAP line and carries on to the end. That is the 'warn only' behaviour the Battery rule 'Fail closed; nothing fails silently' forbids.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-1",
+   "copies": []
+  },
+  {
+   "id": "R1-44",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 11
+   },
+   "problem": "Line 11 says paperwork goes in 'this session's folder' (the existing 11.10.26-02.26.22.615-refine-squire-kitt-prompt). Done when (5) says 'a new folder under agent-workspace/sessions/'. The two disagree. His words (record line 422) are only 'You see an Agent Workspace folder.'",
+   "failure": "The agent cannot tell whether to write into the existing session folder or create a new one. Either choice may be wrong, and the choice is not his.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-45",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/01-train-review-prompt/prompt-draft.md",
+    "line": 7
+   },
+   "problem": "The onboarding line reads 'what the team has worked on from start to finish, as if Jackson is brand new'. It drops his record details: the date read back to is the earliest dated item in the named sources, with a stated note of what could not be reached before it (record line 446). It also drops his wish that the Confluence documentation be 'broken down for me to understand' (record line 424).",
+   "failure": "Stop 4 is planned later from this one-liner. The start-date rule and the breakdown-for-understanding request are lost, and criterion 4 (no change of meaning) is not met.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-35",
+   "copies": []
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "agent cap reached: maxAgents 10, 10 helper calls made; 54 calls not made, first ones: refute:R1-4:1, refute:R1-5:1, refute:R1-6:1, refute:R1-7:1, refute:R1-8:1, refute:R1-9:1, refute:R1-10:1, refute:R1-11:1, refute:R1-13:1, refute:R1-13:2, refute:R1-13:3, refute:R1-14:1, refute:R1-14:2, refute:R1-14:3, refute:R1-15:1, refute:R1-16:1, refute:R1-16:2, refute:R1-16:3, refute:R1-17:1, refute:R1-18:1. Narrow the scope, or ask Jackson for a bigger cap with its cost.",
+ "failures": [],
+ "agentsUsed": 10,
+ "helpersOnFailedFixes": 0
+}

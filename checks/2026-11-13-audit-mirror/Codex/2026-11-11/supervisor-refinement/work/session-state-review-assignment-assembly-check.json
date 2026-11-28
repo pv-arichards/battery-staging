@@ -1,0 +1,23 @@
+{
+  "checked_utc": "2026-11-12T19:03:06.365979+00:00",
+  "checker": "/root",
+  "scope": "Assembly/source identity check only. No target correctness review, model run, route-capacity trial, Sound or formal clearance.",
+  "assignment_sha256": "b2647814472dd5c7efeeb0f18457b5ada88ab3264807461a2f5b11b33a16784c",
+  "manifest_sha256": "db2c22ae3d2af765f5233cda971e250f0c9066e098c0ad0fc219e59e0957f65d",
+  "target_sha256": "d18efcaf46b6c44989a8aeb2fc93ce97e107f565494caeb2e6d9ba9eac6fa0dc",
+  "utf8_bytes": 366245,
+  "unicode_characters": 362319,
+  "exact_embedded_source_slices_checked": 40,
+  "all_full_source_hashes_current_at_check": true,
+  "active_template_placeholders_absent": true,
+  "exact_adversarial_prose_present": true,
+  "status": "ASSEMBLY_CHECK_PASSED_REVIEW_NOT_RUN_DISPATCH_BLOCKED",
+  "known_missing_evidence": [
+    "D-NATIVE",
+    "D-FROZEN",
+    "D-OWNER",
+    "D-PROOF",
+    "D-ROUTE"
+  ],
+  "next_action": "Jackson inspects proposed input; verify/select route and model separately before any request for execution. No automatic send or further packet."
+}

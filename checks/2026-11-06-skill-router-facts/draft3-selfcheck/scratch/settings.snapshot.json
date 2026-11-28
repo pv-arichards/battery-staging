@@ -1,0 +1,175 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(playwright-cli)",
+      "Skill(playwright-cli:*)",
+      "Bash(pnpm test *)",
+      "Read(//Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/webapp-testing/**)",
+      "Bash(python scripts/with_server.py --help)",
+      "WebSearch",
+      "WebFetch(domain:playwright.dev)",
+      "Bash(cat > *)",
+      "Bash(pnpm exec node -e ' *)",
+      "Bash(pnpm dev *)",
+      "Bash(curl -s \"http://localhost:3000/io/card/test-card-id/connection/parents?board=5053442\")",
+      "Bash(find /Users/andre.richardson/Desktop/ajcode/pv-pros/web-lightning-ui -maxdepth 4 -iname \"*2423342040*\" -o -maxdepth 4 -iname \"*parentTab*\" 2>&1 | grep -v node_modules *)",
+      "Read(//Users/andre.richardson/.claude/skills/two-axis-review/reference/**)",
+      "Bash(curl -skI --max-time 5 https://dev.localkanban.com)",
+      "Bash(playwright-cli *)",
+      "Bash(npx --no-install playwright-cli *)",
+      "Bash(playwright-cli open *)",
+      "Bash(playwright-cli close *)",
+      "Bash(playwright-cli attach *)",
+      "Bash(cd /Users/andre.richardson/Desktop/ajcode/pv-pros/web-lightning-ui *)",
+      "Read(//Users/andre.richardson/Desktop/ajcode/**)",
+      "Bash(playwright-cli show *)",
+      "Bash(playwright-cli --raw eval '\\(async \\(\\) => { *)",
+      "Bash(playwright-cli requests *)",
+      "Bash(pnpm typecheck *)",
+      "Bash(pnpm nx *)",
+      "Bash(git remote *)",
+      "Bash(npx jest *)",
+      "Bash(git stash *)",
+      "Read(//Users/andre.richardson/.claude/skills/coding-standard-review/reference/**)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" --max-time 4 https://dev.localkanban.com)",
+      "Bash(playwright-cli goto *)",
+      "Bash(playwright-cli snapshot *)",
+      "Bash(playwright-cli --raw eval \"document.body.textContent\")",
+      "Bash(playwright-cli --raw eval \"JSON.stringify\\(Object.keys\\(JSON.parse\\(document.body.textContent\\)\\)\\)\")",
+      "Bash(gh auth *)",
+      "Bash(git ls-remote *)",
+      "Bash(playwright-cli list *)",
+      "Bash(playwright-cli --raw snapshot)",
+      "Bash(playwright-cli click *)",
+      "Bash(playwright-cli --raw snapshot --depth=15)",
+      "Bash(playwright-cli screenshot *)",
+      "Bash(playwright-cli eval *)",
+      "Bash(playwright-cli fill *)",
+      "Bash(playwright-cli reload *)",
+      "Bash(playwright-cli --raw eval ' *)",
+      "Bash(playwright-cli --raw eval \"document.querySelector\\('button'\\)?.textContent\")",
+      "Bash(playwright-cli console *)",
+      "Bash(playwright-cli --raw eval \"el => { el.click\\(\\); return 'clicked'; }\" e3173)",
+      "Bash(playwright-cli --raw eval \"el => { el.scrollIntoView\\({block:'center'}\\); }\" e3173)",
+      "Bash(playwright-cli request *)",
+      "Bash(playwright-cli request-body *)",
+      "Bash(playwright-cli response-body *)",
+      "Bash(playwright-cli --raw snapshot --depth=3)",
+      "Bash(playwright-cli --raw eval \"document.title\")",
+      "Bash(playwright-cli --raw snapshot --depth=6)",
+      "Bash(playwright-cli --raw eval \"el => el.getAttribute\\('data-row-id'\\) || el.getAttribute\\('data-id'\\)\" f1e2589)",
+      "Bash(playwright-cli --raw eval \"fetch\\('/io/card/5053609/connection/children', {headers:{accept:'application/json'}}\\).then\\(r=>r.json\\(\\)\\).then\\(d=>JSON.stringify\\(d\\)\\)\")",
+      "Bash(playwright-cli --raw eval \"fetch\\('/io/card/5053609/connection/children', {headers:{accept:'application/json'}}\\).then\\(r=>r.json\\(\\)\\).then\\(d=>d.pageMeta.totalRecords\\)\")",
+      "Bash(playwright-cli --raw eval \"fetch\\('/io/card?offset=0&limit=10&search=&board=5053442&sort=title&sortDirection=ASC', {headers:{accept:'application/json'}}\\).then\\(r=>r.json\\(\\)\\).then\\(d=>d.cards.map\\(c=>c.id+':'+c.title\\).join\\(','\\)\\)\")",
+      "Bash(~/Desktop/wlu-picker-verify/verify-picker-exclusion.sh --card-id 5053609 --mode child --search-term \"Document task export\")"
+    ],
+    "additionalDirectories": [
+      "/tmp"
+    ]
+  },
+  "model": "sonnet",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/Users/andre.richardson/.claude/hooks/claude-notifier-on-stop.js\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/check_commands_run.py || printf '{\"decision\":\"block\",\"reason\":\"check_commands_run.py did not run\"}'",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/Users/andre.richardson/.claude/hooks/claude-notifier-on-permission.js\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/Users/andre.richardson/.claude/hooks/claude-notifier-on-question.js\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/Users/andre.richardson/.claude/hooks/claude-notifier-on-prompt.js\""
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"/Users/andre.richardson/.claude/hooks/claude-notifier-on-subagent-stop.js\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"/Users/andre.richardson/.local/state/fnm_multishells/25620_1784638663808/bin/node\" \"/Users/andre.richardson/.claude/.claude-manager/session-start-tap.js\""
+          }
+        ]
+      }
+    ]
+  },
+  "worktree": {
+    "baseRef": "head"
+  },
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true,
+    "figma@claude-plugins-official": true,
+    "reasoning-services@reasoning-services-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "reasoning-services-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "reasoning-services/marketplace"
+      }
+    }
+  },
+  "outputStyle": "Jackson Voice",
+  "effortLevel": "high",
+  "advisorModel": "opus",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "skipWorkflowUsageWarning": true,
+  "theme": "auto",
+  "voiceEnabled": true,
+  "statusLine": {
+    "type": "command",
+    "command": "[ -x \"/Users/andre.richardson/.claude/plugins/synced/5b5b8580-af83-41cd-8518-616b0baf2269_3cae0860-a21e-48c1-8f97-df33f58e8069/e855dd5c-9530-43a0-aa8c-3799dbaa2e3b/scripts/cognee-statusline.sh\" ] && exec \"/Users/andre.richardson/.claude/plugins/synced/5b5b8580-af83-41cd-8518-616b0baf2269_3cae0860-a21e-48c1-8f97-df33f58e8069/e855dd5c-9530-43a0-aa8c-3799dbaa2e3b/scripts/cognee-statusline.sh\" || true",
+    "refreshInterval": 2
+  }
+}

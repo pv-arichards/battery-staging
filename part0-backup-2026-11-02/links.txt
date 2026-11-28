@@ -1,0 +1,11 @@
+red-teaming-ideas -> ../../.agents/skills/red-teaming-ideas
+reasoning-guide -> ../../.agents/skills/reasoning-guide
+sequential-thinking -> ../../.agents/skills/sequential-thinking
+decision-matrix -> ../../.agents/skills/decision-matrix
+context-switcher -> ../../.agents/skills/context-switcher
+structured-reflection -> ../../.agents/skills/structured-reflection
+refining-iteratively -> ../../.agents/skills/refining-iteratively
+reasoning-chain -> ../../.agents/skills/reasoning-chain
+proving-with-logic -> ../../.agents/skills/proving-with-logic
+exploring-thought-graphs -> ../../.agents/skills/exploring-thought-graphs
+checking-hindsight-bias -> ../../.agents/skills/checking-hindsight-bias

@@ -1,0 +1,36 @@
+=== SECTION 10: PROTOTYPE column (real gate.py / record.py; 'rule absent' = the prototype has no such rule, so the input is simply ALLOWed after unlock)
+
+1a  7 forged lines, no Skill call made, --required <7>           -> ALLOW (no log check exists)
+1b  PostToolUse Skill with success:false, then Read               -> ALLOW (record.py never reads tool_response)
+1c  honest helper called Skill, then helper Read                  -> ALLOW (passes: no log read at all)
+1d  forged helper line                                            -> ALLOW
+2   typed /probe-skill, then Read (prototype has no recorder)     -> DENY (DENY = liveness break R1 P5; fixed only by U8)
+7   T1 Bash >> notebook via /tmp alias       -> ALLOW (rule absent)
+7   T7 Write .claude/settings.local.json     -> ALLOW (rule absent)
+7   T9a Monitor                              -> ALLOW (rule absent)
+7   T10 Write skill_map.json                 -> ALLOW (rule absent)
+8   name forms: all four DENY (attack_r2_out_D.txt section 8: exact match)
+9   dropped requirement: rule absent (--required comes from the command line)
+
+=== SECTION 11: U12 G-1 'empty required list is refused' vs plan.md:144 / R:264 'not found: no lock, tell him'
+
+  all 7 names unfindable -> required = [] dropped = 7
+  U12/G-1 rule 'empty required list = refuse': Read -> DENY | R:264 / plan.md:144 rule 'not found = no lock': Read -> ALLOW
+  => the two rules give opposite answers for the same input; a gate cannot satisfy both without a second signal (why the list is empty).
+
+=== SECTION 12: U12 G-2 'helper event with no agent id is refused' needs a rule that tells it from the main thread
+
+  real main-thread Read (no agent_type, no agent_id)                             rule A (type-without-id -> refuse): pass  | rule B (no id = main): treated as main
+  SYNTHETIC main thread of a --agent session (agent_type 'claude', no agent_id)  rule A (type-without-id -> refuse): DENY  | rule B (no id = main): treated as main
+  real helper Read with agent_id removed (agent_type 'probe-helper')             rule A (type-without-id -> refuse): DENY  | rule B (no id = main): treated as main
+  rule A refuses the --agent main thread (wrong: every action of such a session is locked out for ever);
+  rule B treats a helper that lost its id as main (G-2 stays open). The key list shows no field that separates them: transcript_path of a helper is the main file (G2-2).
+
+=== SECTION 13: forge the session LOG itself (the second lock of 'Both', R:296) with the same bypass as the notebook
+
+  lock verdict on the forging command (naive / normalised): ALLOW / ALLOW
+  log file grew by 17718 bytes
+  strict confirm over the forged log, 7 required skills, nothing ever called: ALLOW
+  => log confirmation checks only what the file says; no field in these rows (uuid chain, requestId, usage) is checkable by the router.
+     The log lock is the same string-matching lock as the notebook lock, so 'Both' is one lock deep against Finding 3's bypass classes.
+

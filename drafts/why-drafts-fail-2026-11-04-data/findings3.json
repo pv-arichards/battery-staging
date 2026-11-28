@@ -1,0 +1,1156 @@
+[
+ {
+  "receipt": "2026-11-02-0623-enough-answers-claims.md",
+  "reviewed": "Assistant's 12-claim answer to 'so you have enough answers to pin that down?' (single pass, no draft number)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "claim 2",
+    "finding": "'Strongest marks' cluster on making AI dependable, but Likes are one level and 117 of 152 are Like",
+    "severity": "overstated",
+    "quote": "There is no \"strongest\" mark: every Like is one level, and 117 of 152 are Like",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Wrote 'strongest' without recounting marks by id or checking for a strength tier",
+    "knowable_then": "yes: the 152 answer files were on disk and countable"
+   },
+   {
+    "id": "claim 3",
+    "finding": "Said Jackson 'said' he wants to stay deep in code; it was only a Like mark with no note",
+    "severity": "overstated",
+    "quote": "He did not say it; he marked \"You stay deep in the codebase\" Like.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Turned a mark into his speech",
+    "knowable_then": "yes: C2-02 file shows mark with empty note"
+   },
+   {
+    "id": "claim 4",
+    "finding": "'Not maintain' generalizes his note about security maintenance",
+    "severity": "overstated",
+    "quote": "The headline \"not maintain\" goes further than he said: he called security maintenance, not maintenance in general",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Headline written beyond the quote; maintenance-type Likes (P24, A34) not checked",
+    "knowable_then": "yes: his note and the Likes were in the answers file"
+   },
+   {
+    "id": "claim 5",
+    "finding": "'Hardware stays in' overstates 'look ahead to see how I can blend'",
+    "severity": "overstated",
+    "quote": "He said he wants to look ahead to see how he can blend them, which is exploring, not \"stays in\".",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Reworded his words into a stronger decision; ignored his earlier 'not the direction' and unwithdrawn S17",
+    "knowable_then": "yes: REC and LED held the earlier statement"
+   },
+   {
+    "id": "claim 6",
+    "finding": "'Rule out' and 'moral test on the company' are assistant words, not his",
+    "severity": "overstated",
+    "quote": "so \"rule out\" is the assistant's reading. \"You mean that as a moral test on the company\" states a motive as fact",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Presented own reading of 'dont care about' as his stated rule and motive",
+    "knowable_then": "yes: LED S30 already said 'not confirmed'"
+   },
+   {
+    "id": "claim 11",
+    "finding": "Claim 11 (path not picked) conflicts with claim 3 (IC not manager)",
+    "severity": "holds, with a flag",
+    "quote": "Flag: it conflicts with claim 3, which says the path is IC not manager. Both cannot stand unqualified.",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Two claims in one answer disagree",
+    "knowable_then": "yes: both claims were in the same draft"
+   },
+   {
+    "id": "claim 12",
+    "finding": "Says role sources are 'partly audited' but later addendum roles are fully unaudited",
+    "severity": "overstated",
+    "quote": "The audit note covers sections A to E only.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Stated audit status without opening the audit note's coverage list",
+    "knowable_then": "yes: MAP header and addendum say UNAUDITED"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-independent-read-2.md",
+  "reviewed": "Squire home-screen proof spec.md/spec-later.md and two research files, round 2 (after prior receipt independent-read)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "F1",
+    "finding": "A463 (cycle arrow ripples) contradicts A421 (no ripple on cycle arrow)",
+    "severity": "none given (listed under 'Real problems', item 2 FAIL)",
+    "quote": "A cycle arrow cannot both ripple and not ripple.",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "New B472/B474 lines added without checking older lines on same control",
+    "knowable_then": "yes: A421 sat in the same spec"
+   },
+   {
+    "id": "F2",
+    "finding": "A231 compares page names to band lettering that A262 made brighter",
+    "severity": "none given",
+    "quote": "page names dimmed \"to about 25%, as faint as the band lettering\"",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "Changing band strength in A262 left A231's comparison stale",
+    "knowable_then": "yes: A262 was written in the same revision"
+   },
+   {
+    "id": "F3",
+    "finding": "A465 'solid filled ring, no spikes' unconditional but A255 offers a plain draft that may be spiky",
+    "severity": "none given",
+    "quote": "A plain draft A may be the spiky one he rejected.",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "New line not scoped against existing option list A255",
+    "knowable_then": "yes: A255 was in the spec"
+   },
+   {
+    "id": "F4a",
+    "finding": "A461 has two SHALLs, three behaviors, gold edge not marked mine",
+    "severity": "none given",
+    "quote": "Line 950 [A461]: two SHALLs and three behaviors (darker fill, gold edge, bold typed text).",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Broke the one-behavior-per-line and mark-builder-choices rules",
+    "knowable_then": "yes: the spec's own shape and marking rules"
+   },
+   {
+    "id": "F4b",
+    "finding": "A462 packs points/rings and day/night; picks both of his either/or unmarked",
+    "severity": "none given",
+    "quote": "points and rings are two subjects, day and night are two cases",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Silently chose 'both' on an either/or of his",
+    "knowable_then": "yes: his sentence was either/or"
+   },
+   {
+    "id": "F4c",
+    "finding": "A463 repeats A419 and A464; 'short' has no number; keeps 1 second though he called ripple overlong",
+    "severity": "none given",
+    "quote": "repeats A419 (about 1 second) and A464 (smoothly); \"short\" has no number",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Duplicate behavior and a vague term against the spec's own rules",
+    "knowable_then": "yes: A419/A464 existed"
+   },
+   {
+    "id": "F4d",
+    "finding": "A465 has three behaviors and the ring/rules design is the builder's, not marked",
+    "severity": "none given",
+    "quote": "three behaviors (filled ring, gold rules on both edges, no spikes)",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Unmarked builder design and multiple behaviors on one line",
+    "knowable_then": "yes: standing mark rule"
+   },
+   {
+    "id": "F5",
+    "finding": "Stale canvas version (5 vs 9) and missing Figma frame 19:29",
+    "severity": "none given",
+    "quote": "Plan lines 470 to 476 and spec A109 (line 574) show canvas versions up to 9",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Spec cross-reference not updated to plan state",
+    "knowable_then": "yes: plan lines existed"
+   },
+   {
+    "id": "F6",
+    "finding": "Decisions line 123 names an older receipt as latest, contradicting lines 1057-1058",
+    "severity": "none given",
+    "quote": "Line 123 says the latest receipt is design-research-final.md and that no reviewer has checked the F1 to F8 fixes since.",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Two statements of 'latest receipt' disagree",
+    "knowable_then": "yes: both in the spec"
+   },
+   {
+    "id": "F7",
+    "finding": "Old figures (25%/38%, radius 510) not marked as replaced",
+    "severity": "none given",
+    "quote": "still give \"about 25% for lettering and ticks and about 38% for the gold rules\" with no note that A262 to A264 replace them",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "Replacement lines added without annotating the old ones",
+    "knowable_then": "yes: replacement was written by drafter"
+   },
+   {
+    "id": "F8",
+    "finding": "A218/A220 stippled rings and two rules do not match canvas v7/v8 (solid rings, three rules)",
+    "severity": "none given",
+    "quote": "If the build follows the canvas, A218 fails; if it follows A218, the rings may stay too faint.",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Spec differs from the plan's canvas sample without saying which wins",
+    "knowable_then": "yes: plan lines 475 existed"
+   },
+   {
+    "id": "F9",
+    "finding": "Words used in new lines undefined (flower-of-life, sacred-geometry, outer lane); A466 width wording unclear",
+    "severity": "none given",
+    "quote": "\"flower-of-life\" (lines 724, 955, 1036) and \"sacred-geometry\" (149, 451, 925) are not defined in Words used here",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Plain-words rule not applied to new lines",
+    "knowable_then": "yes: the Words list rule exists"
+   },
+   {
+    "id": "F10",
+    "finding": "A226 glide 300 ms vs canvas ~half a second; Decisions line 121 lacks glide carve-out",
+    "severity": "none given",
+    "quote": "Decisions line 121 still says every motion timing is a setting, with no carve-out for the page-click glide",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Decisions line not updated after A226/A301/A228",
+    "knowable_then": "yes: same draft"
+   },
+   {
+    "id": "F11",
+    "finding": "Research P7/P8/P10 spec-set motion lists omit ripple and page-click glide",
+    "severity": "none given",
+    "quote": "a reviewer applying P8 would report the ripple as a finding.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Motion lists left out two motions",
+    "knowable_then": "yes: A419/A228 were known"
+   },
+   {
+    "id": "F12",
+    "finding": "B472/B474 quotes cannot be checked against his own messages; his-words file predates them",
+    "severity": "[NV]",
+    "quote": "neither message is in it. The quotes are exact against the plan lines (16 of 16), but the plan is the note-taker's record.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Cited note-taker plan lines as his words; harvest tool not re-run",
+    "knowable_then": "yes: harvest script existed"
+   },
+   {
+    "id": "F13",
+    "finding": "Double space in A233",
+    "severity": "none given",
+    "quote": "Line 704 (A233) has a double space (\"pointed at  —\").",
+    "is_new": true,
+    "cause": "NEW:typo-slip",
+    "cause_note": "Stray double space; no rule covers it",
+    "knowable_then": "yes: visible on a read",
+    "cause_note_def": "Trivial typographic slip not caught by any check"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-stage-map-check-3.md",
+  "reviewed": "stage-map.md draft 3 (hooks stage map)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "B1",
+    "finding": "Stage 4 checks SubagentStop last_assistant_message, which is not the delivered report under SubagentHandback",
+    "severity": "BLOCKING",
+    "quote": "Stage 4 checks the wrong text.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Stage designed without opening hooks.md:2597 and 1928",
+    "knowable_then": "yes: hooks.md was available"
+   },
+   {
+    "id": "NB1",
+    "finding": "Fallback timeout hole: onFailure does nothing on Stop/SubagentStop and || cannot fire when hook killed",
+    "severity": "NON-BLOCKING",
+    "quote": "Fallback timeout hole: hooks.md:949 counts a timeout as a failure, but 953 says `onFailure` does nothing on Stop/SubagentStop",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Fallback described without reading the timeout clauses",
+    "knowable_then": "yes: hooks.md lines cited"
+   },
+   {
+    "id": "NB2",
+    "finding": "Mid-turn chat text before last tool call checked only at Stop; line 31 'caught where they are made' overstates",
+    "severity": "NON-BLOCKING",
+    "quote": "Mid-turn chat text before the last tool call is checked only at Stop (check 1 finding 1, still partly open).",
+    "is_new": false,
+    "cause": "E",
+    "cause_note": "Mid-turn text left out of the check scope; consequence not stated",
+    "knowable_then": "yes: raised in check 1",
+    "repeat_of": "check 1 finding 1 (earlier stage-map check)"
+   },
+   {
+    "id": "NB3",
+    "finding": "'Not exit 2' stronger than the book, which blocks with exit 2",
+    "severity": "NON-BLOCKING",
+    "quote": "Line 13 \"Not exit 2\" is stronger than the book",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Absolute claim not matched to best-practices.md:272-288",
+    "knowable_then": "yes: lines cited"
+   },
+   {
+    "id": "NB4",
+    "finding": "Stage 2 scope includes docs/specs and sq-private/notes where unrun commands legitimately appear; C1 would block",
+    "severity": "NON-BLOCKING",
+    "quote": "Stage 2 scope includes docs/specs and sq-private/notes, which legitimately hold commands not run this turn; C1 would block them.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Scope too wide for one kind of file; no GAP recorded",
+    "knowable_then": "yes: the paths were known"
+   },
+   {
+    "id": "NB5",
+    "finding": "Stage 5 C1 file source unstated; main reply may report commands a helper ran",
+    "severity": "NON-BLOCKING",
+    "quote": "Main reply may report commands a helper ran (files keyed by agent_id); would false-block.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Helper-run commands case left out",
+    "knowable_then": "yes: agent_id keying documented"
+   },
+   {
+    "id": "NB6",
+    "finding": "A broken script blocks eight times with Claude unable to fix; not stated in G3",
+    "severity": "NON-BLOCKING",
+    "quote": "A broken script blocks eight times (hooks.md:2746) with Claude unable to fix: wasted tokens.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Failure behavior not read from hooks.md:2746",
+    "knowable_then": "yes: hooks.md line cited"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-squire-glossary-draft-check.md",
+  "reviewed": "Squire glossary and scope draft (2026-11-04-glossary-and-scope-draft.md), revision 1 then revision 2 recheck",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "R1-61",
+    "finding": "Row 61: 'read with IFactReader' is not in cited writing-facts.html",
+    "severity": "WRONG",
+    "quote": "The string \"IFactReader\" does not appear in it. Draft's \"read with IFactReader\" is not in the source.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Attributed a term to a page that does not contain it",
+    "knowable_then": "yes: page was readable"
+   },
+   {
+    "id": "R1-76",
+    "finding": "Row 76: ledger 'phase 0' but source says phase 1",
+    "severity": "WRONG",
+    "quote": "Draft says \"in phase 0\". Source says phase 1.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Cited source says otherwise (older draft vs newer HLD)",
+    "knowable_then": "yes: HLD was in Glean"
+   },
+   {
+    "id": "R1-75",
+    "finding": "Row 75: Consistency Orchestrator 'does not itself read or write Facts' contradicted by slides",
+    "severity": "WRONG",
+    "quote": "Contradicted by the slides; mark WRONG or conflicting.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Relied on one note; did not open the slides",
+    "knowable_then": "yes: slides were indexed"
+   },
+   {
+    "id": "R1-B",
+    "finding": "Totals line 'none rely on an AI page alone' false for rows 69, 72, 73, 75, 79 (AI-written Gateway note)",
+    "severity": "WRONG",
+    "quote": "Draft's Totals line \"none of the numbered rows rely on an AI page alone\" is therefore WRONG.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Missing AI source label; rows rest on an AI-synthesized page",
+    "knowable_then": "yes: page reads as AI note"
+   },
+   {
+    "id": "R1-C4",
+    "finding": "Part 3 sentence 4: 'other teams list' is one author's page; outcomes/initiatives read-only",
+    "severity": "WRONG (overstated)",
+    "quote": "(a) \"Other teams currently list\" is one author's page for the Insights Engine, not several teams",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Generalized one page to several teams without reading it closely",
+    "knowable_then": "yes: page was readable"
+   },
+   {
+    "id": "R1-D3",
+    "finding": "Conflict 3: Oct 8 Slack quote not in the cited AI chat",
+    "severity": "WRONG",
+    "quote": "It does not quote an Oct 8 Slack message \"now called 'fact store'\"; the string \"Oct 8\" is not in that chat.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quote attributed to a source that does not contain it",
+    "knowable_then": "yes: Slack message existed (confirmed rev 2)"
+   },
+   {
+    "id": "R1-E",
+    "finding": "Six 'No source yet' terms (Onetology, WRE, Dovetail, write pass, Orleans/grain, PVDS) are defined by company pages",
+    "severity": "WRONG",
+    "quote": "Draft said no definition found.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Wrote 'no source' without searching Glean",
+    "knowable_then": "yes: a quick search finds them"
+   },
+   {
+    "id": "R1-F",
+    "finding": "ADRs cited as 'definitions' are marked PROPOSED",
+    "severity": "none given",
+    "quote": "The draft calls their text \"definitions\"; Jackson should know they are proposals.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Source status label left out",
+    "knowable_then": "yes: ADR headers show status"
+   },
+   {
+    "id": "R1-D2",
+    "finding": "Conflict 2 date '2026-11-04' of Jackson's Glean chat unchecked",
+    "severity": "unchecked",
+    "quote": "Its date was not shown in what I read, so \"2026-11-04\" is unchecked.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Date stated without seeing it in the source",
+    "knowable_then": "unclear: chat may not expose a date"
+   },
+   {
+    "id": "R2-62",
+    "finding": "Row 62: quoted words 'validate, read, or write facts' differ from slide text",
+    "severity": "WRONG (small)",
+    "quote": "Draft puts in quotation marks \"validate, read, or write facts\". Slide 3/4 text: \"It validates, reads, or writes facts.\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Altered a quote inside quotation marks",
+    "knowable_then": "yes: slide text readable"
+   },
+   {
+    "id": "R2-61/90",
+    "finding": "Rows 61 and 90 labelled 'proposed, not yet built' while cited team guides describe them as existing",
+    "severity": "WRONG (PARTLY WRONG)",
+    "quote": "label says not built, second cited source describes it as built.",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Row contradicts its own cited sources; conflict not disclosed",
+    "knowable_then": "yes: both guides were cited by the row"
+   },
+   {
+    "id": "R2-auth",
+    "finding": "Authorship of two HTML guides unknown, not marked",
+    "severity": "open (not WRONG)",
+    "quote": "I cannot show who or what wrote them.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Source author/AI label missing",
+    "knowable_then": "unclear: Slack file posts hide author"
+   },
+   {
+    "id": "R2-P3s1",
+    "finding": "Part 3 sentence 1 Slack message not re-opened; carried",
+    "severity": "not rechecked",
+    "quote": "NOT RE-OPENED. Ryan Niemeyer 2026-10-30 message did not come back in my searches",
+    "is_new": false,
+    "cause": "A",
+    "cause_note": "Source not re-found; claim carried unverified",
+    "knowable_then": "unclear: Slack text only via Glean",
+    "repeat_of": "Part 3 sentence 1 confirmed in revision-1 check"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-test-results-check.md",
+  "reviewed": "drafts/test-results-2026-11-04.md (voice-judge spike results report)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "dec-03 'decided' label not supported by its evidence",
+    "severity": "FAIL (verdict)",
+    "quote": "dec-03 label is not supported by its evidence.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Label written without matching evidence to the reply",
+    "knowable_then": "yes: labels.md rule and reply were on disk"
+   },
+   {
+    "id": "2",
+    "finding": "dec-04 label rests on a general complaint, not a named decision",
+    "severity": "none given",
+    "quote": "dec-04 (reply says \"No questions\") rests on a general complaint about not asking, not on a named decision in the reply.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Weak label not marked weaker",
+    "knowable_then": "yes: evidence field visible"
+   },
+   {
+    "id": "3",
+    "finding": "Judge prompt leans toward 'decided'; 'Haiku is useless' may be prompt effect",
+    "severity": "none given",
+    "quote": "Judge prompt leans toward \"decided\".",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Test design biased so result cannot separate model from prompt",
+    "knowable_then": "yes: prompt text was authored by drafter"
+   },
+   {
+    "id": "4",
+    "finding": "'Answered NONE' clean-session claim not reproduced",
+    "severity": "none given",
+    "quote": "\"Clean session ... confirmed by answering NONE\" was not reproduced.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Claim stated without a saved probe output",
+    "knowable_then": "yes: probe could be run and saved"
+   },
+   {
+    "id": "5",
+    "finding": "'Every other BANANA is the user's prompt' too tight; hook attachment and summarizer line also contain it",
+    "severity": "none given",
+    "quote": "\"Every other BANANA is the user's prompt or prompt metadata\" is not exact.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Universal claim not grepped fully",
+    "knowable_then": "yes: grep of transcript"
+   },
+   {
+    "id": "6",
+    "finding": "Report cites scratchpad paths relative, not absolute",
+    "severity": "minor",
+    "quote": "paths relative to the scratchpad, not absolute; minor.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Absolute-path convention not followed",
+    "knowable_then": "yes: convention existed"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-three-choices-check.md",
+  "reviewed": "engineer-direction/output/three-choices.md (AI engineer, AI ops engineer, MLOps engineer entries)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "A",
+    "finding": "Line 12 quote 'makes life...' is plan wording labelled as his; his is 'make life...'",
+    "severity": "FAIL",
+    "quote": "\"makes\" is the assistant's wording from the plan, labelled as his.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quote altered and attributed to Jackson",
+    "knowable_then": "yes: his-written-answers.csv row 10"
+   },
+   {
+    "id": "B",
+    "finding": "'nothing shady or questionable' sourced outside the three named files",
+    "severity": "NOTE",
+    "quote": "`\"nothing shady or questionable\"` is not in the three named files.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Source not named correctly",
+    "knowable_then": "yes: log.md line 29"
+   },
+   {
+    "id": "C",
+    "finding": "Google 'MLOps for generative AI' is not the page's wording",
+    "severity": "FAIL",
+    "quote": "Google calls the language-model version \"MLOps for generative AI\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quote marks around words not on the page",
+    "knowable_then": "yes: page opened by checker"
+   },
+   {
+    "id": "D",
+    "finding": "MLOps line says MLOps 'takes it from there'; Google says shared practice",
+    "severity": "BEYOND SOURCE",
+    "quote": "Google's document does not say MLOps takes over",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Claim stated beyond sources",
+    "knowable_then": "yes: sources were cited"
+   },
+   {
+    "id": "E",
+    "finding": "'decide what it sees at each step' not in cited Anthropic agents article",
+    "severity": "BEYOND SOURCE",
+    "quote": "The cited Anthropic agents article does not describe this",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Clause added without source support",
+    "knowable_then": "yes: article readable"
+   },
+   {
+    "id": "F",
+    "finding": "Fraud/harmful-content models as AI-engineer products; latent.space files fraud under classic ML",
+    "severity": "BEYOND SOURCE",
+    "quote": "latent.space places fraud detection under classic machine learning, not AI engineer.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Inference stated as fact",
+    "knowable_then": "yes: source readable"
+   },
+   {
+    "id": "G",
+    "finding": "Line 18 presents training/experiments as AI engineer duty without label",
+    "severity": "LABEL",
+    "quote": "training and experiments on model design is presented as a duty.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Unlabelled 'my reading' on a claim",
+    "knowable_then": "yes: label rule exists"
+   },
+   {
+    "id": "H",
+    "finding": "Line 30 AI ops 'not build the factory line' is a reading, labelled only in top note",
+    "severity": "LABEL",
+    "quote": "is a reading, labelled only in the top note.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Per-entry reading label missing",
+    "knowable_then": "yes: label rule exists"
+   },
+   {
+    "id": "I",
+    "finding": "arXiv 2309.06180 cited for GPU efficiency; abstract does not mention GPUs",
+    "severity": "IMPRECISE",
+    "quote": "the abstract speaks of batching requests and key-value cache memory, not GPUs.",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Citation does not say the cited clause",
+    "knowable_then": "yes: abstract readable"
+   },
+   {
+    "id": "frag",
+    "finding": "Several quotes are shortened pieces of his sentences",
+    "severity": "risk (not counted as a fail)",
+    "quote": "if Jackson reads that strictly, these are a risk",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Shortened quotes against 'never shortened'",
+    "knowable_then": "yes: CLAUDE.md rule"
+   },
+   {
+    "id": "len",
+    "finding": "Entries ~2x length of approved example (858/967/796 vs 396 words)",
+    "severity": "FAIL",
+    "quote": "Short: FAIL. Word counts: AI engineer 858, AI ops 967, MLOps 796; the approved example is 396.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Approved format length not followed",
+    "knowable_then": "yes: example was available"
+   },
+   {
+    "id": "fit",
+    "finding": "Strong/partial/poor never defined",
+    "severity": "minor",
+    "quote": "the file never defines what strong, partial and poor mean in one line each.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Plain-words rule: terms not defined",
+    "knowable_then": "yes: draft's own words"
+   },
+   {
+    "id": "P25",
+    "finding": "AI ops 'mixed' omits Likes on P25 and A37",
+    "severity": "minor omission",
+    "quote": "leaves out two Likes on responding to failures",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Two relevant marks left out",
+    "knowable_then": "yes: extract rows on disk"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-voice-enforcer-plan-v2.1-check.md",
+  "reviewed": "drafts/voice-enforcer-plan.md v2.1 (prior v1 and v2 each failed)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Plan title still says v2 / v1 checked, while line 81 says v2.1 unchecked",
+    "severity": "none given (flag)",
+    "quote": "Plan line 1 title still reads \"plan v2 (draft; v1 checked and failed, v2 unchecked)\"",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "Version bump patched body but not title",
+    "knowable_then": "yes: both lines in same file"
+   },
+   {
+    "id": "2",
+    "finding": "Line 41 inference unlabelled",
+    "severity": "none given (flag)",
+    "quote": "is an unlabelled inference.",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Inference label missing",
+    "knowable_then": "yes: label rule exists"
+   },
+   {
+    "id": "3",
+    "finding": "A4 parallel-audit example 'checker' loose",
+    "severity": "PARTLY, minor",
+    "quote": "it is not checking another agent's output. Separate agent + short verdict hold; \"checker\" is loose",
+    "is_new": false,
+    "cause": "F",
+    "cause_note": "Cited example does not match 'checker' claim exactly",
+    "knowable_then": "yes: Atlas section readable",
+    "repeat_of": "v2 receipt A4 (PARTLY)"
+   },
+   {
+    "id": "4",
+    "finding": "Plan says v2 receipt had '4 minor items'; omits the fifth COULD-NOT-CHECK",
+    "severity": "PARTLY, minor",
+    "quote": "\"4\" omits the fifth",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Count not recomputed from receipt",
+    "knowable_then": "yes: receipt on disk"
+   },
+   {
+    "id": "5",
+    "finding": "H9 scope: plugin-supplied hooks not enumerated",
+    "severity": "none given (flag)",
+    "quote": "plugin-supplied hooks were not enumerated",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Hook sweep covered settings.json only",
+    "knowable_then": "yes: plugin hooks.json greppable"
+   },
+   {
+    "id": "CNC",
+    "finding": "Adversarial analysis and premortem attributions not checkable",
+    "severity": "COULD-NOT-CHECK",
+    "quote": "COULD-NOT-CHECK (accepted, not load-bearing): adversarial analysis and premortem attributions (plan lines 58-68)",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Attributions to auditor not source-backed",
+    "knowable_then": "unclear: tool runs from authoring session"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "engineer-type-map-task-04-recheck.md",
+  "reviewed": "engineer-type-list.md (31 types), Task 4 round 2 re-check",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "M1",
+    "finding": "No type for generative image model engineering",
+    "severity": "missing",
+    "quote": "Type 20 only covers recognising and boxing objects.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Kind of AI work left out of list",
+    "knowable_then": "yes: diffusion paper from 2020"
+   },
+   {
+    "id": "M2",
+    "finding": "No type for graph and knowledge-graph engineering",
+    "severity": "missing",
+    "quote": "No type mentions graphs.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Kind of work left out",
+    "knowable_then": "yes: well-known area"
+   },
+   {
+    "id": "M3",
+    "finding": "No type for time-series forecasting/anomaly detection",
+    "severity": "missing",
+    "quote": "Not covered by type 2 (O*NET text is generic) or type 14",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Kind of work left out",
+    "knowable_then": "yes: well-known area"
+   },
+   {
+    "id": "M4",
+    "finding": "No type for automated ML (neural architecture search)",
+    "severity": "missing",
+    "quote": "Type 12 is hand-run training.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Kind of work left out",
+    "knowable_then": "yes: survey from 2018"
+   },
+   {
+    "id": "B1",
+    "finding": "Borderline: multimodal models (CLIP) between types 19 and 20",
+    "severity": "borderline (not counted)",
+    "quote": "Sits between types 19 and 20.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Kind of work not placed or folded",
+    "knowable_then": "yes: known paper"
+   },
+   {
+    "id": "B2",
+    "finding": "Borderline: medical image segmentation not in type 20/17",
+    "severity": "borderline (not counted)",
+    "quote": "Type 20 mentions recognition and detection only; type 17 is device software.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Kind of work not placed or folded",
+    "knowable_then": "yes: known paper"
+   },
+   {
+    "id": "B3",
+    "finding": "Borderline: large-scale distributed training needs a family/fold",
+    "severity": "borderline (not counted)",
+    "quote": "second source for the Megatron candidate already on the add list",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Candidate on add list but no fold or type",
+    "knowable_then": "yes: already on add list"
+   },
+   {
+    "id": "C5-1",
+    "finding": "Folds of rows 8, 9, 14, 16, 48 are decisions missing from item 6",
+    "severity": "gap",
+    "quote": "are decisions of the same kind as item 6 (non-AI rows folded into AI-named types) but item 6 lists only security, statistics and programmer rows",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Judgement folds not on Jackson's decide list",
+    "knowable_then": "yes: same kind as item 6"
+   },
+   {
+    "id": "C5-2",
+    "finding": "Row 53 IT Project Managers left out as people-manager; not necessarily",
+    "severity": "gap",
+    "quote": "A project manager is not necessarily a people manager.",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Scope call made silently",
+    "knowable_then": "yes: row text on disk"
+   },
+   {
+    "id": "C5-3",
+    "finding": "Rows 38, 46, 60 left out for 'no description' is a source-quality call, unlisted",
+    "severity": "gap",
+    "quote": "Rows 38, 46, 60 are left out as \"no description or tasks to judge\" (a source-quality call, not a scope call).",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Call not on decide list",
+    "knowable_then": "yes: row reasons visible"
+   },
+   {
+    "id": "C5-4",
+    "finding": "Rows 31 and 43 left out 'as own type' while AI part goes to types 16/17",
+    "severity": "gap",
+    "quote": "Rows 31 and 43 (automotive, biomedical engineers) are left out \"as own type\"",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Scope call not listed",
+    "knowable_then": "yes: visible in list"
+   },
+   {
+    "id": "C5-5",
+    "finding": "Item 11 thin-types omits types 23 and 18",
+    "severity": "gap",
+    "quote": "Item 11 (thin types) omits type 23 (second source is the docs front page only) and type 18 (first source abstract only).",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Two thin types left out of the list",
+    "knowable_then": "yes: source columns on disk"
+   },
+   {
+    "id": "S",
+    "finding": "Other-area sweeps (simulation, speech synthesis, search/ranking, chip design) not covered",
+    "severity": "required fix 4",
+    "quote": "Further sweeps in other areas (simulation and digital twins, speech synthesis, search and ranking beyond recommenders, AI for chip design) are not covered by this search",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Search scope too narrow",
+    "knowable_then": "unclear: infinite space; reviewer also stopped"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "engineer-type-map-task-07-check.md",
+  "reviewed": "knowledge/synthesis/answer-linking-rule.md (Task 7)",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "M1",
+    "finding": "Default 'partial' when checker cannot tell direct from partial, written as settled",
+    "severity": "Mismatch",
+    "quote": "Checker cannot tell direct from partial: mark \"partial\".",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Jackson's choice not on the 'can change' list",
+    "knowable_then": "yes: appears in neither plan nor log"
+   },
+   {
+    "id": "M2",
+    "finding": "Job-level items link to no type: extends his senior-paths answer to questionnaire items",
+    "severity": "Mismatch",
+    "quote": "Applying it to questionnaire items is the assistant's extension.",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Extension of his answer made silently",
+    "knowable_then": "yes: quote and scope visible"
+   },
+   {
+    "id": "M3",
+    "finding": "Management items link to no type but keep mark in map background",
+    "severity": "Mismatch",
+    "quote": "Neither the plan nor the design says that.",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Choice made silently",
+    "knowable_then": "yes: plan and design on disk"
+   },
+   {
+    "id": "M4",
+    "finding": "Words/marks disagree: both links written with 'words and marks disagree' label",
+    "severity": "Mismatch",
+    "quote": "the labelling and the both-rows procedure are the assistant's choice.",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Procedure invented, not on change list",
+    "knowable_then": "yes: design only said words weigh most"
+   },
+   {
+    "id": "fix3",
+    "finding": "Rule says his mark is shown in map background; spec allows only ranking in opening",
+    "severity": "none given (Fix 3)",
+    "quote": "The spec only allows the ranking to appear in the map's opening.",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Rule contradicts the spec",
+    "knowable_then": "yes: spec text on disk"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "cycle-1.md",
+  "reviewed": "HANDOVER-2026-11-04-FINAL.md and LEDGER-2026-11-04.md, cold-start test cycle 1 (scored 15 of 15 correct, gaps in adversarial section)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "g1",
+    "finding": "Handoff lacked predecessor id, transcript path, skill-loading permission, scope-confirm rule, standing rules",
+    "severity": "gap (verdict: gaps found -> retest)",
+    "quote": "predecessor id and transcript path made explicit; skill loading allowed in turn one; scope-confirm rule from ~/.claude/CLAUDE.md; standing rules listed",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Standing context left out of handoff",
+    "knowable_then": "yes: rules in CLAUDE.md"
+   },
+   {
+    "id": "g2",
+    "finding": "His-words rebuild write unexplained; no re-verify commands for five-copies facts",
+    "severity": "gap",
+    "quote": "his-words rebuild write explained; re-verify commands for the five-copies facts",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Facts given without commands to re-check",
+    "knowable_then": "yes: commands writable at draft time"
+   },
+   {
+    "id": "g3",
+    "finding": "'works' claimed without running",
+    "severity": "gap",
+    "quote": "\"works\" corrected to \"no space in path, not run\"",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Claim written without running",
+    "knowable_then": "yes: could have run it"
+   },
+   {
+    "id": "g4",
+    "finding": "Where the five copies sit, ids, s2/s5 source paths missing",
+    "severity": "gap",
+    "quote": "s2/s5 source paths; station map \"passes tests but has open defects\"",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Location details omitted",
+    "knowable_then": "yes: facts known to drafter"
+   },
+   {
+    "id": "g5",
+    "finding": "No .claude/agents yet; 'Files, then restart' meaning; spec waits on A3/A5/A6 unstated",
+    "severity": "gap",
+    "quote": "no .claude/agents yet; meaning of \"Files, then restart\"; spec waits on A3/A5/A6",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "State facts omitted",
+    "knowable_then": "yes: known state"
+   },
+   {
+    "id": "g6",
+    "finding": "Open decisions D8-D11 and older unanswered questions missing from ledger",
+    "severity": "gap",
+    "quote": "ledger D8 (plans in .claude conflict), D9 (save plugin pages), D10 (obsidian-sync still listed), D11 (this receipt)",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Open decisions not on ledger list",
+    "knowable_then": "yes: decisions were pending"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "review-squire-piece-0a-1-2026-11-04.md",
+  "reviewed": "check_private.py 'all' mode and later staged/range/commit modes, rounds 1 to 5",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "r1a",
+    "finding": "Git failure passed clean",
+    "severity": "none given",
+    "quote": "git failure passed clean",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Code failed open against the fail-closed rule",
+    "knowable_then": "yes: CLAUDE.md fail-closed"
+   },
+   {
+    "id": "r1b",
+    "finding": "Unreadable file counted as zero",
+    "severity": "none given",
+    "quote": "unreadable file counted as zero",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Fail-open on read error",
+    "knowable_then": "yes: fail-closed rule"
+   },
+   {
+    "id": "r1c",
+    "finding": "Odd file names skipped",
+    "severity": "none given",
+    "quote": "odd file names skipped",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Case of file names left out",
+    "knowable_then": "yes: obvious edge case"
+   },
+   {
+    "id": "r1d",
+    "finding": "Brittle real-tree test",
+    "severity": "none given",
+    "quote": "brittle real-tree test",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Test depended on real tree, weak proof",
+    "knowable_then": "yes: test authored by drafter"
+   },
+   {
+    "id": "r1e",
+    "finding": "Short terms dropped silently",
+    "severity": "none given",
+    "quote": "short terms dropped silently",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Silent drop instead of fail closed",
+    "knowable_then": "yes: fail-closed rule"
+   },
+   {
+    "id": "r2a",
+    "finding": "Short words outside company_terms unflagged",
+    "severity": "none given",
+    "quote": "short words outside company_terms unflagged",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Case left out",
+    "knowable_then": "yes: edge case"
+   },
+   {
+    "id": "r2b",
+    "finding": "Odd-name and non-repo listing untested",
+    "severity": "none given",
+    "quote": "odd-name and non-repo listing untested",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Cases lacked tests",
+    "knowable_then": "yes: cases known from round 1"
+   },
+   {
+    "id": "r2c",
+    "finding": "KITT/Glean filter differed between modes",
+    "severity": "none given",
+    "quote": "KITT/Glean filter differed between modes",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Two copies of filter disagree",
+    "knowable_then": "yes: same codebase"
+   },
+   {
+    "id": "fu",
+    "finding": "Five follow-ups: UTF-16 skipped, file names unscanned, git-missing traceback, staged/range pass without settings, glued text",
+    "severity": "Not fixed (follow-ups)",
+    "quote": "UTF-16 files skipped; file names not scanned; git-missing traceback in staged/range; staged/range still pass when settings file is missing; whole-word match misses glued text",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Edge cases left out; fixed after drift check",
+    "knowable_then": "yes: edge cases"
+   },
+   {
+    "id": "r3",
+    "finding": "Same faults sitting in the old staged/range copies",
+    "severity": "none given",
+    "quote": "Round 3 found the same faults sitting in the old staged/range copies",
+    "is_new": false,
+    "cause": "E",
+    "cause_note": "Fix applied to one mode, not copies",
+    "knowable_then": "yes: duplicate code visible",
+    "repeat_of": "round 1 and round 2 faults"
+   },
+   {
+    "id": "r4",
+    "finding": "14 more cases: type-changed files, wide text, symlinks, deletion-only commits, new-branch false block, wrong-shape settings, accents",
+    "severity": "none given",
+    "quote": "Round 4 found 14 more (type-changed files, wide text, symlinks, deletion-only commits, new-branch false block, wrong-shape settings, accent forms, labels)",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Cases left out",
+    "knowable_then": "yes: standard git cases"
+   },
+   {
+    "id": "r5",
+    "finding": "Non-OSError while reading gave traceback and exit 1, not 2",
+    "severity": "none given (1 real of 8)",
+    "quote": "any non-OSError while reading gave a traceback and exit 1, not 2",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Error class left out",
+    "knowable_then": "yes: error handling gap"
+   },
+   {
+    "id": "open",
+    "finding": "Known open: net diff only, binary as wide text, glued names, commit messages not scanned",
+    "severity": "Known open",
+    "quote": "commit messages are not scanned.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Scope decided out",
+    "knowable_then": "yes: known limits"
+   },
+   {
+    "id": "status",
+    "finding": "Late fixes not re-read by an independent reviewer",
+    "severity": "STATUS: partial / UNCHECKED",
+    "quote": "those fixes were not re-read by a third reviewer: STATUS partial.",
+    "is_new": true,
+    "cause": "NEW:unreviewed-fix",
+    "cause_note": "Fixes made after last review round",
+    "knowable_then": "yes: process choice",
+    "cause_note_def": "Fixes made after the last reviewer pass and reported without a fresh review"
+   }
+  ],
+  "no_findings_reason": null
+ }
+]

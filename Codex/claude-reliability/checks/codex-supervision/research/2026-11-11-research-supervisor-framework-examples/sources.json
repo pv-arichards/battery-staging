@@ -1,0 +1,122 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/langchain-ai/langgraph-supervisor-py/main/README.md",
+  "time": "2026-11-11T12:45:51",
+  "content_type": "text/plain",
+  "bytes": 13928,
+  "sha256": "c8feb34ade9f3f0eab11ac934f3c80fd4f41eef48fd5ce3e97db83f8f642f4ec",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/langchain-ai/langgraph-supervisor-py/main/langgraph_supervisor/supervisor.py",
+  "time": "2026-11-11T12:45:51",
+  "content_type": "text/plain",
+  "bytes": 18152,
+  "sha256": "a007e5a59831ca0e1cd6eb1a3953029f8f5dccee75c01ba136d026f7b450f29c",
+  "saved_as": "sources/s2.txt"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://docs.langchain.com/oss/python/langchain/multi-agent/subagents-personal-assistant",
+  "time": "2026-11-11T12:45:51",
+  "content_type": "text/html",
+  "bytes": 1297026,
+  "sha256": "63351b27d2610f718bd9b35acffffcdafc560c7632b84389b7390aabce0b1ae5",
+  "saved_as": "sources/s3.html"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+  "time": "2026-11-11T12:45:51",
+  "content_type": "text/html",
+  "bytes": 1332003,
+  "sha256": "46c752e2a130df8b0a493a13d405adaaba650bf5ff6dee1ad8ba547e9f10ba50",
+  "saved_as": "sources/s4.html"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/microsoft/autogen/main/python/packages/autogen-agentchat/src/autogen_agentchat/teams/_group_chat/_magentic_one/_magentic_one_orchestrator.py",
+  "time": "2026-11-11T12:45:51",
+  "content_type": "text/plain",
+  "bytes": 22888,
+  "sha256": "9c0f815cc8b65ada85d54bf314c7f8869559a35477325bbd0d0577e80d4bda3f",
+  "saved_as": "sources/s5.txt"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2411.04468v1",
+  "time": "2026-11-11T12:45:52",
+  "content_type": "text/html",
+  "bytes": 268079,
+  "sha256": "2344aef516e7d8dc5501ce35aa6305dc1f3479d467a24792859d511b5bf88d1e",
+  "saved_as": "sources/s6.html"
+ },
+ {
+  "id": "S7",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/microsoft/autogen/main/README.md",
+  "time": "2026-11-11T12:45:52",
+  "content_type": "text/plain",
+  "bytes": 21521,
+  "sha256": "60fa90168565070a61b0f28296ff590bd6853da2477141f5ed0775007c20d7f2",
+  "saved_as": "sources/s7.txt"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/microsoft/agent-framework/main/python/samples/03-workflows/checkpoint/sub_workflow_checkpoint.py",
+  "time": "2026-11-11T12:45:52",
+  "content_type": "text/plain",
+  "bytes": 14263,
+  "sha256": "a2ef537541e9568fd47782a687f9ce5bc2503fa8f9572358e135f188ae439106",
+  "saved_as": "sources/s8.txt"
+ },
+ {
+  "id": "S9",
+  "kind": "web",
+  "address": "https://learn.microsoft.com/en-us/agent-framework/workflows/human-in-the-loop",
+  "time": "2026-11-11T12:45:53",
+  "content_type": "text/html",
+  "bytes": 62904,
+  "sha256": "27e1cf91102587f366e2d2eb6d367a7e26229bad9b1f44f3680591358ba0442b",
+  "saved_as": "sources/s9.html"
+ },
+ {
+  "id": "S10",
+  "kind": "web",
+  "address": "https://learn.microsoft.com/en-us/agent-framework/workflows/checkpoints",
+  "time": "2026-11-11T12:45:53",
+  "content_type": "text/html",
+  "bytes": 79551,
+  "sha256": "6c961d518c2c40e1a06de6dff435b07690fdff2c85b78fd68cfea3d124397fe9",
+  "saved_as": "sources/s10.html"
+ },
+ {
+  "id": "S11",
+  "kind": "web",
+  "address": "https://github.com/langchain-ai/langgraph-supervisor-py",
+  "time": "2026-11-11T12:47:04",
+  "content_type": "text/html",
+  "bytes": 353016,
+  "sha256": "beb96be1672c6a113f16f80cbb149b85744ed4ee89afe98f54da7617d5a14aa7",
+  "saved_as": "sources/s11.html"
+ },
+ {
+  "id": "S12",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/microsoft/agent-framework/main/python/packages/foundry_hosting/agent_framework_foundry_hosting/_workflow_responses.py",
+  "time": "2026-11-11T12:47:04",
+  "content_type": "text/plain",
+  "bytes": 29374,
+  "sha256": "18a424cd19632eadc70753742d516c5d39027a1f5a9afc287a1e647a48fd2d65",
+  "saved_as": "sources/s12.txt"
+ }
+]

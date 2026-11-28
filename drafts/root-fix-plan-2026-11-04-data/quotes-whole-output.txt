@@ -1,0 +1,12 @@
+whole message in plan: yes many questions
+whole message in plan: yes no guesses
+whole message in plan: yes mistake reports
+whole sentence in log and plan: yes words and codes (the reply only; the log message also holds the question it answers)
+whole message in plan: yes helper models
+whole message in plan: yes scope reading
+whole message in plan: yes repeat back three
+whole message in plan: yes one hundred percent
+whole sentence in log and plan: yes stop and ask
+whole sentence in log and plan: yes repeat back what I want
+whole sentence in log and plan: yes without lying
+not whole: 0

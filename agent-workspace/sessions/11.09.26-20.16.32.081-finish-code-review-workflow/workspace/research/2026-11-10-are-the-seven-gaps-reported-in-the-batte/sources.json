@@ -1,0 +1,256 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://docs.anthropic.com/en/docs/build-with-claude/develop-tests.md",
+  "time": "2026-11-10T17:43:10",
+  "content_type": "text/markdown",
+  "bytes": 153058,
+  "sha256": "f66a681003fd9df053f0a72f1fd00684d82e55f37509fcbf0f5f5115d746a97f",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+  "time": "2026-11-10T17:43:11",
+  "content_type": "text/html",
+  "bytes": 312069,
+  "sha256": "ee883a86180269c7157d101e32421ce3a2c3c05d8e4445ae3f41a2f01c2c57d6",
+  "saved_as": "sources/s2.html"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://google.github.io/eng-practices/review/developer/small-cls.html",
+  "time": "2026-11-10T17:43:11",
+  "content_type": "text/html",
+  "bytes": 15500,
+  "sha256": "0637b70bbb8235a8a3dfe86041e206bd91db35b4b8a4c34cb938f4d8fd6bf5c3",
+  "saved_as": "sources/s3.html"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+  "time": "2026-11-10T17:43:11",
+  "content_type": "text/html",
+  "bytes": 8786,
+  "sha256": "0da3ce85bdc5d0901a49e44e8289a1953c47f356a73d15acc3e635bc202afcec",
+  "saved_as": "sources/s4.html"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2310.01798",
+  "time": "2026-11-10T17:43:31",
+  "content_type": "text/html",
+  "bytes": 41575,
+  "sha256": "b9a6cee520360f2c1b86754737bf469c7d9110545b158f1c59a3197a731e78fa",
+  "saved_as": "sources/s5.html"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2306.05685",
+  "time": "2026-11-10T17:43:32",
+  "content_type": "text/html",
+  "bytes": 44227,
+  "sha256": "4e956f9964ac9fc5a09d7463ab329880d3a7328569d44bab3364c43b7b2bdc02",
+  "saved_as": "sources/s6.html"
+ },
+ {
+  "id": "S7",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2406.07791",
+  "time": "2026-11-10T17:43:32",
+  "content_type": "text/html",
+  "bytes": 42961,
+  "sha256": "8f80f695c68e39d651f3c22f4792c4be809ec1f3b66a86c41a117d89cb5830df",
+  "saved_as": "sources/s7.html"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2505.16339",
+  "time": "2026-11-10T17:43:32",
+  "content_type": "text/html",
+  "bytes": 41044,
+  "sha256": "75e12a07b8da5df7a85aac18f179da0b1fd722e65e6d31ae0148c92554ba7dfe",
+  "saved_as": "sources/s8.html"
+ },
+ {
+  "id": "S9",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2601.18844",
+  "time": "2026-11-10T17:43:32",
+  "content_type": "text/html",
+  "bytes": 43228,
+  "sha256": "d6a22d1bce24addec43bb45edd02b8604427b7858804b9e60b42355c2d14f54b",
+  "saved_as": "sources/s9.html"
+ },
+ {
+  "id": "S10",
+  "kind": "web",
+  "address": "https://research.google/pubs/modern-code-review-a-case-study-at-google/",
+  "time": "2026-11-10T17:43:33",
+  "content_type": "text/html",
+  "bytes": 145310,
+  "sha256": "31d144189a4b657742d664906679c12261ca2fff01eb652fae86056cf4228465",
+  "saved_as": "sources/s10.html"
+ },
+ {
+  "id": "S11",
+  "kind": "web",
+  "address": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+  "time": "2026-11-10T17:43:33",
+  "content_type": "text/html",
+  "bytes": 15075,
+  "sha256": "5946a2fa713dbafed9a2846e187be7705e3f3240c2b925f13d45530791c0e4af",
+  "saved_as": "sources/s11.html"
+ },
+ {
+  "id": "S12",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/research-notes/review-train-cap-root-2026-11-10.md",
+  "time": "2026-11-10T17:44:09",
+  "bytes": 3676,
+  "sha256": "7d9b0819a0b8d1dcb9dfd62bd4a0513586d4d7853a2039d9ba2ddfe4df8878a7"
+ },
+ {
+  "id": "S13",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-05-bat-code-review-workflow/state.md",
+  "time": "2026-11-10T17:44:09",
+  "bytes": 6239,
+  "sha256": "d92924843bcd697165923788fe101d4ae6043eec7be6451bcef490a28282d870"
+ },
+ {
+  "id": "S14",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/bat-code-review-workflow/SKILL.md",
+  "time": "2026-11-10T17:44:09",
+  "bytes": 22343,
+  "sha256": "51a532e3e4f9ebee90a9bd544f0a651bcfcd365cb6f70c4f8961912dd4927f09"
+ },
+ {
+  "id": "S15",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/minimal-loop-plan.md",
+  "time": "2026-11-10T17:44:09",
+  "bytes": 50796,
+  "sha256": "b5e63a2c1c6646b519645b9a91e3d7242c5bbe3b14f6ede8ac462398b72a6318"
+ },
+ {
+  "id": "S16",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2310.01798v2",
+  "time": "2026-11-10T17:51:29",
+  "content_type": "text/html",
+  "bytes": 397542,
+  "sha256": "81ad2fb57e31ca34fdeb103ba74baa00c1091ffa06ab6a649103a7065f45155d",
+  "saved_as": "sources/s16.html"
+ },
+ {
+  "id": "S17",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2306.05685v4",
+  "time": "2026-11-10T17:51:29",
+  "content_type": "text/html",
+  "bytes": 248401,
+  "sha256": "a1768d348815995e70fe3c49c1164e220a74fbd2c35211cffea1861b6ed4e30f",
+  "saved_as": "sources/s17.html"
+ },
+ {
+  "id": "S18",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2505.16339v1",
+  "time": "2026-11-10T17:51:29",
+  "content_type": "text/html",
+  "bytes": 187145,
+  "sha256": "043256a058c24563ebd7f3d102b3a9b3c07fa5c8c69cf854f13b28776e279251",
+  "saved_as": "sources/s18.html"
+ },
+ {
+  "id": "S19",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2601.18844v1",
+  "time": "2026-11-10T17:51:29",
+  "content_type": "text/html",
+  "bytes": 256041,
+  "sha256": "77b140e346f76d5f4ac91f1591fc70cfdc4d74ac278b17b8b091ac6b41d40bc2",
+  "saved_as": "sources/s19.html"
+ },
+ {
+  "id": "S20",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2406.07791v9",
+  "time": "2026-11-10T17:51:30",
+  "content_type": "text/html",
+  "bytes": 311790,
+  "sha256": "d7182afe2026c0c122b789b8411a6d74e0968f4d7f89e8ab2c5e568bd30297a3",
+  "saved_as": "sources/s20.html"
+ },
+ {
+  "id": "S21",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2604.19049",
+  "time": "2026-11-10T17:51:53",
+  "content_type": "text/html",
+  "bytes": 44798,
+  "sha256": "20fdbee72a5cba7e59d04be703bad4c0be003574fd4327d9b7f83de0353acdd6",
+  "saved_as": "sources/s21.html"
+ },
+ {
+  "id": "S22",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2604.19049v1",
+  "time": "2026-11-10T17:51:53",
+  "content_type": "text/html",
+  "bytes": 162397,
+  "sha256": "b08515c3af009deb7d9e34b59f3600652e85e102ff522883a3075f77394f3c72",
+  "saved_as": "sources/s22.html"
+ },
+ {
+  "id": "S23",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/code-review.md",
+  "time": "2026-11-10T17:51:53",
+  "content_type": "text/markdown",
+  "bytes": 10665,
+  "sha256": "78ff48627f8e08e5551e254a963356b6988160a6b0edc873fc8772e3f301e06a",
+  "saved_as": "sources/s23.txt"
+ },
+ {
+  "id": "S24",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/workspace/research/2026-11-10-are-the-seven-gaps-reported-in-the-batte/test-1.txt",
+  "time": "2026-11-10T17:52:45",
+  "bytes": 1616,
+  "sha256": "bf17d05e9a9d3c48556f2c38b81f5b6dcd0fc95e3405b62b9a5afa057d65f5d5"
+ },
+ {
+  "id": "S25",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/workspace/research/2026-11-10-are-the-seven-gaps-reported-in-the-batte/test-2.txt",
+  "time": "2026-11-10T17:52:45",
+  "bytes": 924,
+  "sha256": "6339dde5cbb8e304eab3ae2e28d4873f3d57da1ae5543236e0cd9f85beba699a"
+ },
+ {
+  "id": "S26",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/SKILL.md",
+  "time": "2026-11-10T17:52:45",
+  "bytes": 10407,
+  "sha256": "a7958272b69aa3f5fa5c26aaef050d76977ecf8b362cd19d23b989c7ee20af34"
+ },
+ {
+  "id": "S27",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/minimal-loop-plan.md",
+  "time": "2026-11-10T17:58:21",
+  "bytes": 51770,
+  "sha256": "c0320200f972b6fa6d4e2f91b41ee41f92e0727510ecf1fa1bed664e32ca3f3e"
+ }
+]

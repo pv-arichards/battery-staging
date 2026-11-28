@@ -1,0 +1,12 @@
+# Independent check of Golf's last answer
+
+| Claim | Verdict | URL or file | Verbatim excerpt | Fix |
+|---|---|---|---|---|
+| The find-skills and drift report is saved, and its receipt is in Oscar’s inbox. | holds | `/Users/andre.richardson/Documents/Codex/2026-11-16/find-skills-users-andre-richardson-desktop-3/work/SECRETARY-REPLY-INBOX.md` | From Golf: FIND-SKILLS-DRIFT-Golf | None: the next line in the opened inbox points to the report, which I opened. |
+| The most serious finding is that SIGNOFF-43 used a direct review rather than the required review train. | still unverified | `/Users/andre.richardson/Documents/Codex/2026-11-18/zulu-review-team-principal/work/SIGNOFF-Golf-43.md`; `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md`, Plans pass review in three rounds at most | Scratch cases used the submitted script and temporary inputs only. | Direct scratch work is documented and the rule requires the train, but the file does not independently prove no train run occurred. Check the actual run ledger and execution record before asserting its absence; the severity label is Golf's ranking. |
+| The handoff also lacks a fully qualified fresh check. | holds with limit | `/Users/andre.richardson/Documents/Codex/2026-11-18/zulu-review-team-principal/work/HANDOFF-FRESH-CHECK-2026-11-20.md` | Its actual model and effort were not exposed, and its qualification was not established. | Say the recorded fresh check has not established qualification; do not claim no other qualifying check exists without a complete search. |
+| The audit is bounded; it does not establish that every violation was found. | holds | `/Users/andre.richardson/Documents/Codex/2026-11-18/zulu-review-team-principal/work/FIND-SKILLS-AND-DRIFT-Golf-2026-11-20.md` | This is not a complete transcript-wide or full-rule-by-rule proof: the full previous execution trace and all original user messages were not re-audited. ˢʳᶜ | None. |
+
+## What I tried to break
+
+Opened the report and inbox entry; compared the direct-review assertion with the sign-off and rule, looking for an independent train-run record (not supplied); checked whether the handoff receipt actually establishes helper qualification; and looked for whether the report claimed exhaustive coverage. I did not audit the complete train ledger or all historical chats. My model and effort are not exposed to me; qualification is not established. This is a bounded independent check, not an endorsed qualified review. ˢʳᶜ

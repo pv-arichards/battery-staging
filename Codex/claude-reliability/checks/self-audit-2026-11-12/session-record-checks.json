@@ -1,0 +1,96 @@
+{
+  "scope": "Current retained root-session records, decisions, DoD trace and todo preservation; original containment remains unfinished.",
+  "checks": {
+    "source_prefix_identity": true,
+    "all_captured_and_current_complete_user_ids_retained": true,
+    "exact_source_lines_and_text_hashes": true,
+    "exact_original_user_text_parts": true,
+    "synchronous_prompt_answer_pairs": true,
+    "all_14_approved_dod_names_exact": true,
+    "all_28_unique_stable_todo_ids": true,
+    "all_47_effective_decision_rows": true,
+    "every_user_record_classified_in_register": true,
+    "all_32_independent_todo_categories": true,
+    "exact_current_goal_in_both_entry_records": true,
+    "canonical_entry_pointer_and_evidence_index": true,
+    "approved_spec_copy_preserved": true,
+    "current_spec_change_is_exactly_reference_only": true,
+    "source_drift_is_explicit_and_not_silently_reapproved": true,
+    "38_recorded_proof_component_files_unchanged": true,
+    "new_canonical_record_file_links_resolve": true
+  },
+  "record_alignment_checks_pass": true,
+  "counts": {
+    "user_records": 113,
+    "picker_answers": 2,
+    "approved_dods": 14,
+    "effective_decisions": 47,
+    "stable_todos": 28,
+    "independently_mapped_categories": 32,
+    "unchanged_proof_component_files": 38
+  },
+  "source_snapshot": {
+    "prefix_bytes": 42227517,
+    "prefix_records": 13540,
+    "sha256": "75f87790dfbc3dcb43f7728a6ec2913d2a69a49ce39de9172393437c342f5c6e"
+  },
+  "classified_spec_delta": {
+    "approved_sha256": "55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805",
+    "current_sha256": "89d37e2f3331d2023b6daf42e74622502bc082fd93c4be235b63acd776f1a6cc",
+    "current_bytes_equal_approved": false,
+    "requirements_unchanged": true,
+    "origin_authority": "Unestablished; tracked by T03; no manifest rebinding or reapproval."
+  },
+  "unexpected_proof_component_changes": [],
+  "missing_links": [],
+  "assessed_file_sha256": {
+    "session-state.md": "1def6fc1c5fe012e6910f93b9c65b62064810306f47617a53cb122c67e3969ad",
+    "session-user-record.jsonl": "d8aa35c703017688dcc4fc53d46c9add34b56d77ae6aaac37db21f7dfa9efffe",
+    "session-decision-audit.md": "4b29afc70892a2ac053fc7a2bebd9ffccf00b696d9aab7765579d1a7b78147b0",
+    "session-todo-audit.md": "f85333dbf2c97024e8fa7ec4366b3b5883e31dc1ddccbd0cbc9e4995f1aeda22",
+    "review-process.md": "b59a3fe672bf840aa8abcb263cd0036504481f0f8ba2cb927e58bc2857779787"
+  },
+  "prior_diagnostics": [
+    {
+      "command": "f800ac",
+      "finding": "Root initially included line endings in source-line hash check; ledger convention excludes terminators; clarified and validated (895752). Evidence text unchanged."
+    },
+    {
+      "command": "f0f946",
+      "finding": "Root category-row regex assumed punctuation; actual receipt uses zero-padded numeric column. Corrected after direct full read (086637), checking exact 01..32 IDs rather than weakening the requirement."
+    },
+    {
+      "command": "6f8f73",
+      "finding": "Read-only provenance query had SyntaxError before execution; corrected query (c41e32) found no candidate mutating call in the bounded window; edit origin remains unestablished."
+    }
+  ],
+  "limits": [
+    "Retained source snapshot, not absent/deleted records or future input.",
+    "Other chats, image/attachment content, whole historical execution and live enforcement remain outside this record audit.",
+    "Documentary alignment does not establish original containment, safe deployment or completion of the 14 product requirements."
+  ],
+  "closure_checks": {
+    "prior_checks_receipt_pass": true,
+    "no_new_complete_user_records": true,
+    "ledger_unchanged": true,
+    "independent_todo_receipt_unchanged": true,
+    "all_28_todo_ids_retained": true,
+    "T01_T02_closed": true,
+    "current_state_status_complete": true,
+    "current_notes_status_complete": true,
+    "decision_audit_integration_closed": true,
+    "source_drift_still_exact_recorded_version": true,
+    "root_index_preserved": true,
+    "original_containment_still_explicitly_unfinished": true
+  },
+  "closure_record_sha256": {
+    "session-state.md": "e34eb692c85e4ebfd3e6d58b8c250f2f6a3653b250ab3a3a5270c2f681854681",
+    "session-user-record.jsonl": "d8aa35c703017688dcc4fc53d46c9add34b56d77ae6aaac37db21f7dfa9efffe",
+    "session-decision-audit.md": "bbc34ad9fdb1b518a6f05ab2f13630351d17d470f0d8b0579732f896c5106ece",
+    "session-todo-audit.md": "f85333dbf2c97024e8fa7ec4366b3b5883e31dc1ddccbd0cbc9e4995f1aeda22",
+    "INDEX.md": "ec8a98b561cb8db71a339513359c48d800eb6e3b168f563e02261058a3c059ac"
+  },
+  "notes_sha256": "3383ae6109a6e80a6055d79ce6bd6656f1bb6f3f5a417ae25c0213d6c4139aba",
+  "closure_scope": "Only completed-status/source-delta documentation edits followed the assessed checks; these final hashes identify the closed record revision. Original product work remains unfinished.",
+  "editorial_correction": "Removed one obsolete pending-verification footnote from the source key. Inverse replacement exactly reproduces the previously verified state hash; task IDs, statuses and authority are unchanged."
+}

@@ -1,0 +1,335 @@
+--- a/tools/bat_train.py
++++ b/tools/bat_train.py
+@@ -154,11 +154,35 @@
+             "result_path": os.path.abspath(rpath)}
+     if res.get("trainRunId") != run:
+         raise Blocked(f"result belongs to train run {res.get('trainRunId')}, not {run}")
++    if verdict == "CLEAN":
++        check_clean_review(res)
+     earlier = earlier_row(run, "review", data["result_sha256"])
+     if earlier:  # gap G14: this result file is already recorded; say the same NEXT again, write nothing
+         return replay_next(earlier)
+     check_replan_approved(run)
+     return record_review(run, res, files, data)
++
++
++def check_clean_review(result):
++    """A clean built review needs recorded successful test evidence before it can pass or replay."""
++    kind = result.get("kind")
++    if kind not in ("built", "writing"):
++        raise Blocked("CLEAN result has no supported work kind; run a fresh review", JACKSON)
++    if kind == "writing":
++        return
++    if result.get("fix") is not True:
++        raise Blocked("CLEAN built result is not a repair review; run a fresh review", JACKSON)
++    check = result.get("check")
++    if not isinstance(check, dict):
++        raise Blocked("CLEAN built result has no test evidence; run a fresh review", JACKSON)
++    command = check.get("command")
++    exit_code = check.get("exitCode")
++    passed = (check.get("required") is True
++              and isinstance(command, str) and bool(command.strip())
++              and check.get("ran") is True
++              and type(exit_code) in (int, float) and exit_code == 0)
++    if not passed:
++        raise Blocked("CLEAN built result does not prove its test passed; run a fresh review", JACKSON)
+ 
+ 
+ def check_job_root(run, root):
+--- a/tools/test_bat_train.py
++++ b/tools/test_bat_train.py
+@@ -81,12 +81,84 @@
+ 
+     def review(self, verdict, **extra):
+         return self.cli(TRAIN, "after-review", "--run", self.run_id, "--result",
+-                        self.result("review.json", {"verdict": verdict, "rounds": 3, "trainRunId": self.run_id,
++                        self.result("review.json", {"verdict": verdict, "kind": "writing", "rounds": 3, "trainRunId": self.run_id,
+                                                     "runId": "wf-1", "stuck": [{"problem": "p"}],
+                                                     "targets": [str(self.work / "plan.md")], **extra}),
+                         "--workflow-dir", str(self.wf), "--root", str(self.work),
+                         "--files", str(self.work / "plan.md"))
+ 
++    def clean_with_check(self, kind="built", check=None, include_kind=True, fix=True, include_fix=True):
++        result = {"verdict": "CLEAN", "trainRunId": self.run_id,
++                  "targets": [str(self.work / "plan.md")]}
++        if include_kind:
++            result["kind"] = kind
++        if include_fix:
++            result["fix"] = fix
++        if check is not None:
++            result["check"] = check
++        return self.cli(TRAIN, "after-review", "--run", self.run_id, "--result",
++                        self.result("acceptance.json", result), "--workflow-dir", str(self.wf),
++                        "--root", str(self.work), "--files", str(self.work / "plan.md"))
++
++    def test_built_clean_requires_a_successful_test_command(self):
++        check = {"required": True, "command": "python3 test_work.py", "ran": True, "exitCode": 0}
++        self.assertEqual(self.clean_with_check(check=check), (0, "NEXT: copilot"))
++
++    def test_report_only_built_clean_cannot_pass_even_when_its_test_passed(self):
++        check = {"required": True, "command": "python3 test_work.py", "ran": True, "exitCode": 0}
++        for fix, include_fix in ((False, True), (1, True), ("true", True), (None, True), (True, False)):
++            with self.subTest(fix=fix, include_fix=include_fix):
++                code, output = self.clean_with_check(check=check, fix=fix, include_fix=include_fix)
++                self.assertEqual(code, 1, output)
++                self.assertIn("fresh review", output)
++                self.assertTrue(output.endswith("NEXT: jackson"), output)
++                self.assertFalse(any(row.get("status") == "PASS" for row in self.rows()))
++
++    def test_built_clean_without_complete_success_evidence_cannot_pass(self):
++        passed = {"required": True, "command": "python3 test_work.py", "ran": True, "exitCode": 0}
++        invalid = [None, {}, [], "passed", {**passed, "required": False},
++                   {**passed, "required": 1}, {**passed, "command": ""},
++                   {**passed, "command": "  "}, {**passed, "command": None},
++                   {**passed, "ran": False}, {**passed, "ran": 1},
++                   {**passed, "exitCode": 3}, {**passed, "exitCode": None},
++                   {**passed, "exitCode": False}, {**passed, "exitCode": True},
++                   {**passed, "exitCode": "0"}]
++        invalid.extend({key: value for key, value in passed.items() if key != missing}
++                       for missing in passed)
++        for check in invalid:
++            with self.subTest(check=check):
++                code, output = self.clean_with_check(check=check)
++                self.assertEqual(code, 1, output)
++                self.assertIn("fresh review", output)
++                self.assertTrue(output.endswith("NEXT: jackson"), output)
++                self.assertFalse(any(row.get("status") == "PASS" for row in self.rows()))
++
++    def test_clean_without_explicit_supported_kind_requires_fresh_review(self):
++        for kind in (None, "", "code", [], {}, True):
++            with self.subTest(kind=kind):
++                code, output = self.clean_with_check(kind=kind)
++                self.assertEqual(code, 1, output)
++                self.assertIn("fresh review", output)
++        code, output = self.clean_with_check(include_kind=False, include_fix=False)
++        self.assertEqual(code, 1, output)
++        self.assertIn("fresh review", output)
++        self.assertFalse(any(row.get("status") == "PASS" for row in self.rows()))
++
++    def test_legacy_clean_result_cannot_replay_an_old_pass_without_test_evidence(self):
++        result = {"verdict": "CLEAN", "trainRunId": self.run_id,
++                  "targets": [str(self.work / "plan.md")]}
++        result_path = self.result("acceptance.json", result)
++        sha = hashlib.sha256(pathlib.Path(result_path).read_bytes()).hexdigest()
++        self.add_row({"kind": "station", "run": self.run_id, "station": "review", "status": "PASS",
++                      "data": {"result_sha256": sha, "train_next": "copilot"}})
++        code, output = self.clean_with_check(include_kind=False, include_fix=False)
++        self.assertEqual(code, 1, output)
++        self.assertIn("fresh review", output)
++        self.assertTrue(output.endswith("NEXT: jackson"), output)
++
++    def test_writing_clean_keeps_its_no_test_path(self):
++        self.assertEqual(self.clean_with_check(kind="writing", include_fix=False), (0, "NEXT: copilot"))
++
+     def rows(self):
+         return [json.loads(x) for x in (self.tmp / "ledger.jsonl").read_text().splitlines()]
+ 
+@@ -95,6 +167,59 @@
+         self.assertEqual(self.review("CLEAN"), (0, "NEXT: copilot"))
+         row = [r for r in self.rows() if r.get("station") == "review"][0]
+         self.assertEqual(row["data"]["result_path"], str(self.tmp / "review.json"))
++
++    def approve_saved_review(self, fields):
++        self.assertEqual(self.review("CLEAN"), (0, "NEXT: copilot"))
++        path = self.tmp / "review.json"
++        result = json.loads(path.read_text())
++        result.pop("kind", None)
++        result.update(fields)
++        path.write_text(json.dumps(result))
++        rows = self.rows()
++        review = next(row for row in rows if row.get("station") == "review")
++        review["data"]["result_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
++        (self.tmp / "ledger.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
++        self.copilot_ok()
++        code, fingerprint = self.fp(self.work, self.work / "plan.md")
++        self.assertEqual(code, 0)
++        harvest, messages = self.tmp / "fake_harvest.py", self.tmp / "msgs.json"
++        harvest.write_text(FAKE_HARVEST)
++        messages.write_text(json.dumps([{"ts": LATE, "text": "yes, approved", "session": "s"}]))
++        self.env.update(TRAIN_HARVEST=str(harvest), FAKE_MSGS=str(messages))
++        return self.cli(LEDGER, "approve", "--run", self.run_id, "--words", "yes, approved",
++                        "--fingerprint", fingerprint)
++
++    def test_final_approval_refuses_old_saved_clean_review_without_kind(self):
++        code, output = self.approve_saved_review({})
++        self.assertEqual(code, 1, output)
++        self.assertIn("fresh review", output)
++        self.assertFalse(any(row.get("kind") == "approval" for row in self.rows()))
++
++    def test_final_approval_refuses_saved_built_clean_review_with_failed_test(self):
++        fields = {"kind": "built", "fix": True,
++                  "check": {"required": True, "command": "python3 test_work.py", "ran": True, "exitCode": 3}}
++        code, output = self.approve_saved_review(fields)
++        self.assertEqual(code, 1, output)
++        self.assertIn("fresh review", output)
++        self.assertFalse(any(row.get("kind") == "approval" for row in self.rows()))
++
++    def test_final_approval_refuses_saved_built_clean_review_without_test_evidence(self):
++        code, output = self.approve_saved_review({"kind": "built", "fix": True})
++        self.assertEqual(code, 1, output)
++        self.assertIn("fresh review", output)
++
++    def test_final_approval_refuses_saved_report_only_built_review(self):
++        fields = {"kind": "built", "fix": False,
++                  "check": {"required": True, "command": "python3 test_work.py", "ran": True, "exitCode": 0}}
++        code, output = self.approve_saved_review(fields)
++        self.assertEqual(code, 1, output)
++        self.assertIn("fresh review", output)
++
++    def test_final_approval_accepts_saved_built_clean_review_with_successful_test(self):
++        fields = {"kind": "built", "fix": True,
++                  "check": {"required": True, "command": "python3 test_work.py", "ran": True, "exitCode": 0}}
++        code, output = self.approve_saved_review(fields)
++        self.assertEqual(code, 0, output)
+ 
+     def test_clean_review_then_copilot_pass_then_jackson_approval_traces_every_station(self):
+         self.assertEqual(self.review("CLEAN"), (0, "NEXT: copilot"))
+@@ -349,7 +474,7 @@
+ 
+     def test_a_result_from_another_run_or_a_broken_file_is_blocked(self):
+         code, out = self.cli(TRAIN, "after-review", "--run", self.run_id, "--result",
+-                             self.result("x.json", {"verdict": "CLEAN", "trainRunId": "other"}),
++                             self.result("x.json", {"verdict": "CLEAN", "kind": "writing", "trainRunId": "other"}),
+                              "--workflow-dir", str(self.wf), "--root", str(self.work), "--files", str(self.work / "plan.md"))
+         self.assertEqual(code, 1)
+         (self.tmp / "bad.json").write_text("{not json")
+@@ -361,7 +486,7 @@
+                                   "--files", str(self.work / "plan.md"))[0], 1)
+ 
+     def test_a_review_result_with_null_or_missing_trainRunId_is_blocked_and_writes_no_review_row(self):
+-        for name, res in (("null", {"verdict": "CLEAN", "trainRunId": None}), ("missing", {"verdict": "CLEAN"})):
++        for name, res in (("null", {"verdict": "CLEAN", "kind": "writing", "trainRunId": None}), ("missing", {"verdict": "CLEAN"})):
+             code, out = self.cli(TRAIN, "after-review", "--run", self.run_id, "--result", self.result(name + ".json", res),
+                                  "--workflow-dir", str(self.wf), "--root", str(self.work), "--files", str(self.work / "plan.md"))
+             self.assertEqual(code, 1, name)
+@@ -448,7 +573,7 @@
+     # so approve run from another folder could not find it. The row keeps the absolute path.
+     def test_R2_after_review_keeps_the_absolute_workflow_folder(self):
+         p = subprocess.run([sys.executable, "-I", str(TRAIN), "after-review", "--run", self.run_id, "--result",
+-                            self.result("review.json", {"verdict": "CLEAN", "trainRunId": self.run_id, "runId": "wf-1",
++                            self.result("review.json", {"verdict": "CLEAN", "kind": "writing", "trainRunId": self.run_id, "runId": "wf-1",
+                                                         "targets": [str(self.work / "plan.md")]}),
+                             "--workflow-dir", "wf_test", "--root", str(self.work), "--files", str(self.work / "plan.md")],
+                            capture_output=True, text=True, env=self.env, cwd=self.tmp)
+@@ -457,7 +582,7 @@
+         self.assertEqual(row["data"]["workflow_dir"], str(self.wf.resolve()))
+ 
+     def test_after_review_without_root_or_files_is_blocked_and_writes_no_review_row(self):
+-        res = self.result("r.json", {"verdict": "CLEAN", "trainRunId": self.run_id,
++        res = self.result("r.json", {"verdict": "CLEAN", "kind": "writing", "trainRunId": self.run_id,
+                                      "targets": [str(self.work / "plan.md")]})
+         base = ("after-review", "--run", self.run_id, "--result", res, "--workflow-dir", str(self.wf))
+         for extra in ((), ("--root", str(self.work)), ("--files", str(self.work / "plan.md"))):
+@@ -469,7 +594,7 @@
+     # Jackson, 2026-11-06: "the run log must know each review's helper-records folder" -- after-review takes a required
+     # --workflow-dir (an existing folder named wf_*) and keeps it in the review row's data as "workflow_dir".
+     def review_wf(self, *wf_args):
+-        res = self.result("w.json", {"verdict": "CLEAN", "rounds": 3, "trainRunId": self.run_id, "runId": "wf-1",
++        res = self.result("w.json", {"verdict": "CLEAN", "kind": "writing", "rounds": 3, "trainRunId": self.run_id, "runId": "wf-1",
+                                      "targets": [str(self.work / "plan.md")]})
+         return self.cli(TRAIN, "after-review", "--run", self.run_id, "--result", res, *wf_args,
+                         "--root", str(self.work), "--files", str(self.work / "plan.md"))
+@@ -500,7 +625,7 @@
+ 
+     # Jackson, 2026-11-06: "this should never happen anymore: \"reviewed all 7 files at once\"" -- one file per review run.
+     def review_with(self, targets, files, verdict="CLEAN"):
+-        res = {"verdict": verdict, "rounds": 3, "trainRunId": self.run_id, "runId": "wf-1"}
++        res = {"verdict": verdict, "kind": "writing", "rounds": 3, "trainRunId": self.run_id, "runId": "wf-1"}
+         if targets is not None:
+             res["targets"] = targets
+         return self.cli(TRAIN, "after-review", "--run", self.run_id, "--result", self.result("t.json", res),
+@@ -553,13 +678,13 @@
+ 
+     def test_every_blocked_path_prints_exactly_one_next_line(self):
+         w, f = str(self.wf), str(self.work / "plan.md")
+-        good = self.result("g.json", {"verdict": "CLEAN", "trainRunId": self.run_id, "targets": [f]})
++        good = self.result("g.json", {"verdict": "CLEAN", "kind": "writing", "trainRunId": self.run_id, "targets": [f]})
+         rev = ("after-review", "--run", self.run_id, "--result", good, "--workflow-dir", w, "--root", str(self.work), "--files", f)
+         (self.tmp / "bad.json").write_text("{not json")
+         (self.tmp / "list.json").write_text("[]")
+         outside = self.tmp / "outside.md"
+         outside.write_text("x")
+-        two = self.result("two.json", {"verdict": "CLEAN", "trainRunId": self.run_id, "targets": [f, str(outside)]})
++        two = self.result("two.json", {"verdict": "CLEAN", "kind": "writing", "trainRunId": self.run_id, "targets": [f, str(outside)]})
+         cop = lambda run, res: ("after-copilot", "--run", run, "--result", self.result("c.json", res))
+         fix_cases = {
+             "no command": (), "unknown command": ("nope",),
+--- a/tools/train_ledger.py
++++ b/tools/train_ledger.py
+@@ -409,11 +409,19 @@
+     if why:
+         return why
+     rd, cd = review.get("data") or {}, copilot.get("data") or {}
+-    return (field_gap(rev, "verdict", rd.get("verdict"), "review", review, REVIEW_REDO)
++    why = (field_gap(rev, "verdict", rd.get("verdict"), "review", review, REVIEW_REDO)
+             or field_gap(rev, "trainRunId", run, "review", review, REVIEW_REDO)
+             or field_gap(cop, "status", "OK", "copilot-check", copilot, COPILOT_REDO)
+             or field_gap(cop, "verdict", cd.get("verdict"), "copilot-check", copilot, COPILOT_REDO)
+             or field_gap(cop, "train_run", run, "copilot-check", copilot, COPILOT_REDO))
++    if why:
++        return why
++    router = bat_train()
++    try:
++        router.check_clean_review(rev)
++    except router.Blocked as error:
++        return str(error)
++    return None
+ 
+ 
+ def review_trace_gap(rows, data):
+--- a/tools/test_train_ledger.py
++++ b/tools/test_train_ledger.py
+@@ -91,7 +91,7 @@
+ 
+     def record_review_row(self, rid, review=None):
+         """Record a review PASS row that names a real review result file and the real trace a review leaves (hole H1)."""
+-        rpath, rsha = self.result_file(f"review-{rid}.json", review or {"verdict": "CLEAN", "trainRunId": rid})
++        rpath, rsha = self.result_file(f"review-{rid}.json", review or {"verdict": "CLEAN", "kind": "writing", "trainRunId": rid})
+         self.review_file = rpath
+         wf, watcher = make_review_trace(self.dir, agent="h-" + rid)
+         self.add_rows(watcher)
+@@ -175,7 +175,7 @@
+         self.raw_station(rid, "copilot-check", "OK", {"verdict": "PASS", "result_path": self.copilot_file})
+         self.refused_files(rid, "copilot-check row does not keep result_sha256")
+         rid = self.new_run()
+-        self.record_pair(rid, review={"verdict": "CLEAN", "trainRunId": "someone-else"})
++        self.record_pair(rid, review={"verdict": "CLEAN", "kind": "writing", "trainRunId": "someone-else"})
+         self.refused_files(rid, "review result file", "trainRunId")
+         rid = self.new_run()
+         self.record_pair(rid, review={"verdict": "SPLIT", "trainRunId": rid})
+@@ -208,7 +208,7 @@
+ 
+     def test_H2_a_review_row_that_does_not_name_its_files_is_refused(self):
+         rid = self.new_run()
+-        rpath, rsha = self.result_file(f"review-{rid}.json", {"verdict": "CLEAN", "trainRunId": rid})
++        rpath, rsha = self.result_file(f"review-{rid}.json", {"verdict": "CLEAN", "kind": "writing", "trainRunId": rid})
+         wf, watcher = make_review_trace(self.dir, agent="nofiles")
+         self.add_rows(watcher)
+         self.raw_station(rid, "review", "PASS", {"fingerprint": FP, "root": FP_ROOT, "verdict": "CLEAN",
+@@ -235,7 +235,7 @@
+         rid = self.new_run()
+         empty = os.path.join(self.dir, "wf_x")
+         os.makedirs(empty)
+-        rpath, rsha = self.result_file("review.json", {"verdict": "CLEAN", "trainRunId": rid})
++        rpath, rsha = self.result_file("review.json", {"verdict": "CLEAN", "kind": "writing", "trainRunId": rid})
+         code, out, _ = self.tool_record(rid, "review", "PASS", {"fingerprint": FP, "root": FP_ROOT, "files": [FP_FILE],
+                                                                 "result_path": rpath, "result_sha256": rsha,
+                                                                 "verdict": "CLEAN", "workflow_dir": empty})
+@@ -252,7 +252,7 @@
+ 
+     def test_H1_approve_refuses_forged_pass_rows_with_no_trace(self):
+         rid = self.new_run()
+-        rpath, rsha = self.result_file(f"review-{rid}.json", {"verdict": "CLEAN", "trainRunId": rid})
++        rpath, rsha = self.result_file(f"review-{rid}.json", {"verdict": "CLEAN", "kind": "writing", "trainRunId": rid})
+         cpath, csha = self.result_file(f"cop-{rid}.json", {"status": "OK", "verdict": "PASS", "train_run": rid})
+         self.raw_station(rid, "review", "PASS", {"fingerprint": FP, "root": FP_ROOT, "files": [FP_FILE], "verdict": "CLEAN",
+                                                  "result_path": rpath, "result_sha256": rsha})
+@@ -2035,7 +2035,7 @@
+     def approved_copy_run(self, approve=True):
+         self.copy_files()
+         rid = self.new_run()
+-        rpath, rsha = self.result_file(f"review-{rid}.json", {"verdict": "CLEAN", "trainRunId": rid})
++        rpath, rsha = self.result_file(f"review-{rid}.json", {"verdict": "CLEAN", "kind": "writing", "trainRunId": rid})
+         wf, watcher = make_review_trace(self.dir, agent="copy-" + rid)
+         self.add_rows(watcher)
+         self.tool_record(rid, "review", "PASS", {"fingerprint": self.fingerprint_of_copy(), "root": self.root,

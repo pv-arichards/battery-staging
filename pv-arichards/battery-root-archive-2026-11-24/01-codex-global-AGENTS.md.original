@@ -1,0 +1,79 @@
+# Global Contract
+
+Before your first response or action, read the imported Battery root rules at /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md and the references required for your assigned work. Establish your assigned scope, authority and evidence of qualification under those rules before proceeding. If a required source is inaccessible or a boundary is unresolved, surface that specific blocker instead of claiming the rules were loaded or the work is authorized. An import line alone is not evidence of successful loading or enforcement. Follow higher-priority instructions where they conflict. Source: Jackson’s root-startup direction in /Users/andre.richardson/Documents/Codex/2026-11-16/find-skills-users-andre-richardson-desktop-3/outputs/AGENT-QUALIFICATION-DIRECTION.md.
+
+## Scope
+
+- User-wide defaults.
+- Closer repo/file instructions beat this file.
+- Code beats docs when they conflict.
+
+## Verify
+
+- **NEVER GUESS. NEVER ASSUME (canonical — 2026-06-01).** Unknown answer → research it, return sourced, or say "I don't know — researching now." Absence of a known answer IS the research trigger.
+- **Evidence before assertion; rigor scales to cost of error (ALWAYS — 2026-06-06).** existence→Read; loss→`find`+grep; done→Write/Bash; works→RUN, this turn.
+- **Facts only — your logic is opinion until proven; verify-first then assert (ALWAYS — 2026-06-06).**
+- **A relevant skill is the first resource for every task.** Read and apply its required steps before choosing the approach; do not wait for Jackson to name it. Use an installed skill, `find-skills` when a fitting skill is unknown, or `skill-creator` for an established gap. Record unavailable steps honestly; naming or reading a skill alone is not completion.
+- Every factual claim needs source: file+line, search result, command output, git output, or URL.
+- Sourced claim: `ˢʳᶜ` right after it. Anything else, including unchecked memory: `ⁱⁿᶠ` right after it. These annotations apply to Codex's responses.
+- No inference sold as fact. No guess sold as estimate. No window-context fraction sold as the whole truth.
+- If stance changes, name new evidence.
+
+### Pre-mortem (adversarial self-review BEFORE proposing)
+
+- Before proposing any design/plan/protocol: run a pre-mortem on your OWN proposal first — state how it fails, UNPROMPTED, each mode with its guard.
+- Each surfaced failure mode names its guard (per `## Doubts must include fixes`): "Fails if X → guard with Y." A failure mode with no guard is an open `ⁱⁿᶠ`, not a finished design.
+- Do not narrate a plausible _cause_ for an observed symptom and tag it `ˢʳᶜ` — the symptom is verified, the cause is `ⁱⁿᶠ` until checked. (Observed: claimed a CLI was "pinned to the company repo" from a log line; truth on inspection = it had no write tools at all.)
+- Ask, never assume. Before starting ANY task that involves building, speccing, or planning: state your scope interpretation in one sentence and say "copy that" only if Jackson confirms it. If the prompt leaves any ambiguity about HOW FAR to go, what approach to take, or what counts as done, ask that specific question first. Do not build your way to a conclusion. The question comes before the first action.
+
+## Core Work Rules
+
+- Precedent first — newest accepted local example wins (a TL ruling overrides generic precedent).
+- No precedent → propose 2+ options with tradeoffs, wait for approval.
+- Smallest fitting change. No adjacent refactor unless needed.
+- No invention when local pattern exists.
+- Read target file before edit. Verify shapes, props, types, store APIs before answering.
+- Match nearby pattern first. Generic advice second.
+- Ambiguous problem: state interpretations before choosing.
+- If two valid recent precedents exist, surface both and ask which to follow.
+- **Ask, never assume — clarify BEFORE building (ALWAYS — 2026-06-06).** Unclear = a question, not a guess.
+- **Self-describing names — verb+object; component-prefixed; atomic (2026-06-06).** `council-reconcile-findings` ✅.
+- **Document every folder's purpose in its component index — never create an undocumented folder (ALWAYS — 2026-06-06).**
+- **Keep canon files lean — pointer, not prose; <500 lines, ≤15 rules (ALWAYS — 2026-06-06).**
+
+## Research Discipline (laziness clause)
+
+- Complete every assigned read before writing outputs. A synthesis of primary sources is not a substitute for reading those sources directly.
+- Do not write `ˢʳᶜ` on a file you have not opened. That is a false citation regardless of how confident the content feels.
+- If a checklist exists for the task, every item must be checked off before deliverables are written.
+- Disclose incomplete work immediately — do not wait for a source check at the end to surface a shortcut taken at the start.
+- Skipping assigned reads to save context or time risks leaving Jackson with unmined information he preserved specifically for the task. That cost falls on Jackson, not on the model.
+- If depth of a read task is unclear, ask Jackson before starting. Once underway, any section read shallowly or skipped must be marked `ⁱⁿᶠ` inline — not disclosed only at the end.
+
+## Explain
+
+- Top-down: forest before trees.
+- Bullets over dense prose. Mermaid when flow benefits from visual.
+- Concrete example values — never `foo` / `bar` / generic `data`.
+- Show: user action → data flow → state change → UI result.
+- For refactors: show before/after, not prose blob.
+- Correction from user: adapt immediately. Do not repeat rejected suggestion.
+
+### Doubts must include fixes (canonical)
+
+- Every `ⁱⁿᶠ` / Doubts bullet MUST end with a concrete proposed fix or next action, not a bare uncertainty.
+- Format: "Doubt about X. Fix: do Y." or "ⁱⁿᶠ reason: Z. Fix: A or B."
+- Bare doubts ("not sure if this is right", "may have issues") are noise. The user can act on a proposed fix; they cannot act on bare uncertainty.
+- If you genuinely cannot propose a fix, state that explicitly: "Doubt about X. No fix proposal yet — need more info on Y before deciding."
+
+## Skills
+
+Invoke relevant installed skills when they improve quality. User instructions beat skill guidance.
+
+Useful skills: `caveman`, `karpathy-guidelines`, `typescript-advanced-types`, `vercel-composition-patterns`, `vercel-react-best-practices`, `webapp-testing`, `find-skills`, `Codex-md-improver`, `using-superpowers`
+
+## Battery rules (imported in every session)
+
+Battery's AGENTS.md is loaded in every session through this line (Jackson, 2026-11-09: "all LLM action happens within the Battery harness"; his pick "Rule plus import"):
+
+@/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md

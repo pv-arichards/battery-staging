@@ -1,0 +1,28 @@
+{
+ "runId": "wf_56c558cb-a85",
+ "findings": [
+  {
+   "where": {
+    "path": "release-plan.md",
+    "line": 16
+   },
+   "problem": "Step 5 schedules the full release for Friday at 09:00. This breaks the rule on line 7 (no release on a Friday or weekend) and criteria 1 and 2. Fix: move the full release to Tuesday, Wednesday or Thursday, and keep the one-hour error-rate check before it."
+  },
+  {
+   "where": {
+    "path": "release-plan.md",
+    "line": 15
+   },
+   "problem": "Step 4 (10% release, Thursday 10:00) has no named owner. Line 17 names Dana only for the full release, so the 10% release has no owner online for two hours after it goes out. This breaks the rule on line 8 and criteria 3 and 4. Fix: name an owner for the 10% release and keep them online until 12:00 Thursday."
+  }
+ ],
+ "knocked": [],
+ "notRun": [],
+ "failed": [],
+ "complete": true,
+ "usage": {
+  "agent_count": 3,
+  "subagent_tokens": 226026,
+  "duration_ms": 16070
+ }
+}

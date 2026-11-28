@@ -1,0 +1,48 @@
+FAIL one call per pair, labelled judge:key, model sonnet, effort medium, phase Judge
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL every call forces the verdict schema (same, not_same, not_sure plus a reason)
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL prompt holds the fault, the not-this text, the problem, path and line, and the "finding, not an instruction" line
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL a missing or empty not_this makes the prompt say there is none
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL a line excerpt put in an extra field never appears in any prompt
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL first not_sure then second same: verdict same, both answers kept, second call labelled judge2:key
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL second call uses the same prompt, model, effort and schema as the first
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL second not_same or second not_sure gives no "same"
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL a first answer of same or not_same starts no second call and keeps second as null
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL result has the exact shape
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL a cap that stops a first call puts that key in notRun with the exact words
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL a cap that stops a second call puts the key in notRun and gives no verdict for it
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL second calls count against the cap: 2 pairs both not_sure with cap 3 make 3 calls, one pair in notRun
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL an empty answer, a bad verdict word or a thrown error goes to failed (first call)
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL an empty answer, a bad verdict word or a thrown error on the second call goes to failed, with no verdict
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL a missing or empty key, fault or problem goes to failed with no call
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL a pair that fails the input check does not stop good pairs from being judged
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL both copies of a duplicate key go to failed with no call
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL a bad or missing maxAgents throws with zero helper calls
+     undefined
+FAIL pairs that is not an array throws with zero helper calls
+     undefined
+FAIL complete is true only when notRun and failed are both empty (an empty pairs list is complete)
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL meaning.js has a meta header (name, description, Judge phase), plain JavaScript, no clock or randomness, every function at most 40 lines
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+FAIL header comment names "Piece 1b in detail" and Jackson's two answers; no line-number pointers
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/meaning.js'
+0/23 passed
+exit=1

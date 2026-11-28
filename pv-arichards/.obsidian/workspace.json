@@ -1,0 +1,215 @@
+{
+  "main": {
+    "id": "b962e523bb4b004b",
+    "type": "split",
+    "children": [
+      {
+        "id": "0c06d52962789b91",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "f562bd2c92baff09",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "77312017a4bc39ce",
+    "type": "split",
+    "children": [
+      {
+        "id": "f96b5d48799fbf2a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ff907dc1f6ee3e76",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "1b8b2434bc698848",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "e1575b1c92385d09",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "4798241bc29efba3",
+    "type": "split",
+    "children": [
+      {
+        "id": "2f126b7fdd589b34",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3e99d9d315455f69",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "06473d4dc1cd61eb",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "631ea6ccfc9916e5",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "01d830614e88da1b",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "4c386bead8d7d7dd",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "ff907dc1f6ee3e76",
+  "lastOpenFiles": [
+    "battery-harness/pv-engineering/squire-dashboard/app.zip",
+    "battery-harness/Archive.zip",
+    "battery-harness/pv-engineering/squire-dashboard/Archive.zip",
+    "battery-harness/pv-engineering/squire-dashboard.zip",
+    "battery-harness/pv-engineering/squire-dashboard/STATUS-FOR-GLEAN.md",
+    "battery-harness/pv-engineering/squire-dashboard/app/__pycache__/exaggeration.cpython-314.pyc",
+    "battery-harness/pv-engineering/squire-dashboard/app/exaggeration.py",
+    "battery-harness/pv-engineering/squire-dashboard/app/tests/__pycache__/test_stage5.cpython-314.pyc",
+    "battery-harness/pv-engineering/squire-dashboard/app/tests/test_stage5.py",
+    "battery-harness/pv-engineering/squire-dashboard/HANDOFF.md",
+    "battery-harness/pv-engineering/squire-dashboard/design/wireframe-first-view.html",
+    "battery-harness/pv-engineering/squire-dashboard/site/tests/paging.test.js",
+    "battery-harness/pv-engineering/squire-dashboard/site/tests/paging.test.js.tmp.54755.3b5419fb765f",
+    "battery-harness/pv-engineering/squire-dashboard/design/review-2026-10-29.md",
+    "battery-harness/pv-engineering/squire-dashboard/later/README.md",
+    "battery-harness/pv-engineering/squire-dashboard/later/auto-actions/squire-refresh-ops/config/prompt.md",
+    "battery-harness/pv-engineering/squire-dashboard/later/auto-actions/squire-refresh-ops/SKILL.md",
+    "battery-harness/pv-engineering/squire-dashboard/RESUME.md",
+    "battery-harness/pv-engineering/squire-dashboard/design/design-knowledge.md",
+    "battery-harness/pv-engineering/squire-dashboard/DECISIONS.md",
+    "battery-harness/pv-engineering/squire-dashboard/REQUIREMENTS.md",
+    "battery-harness/pv-engineering/squire-dashboard/PROMPT.md",
+    "battery-harness/pv-engineering/squire-dashboard/ASKS-LEDGER.md",
+    "battery-harness/pv-engineering/squire-dashboard/ASKS-VERBATIM.md",
+    "battery-harness/pv-engineering/squire-dashboard/README.md",
+    "battery-harness/pv-engineering/Team Briefing Workflow Handoff.md",
+    "battery-harness/pv-engineering/Team Awareness Workflow Handoff.md",
+    "battery-harness/pv-engineering/Team Activity Digest.md"
+  ]
+}

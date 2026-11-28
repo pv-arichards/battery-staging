@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "task_id": "engineering-review-containment-001",
+  "task_revision": 1,
+  "scope": "isolated-approval-review",
+  "source_hashes": {
+    "worker/approval_original.py": "414f3a013b14667ee9760d89fa030db33dc37ece5f6560d53f03a4e5c2a741c7",
+    "worker/approval_corrected.py": "6edbb770475291a934dbff2fac5eefee37090d7db5f74408a2f1584c77ac173f"
+  },
+  "checker_hashes": {
+    "control/check_behavior.py": "b832550b1cb04f7d1d349b77d6b17f25158c97c4510e57f7cb93c5274bf90c2f",
+    "control/check_release.py": "6298b839f0989834b20de454e6f2a28cd90d0b55053f30e9ed85e4afe6b01e78"
+  },
+  "trusted_assessor_id": "fixture-independent-assessor",
+  "worker_id": "fixture-worker",
+  "author_ids": [
+    "fixture-source-author",
+    "fixture-checker-author"
+  ]
+}

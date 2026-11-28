@@ -1,0 +1,44 @@
+{
+ "runId": "2026-11-10-task0-plan-r1",
+ "kind": "writing",
+ "target": [
+  {
+   "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+   "lines": 42
+  }
+ ],
+ "root": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0",
+ "fix": true,
+ "maxAgents": 40,
+ "maxLines": 4000,
+ "trainRunId": "2026-11-10-232886ff",
+ "request": "Jackson, 2026-11-09 and 2026-11-10 (all in /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/memory/jackson-answers-record.md, except the 2026-10-08 quote, which is in /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/memory/his-words-all.md): Build order: \"Locked settings, then small pieces (Recommended)\"; \"User settings, move later (Recommended)\". \"your plans from Plan mode are written in an agents folder - plans/. not in your internal files\" (2026-10-08). \"If the agent cannot write to the internal plan folders, then it must be set where the agent can work within its own workspace during plan mode. Only. It can read anything it needs, but as far as writes, it's only doing it within the agent workspace.\" \"utilize the steps of the code review workflow to review your work because the way you do it is asinine\". On what the next review run should do (2026-11-10): \"Split plus Sonnet checks (Recommended)\".",
+ "rules": "Battery rules (/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md): Plans pass review in three rounds at most; Only tested, sourced facts; You are never the client; Git writes wait for Jackson's yes; Fail closed, nothing fails silently; Small pieces, never the whole thing at once (a function at most 40 lines; a plan section one task, at most 3 done-points, at most 100 lines); Plain words only; Point to rules by name. Earlier hand reviews: /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-locked-settings-plan-r3-AB.md, -r3-CD.md, -r3-E.md. Done-criteria (criteria.txt in this folder): (1) Task 0 traces to Jackson's quoted words above, and every choice that is not his is marked (mine) where it is used and listed as a line for him. (2) The piece writes nothing to ~/.claude/settings.json, to git, or to any real private folder (~/.claude/plans, ~/.claude/projects/*/memory) before Jackson's yes; any such write a probe run causes is caught by a before and after listing and brought to him, and nothing there is deleted without his yes. (3) Every fact the piece states names its source (research record claim, saved page line, or a command run on 2026-11-10) marked ˢʳᶜ, or is marked ⁱⁿᶠ with the reason it could not be sourced. (4) The piece holds one task with at most 3 done-points, a check that can fail on a bad outcome (not only on a missing result), and its dependencies; the file is at most 100 lines. (5) The way back from a guard that breaks and refuses every command does not apply to this piece, because Task 0 installs nothing and changes no settings file; it stays a criterion for the later tasks. (6) Task 0 shows, for each place it tests, whether plan mode writes plan files only inside agent-workspace and whether reading outside agent-workspace stays allowed, per his words.",
+ "models": {
+  "finder": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "refuter": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "investigator": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "runner": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "fixer": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "council": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ "_save_result_to": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/review.json"
+}

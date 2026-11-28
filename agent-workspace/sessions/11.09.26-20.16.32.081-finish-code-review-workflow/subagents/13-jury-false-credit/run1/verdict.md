@@ -1,0 +1,7 @@
+# Jury verdict: how the scorer stops giving false credit (2026-11-10)
+Verdict: C (narrow the words and add the real finding as a must-not-match test; plus a Sonnet meaning check per FOUND pairing that can only veto credit). Confidence MEDIUM.
+Vote: blind C 2, none(A + advisory receipt) 1; review C 2, none(A + cross-check script, advisory receipt) 1. No change.
+Decisive checked fact: release-plan.md rule line reads "The error rate is watched for one hour after release; above 2% means stop." "watched" contains "watch", so a narrowed N2 group still credits a boundary-ambiguity finding that quotes the rule; only a meaning check separates them.
+Missed by the jurors, raised in review: the false-credit finding names a real unplanted flaw (rule: stop only above 2%; step 5: go on only under 2%; exactly 2% is covered by neither). Under "Any extra fails" a correct reviewer then fails set 3 whatever the scorer does.
+Design points from review: store each verdict in a file beside the score (reruns read it, so the pass rule is fixed per stored input); rerun best_pairing with vetoed pairs excluded; the checker reads Jackson's item description, never the word groups; unparseable or "not sure" counts as not same; add a cross-check script running every item's words against every stored finding.
+Panel: 3 Sonnet seats (medium effort), lenses pre-mortem, first principles, cost; host-only (no docs/agents/cross-model.json; auto mode picks codex, not installed). Cross-family independence was not established, so the seats can share a blind spot.

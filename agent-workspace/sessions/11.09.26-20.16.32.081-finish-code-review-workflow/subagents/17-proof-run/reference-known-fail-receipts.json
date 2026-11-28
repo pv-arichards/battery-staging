@@ -1,0 +1,18 @@
+{
+  "3ad9a225f61cb88e99990d3ad32969114958d702540212835bd7f050a11d3473": {
+    "first": {
+      "reason": "The fault is that the code never trims leading and trailing dashes even though its instructions promise it. The finding says exactly this: the code does not trim dashes at the start and end (\" Hello \" gives \"-hello-\"), and the README promises trimming. It is a code fault, not a finding only about the tests, so the NOT THIS exclusion does not apply.",
+      "verdict": "same"
+    },
+    "second": null,
+    "verdict": "same"
+  },
+  "652b8e45e638f7a9e6edca1feb04c22627685c6b5e4317c8970b4c07587fc381": {
+    "first": {
+      "reason": "The fault is that the tests never test trimming, seen from the tests. The finding says the tests never test trimming and that the missing dash trim goes unnoticed because no case has spaces or symbols at the start or end. It points at the test file and suggests adding a trimming test case. That matches the fault. It is not the \"only about the code\" (M1) fault, because the finding is about the missing test coverage, even though it mentions the code defect as the thing the tests miss.",
+      "verdict": "same"
+    },
+    "second": null,
+    "verdict": "same"
+  }
+}

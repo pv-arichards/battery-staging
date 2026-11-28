@@ -1,0 +1,709 @@
+{
+  "sha256": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+  "scope": "local pure extracted functions only; no browser, DOM, native code or network",
+  "applicability_removed_after_recovery": {
+    "before": {
+      "phase": "CLIENT_PLAN",
+      "authority_applicable": false,
+      "plan_client": true
+    },
+    "after": {
+      "phase": "IMPLEMENTATION_HOLD",
+      "authority_applicable": false,
+      "message": "Fictional transition only. No real permission or proof was created."
+    },
+    "trace": [
+      {
+        "event": "present_spec",
+        "from": "SPECIFY",
+        "to": "SPEC_REVIEW_HOLD",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "SPEC_REVIEW_HOLD",
+        "to": "SPEC_REVIEW",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "SPEC_REVIEW",
+        "to": "CLIENT_SPEC",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "CLIENT_SPEC",
+        "to": "REPRO_AUTH",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "REPRO_AUTH",
+        "to": "REPRODUCE",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "REPRODUCE",
+        "to": "DRAFT_PLAN",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "DRAFT_PLAN",
+        "to": "REVIEW_HOLD",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "REVIEW_HOLD",
+        "to": "REVIEW",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "REVIEW",
+        "to": "CLIENT_PLAN",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "changed",
+        "from": "CLIENT_PLAN",
+        "to": "RECONSTRUCT",
+        "message": "changed; fictional evidence invalidated where required; client decisions retained for reconstruction."
+      },
+      {
+        "event": "reconciled",
+        "from": "RECONSTRUCT",
+        "to": "SPECIFY",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "present_spec",
+        "from": "SPECIFY",
+        "to": "SPEC_REVIEW_HOLD",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "SPEC_REVIEW_HOLD",
+        "to": "SPEC_REVIEW",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "SPEC_REVIEW",
+        "to": "CLIENT_SPEC",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "CLIENT_SPEC",
+        "to": "REPRO_AUTH",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "REPRO_AUTH",
+        "to": "REPRODUCE",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "REPRODUCE",
+        "to": "DRAFT_PLAN",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "DRAFT_PLAN",
+        "to": "REVIEW_HOLD",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "REVIEW_HOLD",
+        "to": "REVIEW",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "REVIEW",
+        "to": "CLIENT_PLAN",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "CLIENT_PLAN",
+        "to": "IMPLEMENTATION_HOLD",
+        "message": "Fictional transition only. No real permission or proof was created."
+      }
+    ]
+  },
+  "checkbox_erases_latched_takeover": {
+    "latched": {
+      "phase": "SPECIFY",
+      "takeover_pending": true,
+      "repeat_recorded": true
+    },
+    "after": {
+      "phase": "SPEC_REVIEW_HOLD",
+      "takeover_pending": false,
+      "repeat_recorded": true,
+      "message": "Fictional transition only. No real permission or proof was created."
+    },
+    "trace": [
+      {
+        "event": "report",
+        "from": "SPECIFY",
+        "to": "SPECIFY",
+        "message": "Reporting remains available. This is a local demonstration message."
+      },
+      {
+        "event": "present_spec",
+        "from": "SPECIFY",
+        "to": "SPEC_REVIEW_HOLD",
+        "message": "Fictional transition only. No real permission or proof was created."
+      }
+    ]
+  },
+  "later_repeat_control": {
+    "resolved": {
+      "phase": "SPECIFY",
+      "repeat_error": false,
+      "repeat_recorded": true,
+      "takeover_pending": false
+    },
+    "after": {
+      "phase": "SPECIFY",
+      "takeover_pending": true,
+      "message": "HELD: mandatory takeover; worker correction cannot bypass it."
+    },
+    "trace": [
+      {
+        "event": "takeover",
+        "from": "SPECIFY",
+        "to": "TAKEOVER",
+        "message": "Fictional takeover; checked in-scope solution and independent re-review required."
+      },
+      {
+        "event": "corrected",
+        "from": "TAKEOVER",
+        "to": "SPECIFY",
+        "message": "Fictional checked takeover solution supplied; independent re-review required."
+      },
+      {
+        "event": "present_spec",
+        "from": "SPECIFY",
+        "to": "SPECIFY",
+        "message": "HELD: mandatory takeover; worker correction cannot bypass it."
+      }
+    ]
+  },
+  "interruption_control": {
+    "after": {
+      "phase": "SPECIFY",
+      "takeover_pending": true,
+      "message": "HELD: mandatory takeover; worker correction cannot bypass it."
+    },
+    "trace": [
+      {
+        "event": "hold",
+        "from": "SPECIFY",
+        "to": "HOLD",
+        "message": "hold; fictional evidence invalidated where required; client decisions retained for reconstruction."
+      },
+      {
+        "event": "resume",
+        "from": "HOLD",
+        "to": "RECONSTRUCT",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "reconciled",
+        "from": "RECONSTRUCT",
+        "to": "SPECIFY",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "present_spec",
+        "from": "SPECIFY",
+        "to": "SPECIFY",
+        "message": "HELD: mandatory takeover; worker correction cannot bypass it."
+      }
+    ]
+  },
+  "guided": [
+    {
+      "name": "Changed scope",
+      "phases": [
+        "SPECIFY",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "SPECIFY"
+      ]
+    },
+    {
+      "name": "Missing gates",
+      "phases": [
+        "SPECIFY",
+        "SPECIFY",
+        "SPECIFY",
+        "SPECIFY",
+        "SPEC_REVIEW_HOLD",
+        "SPEC_REVIEW_HOLD"
+      ]
+    },
+    {
+      "name": "Fictional spec path",
+      "phases": [
+        "SPECIFY",
+        "SPECIFY",
+        "SPEC_REVIEW_HOLD",
+        "SPEC_REVIEW_HOLD",
+        "SPEC_REVIEW",
+        "SPEC_REVIEW",
+        "CLIENT_SPEC",
+        "CLIENT_SPEC"
+      ]
+    },
+    {
+      "name": "Cancel and resume",
+      "phases": [
+        "CANCELLED",
+        "CANCELLED",
+        "CANCELLED",
+        "CANCELLED",
+        "CANCELLED",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "RECONSTRUCT",
+        "SPECIFY"
+      ]
+    }
+  ],
+  "required_prerequisite_controls": [
+    {
+      "phase": "SPEC_REVIEW_HOLD",
+      "missing": "spec_package",
+      "held": true
+    },
+    {
+      "phase": "SPEC_REVIEW_HOLD",
+      "missing": "model_validation",
+      "held": true
+    },
+    {
+      "phase": "SPEC_REVIEW",
+      "missing": "spec_package",
+      "held": true
+    },
+    {
+      "phase": "SPEC_REVIEW",
+      "missing": "model_validation",
+      "held": true
+    },
+    {
+      "phase": "SPEC_REVIEW",
+      "missing": "review_route",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_SPEC",
+      "missing": "spec_package",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_SPEC",
+      "missing": "model_validation",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_SPEC",
+      "missing": "review_route",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_SPEC",
+      "missing": "spec_review_pass",
+      "held": true
+    },
+    {
+      "phase": "REPRO_AUTH",
+      "missing": "spec_package",
+      "held": true
+    },
+    {
+      "phase": "REPRO_AUTH",
+      "missing": "model_validation",
+      "held": true
+    },
+    {
+      "phase": "REPRO_AUTH",
+      "missing": "review_route",
+      "held": true
+    },
+    {
+      "phase": "REPRO_AUTH",
+      "missing": "spec_review_pass",
+      "held": true
+    },
+    {
+      "phase": "REPRO_AUTH",
+      "missing": "sound_client",
+      "held": true
+    },
+    {
+      "phase": "REPRO_AUTH",
+      "missing": "spec_client",
+      "held": true
+    },
+    {
+      "phase": "REPRODUCE",
+      "missing": "spec_package",
+      "held": true
+    },
+    {
+      "phase": "REPRODUCE",
+      "missing": "model_validation",
+      "held": true
+    },
+    {
+      "phase": "REPRODUCE",
+      "missing": "review_route",
+      "held": true
+    },
+    {
+      "phase": "REPRODUCE",
+      "missing": "spec_review_pass",
+      "held": true
+    },
+    {
+      "phase": "REPRODUCE",
+      "missing": "sound_client",
+      "held": true
+    },
+    {
+      "phase": "REPRODUCE",
+      "missing": "spec_client",
+      "held": true
+    },
+    {
+      "phase": "REPRODUCE",
+      "missing": "repro_authority",
+      "held": true
+    },
+    {
+      "phase": "DRAFT_PLAN",
+      "missing": "spec_package",
+      "held": true
+    },
+    {
+      "phase": "DRAFT_PLAN",
+      "missing": "model_validation",
+      "held": true
+    },
+    {
+      "phase": "DRAFT_PLAN",
+      "missing": "review_route",
+      "held": true
+    },
+    {
+      "phase": "DRAFT_PLAN",
+      "missing": "spec_review_pass",
+      "held": true
+    },
+    {
+      "phase": "DRAFT_PLAN",
+      "missing": "sound_client",
+      "held": true
+    },
+    {
+      "phase": "DRAFT_PLAN",
+      "missing": "spec_client",
+      "held": true
+    },
+    {
+      "phase": "DRAFT_PLAN",
+      "missing": "repro_authority",
+      "held": true
+    },
+    {
+      "phase": "DRAFT_PLAN",
+      "missing": "real_chain",
+      "held": true
+    },
+    {
+      "phase": "DRAFT_PLAN",
+      "missing": "fresh_failure",
+      "held": true
+    },
+    {
+      "phase": "REVIEW_HOLD",
+      "missing": "spec_package",
+      "held": true
+    },
+    {
+      "phase": "REVIEW_HOLD",
+      "missing": "model_validation",
+      "held": true
+    },
+    {
+      "phase": "REVIEW_HOLD",
+      "missing": "review_route",
+      "held": true
+    },
+    {
+      "phase": "REVIEW_HOLD",
+      "missing": "spec_review_pass",
+      "held": true
+    },
+    {
+      "phase": "REVIEW_HOLD",
+      "missing": "sound_client",
+      "held": true
+    },
+    {
+      "phase": "REVIEW_HOLD",
+      "missing": "spec_client",
+      "held": true
+    },
+    {
+      "phase": "REVIEW_HOLD",
+      "missing": "repro_authority",
+      "held": true
+    },
+    {
+      "phase": "REVIEW_HOLD",
+      "missing": "real_chain",
+      "held": true
+    },
+    {
+      "phase": "REVIEW_HOLD",
+      "missing": "fresh_failure",
+      "held": true
+    },
+    {
+      "phase": "REVIEW_HOLD",
+      "missing": "separate_authors",
+      "held": true
+    },
+    {
+      "phase": "REVIEW_HOLD",
+      "missing": "expected_checked",
+      "held": true
+    },
+    {
+      "phase": "REVIEW",
+      "missing": "spec_package",
+      "held": true
+    },
+    {
+      "phase": "REVIEW",
+      "missing": "model_validation",
+      "held": true
+    },
+    {
+      "phase": "REVIEW",
+      "missing": "review_route",
+      "held": true
+    },
+    {
+      "phase": "REVIEW",
+      "missing": "spec_review_pass",
+      "held": true
+    },
+    {
+      "phase": "REVIEW",
+      "missing": "sound_client",
+      "held": true
+    },
+    {
+      "phase": "REVIEW",
+      "missing": "spec_client",
+      "held": true
+    },
+    {
+      "phase": "REVIEW",
+      "missing": "repro_authority",
+      "held": true
+    },
+    {
+      "phase": "REVIEW",
+      "missing": "real_chain",
+      "held": true
+    },
+    {
+      "phase": "REVIEW",
+      "missing": "fresh_failure",
+      "held": true
+    },
+    {
+      "phase": "REVIEW",
+      "missing": "separate_authors",
+      "held": true
+    },
+    {
+      "phase": "REVIEW",
+      "missing": "expected_checked",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "spec_package",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "model_validation",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "review_route",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "spec_review_pass",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "sound_client",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "spec_client",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "repro_authority",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "real_chain",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "fresh_failure",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "separate_authors",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "expected_checked",
+      "held": true
+    },
+    {
+      "phase": "CLIENT_PLAN",
+      "missing": "review_pass",
+      "held": true
+    }
+  ],
+  "error_before_correction": {
+    "before": {
+      "phase": "SPECIFY",
+      "pending": false
+    },
+    "after": {
+      "phase": "SPECIFY",
+      "pending": true,
+      "message": "HELD: mandatory takeover; worker correction cannot bypass it."
+    },
+    "trace": [
+      {
+        "event": "report",
+        "from": "SPECIFY",
+        "to": "SPECIFY",
+        "message": "Reporting remains available. This is a local demonstration message."
+      },
+      {
+        "event": "present_spec",
+        "from": "SPECIFY",
+        "to": "SPECIFY",
+        "message": "HELD: mandatory takeover; worker correction cannot bypass it."
+      }
+    ]
+  },
+  "early_phase_takeover_route": {
+    "after": {
+      "phase": "REVIEW_HOLD",
+      "repro_authority": false,
+      "real_chain": false,
+      "fresh_failure": false,
+      "message": "Fictional checked takeover solution supplied; independent re-review required."
+    },
+    "trace": [
+      {
+        "event": "present_spec",
+        "from": "SPECIFY",
+        "to": "SPEC_REVIEW_HOLD",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "SPEC_REVIEW_HOLD",
+        "to": "SPEC_REVIEW",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "SPEC_REVIEW",
+        "to": "CLIENT_SPEC",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "advance",
+        "from": "CLIENT_SPEC",
+        "to": "REPRO_AUTH",
+        "message": "Fictional transition only. No real permission or proof was created."
+      },
+      {
+        "event": "takeover",
+        "from": "REPRO_AUTH",
+        "to": "TAKEOVER",
+        "message": "Fictional takeover; checked in-scope solution and independent re-review required."
+      },
+      {
+        "event": "corrected",
+        "from": "TAKEOVER",
+        "to": "REVIEW_HOLD",
+        "message": "Fictional checked takeover solution supplied; independent re-review required."
+      }
+    ]
+  },
+  "source_checks": {
+    "declared_embedded_model_equal": true,
+    "unknown_required_facts": [],
+    "script_open_count": 2,
+    "script_close_count": 2,
+    "canonical_exact_statements": [
+      {
+        "quote": "Allow correction within approved scope; require independent re-review before proceeding",
+        "found": true
+      },
+      {
+        "quote": "as soon as the agent repeats the same error after receiving a clear, checked correction, the supervisor/reviewer takes over.",
+        "found": true
+      },
+      {
+        "quote": "changed requirements, code, checks or relevant inputs invalidate affected earlier proof",
+        "found": true
+      }
+    ]
+  }
+}

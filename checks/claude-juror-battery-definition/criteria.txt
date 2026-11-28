@@ -1,0 +1,7 @@
+Every clause states what Battery is, must do, or excludes, in plain non-technical words (client: "Speak plainer than this. Non-technical speech only. I will not approve what I don't understand.").
+Every clause carries a Source line quoting the client's exact words; no paraphrase appears inside quote marks (client: "Quote Jackson exactly and never shorten a quote" in AGENTS.md "Work from the record, not from memory").
+Every word or reading added by an agent is marked (mine); agent-written option text is marked PICKED, approved summaries APPROVED, relayed words RELAYED (client: "Mark any decision that you create as yours").
+No clause can reasonably be read two ways that lead to different agent behavior (client: "unable to be misconstrued").
+No gap or conflict in the client's words is filled in; each becomes a numbered Q, and no Q suggests an answer (client: "You are never the client"; "Do not make a decision that belongs to Jackson").
+No two clauses contradict each other without the contradiction being named as a Q.
+Every quote cited exists verbatim in the named source (harvest files in /Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/sources/ or the original files they name).

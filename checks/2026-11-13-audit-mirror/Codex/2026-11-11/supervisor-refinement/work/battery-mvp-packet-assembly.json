@@ -1,0 +1,74 @@
+{
+  "kind": "administrative packet assembly, not independent review or runtime test",
+  "source_target": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reuse-assessment.md",
+  "target_sha256": "30812bb9ae9e035c837f48245d832a8ff53b7e87c845aaabc0d4a88259976d65",
+  "export": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REUSE-ASSESSMENT.md",
+  "export_exact": true,
+  "packet": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE.md",
+  "packet_sha256": "40f45a3402847eea86c9fa62fb8031191072a06c0a3058873e91dd8d5dd530be",
+  "target_embedded_exactly": true,
+  "source_excerpts": [
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/bat_train.py",
+      "sha256": "d423beccb64ee1eb62aa46610715a14d3f21d590c8128a3cf1a32d1c36c93922",
+      "functions": [
+        "fingerprint",
+        "check_clean_review",
+        "record_review",
+        "write_review_row",
+        "ledger_module",
+        "watcher_warning_line"
+      ]
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_ledger.py",
+      "sha256": "5a9a50ba45c77d418c7e196d2dc026ed2bf85978295a3caba770d91e0204970c",
+      "functions": [
+        "result_files_gap",
+        "waiting_for_jackson",
+        "review_trace_gap",
+        "copilot_trace_gap",
+        "cmd_approve",
+        "approval_trace_gap"
+      ]
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+      "sha256": "16c6e86f679db6df117679d518476d5f95138fbc85de9f5f868b30d48161b34e",
+      "functions": [
+        "workspace_root",
+        "default_ledger",
+        "default_state_dir",
+        "locked_places"
+      ]
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/copilot_check.py",
+      "sha256": "b0c175b682a0de5cced94b2dbbbb8c3bc7a0abebb2947d0ebd20c56d16e11c1c",
+      "functions": [
+        "log_path",
+        "manifest_dir",
+        "runs_dir"
+      ]
+    }
+  ],
+  "review_dispatched": false,
+  "embedded_contracts": [
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-ECOSYSTEM-REQUIREMENTS.md",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md",
+    "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md"
+  ],
+  "additional_functions": {
+    "bat_train.py": [
+      "after_review"
+    ],
+    "train_ledger.py": [
+      "piece_sent_row",
+      "closed_while_stalled",
+      "trace_gap"
+    ],
+    "train_watcher.py": [
+      "process"
+    ]
+  }
+}

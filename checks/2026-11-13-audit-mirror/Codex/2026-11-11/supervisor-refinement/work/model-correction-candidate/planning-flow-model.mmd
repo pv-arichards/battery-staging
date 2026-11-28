@@ -1,0 +1,76 @@
+flowchart TD
+  A["Reconstruct current spec, decisions, artifacts and holds"]
+  B["NOW: complete inspectable specification and abstract model"]
+  V{"Required source/model validation conclusive?"}
+  SRH["Required specification review: route unresolved"]
+  SR{"Required formal specification review passes?"}
+  C{"Jackson approves complete Sound standard and relevant scope?"}
+  D["Concrete isolated reproduction authorization request"]
+  E{"Separate real-test authority granted?"}
+  F["Real recorder + real validator; disclose every stand-in"]
+  G{"Fresh intended failure established with required evidence?"}
+  H["Draft bounded repair plan + independent behavior-test proposal"]
+  I{"Mandated review route verified and authorized?"}
+  J["Required review against approved contract"]
+  K{"Required review passes on current artifact?"}
+  L["Correct within approved scope; notify Jackson"]
+  M{"Same error repeats after clear checked correction?"}
+  N["Stop worker; supervisor/reviewer supplies checked in-scope solution"]
+  O{"Jackson approves reviewed repair plan?"}
+  P["Implementation held pending separate execution authority"]
+  Q["FUTURE: execute approved tasks and sensitivity gates"]
+  R{"Future details unselected: required outcome evidence, review and client acceptance?"}
+  S["Report actual accepted outcome and limits"]
+  HOLD["Hold affected work; preserve evidence; notify; continue independent authorized work"]
+  CHANGE["Global change/compaction: retain decisions, error history and pending stop; invalidate current proof"]
+  REPEAT["Confirmed repeat after checked correction: ordinary affected work held in every modeled active phase"]
+  CANCEL["Global cancel event: semantics defined in model"]
+  STOP["Stop new affected work; account for active work and unknown effects"]
+  RESTART{"Explicit restart decision?"}
+  A -->|"state and authority reconciled; pending stop retained"| B
+  A -->|"missing / contradictory"| HOLD
+  B --> V
+  V -->|"No / missing / inconclusive"| B
+  V -->|"Yes"| SRH
+  SRH -->|"route unavailable / unauthorized"| HOLD
+  SRH -->|"authorized required route"| SR
+  SR -->|"No: correct"| B
+  SR -->|"Yes"| C
+  C -->|"No: revise; recheck applicability"| A
+  C -->|"Yes"| D
+  D --> E
+  E -->|"No / unclear"| HOLD
+  E -->|"Yes"| F
+  F --> G
+  G -->|"No / inconclusive"| HOLD
+  G -->|"Yes"| H
+  H --> I
+  I -->|"No"| HOLD
+  I -->|"Yes"| J
+  J --> K
+  K -->|"No: actionable"| L
+  L --> M
+  M -->|"No"| I
+  M -->|"Yes"| N
+  REPEAT --> N
+  N -->|"checked specification solution; revalidate and re-review"| B
+  N -->|"checked plan solution; independent re-review"| I
+  K -->|"Yes"| O
+  O -->|"No: revise; recheck applicability"| A
+  O -->|"Yes"| P
+  P -->|"separate execution authority only"| Q
+  Q --> R
+  R -->|"No / inconclusive"| HOLD
+  R -->|"Yes"| S
+  HOLD -->|"new authoritative evidence / decision"| A
+  CHANGE --> A
+  CANCEL --> STOP
+  STOP --> RESTART
+  RESTART -->|"No"| STOP
+  RESTART -->|"Yes"| A
+  classDef current fill:#dceefe,stroke:#245b87,color:#102c46;
+  classDef future fill:#f2f2f2,stroke:#666,color:#222;
+  classDef hold fill:#ffe2e2,stroke:#a33131,color:#501515;
+  class A,B current;
+  class D,F,H,J,Q,S future;
+  class HOLD,P,STOP hold;

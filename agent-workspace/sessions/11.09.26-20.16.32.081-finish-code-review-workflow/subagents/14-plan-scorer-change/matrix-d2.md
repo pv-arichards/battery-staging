@@ -1,0 +1,1 @@
+# Decision matrix free-moon-329 (2026-11-10): D2 checker calls. Criteria (mine): independent judgment 5, token cost 3, failure isolation 3, build simplicity 2. Totals (computed): per pair 113; per key item 73; per set 56. Two runs identical.

@@ -1,0 +1,25 @@
+{
+  "version_output": "2.1.319 (Claude Code)",
+  "help_flags_present": {
+    "--restricted": true,
+    "--settings": true,
+    "--tools": true,
+    "--strict-mcp-config": true,
+    "--no-session-persistence": true,
+    "--permission-prompts": true,
+    "--disallowedTools": true,
+    "--max-turns": false,
+    "--model": true,
+    "--verbose": true,
+    "--output-format": true
+  },
+  "python_executable": "/opt/homebrew/bin/python3",
+  "python_version_observed": "3.14.4",
+  "limit": "Metadata from this Codex execution context; not authentication/effective policy of Jackson's producing terminal.",
+  "auth_status": {
+    "exit_code": 0,
+    "loggedIn": true,
+    "authMethod_is_none": false,
+    "apiProvider_is_first_party": true
+  }
+}

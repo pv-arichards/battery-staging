@@ -1,0 +1,16 @@
+{
+  "kind": "fresh bounded source/exact-excerpt checks; not transcript verification",
+  "primary_sha256": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+  "expected_sha256": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+  "spec": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+  "spec_sha256": "28fc892edfccbc1cb0b66c7e41431f5c68bd27db175861dbb44802ed9af2190b",
+  "exact_excerpts": {
+    "changed requirements, code, checks or relevant inputs invalidate affected earlier proof": true,
+    "As soon as the agent repeats the same error after receiving a clear, checked correction": true,
+    "Missing or inconsistent state blocks only dependent work": true,
+    "require independent re-review before proceeding": true,
+    "stopping affected work must not cut off communication": true
+  },
+  "embedded_json_equal": true,
+  "model_fact_references_valid": true
+}

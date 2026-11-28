@@ -1,0 +1,27 @@
+v22.23.4
+/Users/andre.richardson/.local/state/fnm_multishells/32788_1794189552898/bin/node
+--- npx eslint ---
+npm error npx canceled due to missing packages and no YES option: ["eslint@10.14.0"]
+npm error A complete log of this run can be found in: /Users/andre.richardson/.npm/_logs/2026-11-10T01_42_25_546Z-debug-0.log
+exit=0
+ls: /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/node_modules/.bin: No such file or directory
+ls: /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/package.json: No such file or directory
+eslint not found
+acorn not found
+esprima not found
+--- node --check ---
+exit=0
+--- expose-internals acorn ---
+acorn 8.16.0
+exit=0
+--- global modules ---
+/Users/andre.richardson/.local/share/fnm/node-versions/v22.23.4/installation/lib/node_modules
+@github
+corepack
+npm
+/opt/homebrew/lib/node_modules/@banditsoftware/lks/node_modules/esprima
+/Applications/Visual Studio Code.app/Contents/Resources/app/extensions/node_modules/typescript
+/Users/andre.richardson/.cursor/extensions/ritwickdey.liveserver-5.7.9/node_modules/acorn
+/Users/andre.richardson/.cursor/extensions/ritwickdey.liveserver-5.7.9/node_modules/esprima
+/Users/andre.richardson/.cursor/extensions/ms-vscode.vscode-typescript-next-5.9.20250603/node_modules/typescript
+npx eslint real exit=1

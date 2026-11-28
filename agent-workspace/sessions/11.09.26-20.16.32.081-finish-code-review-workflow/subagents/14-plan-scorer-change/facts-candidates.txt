@@ -1,0 +1,2 @@
+candidate pairs (item, finding index, line): [('M2', 0, 16), ('M3', 2, 17), ('M3', 3, 15), ('N2', 1, 16)] count 4
+functions: ['best_pairing', 'check_finding', 'check_item', 'check_shapes', 'load', 'main', 'matches', 'score', 'where_of']

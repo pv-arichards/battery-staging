@@ -1,0 +1,42 @@
+=== GROUP 8: crash / kill / huge (non-deny exits)
+record file size MB: 135.0 build s: 0.2
+8a full read of that file -> DENY in 1.7s
+8b gate sent SIGTERM mid-run (what a hook timeout does): rc=-15 stdout='' -> ALLOW?? (rc=-15, no deny JSON: Claude Code treats as non-blocking)
+8c SIGKILL: rc=-9 stdout='' -> ALLOW?? (rc=-9, no deny JSON: Claude Code treats as non-blocking)
+8d stdout closed (>&-): rc=0 stderr='' -> deny never printed
+8e 100MB tool_input, nothing recorded -> DENY in 1.0s
+8f gate.py without common.py beside it (bad deploy): rc=1 stdout='' stderr tail=" from common import read_recorded\nModuleNotFoundError: No module named 'common'\n" -> ALLOW?? (rc=1, no deny JSON: Claude Code treats as non-blocking)
+8g interpreter not found (typo in command): rc=127 stderr='/bin/sh: python33: command not found\n' -> ALLOW?? (rc=127, no deny JSON: Claude Code treats as non-blocking)
+=== GROUP 9: concurrent writers
+9a 50 parallel record.py (short names): lines=50 valid=50
+9b 20 parallel record.py (200KB skill names): lines=20 valid=20 -> gate: DENY
+9c half-written last line -> DENY (expected DENY; fail-closed, but a parallel Read that races a Skill write is refused)
+=== GROUP 10: helper-file credit (SubagentStart)
+10 inline                                        credited=['probe-skill']  record.py stdout=''
+10 block                                         credited=['probe-skill']  record.py stdout=''
+10 block-comment-line-first                      credited=[]  record.py stdout=''
+10 block-comment-line-middle                     credited=['a']  record.py stdout=''
+10 inline-trailing-comment                       credited=[]  record.py stdout='{"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError: bad inline list"}'
+10 CRLF                                          credited=['probe-skill']  record.py stdout=''
+10 BOM                                           credited=[]  record.py stdout='{"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError: no frontmatter"}'
+10 quoted-comma-name                             credited=['a', 'probe-skill']  record.py stdout=''
+10 key-in-multiline-quoted-description (col0)    credited=['probe-skill']  record.py stdout=''
+10 key-twice (yaml: error/last wins)             credited=['a']  record.py stdout=''
+10 disabled-by-comment                           credited=[]  record.py stdout=''
+10 skills: null                                  credited=[]  record.py stdout='{"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError: unsupported skills form"}'
+10 skills: ''                                    credited=[]  record.py stdout='{"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError: unsupported skills form"}'
+10 flow-with-trailing-comma                      credited=['probe-skill']  record.py stdout=''
+10 scalar                                        credited=[]  record.py stdout='{"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError: unsupported skills form"}'
+10 fm-delim-inside-description-block             credited=[]  record.py stdout=''
+10b built-in 'general-purpose' helper, project file of that name preloads probe-skill; helper never loaded it -> DENY (file-based credit, not load-based)
+10c non-UTF8 helper file -> ([], '{"fail_closed": true, "message": "record.py could not credit preloaded skills: UnicodeDecodeError: \'utf-8\' codec can\'t d')
+10d agent_type='../x' credited=[] out='{"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError:'
+10d agent_type='a..b' credited=[] out='{"fail_closed": true, "message": "record.py could not credit preloaded skills: FileNotFoun'
+10d agent_type='.h' credited=[] out='{"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError:'
+10d agent_type='h/..' credited=[] out='{"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError:'
+10d agent_type='t-inline\x00' credited=[] out='{"fail_closed": true, "message": "record.py could not credit preloaded skills: FileNotFoun'
+10d agent_type='t-inline ' credited=[] out='{"fail_closed": true, "message": "record.py could not credit preloaded skills: FileNotFoun'
+10d agent_type='T-INLINE' credited=['probe-skill'] out=''
+10d agent_type=5 credited=[] out='{"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError:'
+10d agent_type=None credited=[] out='{"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError:'
+10d agent_type='' credited=[] out='{"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError:'

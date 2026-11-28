@@ -1,0 +1,187 @@
+CLIENT STATEMENTS ON BATTERY (read-only pass; the client is never named)
+
+ABBREVIATIONS
+- B = /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness
+- HW = B/memory/his-words-all.md. A harvest of every message the client typed. Cited as "HW header timestamp (header line)". Timestamps are as printed in the file.
+- RUL = B/docs/specs/2026-11-03-skill-map-research/prep/rulings.md. Cited by R-number. Quote lines are his; "(note)" lines are a note-taker's and are excluded. [BS:n] and [VN:n] are that file's own pointers into ~/.claude/plans/battery-skill-suite.md and velvet-nibbling-dragonfly.md. I did not open those two plan files.
+- HWS = B/docs/specs/2026-11-05-bat-code-review-workflow/his-words-session.txt
+- DEC = /Users/andre.richardson/Documents/Codex/2026-11-16/find-skills-users-andre-richardson-desktop-3/outputs/CLAUDE-CLIENT-DECISIONS.md
+- AG = B/AGENTS.md. Cited by rule heading, not line number.
+- GCL = ~/.claude/CLAUDE.md
+
+A. WHAT BATTERY IS, SCOPE, WHO IT SERVES
+
+1. [PURPOSE, SCOPE-IN, MECHANISM, TERM] "Battery is the harness within which all work on this laptop will go in order to inherit harness rules" (RUL R89, [BS:113], dated 2026-10-29 in RUL; same wording in HW 2026-10-29T07:37 (line 2939), item 2 of a numbered reply). This is what "R89" refers to. B/GLOSSARY.md line 3 cites it as "(Jackson, R89)" but paraphrases it. Only the first clause is his words.
+
+2. [SCOPE-IN, ENFORCEMENT] "all LLM action happens within the Battery harness" and his pick "Rule plus import" (Jackson, 2026-11-09). Source: GCL, section "Battery rules (imported in every session)". These are the only two fragments quoted there.
+
+3. [SCOPE-OUT, TERM] "rubrix will be deprecated in favor of battery." (HW 2026-10-22T05:01, line 1983)
+
+4. [SCOPE-OUT, TERM] "rubrix is to be shuttered. Battery is the ew system harness" (RUL R12, [VN:230]; "ew" as written)
+
+5. [SCOPE-OUT] "We can extract useful information, but we're not utilizing rubrix going forward." (RUL R12, [BS:33]; HW 2026-11-03T07:56, line 8042)
+
+6. [SCOPE-OUT, ENFORCEMENT] "rubrics should not be anywhere in which an agent can be thwarted by its deprecated directives. I've stated this before." (AG, "Rubrix is retired", 2026-11-06)
+
+7. [PURPOSE, USERS/ROLES] "Web Lightning is no more. My team is now Kit. That's why we are starting over with battery, because it will be aligned to that. My job title has changed. That's why we're having to start over." (RUL R70, [BS:33]; HW 2026-11-03T07:56, line 8042)
+
+8. [TERM] "its KITT not Kit (thats a voice note error)." (RUL R13, [BS:34])
+
+9. [PURPOSE, SUBHARNESS] "understand what i am planning to create within the harness to know how to define what Battery must be to facilitate that" (RUL R9, [BS:29])
+
+10. [SUBHARNESS] "Squire plus more" (RUL R10, [BS:31]; HW 2026-11-03T07:5x, line 8028). He said it about what he plans inside Battery.
+
+11. [SUBHARNESS, TERM] "Squire will be there. There will also be a career tracker that is watching my work over time and my studying... So this is all career focused." (HW 2026-11-03T07:53, line 8038; the fuller RUL R69 quote ends "...to point towards the goal of the type of engineer that I want to be.") RUL R71: "The projects are going to be a part of the career system because they're tracking the projects that I'm working on, because that tells the skills."
+
+12. [SUBHARNESS, TERM] "So then call the learning system that, and then proceed back to your main tasks." (HW 2026-11-03T08:23, line 8123; RUL R11). "Gallant" is the note-taker's reading, not his typed word. The client's only typed answer in my sources is "Yes, this Mac only" (HW line 8127). It answers "Should KITT work data in Gallant stay on this Mac only, like Squire's?" (HW line 20626 repeats it as quoted by an agent).
+
+13. [SUBHARNESS] "call it Squire and continue the work in that folder." (HW 2026-10-22T07:55, line 2082)
+
+14. [SUBHARNESS, PURPOSE of Squire] "it would be the first thing i open and used throughout the day as a replacement from looking at multiple places to just Squire that consolidates the raw material into something more intuitive, insightful, and solution-oriented. it would always be open" (HW 2026-10-29T16:42, line 3763). This is about Squire only.
+
+15. [SUBHARNESS, SUCCESS/MVP of Squire only] "lets save auto updates for a future phase. manual load proven to work is the current mvp target" (HW 2026-10-29T07:23, line 2919). Also "git isnt prio for the mvp" (HW 2026-10-29T07:37, line 2939).
+
+16. [SUBHARNESS] "your sibling is Armoury who will be doing the same. its important that you set the proper harness example for it to emulate. you are creating the blueprint for it" (RUL R67, [BS:26]). Narrowed by his later "You're putting too much thought into armory and you're getting sidetracked. All you needed to know is that you're creating a harness that will be sampled by a system on my home laptop." (RUL R14, [BS:42]; HW 2026-11-03T08:29, line 8155 has the same text; the rest of that message was not read).
+
+17. [SCOPE-IN] "Yes, this Mac only" (RUL R14, [BS:40]). This is the answer to a question about KITT work data. Related success item (note-taker): "Clean for the home laptop to sample; no KITT work data".
+
+18. [USERS/ROLES, SCOPE-OUT] Jury: Jackson directed "not all of that should be your responsibility. take the ones that pertain to jury and then open agent windows to handle related ones" and "all agent you open should be under the same rules and invoking the same uniform skills to fulfill my orders" (AG, "Shared rules for Jury and related work chats"; the same text is in docs/agents/agent-help-work-contract.md).
+
+19. [SUBHARNESS, MECHANISM] "its only in jury mode would they all lock in to a new protocol yet tailored specifically to their available settings, commands, and documentation." Context: "this is why i suggested a harness since outside of jury mode, each LLM has their own independent processes to follow." (B/docs/agents/2026-11-11-client-directions.md, "Exact client answer", message identity 01a1cc6a-99e3-70f3-b04e-ce61adf54dae)
+
+20. [SCOPE-IN, USERS/ROLES] "narrow the scope to just codex and claude who will use this "help"." (same source, "Exact client answer"). The same record says later answers (U30-U31) prefer Copilot/Glean for jurors.
+
+B. PURPOSE AND FAILURE TARGETED
+
+21. [PURPOSE, FAILURE-TARGETED, SUCCESS/MVP] "i aim to not make agents reliable but to make Battery reliable enough so that we define and refine as much as we can via strategy and methodical deterministic planning upfront, so that we spend less time correcting iteratively avoidable and repetitive issues, after the fact. i would rather the token spend during the planning phases than in the implementation and review phases." (2026-11-11 directions file, "Exact client answer")
+
+22. [PURPOSE, FAILURE-TARGETED] "another aim of that is to find the PoFs, weak points, weak links, gaps, inconsistencies, conflicts, redundancies, friction points, ahead of time so that agents can glide through implementation and review phases with minimal issue. and anything that we fail on, we log, document, triage and use to fine tune Battery into the most perfect (in my opinion as in what works best for me) design possible." (same source)
+
+23. [FAILURE-TARGETED] "...but this should all be in the effort to reduce the amount of error agents can introduce into Battery and its internals due to their root faults." (same source)
+
+24. [PURPOSE, MECHANISM, FAILURE-TARGETED] The "train": "Essentially, we are creating workflows so that it works, where all agents have to do is get on the train. It will take it from station to station until it's complete and the agent gets off, it's done. If an agent needs to reiterate, that is built into the workflow." (HW 2026-11-03T09:24, line 8372; RUL R82 [BS:98])
+
+25. [PROPERTY, FAILURE-TARGETED] "workflow orchestration is how we ensure that what I give an agent is what every agent does deterministically. The output should be relatively the same no matter the input. It should work along the same rails." (HW 2026-11-03T09:24, line 8372)
+
+26. [FAILURE-TARGETED] "...so that there are less, if not any, instances where agents are jumping the tracks, derailing totally from the workflow, or filling in the gaps or adding in their own rails or their own processes into the workflow that throws it off..." (HW 2026-11-03T09:24, line 8372)
+
+27. [PROPERTY, SUCCESS/MVP] "It should be as frictionless as possible for agents to do their job as it is for me to get the type of output out of an agent that I am expecting at all times." (HW 2026-11-03T09:24, line 8372; RUL R82)
+
+28. [FAILURE-TARGETED] "You have designed this workflow to deliberately fall off the rails and never make it to station Z... This is exactly what this workflow that you're working on is to prevent." (HW 2026-11-05T09:13, line 11095; shortened)
+
+29. [PROPERTY, ENFORCEMENT] "You go through it and you first ensure that it all makes sense as a systematic flow from station A to Z, each station covered, and each path covered with fail-safes to get the agent back to the main rail in order to always get to station Z." (HW 2026-11-06T09:08, line 11977)
+
+30. [PURPOSE, FAILURE-TARGETED] Review train origin: "I want for agents to be able to review their own work in a sequence of steps that increases the probability of agents finding and correcting their mistakes... Right now, agents are consistently hitting the max allowed number of drafts... because there is no sequence of steps or workflow that they systematically follow" (HWS, 2026-11-05T05:40; the middle of the message is elided). Its first draft ended: "Then I want it sent to Glean for a final review. And when Glean passes it, then it comes to me for approval." Glean was later replaced by Copilot, and Copilot was dropped as a requirement on 2026-11-17 (AG, "Plans pass review in three rounds at most").
+
+31. [ENFORCEMENT, FAILURE-TARGETED] "if an agent is skipping steps, blocked, failing, running in a loop, wasting tokens, or drifting from their task, the main agent must catch this in order to correct it so that agents are not failing in silence, delaying completion of their overall task." (HWS 2026-11-05T05:43)
+
+32. [SUCCESS/MVP] Train success, exact answer 2026-11-05: "the agents are not doing what you keep failing to heed: STOP USING TRAINING DATA. RESEARCH AND SKILLS ONLY. OTHERWISE I WILL REJECT YOU. IF THERE ARE STEPS IN THE PROTOCOLS THAT I APPROVED TO BE THERE THEN ALL STEPS MUST BE FOLLOWED WITHOUT EXCEPTION OR IMMEDIATELY STOP WHAT YOURE DOING AND FLAG IT TO ME - YOU ARE NOT THE CLIENT. COPILOT IS NOT THE CLIENT. IF ITS NOT WHAT I WANT THEN DONT DO IT" (B/docs/specs/2026-11-05-bat-code-review-workflow/interview-log.md, Q1). The same answer also picked "No more draft-limit hits", "Round 2 finds no blockers", "You find nothing it missed" and "Tokens below 783,079".
+
+33. [SCOPE-IN] One install way: "Every skill gets installed the same way as every other skill. There is only one way that skills on this system for battery will be installed. And it will be the way that it is done going forward, so that you don't have to keep asking me the same question, because there's no reason why it should differ." (interview-log.md, Q3; also HW 2026-11-0x, line 11132 region). Also "the same way as the other battery skills" (HW 2026-10-30T05:58, line 4274) and "Let it live with the rest of the battery skills." (HW 2026-10-31T01:25, line 4845). Also "Fix the red team skills to load without failing... All of the skills should work from the same place because they're all stored and symlinked the same way." (HW 2026-11-04T23:16, line 10369)
+
+34. [SCOPE-OUT] Out of scope for the train (answer "Replies + handoffs as work types, jackson-richards/ clean-up, Copilot writing code, Copilot effort map"; interview-log.md Q2). Intent: B/docs/specs/2026-11-05-bat-code-review-workflow/intent.md.
+
+35. [PROPERTY, SUCCESS/MVP] "I want gate one fixed. I want it to test that work passes and not just runs." (2026-11-09; B/docs/specs/2026-11-05-bat-code-review-workflow/state.md, open item 2). Also "For the done list gap, the answer is yes." (2026-11-09; state.md, item 10: the agent's done-list needs his yes before work starts). Also "My thought was that we were finishing the work on the code review workflow before we moved on to the skill router." (state.md, "Order").
+
+36. [ENFORCEMENT, MECHANISM, TERM] Helper watching: he chose "Block live (today wins)" over his earlier "Gate only flags", for helper watching only (B/docs/adr/0003-watcher-blocks-helpers-live.md; this is an agent's paraphrase of his pick, not his typed words).
+
+C. THE SKILL MAP / SKILL ROUTER (a Battery component)
+
+37. [PURPOSE, MECHANISM] "my goal is to reduce the amount of skills on this system by creating a suite of skills that will be used within a skill map that routes agents to these skills depending on the scenario the agent finds itself in." (HW 2026-11-03T06:12, line 7753; RUL R1 [BS:7])
+
+38. [PROPERTY] "i dont want any redundant skills anymore on this system as a goal" (HW 2026-11-03T07:19, line 7886; RUL R4)
+
+39. [PROPERTY, FAILURE-TARGETED] "it cant continue without your skill map so you are the new priority to ensure agents can work on the harness without relying on training data and vibes and with a commitment to doing things the right way from the start so theres less iterative work on your mistakes which derails entire projects permanently" (RUL R72, [BS:38])
+
+40. [PROPERTY, ENFORCEMENT] "No agent should work without a plan, without a refined prompt, without spec-driven development, source-driven development, doubt-driven development, reasoning skills. The Carpathy discipline, and that's just to begin with... agents cannot do anything if they are not working from a plan that has been vetted with the research and the skills that gives them the expertise and the know-how to proceed." (RUL R64, [BS:91]; middle elided). RUL R79 replaced the "skills before the plan" reading, not the rule itself.
+
+41. [MECHANISM, PURPOSE] Reframe: "there are hundreds of skills available to an agent. That they are not efficiently using. So what tasks do agents mainly do that can be broken up into a series of steps? From when an agent starts to when it finishes. What skills should be appearing in those moments to guide them from start to finish?" (RUL R79, [BS:95])
+
+42. [ENFORCEMENT] "Once we establish that framework, then we can begin to add the enforcements to make it all stick. But first, we need to know what we're enforcing to know how to enforce it." (RUL R81, [BS:97])
+
+43. [PROPERTY] "what Anthropic says to do is always the default and tie breaker" (RUL R18, [BS:79]). AG, "Anthropic's advice wins, with Jackson's approval" has his 2026-11-06 version: "going forward, go with whatever Anth recommends if it conflicts with something i state that i want. if it advises how to do something diff then follow its advice. but tell me so i may approve otherwise thats you making decisions from me"
+
+44. [PROPERTY] "dont just "wing it" or figure it out as you go. nothing you do should ever use that approach. thats junior" (RUL R20, [BS:81])
+
+45. [PROPERTY, FAILURE-TARGETED] "if you didnt research it, then any "inf" line is junior- (junior and below) and thus rejected as you intentionally introducing virulent, cancerous poison into the code" (RUL R26, [TH:204])
+
+46. [PURPOSE, PROPERTY] Router intent (B/docs/intent/skill-router.md): "When I send a prompt, based upon what type of prompt I'm sending... should signal and trigger automatically... There should be no manual invocation. It's automatic. On every prompt, there should be a skill that is in the agent's purview that it must call as long as that skill is relevant". Why: "ensure that the "personality" of the agent remains consistent throughout the session. And that only happens if they have the knowledge base to form a senior and above level of expertise... never want to be speaking to an agent that is operating from a junior and below level of expertise. And that is demarked by an agent's use of no skills or external research to justify or support anything an agent does, claims, says, thinks, or outputs." (The Why quote is cut at 400 characters.)
+
+47. [ENFORCEMENT] Router decisions (B/docs/intent/skill-router.md, table). Q5: "Hybrid", then a correction. The router's own file notes "Everything fails closed... The ONLY exception: when no skill fits or a skill can't be found". Q10: "it only counts in any situation if the agent shows proof of actual usage. agents are also known to skip parts of the skill even when using it". Q13: "Small slice, both. get the mvp working now first and then add more". Q11: "Every turn".
+
+48. [ENFORCEMENT] "Everything else is fail close." and "that skill checking script is the one exception where if the skill cannot be found, you don't block, you just tell me so I can fix it." (quoted in B/docs/specs/2026-11-06-skill-router/spec.md, section 1; sourced to R:264).
+
+49. [PROPERTY] "You will have a plan in place that guides every single sequential step that you take, scoped out before you touch anything in this system. No exceptions." (B/docs/intent/skill-router.md, "Constraints"; also memory/HANDOVER-2026-11-06-0128.SUPERSEDED.md)
+
+50. [SUCCESS/MVP] "get the skill router functional for agent use. then we can revisit enforcement after, if thats what youre asking me to decide right now. else, i still dont understand" (B/docs/specs/2026-11-06-skill-router/spec.md, section 1; B/memory/HANDOVER-2026-11-06-0139.md)
+
+D. RULES THE CLIENT STATED IN AG (PROPERTY / ENFORCEMENT). Dates are as printed in AG.
+
+51. [PROPERTY] "You should not present anything to me that you would not sign off on first." (2026-10-31). Also "Agents are not to send me anything to approve if they would not approve it themselves. That was the whole point of you being in this role so that you made sure that your work was sound before you gave it to me." (2026-11-12)
+
+52. [PROPERTY, ENFORCEMENT] "when things like this happen, i must be notified immediately. fail closed on everything should be applied everywhere. let nothing silently fail. find out why." (2026-11-02). Also "I do not want you to block because you can't find a skill. Fail closed in this instance means that if there's an issue, you bring it to my attention. You can't do that if you block yourself." (2026-11-04). RUL R33 has an earlier definition: "It should just flag to me that there is something wrong with the skill that needs to be investigated... fail closed where if it's discovered, you need to bring it to my attention so that I can immediately address it." [VN:231]
+
+53. [PROPERTY] "Whatever I agreed upon is what these tests are to ensure you have implemented." (2026-10-31)
+
+54. [PROPERTY, USERS/ROLES] "you need to be outsourcing menial work to other agents so that you preserve your context for core orchestration. You don't do work. You plan, you delegate, you review, and then you report to me." (2026-11-10). Also "get the job done. stop stopping" (2026-11-11).
+
+55. [PROPERTY, USERS/ROLES] "Mark any decision that you create as yours from now on... You are not the client." (2026-10-31). Also "any write commands to anything to git i must approve" (2026-10-31).
+
+56. [PROPERTY] "Nothing should be living in your memory. You have a whole workspace so that all of your memory goes there." (2026-11-06, shortened). Also "Never do work holistically. Always break up your tasks into small chunks, small partitions of work that are manageable for any agent to tackle and finish the way that it should be" (2026-11-06). Also "dont attack the symptoms, kill the root." (2026-11-06).
+
+57. [PROPERTY] "Nothing should be guessed about this entire work that you're doing without a justification as to why you could not source it." (2026-11-06). Also "Stop using line numbers when information can change at any moment..." (2026-11-10).
+
+58. [PROPERTY] "Speak plainer than this. Non-technical speech only. I will not approve what I don't understand." (2026-11-11). Also "Say what you need to say in as few words as possible." (2026-11-10).
+
+59. [ENFORCEMENT, MECHANISM] "utilize the steps of the code review workflow to review your work because the way you do it is asinine" (2026-11-09; AG, "Plans pass review in three rounds at most"). This is his reason for review via bat-code-review-workflow. Also "the third round should really be close to impossible to get to." (2026-11-05) and "It should not take you more than 3 at the extreme." (2026-10-31).
+
+60. [PROPERTY, TERM] Helpers: "For small tasks, launch subagents because there's no reason why you need to be doing research on Opus when you could use a Sonnet agent for that, or a Haiku." (2026-10-31). Also "Stop talking to me about Opus. I know you're on Opus. I put you on Opus." (2026-11-13). AG says this is now a host-native-model rule: "Change whatever this is that limits you to think that sonnet and haiku is applicable to you..."
+
+61. [SUBHARNESS, ENFORCEMENT] 2026-11-11 and 2026-11-12 Jury rulings:
+ - "The point of me invoking the interview and grill skills was for you to follow the format that's there."
+ - "This is not multiple choice. Do those skills that I talked about not state that any time you query me, you grill me, you interview me, it requires multiple choice questions..."
+ - "I think the more important thing would be to try to figure out what exactly went wrong before we start trying to replace anything."
+ - "do not hold back questions you should be asking. thats what "Questions for you" is for"
+ - Picks: "c" (diagnostic proof, model variety) and "all your recs" (three conditional policies).
+
+E. DEFINITIONS OF DONE, MVP, SUCCESS (DEC and the 2026-11-11 directions)
+
+62. [SUCCESS/MVP, PROPERTY] "Ensure that you know that the definitions of done are not just generic, they are granular. They are definitively broken down so that there is no question what qualifies as done for that particular task." (DEC, Record 437, direct message to Claude)
+
+63. [SUCCESS/MVP] "we will not be pushing anything up until Battery passes MVP for which DoDs have yet to be confirmed or recorded." (2026-11-11 directions file, "Exact client answer"). Also "from now on, the only way to determine the DoDs requires agents invoking the interview/grilling skills."
+
+64. [ENFORCEMENT] "agents must also assign estimates to their todos so that the appropriate amt of attn can be assigned to them such as how many subagents to assign to them, how many jury members need calling, how intense and comprehensive the scrutiny of the code review processes." (2026-11-11 directions file). Also "implemented utilizing official docs or reputable sources of info coming from research, skills, company resources, and GH repositories only. any other requires justification." ("By the Book")
+
+65. [PROPERTY, USERS/ROLES] "Those are questions to be deliberated with Codex. And if necessary, it is to be using the jury skill to come to those conclusions. Ensure that you are keeping track of all of your questions so that they are not forgotten." (DEC, Record 466)
+
+66. [ENFORCEMENT, PROPERTY] "Yes, you may read. That's Codex, where it should live. Codex is the coordinator, so you are to follow what it is stating. Do not hold up the process with unnecessary guard blocks." (DEC, Record 764). Also "Correction, ask Codex where it should live." (DEC, Record 786).
+
+67. [PROPERTY] "Explain simply, non-technical speech only. Stop making it hard for me to understand so I can make a quick decision." (DEC, Record 569)
+
+68. [SUCCESS/MVP, MECHANISM] "Final stage is called complete. Are you asking how to estimate and point cards during the grooming process? If so, then you can research how SDLC defines how that process should go so that it becomes a deterministic protocol that agents can follow from here on end." (DEC, Record 803)
+
+69. [PURPOSE, MECHANISM] "Not as an entire rail, but a series of rail modules, such as the rail for designing and coding and documentation and spec writing, research, etc., etc." (HW 2026-10-31T04:33, line 5180). Also "Battery is to be capitalized. It's a formal name of the system." (HW 2026-10-31T04:51, line 5204).
+
+70. [PROPERTY, TERM] "I know the standard principles from my training" <--- this will always equate to "No, I don't know enough about {xvyz}" which means you need to gain official knowledge and expertise and nothing left. i know i will say that dozens more times until its enforced" (HW 2026-10-22T07:26, line 2049, shortened; "enforced" is his own word for what Battery must do)
+
+71. [PROPERTY] "These skills are formatted to a different system called Sapient... that requires a separate phase, because that means that we have to formally identify what this harness is, battery, in order to know how to reformat these skills for what battery is." (HW 2026-11-02T14:35, line 7313; shortened). RUL R22: "these will be updated for Battery as these are coming from a diff harness from another system".
+
+72. [SUBHARNESS, PURPOSE] Second-hand relay inside the task text: "It should update the old route with what you currently have been given. The old route needs revamping and formalizing." This is a reported client answer, not found in my assigned sources. UNCONFIRMED-SPEAKER (relayed by an agent; the original was not opened).
+
+CONFLICTS AND NOTES
+- Fail closed versus flag-only. RUL R32/R33 ("Gate only flags", flag, never block) conflicts with the router's Q5 (everything fails closed), AG "Fail closed", and the ADR 0003 pick (block helpers live). The client has chosen a different answer at different dates.
+- Copilot is no longer a requirement (AG, 2026-11-17). Glean was replaced by Copilot on 2026-11-05 ("Copilot replaces Glean"; GLOSSARY.md, "Outside review"). The older review-train flow therefore differs from the current one.
+- "Gallant" is the note-taker's name (RUL R11 note). No client-typed definition of Gallant exists in my sources beyond items 11 and 12.
+- Dates follow the harvest headers (HW) and the dates AG prints. I did not check the harvest timestamps against the raw sessions.
+- The glossary is a proposal. It says "Each Avoid line and each role wording is (mine), awaiting Jackson's confirmation; only the quoted words are his." Its quoted client words are "all agents have to do is get on the train.", "Copilot replaces Glean", and "this should never happen anymore: 'reviewed all 7 files at once'".
+- The harness has no client-defined Battery MVP yet. Per the 2026-11-11 directions, "DoDs have yet to be confirmed or recorded". Squire's MVP target appears in item 15, but it is not Battery's MVP.
+- No client statement in my sources defines how Battery relates to Druid. "Druid" appears only in B/checks/mvp-concurrent/*, which is outside my assigned sources and is agent coordination text, not his words.
+- Squire and Gallant are things he builds inside Battery (items 10-12). Armoury is a sibling harness that samples Battery (item 16).
+
+SOURCES NOT READ OR NOT FULLY READ
+- ~/.claude/plans/battery-skill-suite.md, think-of-all-the-tranquil-hamming.md and velvet-nibbling-dragonfly.md. These are the originals behind RUL's [BS], [TH] and [VN] pointers, and they are not in my assigned list. The quotes above rest on RUL's excerpts.
+- B/docs/specs/2026-11-05-bat-code-review-workflow/{task_plan.md, rail-plan.md, trial-plan.md, mine-decisions*.md, todo.md}. I only grepped them, because they are agent-written plans that quote him. I did not read the Q&A traces in full.
+- HW (3.8 MB, 34.7k lines). I read only messages matching battery/squire/gallant/druid/MVP/rails/train/forest and the first ~90 results. Many later messages in HW are agent reports or system text mixed into the harvest. I excluded those or treated them as unconfirmed.
+- B/memory/HANDOVER-*.md, LEDGER-2026-11-04.md and COMPACT-PROMPTS.md. I read only the quoted client lines (for example the 2026-11-04 "Resolve the issue with the five before you move on... You're not the client." message). They overlap with HW.
+- The tail of DEC after Record 803 (receipts) and its non-"user" records. I extracted only the direct client records.
+- GLOSSARY.md and AG client quotes outside the ones listed. I extracted AG by pattern, so a few client quotes without the "Jackson" tag could be missing.

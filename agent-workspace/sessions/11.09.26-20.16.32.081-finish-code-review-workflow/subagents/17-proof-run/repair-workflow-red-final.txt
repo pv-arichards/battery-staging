@@ -1,0 +1,248 @@
+PASS §1 bad input gives BLOCKED, names the field, makes no agent call
+PASS §5 §9 finders that opened their files and find nothing: CLEAN in one round, nothing after the finders
+PASS §2 650 lines at 300 per piece: 3 find calls plus the whole-work finders, all together
+PASS §3 knock: high gets 3 refuters and needs 2 not-refuted; low gets 1; refuted gets no root or fix
+PASS §13 X9 no refute starts before every finder of the round has ended (replaces the §3 no-barrier test)
+PASS §13 X9 the retry wave of unread finders also ends before any refute starts
+PASS §3 two causes: different files fix together, a shared file fixes one after the other
+PASS §3 retry only the failed piece; a second throw makes it unresolved and the run goes on
+PASS §3 §5 stuck helper: one null piece finder is survivable, all round-1 finders null is BLOCKED
+PASS §9 M4 five causes in one round: all rooted that round, at most 3 at once as a pool (no barrier), no waiting: log
+PASS §4 findings never close: 3 rounds, the council meets in round 3 with no fix after it, REPLAN with a report
+PASS §4 early council: round 2 open count not below round 1 means council right after round 2
+PASS §4 a finding first seen in round 2 and open in rounds 2-3 only is not stuck: GAVE_UP, stuck [] (Jackson: "3 rounds, then re-plan once"; re-plan needs the same finding open in all 3)
+PASS §4 §9 report-only: no fixer, council or after-check; REPORTED with proposals
+PASS §2 round check: built with a check command runs check:r<round> first and feeds piece finders its result
+PASS §9 M2 built + fix: round check is the "before", ONE check:after:r1 follows all fixes; exit 0 keeps both fixed
+PASS §9 M2 a failing after-check, or a runner that did not run, unresolves every fix of the round
+PASS §9 M2 a passing round check still sends the cause to its fixer, with the round-check result and the new-test text (2026-11-06: replaces the "add a check" text)
+PASS §3 (2026-11-06) round 2 reads only the lines the fix changed: not the unchanged files, not the pieces beside an open finding, no lens; a round after no change reads nothing
+PASS §2 §9 every call has model sonnet, a contract agentType, a contract label, a phase and a schema
+PASS §4 never more than 3 find rounds plus 1 council, whatever the responder does
+PASS §4 report-only roots every cause (at most 3 at once), so every live finding carries a proposal
+PASS §5 CLEAN is refused while any finding is unresolved
+PASS §6 workflow.js has no clock, randomness, local names, paths or models other than sonnet and haiku
+PASS §4 §12 X3 every open finding declined with a proposal gives WAITING_ON_OWNER at once when nothing changed; declined with changes gets the after-check and another find round first
+PASS §3 §9 H5 seen findings (not fixed) are not raised again; FIX FAILED ones are
+PASS §2 a finding with an empty failure is dropped
+PASS §3 a weak root is still fixed
+PASS §9 H1 a finder that never returned is not a clean read: no CLEAN, BLOCKED names the missing labels
+PASS §9 H2 a finder that opened nothing, or not its own piece, counts as missing
+PASS §9 H3 a refuter that could not judge never knocks a finding down: unresolved, then re-knocked
+PASS §9 H4 "fixed" needs a real change inside the root: empty changed or a path outside after normalising is unresolved
+PASS §9 H4 every changed file is re-checked next round; a changed file that is not a target becomes a new target
+PASS §9 H5 a repeat of a fixed finding becomes a new open FIX FAILED record, whatever the finder wrote
+PASS §9 M1 two fixers that changed the same file: the later one is unresolved and the file is re-checked; fixer prompts list their files
+PASS §9 M3 a fixer that throws: the follow-up prompt warns files may already be edited; after two throws the run stops at Jackson and no file is read whole
+PASS §9 M4 twelve causes are all rooted in round 1, at most 3 at once; no council when nothing failed
+PASS §9 M5 the REPLAN report lists the declined findings with their proposals under needsOwner
+PASS §9 M6 a changed path spelled with "//" still re-checks its changed range; the last piece runs to the end of the file
+PASS §9 M7 council: the chair reads the three converge results after all of them, and the root it picks is the one fixed
+PASS §9 L1 pieceLines below 50 is floored to 50; more than 200 pieces is BLOCKED "work too large for one run"
+PASS §9 L2 the refuter's severity is used: the most severe among the refuters that kept the finding
+PASS §11 N1 a cause demoted by a file clash is re-knocked next round; refuted means fixed, and the run ends CLEAN
+PASS §11 N2 the runner says whether it ran: plain words in a passing output do not demote; ran false does
+PASS §11 N3 a judged finding whose root call failed stays open in all 3 rounds: the council meets in round 3, then REPLAN (no round 4)
+PASS §11 N4 trust couldNotJudge: a refutation that quotes path:line stands; "could not open" without a quote stays unjudged
+PASS §11 N5 the 200-piece limit is for the starting targets only: a changed non-target file is still re-checked
+PASS §11 N6 the clash check covers the council fix: it and a regular fix of one round that changed one path demote the later (the council now fixes only after round 2)
+PASS §11 H2 a whole-work finder that opened only a non-target path counts as missing
+PASS §12 X1 a refutation without a path:line quote keeps the finding unresolved (high and lower); a quoted one still refutes
+PASS §12 X1 the re-check of a demoted finding follows the same rule: an unquoted refutation does not make it fixed
+PASS §12 X2 an unread piece plus a live finding is BLOCKED naming the label, in report-only and fix mode; so is an unread whole-work lens
+PASS §12 X3 declined with a changed path: check:after:r1 runs and a round-2 finder reads the changed file; declined with no change may still wait on the owner
+PASS §12 X5 a huge or non-finite line count is BLOCKED with zero calls before any piece is built; non-integer and negative are rejected; exactly 200 pieces still runs
+PASS §12 X6 "fixed" needs classSearch and readBack (2026-11-06: built work no longer needs an addedCheck; the new test replaces it); a complete reply still fixes
+PASS §12 X7 report-only with a live finding whose root call returned nothing twice is BLOCKED: "no root proposal" and the finding id
+PASS §12 X8 lines 0 is a valid measured count: one finder call, one whole-file piece
+PASS §12 X6b "fixed" with classSearch and readBack filled and blank evidence stays fixed: classSearch is the class-search gate, evidence may be blank
+PASS §13 X9 one dedupe:r<round> call (jx-investigator, phase Find, with a schema) when a round has two or more new findings; none with fewer
+PASS §13 X9 a group {keep, same}: same ids become duplicate with sameAs, the kept one gets copies; duplicates are never knocked, rooted or fixed and are not open
+PASS §13 X9 ignored groups (keep not a finding, an id in two groups, keep inside same) and a null or malformed reply: every finding is knocked as today
+PASS §13 X9 earlier-round findings are never sent to the dedupe call, and a group whose keep is an earlier-round finding is ignored
+PASS R5a a finder call that throws twice is in result.failures as { kind, label, detail, errors } with both messages, and the round logs it as failed; a single throw leaves no entry
+PASS R5a a fixer call that throws twice is in result.failures as { kind, label, detail, errors } with both messages, and the round logs it as failed
+PASS R5a a refuter call that throws twice is also a call entry (any helper call, not only finders and fixers)
+PASS R5a BLOCKED because every finder threw twice still returns one call entry per finder
+PASS R5b a finding with a missing or broken where, problem or failure is in result.failures as { kind: "finding", label, detail, raw }; detail names what was missing
+PASS R5b raw is the problem text cut to 500 characters; a problem of exactly 500 stays whole; no problem gives an empty raw
+PASS R5b one reply with valid and invalid findings: every dropped finding gets an entry, the valid one is kept and has none
+PASS R5c a refuter that keeps a finding with evidence that has no path:line counts as unjudged: the finding is not surviving (high, medium, low)
+PASS R5c high severity needs 2 keeps that each cite path:line: keeps without it count as unjudged, not as keeps
+PASS R5c in fix mode a keep without path:line leaves the finding unjudged: it is not fixed and the run is not CLEAN
+PASS R5d BLOCKED from bad input or too large a work (zero agent calls) carries failures as an empty array
+PASS R5d CLEAN, REPORTED and WAITING_ON_OWNER results carry failures as an empty array when nothing failed
+PASS R5d GAVE_UP, REPLAN and a BLOCKED run with an unread finder carry failures as an array (empty for GAVE_UP and REPLAN when nothing threw)
+PASS R6a the dedupe prompt of a round with 201 new findings holds the first (R1-1) and the last (R1-201) of them, and all 201 ids
+PASS R6a 201 findings of one fault in one round give 200 duplicates, 1 knock, 1 root and curve [1]
+PASS R6c a finder that throws a non-Error value twice: every entry of errors is a string (an ordinary Error keeps its message)
+PASS R6c a fixer that throws a non-Error value twice: every entry of errors is a string
+PASS R6d a dropped finding whose problem is an object, a number, an array or a boolean gives raw "" (valid or broken where)
+PASS R6d a dropped finding whose problem is a string keeps up to 500 characters of it (500 whole, 501 cut, white space kept)
+PASS C10a a missing or invalid maxAgents / maxLines (missing, 0, -1, 1.5, "5", NaN, null) is BLOCKED with that field named exactly, zero calls, agentsUsed 0
+PASS C10b work cap: the lines of all targets (a path counted once, first entry) over maxLines is BLOCKED with zero calls; at maxLines it runs; the check comes before the 200-piece limit
+PASS C10c maxAgents 1: exactly one call, BLOCKED, error starts "agent cap reached: maxAgents 1", names the calls not made, agentsUsed 1, nothing in failures
+PASS C10c the error lists at most the first 20 refused labels, each once
+PASS C10d exact need: a clean run needs 5 calls, so maxAgents 5 gives CLEAN with agentsUsed 5 and maxAgents 4 gives BLOCKED
+PASS C10e retries count: a finder that throws once then returns needs 6 calls; cap 6 gives CLEAN with agentsUsed 6, cap 5 gives BLOCKED
+PASS C10f cap during the knock: two findings and maxAgents = 5 finders + the dedupe + 1 refuter gives BLOCKED (never REPORTED), calls equal to the cap, the error names the refused refute: label
+PASS C10g sweep: a fixed finding ends CLEAN with K calls; every cap from 1 to K-1 gives BLOCKED with exactly cap calls and never more; cap K gives CLEAN
+FAIL C10h agentsUsed is on every result and equals the helper calls started; the result has no field beyond the listed ones (train runner added blockingCurve, round2Blockers, stuck, trainRunId)
+  CLEAN: the result fields
++ actual - expected
+
++ '["agentsUsed","blockingCurve","curve","error","failures","featureStop","findings","helpersOnFailedFixes","report","round2Blockers","rounds","runId","stuck","targets","trainRunId","verdict"]'
+- '["agentsUsed","blockingCurve","check","curve","error","failures","featureStop","findings","fix","helpersOnFailedFixes","kind","report","round2Blockers","rounds","runId","stuck","targets","trainRunId","verdict"]'
+
+PASS T1 every result carries targets: the input target paths in input order (CLEAN, REPORTED, BLOCKED with a valid list), [] when the list is not valid
+PASS C10i a fixer that throws once is retried and the retry counts: every cap below the need is BLOCKED, the cap at the need is CLEAN
+PASS C10j the council path: a run that never closes (it reaches the council) never makes more calls than the cap, and every cap below its need is BLOCKED
+PASS V17 a keep whose evidence writes the place as "<path> line 5" (no colon) is unjudged, not kept: the refuter instructions must therefore ask for path:line
+PASS R6-A1 a helper that throws a value with a non-text message or a plain value twice records the message as text: {message:42} gives "42", 42 gives "42", null gives "null", an Error keeps its message
+PASS R6-A1 a thrown value that cannot be turned into text (no prototype, or a message getter that throws) still records the failure, with two text entries
+PASS R6-A3 the script's own whenToUse hint names the two required caps, maxAgents and maxLines
+PASS US2 fix mode runs at most 3 find rounds (was 6), whatever the responder does; report-only stays 1
+PASS US2 the same finding open in all 3 rounds: verdict REPLAN with the stuck findings, the council still meets, no round 4, no fix in round 3
+PASS US2 not stuck: findings that are fixed and replaced by new ones each round end GAVE_UP with an empty stuck list (never REPLAN)
+PASS US2 a fixed finding that the finders raise again in every round (FIX FAILED chain) is the same finding: REPLAN
+PASS US2 report-only never returns REPLAN, even when every finding stays open
+PASS US2 blockingCurve: one entry per round with the high and medium counts still open at its end; curve keeps counting every open finding
+PASS US2 round2Blockers: true only when round 2 finds a new high or medium finding
+PASS US5 models: with no map every helper call runs on model sonnet with effort medium
+PASS US5 models: each helper type runs on the model and effort mapped for it; a role left out keeps the default
+PASS US5 models: any model other than sonnet or haiku, an unknown role or effort, or a malformed map is BLOCKED naming models, with zero calls
+PASS US5 trainRunId: copied into the result on every verdict, null when absent; a non-text or empty value is BLOCKED naming trainRunId
+PASS G11 trainRunId is required: a call without it is BLOCKED naming trainRunId, with zero helper calls (rail-plan.md G11; bat_train.py refuses a result without it)
+PASS US5 the script's own whenToUse hint names the new optional inputs models and trainRunId
+PASS 2026-11-06 fixer rule: the fixer prompt quotes Jackson's rule in his words
+PASS 2026-11-06 fixer rule: the fixer answer schema requires a boolean addedFeature and text featureNeeded
+PASS 2026-11-06 fixer rule: addedFeature true is declined and goes to Jackson (needsOwner), whatever status the fixer gave
+PASS 2026-11-06 fixer rule: a feature-adding fix is kept on the result and stops the run
+PASS 2026-11-06 fixer rule: a changed work file whose changed lines gain an environment read or a command-line option is declined to Jackson
+PASS 2026-11-06 fixer rule: a fix that only adds or changes test files is still fixed, even if the test text reads the environment
+PASS 2026-11-06 fixer rule: an answer that does not say whether a feature was added is not accepted as fixed
+PASS 2026-11-06 choice 7: a run with one failed fix reports the number of that cause's own fix calls in helpersOnFailedFixes
+PASS 2026-11-06 choice 7: a run with no failed fix reports 0 in helpersOnFailedFixes
+PASS 2026-11-06 fixer rule: a feature-declined fix in round 1 ends the run at once with WAITING_ON_OWNER and lists the files it changed (featureStop)
+PASS 2026-11-06 fixer rule: featureStop is an empty list when no fix was declined for a feature
+PASS 2026-11-06 fixer rule: the fixer prompt says to make no edits and answer addedFeature true when a fix needs a switch, setting or feature
+PASS 2026-11-06 real check: a fix whose read-back hides the change but whose real lines add a setting is declined to Jackson (WAITING_ON_OWNER, featureStop)
+PASS 2026-11-06 real check: the checker says none, so the fix stays fixed
+PASS 2026-11-06 real check: a fix that changed only test files makes no feature check
+PASS 2026-11-06 real check: a checker that returns nothing usable is a feature stop (fail closed)
+PASS 2026-11-06 real check retry: first answer unusable, second says none -> the fix stays fixed, exactly 2 checker calls
+PASS 2026-11-06 real check retry: both answers unusable -> WAITING_ON_OWNER with featureStop, exactly 2 checker calls
+PASS 2026-11-06 real check retry: the retry counts against the cap (cap one short of it -> BLOCKED, only 1 checker call)
+PASS 2026-11-06 real check: a checker call that throws twice is a feature stop (fail closed)
+PASS 2026-11-06 real check: the existing text scan stays as an early stop, and then no feature check is made
+PASS 2026-11-06 real check: the checker is a jx-refuter on Sonnet or Haiku, in the Fix phase, with its own answer schema
+PASS 2026-11-06 real check: the checker prompt names the real changed lines and functions of the work files, quotes the rule, and does not hand it the fixer's own claims
+PASS 2026-11-06 real check (choice 8): a fixer that gave no changed lines for a work file is asked once more, and no feature check is made until it answers; with no answer the run stops at Jackson
+PASS 2026-11-06 real check: the call counts against maxAgents (the call that would pass the cap is not made, the run is BLOCKED)
+PASS 2026-11-06 real check: a fix declined by the checker does not run the post-fix test (no wasted call) when test-first is on
+PASS 2026-11-06 rounds 2 and 3: a round-2 finder prompt holds only the reported function range (no margin), not the piece or the file
+PASS 2026-11-06 rounds 2 and 3: two changed files give one finder each, each prompt holds only its own range; each range is exactly the reported one
+PASS 2026-11-06 rounds 2 and 3: ranges that touch or overlap are read by one finder (mine: merged)
+PASS 2026-11-06 rounds 2 and 3: no whole-work lens finder runs after round 1 (request, contradiction, rules)
+PASS 2026-11-06 a fixer answer with status fixed but no changedLines is unresolved, and says why
+PASS 2026-11-06 a round that follows a round that changed nothing has nothing to review: no piece finder, no lens finder, and the run is not blocked
+PASS 2026-11-06 choice 8: invalid ranges count as none (ask, then stop)
+PASS 2026-11-06 Ask once, then me: an empty fixer answer, then a usable follow-up -> the run continues normally
+PASS 2026-11-06 Ask once, then me: both fixer answers empty -> WAITING_ON_OWNER naming the files; no whole-file read next round
+PASS 2026-11-06 Ask once, then me: two throws also stop at Jackson naming the files
+PASS 2026-11-06 choice 8: a fixer that changed a file but gave no changedLines is asked once more; the ranges it then gives are the ones read next round
+PASS 2026-11-06 choice 8: still no ranges after the follow-up -> WAITING_ON_OWNER naming the file and "the fixer did not say which lines and functions it changed"; no whole-file read; the follow-up counts against the cap
+PASS 2026-11-06 choice 8: no answer at all to the follow-up also stops at Jackson
+PASS 2026-11-06 a whole-work lens that returns nothing is retried once right away; if still unread the review is BLOCKED and nothing is carried to the next round (mine)
+PASS 2026-11-06 test first (built + fix): test step, then test run that fails, then the fix, then test run that passes, then the after-check; the test step prompt holds the finding but not the fix plan
+PASS 2026-11-06 test first: a test that passes before the fix is unresolved with that reason, and no fix call is made
+PASS 2026-11-06 test first: a test run before the fix that did not run (or has no exit code) is unresolved, and no fix call is made
+PASS 2026-11-06 test first: the test step touching a non-test file (inside or outside the work folder) is unresolved, and no test run and no fix call follow
+PASS 2026-11-06 test first: a test step with no command, no test file, a test file outside the changed list, or nothing returned is unresolved; no run and no fix follow
+PASS 2026-11-06 test first: a fix that edits the new test is unresolved and its test is not run as proof
+PASS 2026-11-06 test first: the new test must pass after the fix; a failing, unrun or no-number result is unresolved
+PASS 2026-11-06 test first: only built work in fix mode; writing work and report-only runs make no test step and no test run
+PASS 2026-11-06 test first: the test step and both test runs count against maxAgents like any other call
+PASS 2026-11-06 (a) the round-1 piece finder prompt asks about all five areas in plain words
+PASS 2026-11-06 (b) round 1 runs the whole-work lenses silent-failure and test-gaps, each told what it means
+PASS 2026-11-06 (b) round 2 and later run neither new lens, and the five-area question is not asked of changed-line ranges
+PASS 2026-11-06 reuse (a) round 2 starts with no new check call when nothing changed since round 1's after-check, and its finders get the after-check result
+PASS 2026-11-06 reuse (b) a change after the after-check forces a fresh round check
+PASS 2026-11-06 reuse (c) an after-check that did not run is never reused: the next round runs its own check
+PASS 2026-11-06 whole function (a): a round-2 finder re-reads the whole reported function and the function in the same file that calls it, with no margin
+PASS 2026-11-06 whole function (b): a re-read range longer than pieceLines is split into pieces of at most pieceLines lines that cover all of it
+PASS 2026-11-06 whole function (c) (choice 10 replaces the margin fallback): no function info, empty lists, or a function that does not hold the change -> one follow-up, then WAITING_ON_OWNER naming the file; no margin read
+PASS 2026-11-06 whole function (d): a text file (no functions) is re-read as the section under the nearest heading the fixer reported
+PASS 2026-11-06 whole function (e): a reported caller in a file the change is not in is not read (mine: the caller search is the same file)
+PASS 2026-11-06 whole function (f): the fixer prompt asks for changedFunctions and callers, in plain words, with the text-file rule
+PASS 2026-11-06 whole function (g): round 3 re-reads the function and caller that round 2's fix reported
+PASS 2026-11-06 choice 9 "Include other files": a caller in a file listed in workFiles is read in round 2
+PASS 2026-11-06 choice 9 "Include other files": a caller in a file not listed in workFiles is not read; a same-file caller still is
+PASS 2026-11-06 choice 9 "Include other files": an empty workFiles list means same file only
+PASS 2026-11-06 choice 9 "Include other files": a caller range in a listed file longer than pieceLines is split into pieces of at most pieceLines
+PASS 2026-11-06 choice 9 "Include other files": the fixer is asked to report callers in the workFiles too
+PASS 2026-11-06 choice 9 "Include other files": a bad workFiles shape is BLOCKED with zero calls and the error names workFiles
+PASS 2026-11-06 choice 9 "Include other files": the old "same file only (mine" notes are gone from workflow.js and verdicts.md
+PASS 2026-11-06 "Retry once, then block": a finder whose first call returns nothing is retried once and, when the retry reads, nothing is blocked (also when every finder failed the first time)
+PASS 2026-11-06 "Retry once, then block": a piece still unread after its one retry is BLOCKED right then, naming the piece, its file and its lines; it is not carried into another round
+PASS 2026-11-06 "Retry once, then block": a lens still unread after its one retry is BLOCKED naming that lens
+PASS 2026-11-06 "Retry once, then block": a round-2 range finder is retried once; when the retry reads, the run goes on
+PASS 2026-11-06 "Retry once, then block": a round-2 range still unread after its retry is BLOCKED naming the file and the lines; no round 3
+PASS 2026-11-06 "Retry once, then block": the retry counts against the helper cap: a cap that stops it is BLOCKED by the cap, a cap that allows it runs on
+PASS OF1 outsideFindings in fix mode reach the knock-down and fix steps with no finder pass in round 1
+PASS OF2 an outside finding the refuters knock down is refuted: no root, no fix
+PASS OF3 (D3) outsideFindings with no roundsUsed gets a fresh 3 rounds; the last round only checks, it does not fix
+PASS OF4 (D3) roundsUsed is refused with a plain message naming D3, with or without outsideFindings, and no helper runs
+PASS OF6 bad outsideFindings or roundsUsed shapes are BLOCKED naming the field, with zero calls
+PASS OF7 no outsideFindings: the run is unchanged (round 1 runs every piece and lens finder; the cap is 3 rounds)
+PASS 2026-11-06 choice 6 (agreed failure line): a failing before-fix run whose output holds the sentence lets the fix run
+PASS 2026-11-06 choice 6 (agreed failure line): a failing run without the sentence is unresolved, names the sentence, and no fix call is made
+PASS 2026-11-06 choice 6 (agreed failure line): the sentence for another cause (c1-10) does not count for c1-1
+PASS 2026-11-06 choice 6 (agreed failure line): the test-writer prompt, the runner prompt and the fix prompt each name the sentence
+PASS 2026-11-06 choice 10: a change with lines but no function: the fixer is asked once more for lines and functions, and the function it gives is read whole
+PASS 2026-11-06 choice 10: still no matching function after the follow-up -> WAITING_ON_OWNER naming the file; asked once only; no margin read
+PASS 2026-11-06 choice 10: the 5-line margin is gone from workflow.js (no MARGIN constant, no "lines either side" fallback)
+PASS G12 a target list with more than one file is BLOCKED with zero helper calls, error naming the rule (one file per review run); the same path twice is one file
+PASS G49 a feature stop and an ask-once stop in one round: the result error holds both texts
+PASS G04 the feature stop error names the files the fixer could have changed and says to check and undo them
+FAIL repair: no findings with failed round check is BLOCKED
+  Expected values to be strictly equal:
+
+'CLEAN' !== 'BLOCKED'
+
+FAIL repair: no findings with missing runner result is BLOCKED
+  Expected values to be strictly equal:
+
+'CLEAN' !== 'BLOCKED'
+
+FAIL repair: passing check still completes independent finder review
+  Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- '{"required":true,"command":"run-check","ran":true,"exitCode":0}'
+
+FAIL repair: writing review preserves CLEAN without a code test
+  Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- 'writing'
+
+FAIL repair: a failed test may be repaired and rechecked successfully
+  Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- '{"required":true,"command":"run-check","ran":true,"exitCode":0}'
+
+FAIL repair: report-only code remains readable with passing or failing explicit checks
+  Expected values to be strictly equal:
++ actual - expected
+
++ undefined
+- false
+
+7 failed, 200 passed
+
+exit=1

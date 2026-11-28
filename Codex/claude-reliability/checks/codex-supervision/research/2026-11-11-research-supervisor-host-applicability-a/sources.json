@@ -1,0 +1,82 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://learn.chatgpt.com/docs/hooks.md",
+  "time": "2026-11-11T12:44:36",
+  "content_type": "text/markdown",
+  "bytes": 48400,
+  "sha256": "a50c60b697d8df62e2f907adbb18b2f5a1a25cd3360e7b843cde25f18ab6d782",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://learn.chatgpt.com/docs/app-server.md",
+  "time": "2026-11-11T12:44:36",
+  "content_type": "text/markdown",
+  "bytes": 106105,
+  "sha256": "b9e75507755ba0be2ebc615ca1f4399a54a386125f3935f615405ea93efe77f2",
+  "saved_as": "sources/s2.txt"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://learn.chatgpt.com/docs/agent-approvals-security.md",
+  "time": "2026-11-11T12:44:36",
+  "content_type": "text/markdown",
+  "bytes": 34986,
+  "sha256": "6bb20e3609b856396690220123a1239394dfd18f3ec47188308656b1b2f7159e",
+  "saved_as": "sources/s3.txt"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://learn.chatgpt.com/docs/enterprise/security-cookbook.md",
+  "time": "2026-11-11T12:44:36",
+  "content_type": "text/markdown",
+  "bytes": 63425,
+  "sha256": "eeae9c5d0e76b59db5f16d7eea2d81dabff7a1cfe560aebfe1d80168669be35f",
+  "saved_as": "sources/s4.txt"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://learn.chatgpt.com/docs/sandboxing/auto-review.md",
+  "time": "2026-11-11T12:45:33",
+  "content_type": "text/markdown",
+  "bytes": 11319,
+  "sha256": "c9c88533faf92a77bf195cbf82566e5ae2378b7298e0bff23491a09a27839d54",
+  "saved_as": "sources/s5.txt"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://alignment.openai.com/auto-review",
+  "time": "2026-11-11T12:45:33",
+  "content_type": "text/html",
+  "bytes": 26092,
+  "sha256": "e98973671373fd3a4373d0700367ccb896204da31b378e5fb24d1607d702c5a4",
+  "saved_as": "sources/s6.html"
+ },
+ {
+  "id": "S7",
+  "kind": "web",
+  "address": "https://blog.google/security/architecting-security-for-agentic/",
+  "time": "2026-11-11T12:46:13",
+  "content_type": "text/html",
+  "bytes": 272685,
+  "sha256": "62ed4e94703f99177a9c6ec650c77211e3aae4a837e4b6d3c81f12716b925c99",
+  "saved_as": "sources/s7.html"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/",
+  "time": "2026-11-11T12:46:13",
+  "content_type": "text/html",
+  "bytes": 61644,
+  "sha256": "014cbebd99b770c6bf56909653365cbf3020e93386147d0f816a97ecd6097d27",
+  "saved_as": "sources/s8.html"
+ }
+]

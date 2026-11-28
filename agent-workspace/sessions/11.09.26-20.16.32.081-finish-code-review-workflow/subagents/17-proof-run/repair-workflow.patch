@@ -1,0 +1,125 @@
+--- a/.claude/skills/jx-audit-tree-shake/workflow.js
++++ b/.claude/skills/jx-audit-tree-shake/workflow.js
+@@ -219,6 +219,7 @@
+ const fixedCauses = [];   // every cause a fix step ran for, the council's included
+ // Jackson, 2026-11-06: skip the duplicate test run. The check result of the last after-check, kept only while no fix or test step has run since it; the next round's starting check uses it instead of a new runner call.
+ let lastAfter = null;
++let latestCheck = null; // invalidated when a fix may change the reviewed files
+ 
+ // The target paths from the input, in input order; [] when the input has no valid target list (not a non-empty list, or an entry without an absolute path).
+ function targetPaths() {
+@@ -234,10 +235,24 @@
+ }
+ function finish(verdict, error) {
+   let v = verdict, err = error || null;
++  const checkRan = didRun(latestCheck);
++  const check = {
++    required: hasCheck,
++    command: hasCheck ? A.check : null,
++    ran: checkRan,
++    exitCode: checkRan ? latestCheck.exitCode : null,
++  };
+   if (v === 'CLEAN' && recs.some(isOpen)) { v = 'BLOCKED'; err = 'CLEAN refused: a finding is still open or unresolved'; }
++  // Report-only code can still be read without a check. The completion route must require proof for it.
++  if (v === 'CLEAN' && built && fixMode && hasCheck && check.exitCode !== 0) {
++    v = 'BLOCKED';
++    err = checkRan
++      ? 'CLEAN refused: the required check failed with exit code ' + check.exitCode
++      : 'CLEAN refused: the required check did not run on the current files';
++  }
+   if (capHit) { v = 'BLOCKED'; err = 'agent cap reached: maxAgents ' + A.maxAgents + ', ' + used + ' helper calls made; ' + refused.length + ' calls not made, first ones: ' + refused.slice(0, 20).join(', ') + '. Narrow the scope, or ask Jackson for a bigger cap with its cost.'; }
+   return {
+-    runId: nonEmpty(A.runId) ? A.runId : null, targets: targetPaths(), trainRunId: nonEmpty(A.trainRunId) ? A.trainRunId : null, verdict: v, rounds: round, curve, blockingCurve: blockingCurve.slice(), round2Blockers: round2Blockers(),
++    runId: nonEmpty(A.runId) ? A.runId : null, kind: A.kind ?? null, fix: fixMode, check, targets: targetPaths(), trainRunId: nonEmpty(A.trainRunId) ? A.trainRunId : null, verdict: v, rounds: round, curve, blockingCurve: blockingCurve.slice(), round2Blockers: round2Blockers(),
+     findings: recs.map((r) => ({ id: r.id, severity: r.severity, where: r.where, problem: r.problem, failure: r.failure, status: r.status, evidence: r.evidence, fix: r.fix, proposal: r.proposal, sameAs: r.sameAs || '', copies: r.copies || [] })),
+     featureStop: featureStops.map((x) => ({ id: x.id, changed: x.changed.slice(), featureNeeded: x.featureNeeded })), report: v === 'GAVE_UP' || v === 'REPLAN' ? buildReport() : null, stuck: v === 'REPLAN' ? stuckFindings() : [], error: err, failures: failures.slice(), agentsUsed: used, helpersOnFailedFixes: helpersOnFailedFixes(),
+   };
+@@ -519,6 +534,7 @@
+ async function noteRoundCheck(st, reused, checkP) {
+   if (!(checkP || reused)) return;
+   const ck = reused || await checkP;
++  latestCheck = ck;
+   if (didRun(ck)) { st.ckRan = true; st.ckExit = ck.exitCode; st.ckText = 'Round check (' + A.check + ') exit code ' + ck.exitCode + ':\n' + cut(ck.output, 2000); }
+   else st.ckText = 'Round check: it did not run.';
+ }
+@@ -870,6 +886,7 @@
+   st.fixCauses.push(c);
+   fixedCauses.push(c);
+   lastAfter = null;   // a fix or test step may change files from here on, so an earlier after-check result no longer stands
++  latestCheck = null;
+   try { await Promise.all(waits.map((w) => w.done)); await fixOrTest(c, st); }
+   catch (e) { log('round ' + round + ': ' + c.id + ' fix step failed: ' + msg(e)); }
+   finally { done(); }
+@@ -900,6 +917,7 @@
+   const touched = list.some((c) => (c.changedList || []).length > 0);
+   if (!hasCheck || !touched) return;
+   const out = await call(runPrompt(A.check), mk('jx-runner', 'check:after:r' + round, 'Fix', RUNNER));
++  latestCheck = out;
+   if (didRun(out)) lastAfter = out;   // a result that did not run is never reused
+   if (didRun(out) && out.exitCode === 0) return;
+   const why = didRun(out) ? 'the check after the fixes exited ' + out.exitCode + ': ' + cut(out.output, 300) : 'the check after the fixes did not run';
+--- a/.claude/skills/jx-audit-tree-shake/tests/workflow.test.js
++++ b/.claude/skills/jx-audit-tree-shake/tests/workflow.test.js
+@@ -1391,7 +1391,7 @@
+ 
+ // ---- Build step 1 (spec section 3, change C10): the hard caps `maxAgents` and `maxLines` ----
+ // A default clean run (one piece, writing work, report-only) makes 5 helper calls: find:p1, whole:request, whole:contradiction, whole:silent-failure, whole:test-gaps.
+-const CAP_KEYS = ['agentsUsed', 'blockingCurve', 'curve', 'error', 'failures', 'featureStop', 'findings', 'helpersOnFailedFixes', 'report', 'round2Blockers', 'rounds', 'runId', 'stuck', 'targets', 'trainRunId', 'verdict'];
++const CAP_KEYS = ['agentsUsed', 'blockingCurve', 'check', 'curve', 'error', 'failures', 'featureStop', 'findings', 'fix', 'helpersOnFailedFixes', 'kind', 'report', 'round2Blockers', 'rounds', 'runId', 'stuck', 'targets', 'trainRunId', 'verdict'];
+ const CAP_TAIL = '. Narrow the scope, or ask Jackson for a bigger cap with its cost.';
+ const capHead = (cap, used) => new RegExp('^agent cap reached: maxAgents ' + cap + ', ' + used + ' helper calls made; \\d+ calls not made, first ones: ');
+ // A run that stopped at its cap: BLOCKED, exactly `used` helper calls, agentsUsed equal to them, and the exact error frame. Returns the error text.
+@@ -2750,6 +2750,53 @@
+   must(/check/i.test(e) && /undo/i.test(e), 'error says to check and undo: ' + e);
+ });
+ 
++
++// Jackson's first repair: failed or missing test proof cannot authorize clean code.
++test('repair: no findings with failed round check is BLOCKED', async () => {
++  const x = await go(BUILT(), [{ when: /^check:/, reply: { ran: true, exitCode: 3, output: 'test failed' } }]);
++  assert.strictEqual(x.result.verdict, 'BLOCKED');
++  assert.match(x.result.error, /failed with exit code 3/);
++});
++test('repair: no findings with missing runner result is BLOCKED', async () => {
++  const x = await go(BUILT(), [{ when: /^check:/, reply: null }]);
++  assert.strictEqual(x.result.verdict, 'BLOCKED');
++  assert.match(x.result.error, /did not run/);
++});
++test('repair: passing check still completes independent finder review', async () => {
++  const x = await go(BUILT(), []);
++  assert.strictEqual(x.result.verdict, 'CLEAN');
++  must(pick(x.calls, /^(find|whole):/).length > 0, 'independent review ran');
++  same(x.result.check, { required: true, command: 'run-check', ran: true, exitCode: 0 });
++  assert.strictEqual(x.result.kind, 'built');
++  assert.strictEqual(x.result.fix, true);
++});
++test('repair: writing review preserves CLEAN without a code test', async () => {
++  const x = await go(A(), []);
++  assert.strictEqual(x.result.verdict, 'CLEAN');
++  assert.strictEqual(x.result.kind, 'writing');
++  assert.strictEqual(x.result.fix, false);
++  same(x.result.check, { required: false, command: null, ran: false, exitCode: null });
++});
++test('repair: a failed test may be repaired and rechecked successfully', async () => {
++  const x = await go(BUILT(), m2Rules({ exitCode: 1, output: 'red' }, { exitCode: 0, output: 'green' }));
++  assert.strictEqual(x.result.verdict, 'CLEAN');
++  same(x.result.check, { required: true, command: 'run-check', ran: true, exitCode: 0 });
++  must(pick(x.calls, /^fix:/).length > 0, 'fix was allowed');
++  must(pick(x.calls, /^check:after:/).length > 0, 'changed code was checked');
++});
++
++
++test('repair: report-only code remains readable with passing or failing explicit checks', async () => {
++  for (const exitCode of [0, 3]) {
++    const x = await go(A({ kind: 'built', check: 'run-check' }), [
++      { when: /^check:/, reply: { ran: true, exitCode, output: 'report-only check' } },
++    ]);
++    assert.strictEqual(x.result.verdict, 'CLEAN');
++    assert.strictEqual(x.result.fix, false);
++    assert.strictEqual(x.result.check.exitCode, exitCode);
++  }
++});
++
+ (async () => {
+   let failed = 0;
+   for (const [name, fn] of tests) {

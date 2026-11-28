@@ -1,0 +1,14 @@
+{
+  "checked_utc": "2026-11-12T16:03:28.689178+00:00",
+  "checker": "/root",
+  "scope": "Preparation authority and current notice source comparison; structural unit-byte identity only, no semantic audit or Sound",
+  "exact_answer_matches": true,
+  "unchanged_historical_tail_bytes": 22591,
+  "inventory_body_hash_checks": 71,
+  "initial_checker_failure": "KeyError packet_body_utf8_offset_measured: B records supplied offset instead; inspected schema, used packet-specific recorded field and reran all71 successfully.",
+  "files": {
+    "work/review-unit-preparation-authorization.json": "1dd4e6f38384802970fb80fdfe4b67c3b9d05303ab5a136174c2c020ac37d370",
+    "work/review-unit-source-inventory.json": "4ce70938a0081b913e3e00cee6d1c47b5ef103d43fad368a86ae04d6fe447c6e",
+    "outputs/SESSION-STATE.md": "fa42ca14299a726ae01c514f9cdcfe65c231609ee7618b573dd61ca690a96ae4"
+  }
+}

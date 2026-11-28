@@ -1,0 +1,113 @@
+FFEE.FFFEE.....................................
+======================================================================
+ERROR: test_b_checker_version_is_sha256_of_the_real_file (__main__.CandidatesMode.test_b_checker_version_is_sha256_of_the_real_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 388, in test_b_checker_version_is_sha256_of_the_real_file
+    self.assertEqual(s.checker_version(), hashlib.sha256(fh.read()).hexdigest())
+                     ^^^^^^^^^^^^^^^^^
+AttributeError: module 'score_review' has no attribute 'checker_version'
+
+======================================================================
+ERROR: test_b_key_changes_with_fault_not_this_and_checker (__main__.CandidatesMode.test_b_key_changes_with_fault_not_this_and_checker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 369, in test_b_key_changes_with_fault_not_this_and_checker
+    base = self.first_pair_key(k, "v1")
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 354, in first_pair_key
+    return s.pair_key(k, "known-fail-writing", item, fd, version)
+           ^^^^^^^^^^
+AttributeError: module 'score_review' has no attribute 'pair_key'
+
+======================================================================
+ERROR: test_e_unreadable_meaning_exits_2 (__main__.CandidatesMode.test_e_unreadable_meaning_exits_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 407, in test_e_unreadable_meaning_exits_2
+    old = s.MEANING_PATH
+          ^^^^^^^^^^^^^^
+AttributeError: module 'score_review' has no attribute 'MEANING_PATH'
+
+======================================================================
+ERROR: test_f_set_with_no_items_gives_empty_pairs (__main__.CandidatesMode.test_f_set_with_no_items_gives_empty_pairs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 417, in test_f_set_with_no_items_gives_empty_pairs
+    self.assertEqual((p.returncode, json.loads(p.stdout)), (0, {"pairs": []}))
+                                    ~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+======================================================================
+FAIL: test_a_each_pair_carries_all_fields (__main__.CandidatesMode.test_a_each_pair_carries_all_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 362, in test_a_each_pair_carries_all_fields
+    pair = self.pairs()[0]
+           ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 348, in pairs
+    self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: score_review.py KEY SET RESULT
+
+
+======================================================================
+FAIL: test_a_set3_gives_exactly_the_four_pairs_in_order (__main__.CandidatesMode.test_a_set3_gives_exactly_the_four_pairs_in_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 357, in test_a_set3_gives_exactly_the_four_pairs_in_order
+    got = [(p["item"], p["line"], p["problem"][:12]) for p in self.pairs()]
+                                                              ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 348, in pairs
+    self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: score_review.py KEY SET RESULT
+
+
+======================================================================
+FAIL: test_c_key_is_the_same_on_two_runs (__main__.CandidatesMode.test_c_key_is_the_same_on_two_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 391, in test_c_key_is_the_same_on_two_runs
+    self.assertEqual([p["key"] for p in self.pairs()], [p["key"] for p in self.pairs()])
+                                        ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 348, in pairs
+    self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: score_review.py KEY SET RESULT
+
+
+======================================================================
+FAIL: test_d_pair_in_receipts_is_left_out_whatever_the_verdict (__main__.CandidatesMode.test_d_pair_in_receipts_is_left_out_whatever_the_verdict)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 395, in test_d_pair_in_receipts_is_left_out_whatever_the_verdict
+    keys = [p["key"] for p in self.pairs()]
+                              ~~~~~~~~~~^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 348, in pairs
+    self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : usage: score_review.py KEY SET RESULT
+
+
+======================================================================
+FAIL: test_e_bad_receipts_file_exits_2 (__main__.CandidatesMode.test_e_bad_receipts_file_exits_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 404, in test_e_bad_receipts_file_exits_2
+    self.assertIn("CANNOT READ", p.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ' not found in 'usage: score_review.py KEY SET RESULT\n'
+
+----------------------------------------------------------------------
+Ran 47 tests in 0.879s
+
+FAILED (failures=5, errors=4)
+exit=1

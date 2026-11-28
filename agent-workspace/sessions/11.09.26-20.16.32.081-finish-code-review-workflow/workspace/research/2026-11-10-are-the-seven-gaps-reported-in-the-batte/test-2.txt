@@ -1,0 +1,5 @@
+journal: /Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/686910ba-7219-4132-ab7f-c0a939d66fde/subagents/workflows/wf_6ab2f535-8d4/journal.jsonl
+started helper calls by job: {'find': 1, 'whole': 5, 'dedupe': 1, 'refute': 31, 'join': 1, 'root': 1} total 40
+04-train-review-plan | runId 2026-11-10-locked-settings-plan-r1 | verdict BLOCKED | error: agent cap reached: maxAgents 40, 40 helper calls made; 62 calls not made, first ones: refute:R1-28:1, refute:R1-28:2, re
+06-train-review-task0 | runId 2026-11-10-task0-plan-r1 | verdict BLOCKED | error: agent cap reached: maxAgents 40, 40 helper calls made; 10 calls not made, first ones: root:c1-2, root:c1-6, root:c1-3, r
+07-train-review-folder-plan | runId 2026-11-10-folder-plan-r1 | verdict BLOCKED | error: agent cap reached: maxAgents 40, 40 helper calls made; 10 calls not made, first ones: root:c1-4, root:c1-5, root:c1-6, r

@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Tier 1: junk or regenerable
+.DS_Store
+__pycache__/
+*.pyc
+**/node-compile-cache/
+coverage/
+.nyc_output/
+.env*
+**/settings.local.json
+
+# Tier 2: caches and build output
+*.cache.json
+**/.enola/
+dist/
+*.log
+
+# Tier 3: archives and manual backups
+*.zip
+backups/
+*.before-*

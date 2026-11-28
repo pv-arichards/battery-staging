@@ -1,0 +1,248 @@
+...............................................FFFFFFFFFFFFFFFFFFFF..FFFFFFF.................
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check='passed')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': False, 'command': 'python3 test_work.py', 'ran': True, 'exitCode': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': 1, 'command': 'python3 test_work.py', 'ran': True, 'exitCode': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': '', 'ran': True, 'exitCode': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': '  ', 'ran': True, 'exitCode': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': None, 'ran': True, 'exitCode': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': 'python3 test_work.py', 'ran': False, 'exitCode': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': 'python3 test_work.py', 'ran': 1, 'exitCode': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': 'python3 test_work.py', 'ran': True, 'exitCode': 3})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': 'python3 test_work.py', 'ran': True, 'exitCode': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': 'python3 test_work.py', 'ran': True, 'exitCode': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': 'python3 test_work.py', 'ran': True, 'exitCode': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': 'python3 test_work.py', 'ran': True, 'exitCode': '0'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'command': 'python3 test_work.py', 'ran': True, 'exitCode': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'ran': True, 'exitCode': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': 'python3 test_work.py', 'exitCode': 0})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_built_clean_without_complete_success_evidence_cannot_pass (__main__.TrainPath.test_built_clean_without_complete_success_evidence_cannot_pass) (check={'required': True, 'command': 'python3 test_work.py', 'ran': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 119, in test_built_clean_without_complete_success_evidence_cannot_pass
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_clean_without_explicit_supported_kind_requires_fresh_review (__main__.TrainPath.test_clean_without_explicit_supported_kind_requires_fresh_review) (kind=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 128, in test_clean_without_explicit_supported_kind_requires_fresh_review
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_clean_without_explicit_supported_kind_requires_fresh_review (__main__.TrainPath.test_clean_without_explicit_supported_kind_requires_fresh_review) (kind='')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 128, in test_clean_without_explicit_supported_kind_requires_fresh_review
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_clean_without_explicit_supported_kind_requires_fresh_review (__main__.TrainPath.test_clean_without_explicit_supported_kind_requires_fresh_review) (kind='code')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 128, in test_clean_without_explicit_supported_kind_requires_fresh_review
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_clean_without_explicit_supported_kind_requires_fresh_review (__main__.TrainPath.test_clean_without_explicit_supported_kind_requires_fresh_review) (kind=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 128, in test_clean_without_explicit_supported_kind_requires_fresh_review
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_clean_without_explicit_supported_kind_requires_fresh_review (__main__.TrainPath.test_clean_without_explicit_supported_kind_requires_fresh_review) (kind={})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 128, in test_clean_without_explicit_supported_kind_requires_fresh_review
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_clean_without_explicit_supported_kind_requires_fresh_review (__main__.TrainPath.test_clean_without_explicit_supported_kind_requires_fresh_review) (kind=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 128, in test_clean_without_explicit_supported_kind_requires_fresh_review
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_clean_without_explicit_supported_kind_requires_fresh_review (__main__.TrainPath.test_clean_without_explicit_supported_kind_requires_fresh_review)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 131, in test_clean_without_explicit_supported_kind_requires_fresh_review
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+----------------------------------------------------------------------
+Ran 68 tests in 18.446s
+
+FAILED (failures=27)

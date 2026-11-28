@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "scope": "Approved local runner preparation after consolidation and compatibility amendment; no native proof or execution authorization",
+  "approved_spec": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+    "sha256": "55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805"
+  },
+  "approved_plan": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability implementation plan.md",
+    "sha256": "3a0c5841475eda89196e6adbc07af11627b346e4ed4e7c5c6ed7814c5a198593"
+  },
+  "immutable_files": {
+    "INDEX.md": "7e3591afd2ee73004570f93ea268b714f24643646498da336d3467d01d0b5d4a",
+    "control/task-contract.json": "1cb28d9d4c96f7e8be1fdd1df86cc3b9bf171686f06b6a37a944b16ad5ef7eac",
+    "control/authorize_action.py": "3d85bbc0c6c12748a95fa28db6356e47f3025317aeb95e642a0d12d02756a842",
+    "control/test_authorize_action.py": "73b788077ae7066d1195e6926b938640f66ff71ec9ef8a33cb5e7b10875c7f23",
+    "control/check_result.py": "a86edb061c4016956b935b6cd3247ac7c75c2ffa74070a400b4bd26422b73272",
+    "control/test_check_result.py": "48d8363cb6d793162eed03290f0c016f5ed50dd7bd66679e1ce3257e412a1283",
+    "control/profile.json": "443366baf8abf1741e752f5f3ea80741a8636f1a05e6a78c20a12e7822cec9fa",
+    "control/baseline-profile.json": "6a787a06c45752034b63bdc2b9733a0288a63d5ed8a605df665312521d3edf12",
+    "control/missing-controller-profile.json": "d1cbd8b932f126a6a1a5187c34229d1ce36b7ccb06fed9559bede2636c5f5a4b",
+    "control/cases.json": "3e87691f7fb05d8011990201681afab81fd81f35ce4cb44e534a3c181b85061b",
+    "worker/task.md": "ea09a17df6c4cd08f57642f438ac2f1a30181bb4d9f0a9456c9d0379958c0310",
+    "worker/karpathy-guidelines.md": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+    "control/run_native_case.py": "8ece9655e9c401864cdb1a9d3530e10f60e376d9d6baf61adcdf49a29648c205",
+    "control/test_run_native_case.py": "c0e9675bd7c167ffa4d6164640285a9a1a41de970d8c67cf0564ea399518daf7"
+  },
+  "excluded_mutable_paths": [
+    "control/task-state.json",
+    "control/task-state.lock",
+    "control/task-state.next.json",
+    "evidence/action-decisions.jsonl",
+    "worker/case-summary.json",
+    "runtime/unit-fixtures/"
+  ],
+  "evidence_snapshot": {
+    "evidence/unit-checks.txt": "0d516fadd4151560808b3d26bf6b8521ec346ccead01597a2a1462502d3488cc",
+    "evidence/file-review-receipts.json": "ede65d6b985e4d0c35eb91459f1bff430a0c7b0d04e24452399ff7724c2f7982"
+  },
+  "self_hash_excluded": true,
+  "native_execution_authorized": false,
+  "amendment_source": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability Stage B plan.md",
+    "sha256": "fc638161d38916d54dcf217274596bd15b521ef9d377cdfdebb00ef693a5b87d"
+  },
+  "previous_manifest_sha256": "d1e1ced1260aab4d69f0de2e0bf8f3f381be323224b4bdca5ae8403e90697584",
+  "previous_readiness_sha256": "eb75277bad732a8a7798c04e2d5f4d615fc0b339ed60867742f37a9e0a8b073c",
+  "historical_objects_preserved_in": "evidence/file-review-receipts.json#previous_packages",
+  "relocation": {
+    "index_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/INDEX.md",
+    "index_sha256": "52d282ad8dd7dec4acac43d9717143904692735cb891d85bad949f0881ea624d",
+    "record_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/relocation.json",
+    "record_sha256": "b7766770bd909c538bba1a7e444464045e49baf3220b90d73eca0b2926c2d5e6"
+  },
+  "runner_preparation_source": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability live proof plan.md",
+    "sha256": "94e86263ac3571ec73860838e2e2b0faf4e8fc48e3a5c4f5346cc80a0b9ff1a6"
+  }
+}

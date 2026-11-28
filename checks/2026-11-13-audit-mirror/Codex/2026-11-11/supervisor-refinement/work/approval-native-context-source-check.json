@@ -1,0 +1,35 @@
+{
+  "checked_utc": "2026-11-12T19:12:03.532097+00:00",
+  "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+  "scope": "Exact current correction and one-assignment authority wrapper source identity only; not full native-log audit or target review.",
+  "records": [
+    {
+      "native_record": 12391,
+      "record_sha256": "64a0a165df96dfe6777f53849af1e9cfeacd355f52f9d047f8e5cd3e16fecf19",
+      "record_type": "response_item",
+      "payload_type": "function_call",
+      "role": null,
+      "exact_current_correction_present": false,
+      "one_assignment_call_present": true
+    },
+    {
+      "native_record": 12434,
+      "record_sha256": "5833a8281c4dffdd4a616b396f87a254c6f460395d36cd570744f18a469d5afe",
+      "record_type": "response_item",
+      "payload_type": "message",
+      "role": "user",
+      "exact_current_correction_present": false,
+      "one_assignment_call_present": true
+    },
+    {
+      "native_record": 12834,
+      "record_sha256": "b30b6925c3516c7beb8d310d12e17180f0f720e21bf778e946d19e80304b81ea",
+      "record_type": "response_item",
+      "payload_type": "message",
+      "role": "user",
+      "exact_current_correction_present": true,
+      "one_assignment_call_present": false
+    }
+  ],
+  "next_action": "Use exact native evidence in internal preparation instead of leaving these specific originals as unavailable; preserve other unverified original-source claims."
+}

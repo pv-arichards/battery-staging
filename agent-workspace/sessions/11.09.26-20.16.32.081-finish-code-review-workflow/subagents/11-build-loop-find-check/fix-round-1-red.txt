@@ -1,0 +1,28 @@
+PASS one finder per target file and none for context files
+PASS finder prompt carries the target, every context file, and the wording about distinct problems and whole-number lines
+PASS a finding on a context file is dropped and logged
+PASS exact repeats (same file, line, problem, capitals ignored) are dropped: one checker, one finding
+PASS one checker per file-and-line group
+PASS result has the exact shape and findings use where.path and where.line
+PASS knocked-down and repeat findings are left out of findings, and listed in knocked
+PASS a quote that does not match the real line knocks the finding down
+PASS two findings on one line that the checker calls different faults are both kept
+PASS a finder line that is not a whole number goes to failed (and not to findings)
+PASS a finding on a file that is neither target nor context goes to failed
+PASS a finder that returns nothing or throws is listed in failed; complete is false
+PASS a checker that returns nothing or throws: its group is in failed, not kept; complete is false
+PASS a verdict missing for a finding goes to failed
+FAIL a repeat of a knocked-down finding is knocked down too (N1); complete stays true
+     Expected values to be strictly equal:
+PASS a repeat pointing at itself, at nothing, or at another repeat goes to failed
+FAIL bad targets or context are refused with zero helper calls (B1)
+     Missing expected rejection: {"targets":[]}
+FAIL a target or context name missing from files, or not an array of text lines, is refused with zero helper calls (B2)
+     Missing expected rejection: {"files":{}}
+PASS a missing or bad maxAgents is refused with zero helper calls
+PASS a cap that stops calls lists them in notRun with the exact words, complete false, and never exceeds the cap
+PASS every call carries model and effort: finders haiku/low, checkers sonnet/medium
+PASS every call forces a schema with an object root
+PASS the result file is accepted by piece 1 score_review.py (exit 0 or 1, never 2) on each practice set
+PASS loop.js has a meta header, only plain JavaScript, no clock or randomness, and every function is at most 40 lines
+21/24 passed

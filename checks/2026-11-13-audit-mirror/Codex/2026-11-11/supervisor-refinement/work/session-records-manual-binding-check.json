@@ -1,0 +1,18 @@
+{
+  "checked_utc": "2026-11-12T08:32:21.502957+00:00",
+  "state": "PASS",
+  "scope": "Independent byte/source/native-projection binding only; prior independent semantic checks are separately scoped. Not a returned manual review or Sound approval.",
+  "packet_sha256": "f7d7b3fb64f54f5ecbb7fe80bb34310a5b4d34b68a25cad19a690c7de123b458",
+  "packet_bytes": 408429,
+  "manifest_sha256": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad",
+  "included_units_checked": 42,
+  "required_live_sources_checked": 3,
+  "native_messages_compared": 55,
+  "goal_events_compared": 2,
+  "pointer_postimages_checked": 10,
+  "original_packet_unchanged": true,
+  "supporting_live_drift_observed": [],
+  "source_text_mismatches": [],
+  "validator_note": "Initial inspection expected a top-level native list; actual serialized envelopes are objects. Corrected after shape inspection; no packet/manifest changed.",
+  "manual_reviews_received": false
+}

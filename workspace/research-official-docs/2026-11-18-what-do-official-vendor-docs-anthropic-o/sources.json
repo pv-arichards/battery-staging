@@ -1,0 +1,142 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/best-practices.md",
+  "time": "2026-11-18T05:28:49",
+  "content_type": "text/markdown",
+  "bytes": 52514,
+  "sha256": "ff7e1495aa129c5ea64c331d382df5eaecc606000ed3f72c3376f71c48a56fa6",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/skills.md",
+  "time": "2026-11-18T05:28:49",
+  "content_type": "text/markdown",
+  "bytes": 119799,
+  "sha256": "632e75ce5b55590853a15a1539dbfccfcd02e884a2acf93abc176c3356954fad",
+  "saved_as": "sources/s2.txt"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/sub-agents.md",
+  "time": "2026-11-18T05:28:49",
+  "content_type": "text/markdown",
+  "bytes": 116388,
+  "sha256": "5466954a992870d13715b1e5a933a49bebba9ddcfee2e72f7a19b3e4aacc6990",
+  "saved_as": "sources/s3.txt"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md",
+  "time": "2026-11-18T05:28:49",
+  "content_type": "text/markdown",
+  "bytes": 42405,
+  "sha256": "cb3f49125d6716342b369145655ec8a129a2baeaff3dd56b3087758f9674bd54",
+  "saved_as": "sources/s4.txt"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://www.anthropic.com/engineering/building-effective-agents",
+  "time": "2026-11-18T05:28:50",
+  "content_type": "text/html",
+  "bytes": 218191,
+  "sha256": "a06d0736f72a4dc42eac2f5b50c0fbd70d202e2c9da463c0074d99085b36043f",
+  "saved_as": "sources/s5.html"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://developers.openai.com/codex/guides/agents-md",
+  "time": "2026-11-18T05:28:50",
+  "content_type": "text/html",
+  "bytes": 430091,
+  "sha256": "b6d7c082c89a7dd773af6190e2f45a8c909c286a31d30d4f3bfda4070da56991",
+  "saved_as": "sources/s6.html"
+ },
+ {
+  "id": "S7",
+  "kind": "web",
+  "address": "https://developers.openai.com/codex/skills",
+  "time": "2026-11-18T05:28:50",
+  "content_type": "text/html",
+  "bytes": 439641,
+  "sha256": "461826970a30c54f5f620e53cd634ecfee9fde4d2821b08c5ca81baa4213afbf",
+  "saved_as": "sources/s7.html"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://developers.openai.com/codex/cloud/code-review",
+  "time": "2026-11-18T05:28:51",
+  "content_type": "text/html",
+  "bytes": 433158,
+  "sha256": "511f48c3e1f682bd5639d9a5277d204960cdcdd44ff3d312ca7e2a2de8279b94",
+  "saved_as": "sources/s8.html"
+ },
+ {
+  "id": "S9",
+  "kind": "web",
+  "address": "https://developers.openai.com/codex/learn/best-practices",
+  "time": "2026-11-18T05:29:32",
+  "content_type": "text/html",
+  "bytes": 406204,
+  "sha256": "26968ae06e3e2903372227532eaa21b84deaa25971f8bd5cef5b8d227c246b84",
+  "saved_as": "sources/s9.html"
+ },
+ {
+  "id": "S10",
+  "kind": "web",
+  "address": "https://developers.openai.com/codex/prompting",
+  "time": "2026-11-18T05:29:33",
+  "content_type": "text/html",
+  "bytes": 564791,
+  "sha256": "01ebacb0cced9273b4c6207b532f306598c44ed2cad6580067de7989d3ae680d",
+  "saved_as": "sources/s10.html"
+ },
+ {
+  "id": "S11",
+  "kind": "web",
+  "address": "https://developers.openai.com/codex/cli/features",
+  "time": "2026-11-18T05:29:33",
+  "content_type": "text/html",
+  "bytes": 425292,
+  "sha256": "a30edc4f2f9a6314efb4e5baa6c098c4dc2f4cb54875bf9b1aa632fdb36e067a",
+  "saved_as": "sources/s11.html"
+ },
+ {
+  "id": "S12",
+  "kind": "web",
+  "address": "https://developers.openai.com/codex/cli/slash-commands",
+  "time": "2026-11-18T05:29:33",
+  "content_type": "text/html",
+  "bytes": 1137082,
+  "sha256": "4859c274d75239fe84e94b14ad0ad7a139ef2b9d276ad32f0401165579ceddf4",
+  "saved_as": "sources/s12.html"
+ },
+ {
+  "id": "S13",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/hooks-guide.md",
+  "time": "2026-11-18T05:29:33",
+  "content_type": "text/markdown",
+  "bytes": 66876,
+  "sha256": "2076ece854a4d4be8c0a9c7568db4e9abc0e35153c22975adf750c6f8f3166e9",
+  "saved_as": "sources/s13.txt"
+ },
+ {
+  "id": "S14",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/memory.md",
+  "time": "2026-11-18T05:29:50",
+  "content_type": "text/markdown",
+  "bytes": 55486,
+  "sha256": "4186f2be3c7c25188e957096d3e33421afb09467bc0192aa5685a7cc4d8de88f",
+  "saved_as": "sources/s14.txt"
+ }
+]

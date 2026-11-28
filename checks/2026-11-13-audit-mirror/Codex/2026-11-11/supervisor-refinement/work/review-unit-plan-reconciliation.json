@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-11-12T16:08:36.456913+00:00",
+  "scope": "Preparation document only; no stopped external review/product findings reconciled",
+  "author": "/root/draft_explicit_review_plan",
+  "inspector": "/root/inspect_review_plan",
+  "reconciler": "/root",
+  "target": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/REVIEW-UNIT-PLAN.md",
+  "target_sha256": "42436b1238495b2a8f0f831f0b17f0e49c9c6c8f5100df64481383cf5ab48f15",
+  "inspection_sha256": "e039d8a087bdcea17a3bb834dfda144f0ea3b441405ab610d1a471a2c5b6fb59",
+  "cross_model_choice": "call_bed048f9848140329c6eb0b7a5328971: continue local findings; exact answer in review-unit-preparation-authorization.json",
+  "findings": [
+    {
+      "id": "I-1",
+      "classification": "valid + actionable",
+      "root_verification": "Read full Mermaid/table: both completed paths directly enter integration; no next-unit branch.",
+      "next_action": "Assigned to original plan author for document-only correction and independent recheck."
+    },
+    {
+      "id": "I-2",
+      "classification": "valid + actionable",
+      "root_verification": "Read full template: only one primary target/unit mode; no complete integration or recheck assignment instructions.",
+      "next_action": "Assigned to original plan author for document-only correction and independent recheck."
+    },
+    {
+      "id": "I-3",
+      "classification": "valid + actionable",
+      "root_verification": "Read template and applicable Battery doubt skill: verbatim block absent; inherited-context metadata without explicit noninheritance hold.",
+      "next_action": "Assigned to original plan author for document-only correction and independent recheck."
+    },
+    {
+      "id": "I-4",
+      "classification": "valid + actionable",
+      "root_verification": "Read scope paragraphs/all71mapping/support rows: no retained-scope-to-input crosswalk; unknown broader completeness cannot be closed by71unit ledger.",
+      "next_action": "Assigned to original plan author for document-only correction and independent recheck."
+    }
+  ],
+  "source_path_concern": "Global/Battery skill paths byte-identical per author and inspector comparisons; no substantive wrong-content finding. Add actual governing Battery read provenance.",
+  "limits": "No complete semantic review of71unit bodies or whole mission; no product/runtime/Sound/formal clearance. Further review execution remains unapproved.",
+  "correction_recheck": {
+    "recorded_utc": "2026-11-12T16:11:59.332025+00:00",
+    "corrected_target_sha256": "974514a0b1ec524ebcb7f8ef73b125b0a7f226d7e6dd146fa0e4dbd8891d3df1",
+    "receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/review-unit-plan-recheck.md",
+    "receipt_sha256": "95be581893b8ab697b6efb71959df343d93465194788193817071aebdc0ae063",
+    "root_disposition": "Root read complete returned recheck, source-compared revised instructions and exact prompt/unit mappings. I1\u2013I4 corrected textually; bounded doc evidence only. No new execution, broader completeness, Sound or formal clearance.",
+    "next_action": "Show proposed plan to Jackson; packet construction/splitting or new review execution requires his separate approval."
+  }
+}

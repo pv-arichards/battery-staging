@@ -1,0 +1,688 @@
+{
+ "runId": "2026-11-10-squire-kitt-piece3",
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md"
+ ],
+ "trainRunId": "2026-11-10-a2805a0e",
+ "verdict": "BLOCKED",
+ "rounds": 3,
+ "curve": [
+  27,
+  27,
+  27
+ ],
+ "blockingCurve": [
+  {
+   "round": 1,
+   "high": 1,
+   "medium": 18,
+   "blocking": 19
+  },
+  {
+   "round": 2,
+   "high": 1,
+   "medium": 18,
+   "blocking": 19
+  },
+  {
+   "round": 3,
+   "high": 1,
+   "medium": 18,
+   "blocking": 19
+  }
+ ],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 6
+   },
+   "problem": "Check 2b compares a find listing against the search record. Nothing says what happens if find errors, such as an unreadable folder or a wrong path, or returns an empty list. Nothing says the check fails when the script itself breaks.",
+   "failure": "find hits a folder it cannot read, or is pointed at a bad path, and prints a short or empty list. Every listed file is in the record, so the check passes. Unopened files go unreported.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-2",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 7
+   },
+   "problem": "Check 2d depends on an 'access log' that no step creates or fills. The check passes when the log holds 'nothing outside' the named sources. A missing or empty log meets that test, and so does a log nobody wrote to.",
+   "failure": "The log is never created or is empty. The check reports 'nothing outside the named sources' and passes. An out-of-scope read goes unreported.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-12"
+   ]
+  },
+  {
+   "id": "R1-3",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 8
+   },
+   "problem": "Check 2e passes when a search for banned words 'finds none'. A search over the wrong path or an empty file also finds none, and the step does not say how that case is told apart. It also gives no step that proves the search covers everything sent to him.",
+   "failure": "The scan targets the wrong or empty file. It finds no banned words and reports a pass. A draft containing them is sent.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-4",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 6
+   },
+   "problem": "The second script in 2b checks that each search was rerun. It does not check that the search succeeded. A Glean call that errors, or that comes back empty because of permissions, still counts as run.",
+   "failure": "A search errors out or is filtered by permissions in the final pass. The record shows it as run, and the check passes. Step 7 then ends with 'every listed search ran' and the gap is never reported.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-5",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 12
+   },
+   "problem": "Step 6 does not tell the agent to tell 'nothing exists' from 'no permission' when Glean returns no results. The Glean server instructions say permission-filtered results come back empty and are 'not an error'. Step 12 reports 'NOTHING FOUND' lines, but no step says when one is written. Step 4 (his words) has the same gap.",
+   "failure": "Glean returns an empty result because Jackson cannot see the document. The agent records no bullet and no NOTHING FOUND line. The report omits the gap, and he assumes nothing exists.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-6",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 5
+   },
+   "problem": "Check 2c only tests that the mark has a method, path and time, and that a failed read says NOT READ. It never tests that the mark matches what the read actually did. The check cannot find a mark of 'reachable' written for a read that failed.",
+   "failure": "A read fails but the agent records 'reachable', with a method, path and time filled in. The check passes. The report claims a source is reachable when it was not.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-11"
+   ]
+  },
+  {
+   "id": "R1-7",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 17
+   },
+   "problem": "Step 11 covers a review that comes back 'blocked'. It does not cover the review train failing to run, or a helper crashing, timing out or returning nothing. It also does not say that the log used for the cost estimate may be missing. Battery's 'Fail closed' rule requires telling Jackson at the top of the reply.",
+   "failure": "A helper errors or returns empty. Step 12 still says to report the list and every check's result. The work goes out with no review verdict and no notice that the review did not happen.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-8",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 4
+   },
+   "problem": "Checks a to e have no check for the no-inference and no-opinion rules (criteria 6 and 7). Check a proves only that a quote appears in its source. It does not prove the bullet's claim matches the quote. Check e covers banned words only. Opinion and inference are not word lists.",
+   "failure": "A bullet pairs a real quote with an invented claim, or adds the agent's view such as 'Squire should ...'. The quote script prints PASS and the wording search finds nothing. Opinion or inference reaches Jackson, and no check fails.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-9",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 5
+   },
+   "problem": "Check b's first script compares the file list with the search record. That only tests what the record claims was opened, not what was actually read. The second script tests that searches were rerun. Nothing checks the stop rule in step 7, that the further full pass added no new bullet.",
+   "failure": "The agent logs every file as opened without reading it, or stops after a pass that did add bullets. Both scripts pass. The 'exhaustive, iterative' requirement (criterion 2) is met on paper only.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-37",
+   "copies": []
+  },
+  {
+   "id": "R1-10",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 4
+   },
+   "problem": "No check covers criterion 5, that the Done when is word for word the sentence he confirmed. No check covers criterion 9, that every choice of the agent's own is marked (mine). Steps 2 to 12 are mostly unmarked, and only the checks in step 2 carry (mine).",
+   "failure": "A reworded Done when, or an unmarked choice made by the agent, goes out and every listed check still passes.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-11",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 6
+   },
+   "problem": "Check c tests only the format of each mark: method, path and time. It does not check that the read happened or that the time and path are true. 'A mark from a failed read must say NOT READ' has no way to detect a failed read that was marked reachable. The sample look in step 9 is likewise unverified.",
+   "failure": "The agent writes 'reachable, method X, path Y, time T' without trying the read. The format check passes. Point 3 is met on paper only.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-6",
+   "copies": []
+  },
+  {
+   "id": "R1-12",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 7
+   },
+   "problem": "Check d depends on an 'access log' that no step creates or defines. It says nothing about how the log is made or what keeps it complete. The agent could leave out a Glean or Slack read.",
+   "failure": "The log is missing or incomplete. The check passes on an empty or partial log, and out-of-scope access goes unseen.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-2",
+   "copies": []
+  },
+  {
+   "id": "R1-13",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 14
+   },
+   "problem": "Steps 8 and 11 to 12 have no check. Step 8 says each claim gets a source quote or goes on the needs-you list, but no script confirms that. Step 11 asks for the cost estimate, the second-opinion offer and a stop on a blocked review. Step 12 asks that every NOT READ and NOTHING FOUND line, conflict and check result be reported. Step 10 bars rerunning until a check passes without saying so. Step 2 requires checks to be shown failing on an empty list first.",
+   "failure": "A claim sits in the list with no quote and is not on the needs-you list. Or the review is called done after a block. Or a NOT READ line is dropped from the final report. Or a check is rerun silently until it passes. Or the checks are never shown failing first. None of this trips a listed check.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-14",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 11
+   },
+   "problem": "Step 6 requires reading documents, not search snippets, and step 1 requires reporting skills that will not load or that disagree. Neither has a recorded evidence check. Check a covers only quotes, and Glean pages can be 'pointed at' rather than saved.",
+   "failure": "A bullet's quote is taken from a Glean snippet, or a skill conflict is not flagged. Check a still prints PASS.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-15",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 3
+   },
+   "problem": "Step 2 lists checks only for Done-when points 1, 2 and 3, plus scope and wording. Piece 4 says 'every point has a check that fails when the point is missing'. Points 4, 5 and 6 have no check: the reviewer finding nothing, the paperwork files existing, and the stop. Step 2 also names only spec, plan and checklist, while Done-when point 5 requires a 'progress' file too.",
+   "failure": "The agent finishes all 12 steps with every listed check green. It never creates a progress file and never has a check for the paperwork-folder point. Jackson's own criterion (every point has a check) is unmet, and the work is reported complete.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-22",
+    "R1-30",
+    "R1-34",
+    "R1-35"
+   ]
+  },
+  {
+   "id": "R1-16",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 6
+   },
+   "problem": "Check c says a mark names a method, path and time, and a failed read says NOT READ. Done-when point 3 (piece 4) says the mark is 'reachable or not reachable'. Step 9 uses three values (reachable, not reachable, NOT READ). The three places do not agree on the allowed values. NOT READ versus not reachable is never separated.",
+   "failure": "A bullet whose sample read was refused is marked 'not reachable' and passes a check written to the two-value rule. Another bullet is marked 'NOT READ' and breaks the Done-when wording. The mark tells Jackson whether later deliveries are possible, so a wrong mark misleads him.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-36",
+   "copies": []
+  },
+  {
+   "id": "R1-17",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 7
+   },
+   "problem": "Check d ends with 'or each outside item is reported'. A check that passes when an outside item is merely reported can never fail on out-of-scope access. 'Named sources above' also points to another piece, so this piece cannot be run alone. The piece-2 rule says anything outside the named sources is reported at the top of the next reply and Glean searches may touch other spaces.",
+   "failure": "The agent reads an unnamed Slack channel or a repository outside the three named ones and logs it. Check d reports an item and passes. The check does not fail, which conflicts with the Fail closed rule.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-18",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 8
+   },
+   "problem": "Check e searches 'the banned words above' in anything sent to him. The banned list is in piece 2 and includes common words such as 'seems' and 'suggests'. It also includes 'the misspelled name' without ever stating it. Bullets must carry word-for-word quotes (check a). The check does not say how to separate Jackson's own text from source quotes, or whether a substring such as 'suggests' inside a longer word counts.",
+   "failure": "A required verbatim source quote contains 'likely' or 'suggests'. Check e fails on it, or the agent trims the quote to pass and check a then fails. The misspelling cannot be written into a script, because it is not in the text, so that part of the check is never run.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-19",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 5
+   },
+   "problem": "Check b relies on 'the fixed search list' and step 7 on 'every listed search'. No piece defines this list. 'Every file in both Squire copies' is unbounded: it takes in .git, node_modules and caches. Step 5 says 'every file and folder' with no exclusion rule.",
+   "failure": "The check has nothing to compare against, so it is written against an empty list or an invented one. Alternatively the agent must open thousands of dependency files, or quietly skips them and the file-list check fails or is faked.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-20",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 10
+   },
+   "problem": "Step 4 gives the path 'sq-private/notes/his-words-all.md' as a relative path. Two files with that name exist: pv-engineering/squire-dashboard/sq-private/notes/his-words-all.md and /Users/andre.richardson/Documents/jackson-richards/memory/his-words-all.md.",
+   "failure": "The agent opens the memory/ copy or fails to resolve the path, and quotes the wrong or an incomplete record of his words. The orders require absolute paths.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-39"
+   ]
+  },
+  {
+   "id": "R1-21",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 17
+   },
+   "problem": "Step 11 asks for a cost estimate 'from earlier runs in the train log' with no fallback if the log has no earlier runs. The review-run order is also unclear against step 10 and Done-when point 4, which require the checks to pass and a reviewer to find nothing.",
+   "failure": "With an empty or missing train log the estimate is invented and then presented as a fact, which breaks the sourced-facts rule.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-22",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 3
+   },
+   "problem": "Done when point (5) says the spec, plan, checklist AND progress files exist in a new folder under agent-workspace/sessions/. Step 2 writes only the spec, plan and checklist. It has no progress file. It also says 'sign in a new paperwork folder' with no path under agent-workspace/sessions/. No check in 2a-2e covers point 5.",
+   "failure": "The agent follows step 2 as written and never makes a progress file. It may put the folder somewhere other than agent-workspace/sessions/. Point 5 of the sentence he confirmed is then unmet, and none of the checks catches it. His own words are 'keep track of what you're supposed to do ... how you're going to check', which the criteria tie to this paperwork.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-15",
+   "copies": []
+  },
+  {
+   "id": "R1-23",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 2
+   },
+   "problem": "His added instruction is 'step 1 is not limited to those skills. find the right ones for the task'. Step 1 says only 'Invoke the skills above'. It does not tell the agent to look for other fitting skills. The flag-and-ask part ('flag to me for guidance') is covered only as a report of skills that won't load or disagree.",
+   "failure": "The agent invokes just the eight named skills and Glean, then goes on. The 'find the right ones' instruction from his record is lost from the steps.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 17
+   },
+   "problem": "Several steps hold choices that are not his words and carry no (mine) mark, although criteria 9 requires one. Examples: step 11 'Offer a second opinion from another model and wait', the pre-run helper estimate and cost report in step 11, the 'needs-you list' in step 8, and the 'NOTHING FOUND' line in step 12. Only the checks in step 2 are marked (mine).",
+   "failure": "Jackson reads the steps as his own decisions. The record shows he asked for a second opinion from Glean on a spec once, but never for every review. He cannot tell which steps he approved and which the drafter added. This breaks 'You are never the client' and criteria 9.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-28",
+   "copies": []
+  },
+  {
+   "id": "R1-25",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 12
+   },
+   "problem": "The Done when groups bullets under Slack, GitHub, Teams meeting transcripts and Confluence, and he said 'im saying so' to searching Slack, Teams and GitHub. Step 6 searches only Glean. Nothing here directs the candidate search to the Slack, Teams, GitHub or Confluence sources. Check 2d refers to 'named sources above', so those sources depend on another piece.",
+   "failure": "If the sources piece names the four sources but this steps piece only says 'Search Glean', the agent may fill the four headings only through Glean snippets. It may leave Slack, GitHub or Teams groups empty without noticing, because no step or check ties a search to each of the four groups.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-26",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 9
+   },
+   "problem": "Step 3 backs 'ask any question only he can answer' with his quote 'Refine this prompt so that you can clearly grill me ...'. That quote is about refining the prompt, not about what the agent does while running delivery 1. Use of it as authority for the runtime questioning is the drafter's reading.",
+   "failure": "The quote is cited as if it were his instruction for the run. It is a reading and should be marked (mine) or tied to a different quote. Otherwise a reviewer takes it as his order for delivery 1.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-27",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 18
+   },
+   "problem": "Done when point (6) says the digest and onboarding are 'planned only after' his yes, each as its own stop, and the recorded order is list, context run, digest, onboarding. Step 12 says only 'Stop' and 'If his yes covers only part, do only that part'. It does not say the next stops are not planned in this delivery.",
+   "failure": "The agent may begin planning or drafting the context run, digest or onboarding before his yes, against point 6. This is a small gap if another piece states the stop order.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-28",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 3
+   },
+   "problem": "Only the checks under step 2 carry (mine). The other agent-made choices are unmarked: the NOT READ label (steps 2c, 9), the needs-you list (step 8), logging each pass (step 7), the 'never rerun until it passes without saying so' rule (step 10), the cost estimate from earlier train runs and the second-opinion offer (step 11), and the 'if his yes covers only part' rule (step 12). Rule 'You are never the client' and criterion 9 require every choice that is not his words to be marked (mine).",
+   "failure": "Jackson reads the steps as his own decisions. He cannot tell which ones are the agent's picks, so he cannot check or replace them.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-24"
+   ]
+  },
+  {
+   "id": "R1-29",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 7
+   },
+   "problem": "Step 2c and step 9 add a third mark, NOT READ. The confirmed Done when (record line 474, point 3) allows only two: 'reachable or not reachable'. The piece does not label this addition (mine) or say it needs his yes. Rule 'Never water down Jackson's request' and 'Work from the record'.",
+   "failure": "A bullet whose source could not be read gets a mark outside the sentence he confirmed. The check cannot be traced to his words, and the mark may be read as a change to the sentence he confirmed.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-36",
+   "copies": []
+  },
+  {
+   "id": "R1-30",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 3
+   },
+   "problem": "The checks cover points 1, 2 and 3, plus scope and wording. Done-when point (4) says every point has a check that fails when it is missing. Point (5) (spec, plan, checklist and progress files exist in a new folder under agent-workspace/sessions/) and point (6) (stop for his yes) get no check. Point (2)'s 'one further full pass found no new bullet' is also unchecked: check 2b only compares searches run against the fixed list. The rule 'Test what Jackson asked for' requires a test for each thing he asked for, or a stated way it will be checked.",
+   "failure": "A run can skip the paperwork folder, skip the stop, or end after a pass that still added bullets, and every listed check still passes. Point 4 of his sentence is then false.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-15",
+   "copies": []
+  },
+  {
+   "id": "R1-31",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 4
+   },
+   "problem": "Check 2a says the jx-research script check proves each quote is word for word in its source. The jx-research skill (.claude/skills/jx-research/SKILL.md line 83) says the reader must also compare each sha256 in sources.json with the session record, because a hand-made source and fingerprint pass 'check' alone. The piece omits this step. Rule 'Only tested, sourced facts'.",
+   "failure": "A fabricated saved source passes the check, and PASS is read as proof that the quotes are real.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-38",
+   "copies": []
+  },
+  {
+   "id": "R1-32",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 3
+   },
+   "problem": "Plain-words rule. The piece uses jargon with no same-sentence explanation: 'sign in a new paperwork folder', 'access log', 'read-only method', 'jx-research record', 'script check', 'find'. It also never says where the folder goes, although Done when point 5 names agent-workspace/sessions/. It quotes the Battery rule as 'Small pieces'; the real heading is 'Small pieces, never the whole thing at once'.",
+   "failure": "Jackson cannot tell what 'sign in a folder' or 'access log' means without asking. An agent could place the folder outside agent-workspace/sessions/.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-33",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 17
+   },
+   "problem": "Step 11 starts review helpers but names neither a model nor an effort level. Battery rule 'Helpers run on Sonnet or Haiku' requires every helper to name both. Step 4 gives the path 'sq-private/notes/his-words-all.md' relative; the file exists only at pv-engineering/squire-dashboard/sq-private/notes/his-words-all.md, and a second his-words-all.md exists at memory/his-words-all.md.",
+   "failure": "Helpers are started without a stated model or effort. The relative path in step 4 may resolve to the wrong file or to none.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-34",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 3
+   },
+   "problem": "Step 2 says the checks are 'each tied to a Done when point'. It lists checks for points 1, 2 and 3, plus two extras (d Scope, e Wording) that tie to no point. The confirmed Done when (point 4, piece-4 line 1) says 'every point has a check that fails when the point is missing and now passes'. Points 4, 5 and 6 get no check: reviewer finds nothing missing, files exist in a new folder under agent-workspace/sessions/, and the stop for his yes. The Battery rule 'Test what Jackson asked for' also requires a failing-when-missing test or a stated way to check for each ask.",
+   "failure": "The agent runs steps 2-10 and every listed check passes. Point 5 (folder under agent-workspace/sessions/), point 6 (stop and wait for his yes) and the point 4 reviewer clause are never checked. The agent can skip them or write the folder elsewhere and still report all checks green, which breaks Done when point 4 as he confirmed it.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-15",
+   "copies": []
+  },
+  {
+   "id": "R1-35",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 3
+   },
+   "problem": "Step 2 has the agent write only 'the spec (what), the plan (how), and the checklist (how it is checked)'. The confirmed Done when point 5 requires 'the spec, plan, checklist and progress files'. No step in the piece creates or updates a progress file. Step 7 only logs passes and searches in the search record.",
+   "failure": "The agent follows the steps exactly and produces three files. Done when point 5 fails because no progress file exists. His request also says SDLC documentation is 'to keep track of what you're supposed to do'. No file tracks what has been done.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-15",
+   "copies": []
+  },
+  {
+   "id": "R1-36",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 15
+   },
+   "problem": "Step 9 adds a third mark, 'NOT READ' ('Mark reachable, not reachable or NOT READ'). Check c repeats this at line 6. The confirmed Done when point 3 allows only 'reachable or not reachable'. Piece 1 line 4 repeats that two-value mark. The added mark is not labelled (mine) in this piece. Piece 2 line 3 labels its NOT READ rule (mine), but this piece does not, and 'not reachable' versus 'NOT READ' overlap when a read is refused for lack of access.",
+   "failure": "A source that cannot be opened is marked 'NOT READ' in one bullet and 'not reachable' in another, because the two terms overlap. Piece 1's prompt text promises only two marks. A reviewer or Jackson checking the list against the sentence he confirmed finds a mark value that is not in it.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-16",
+    "R1-29"
+   ]
+  },
+  {
+   "id": "R1-37",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 5
+   },
+   "problem": "Check 2b has a second script that tests 'the final pass's searches' against 'the fixed search list'. Done when point 2 says 'every listed search ran, and one further full pass found no new bullet'. No step in this piece builds or fixes that search list before searching starts. Neither script checks the 'one further pass found no new bullet' clause. Step 7 states the stop rule in words only.",
+   "failure": "With no fixed list, the script has nothing to compare against, or the agent builds the list after searching and it matches by construction. The agent declares convergence after a pass that did add a bullet, and no check fails, so the 'checkable stop rule' asked for in his words 'exhaustively, iteratively' is not enforced.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-9"
+   ]
+  },
+  {
+   "id": "R1-38",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 4
+   },
+   "problem": "Check 2a says the jx-research script check 'must print PASS, which proves each quote appears word for word in its saved or pointed-at source'. The jx-research skill says: 'These marks show that tools ran and that quotes match saved copies. They do not show that you read well...' and 'a hand-made source and fingerprint pass `check` alone' unless the reader compares sha256 values with the session record (SKILL.md lines 83 and 85). It also requires each quote to be at least 20 characters (line 49).",
+   "failure": "The agent treats PASS as proof. A hand-made source passes, or a bullet with a short quote under 20 characters fails the script and gets padded. Check 2a then reads green without the sha256 comparison against the session record that the skill requires.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-31"
+   ]
+  },
+  {
+   "id": "R1-39",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md",
+    "line": 10
+   },
+   "problem": "Step 4 gives the path as 'sq-private/notes/his-words-all.md', which is relative and has no root. Two files with that name exist: pv-engineering/squire-dashboard/sq-private/notes/his-words-all.md and battery-harness/memory/his-words-all.md. Piece 1 line 15 gives the squire-dashboard root only for the Squire project. Battery says to use absolute paths in every command.",
+   "failure": "The agent opens the memory/his-words-all.md copy, or fails to resolve the relative path. It then searches the wrong body of his words, or it misses its own searched-sources line for point 1.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-20",
+   "copies": []
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "agent cap reached: maxAgents 40, 40 helper calls made; 55 calls not made, first ones: refute:R1-37:1, refute:R1-38:1, join:r1, root:c1-4, root:c1-1, root:c1-2, root:c1-3, root:c1-7, root:c1-10, root:c1-13, root:c1-5, root:c1-6, root:c1-8, root:c1-9, root:c1-11, root:c1-12, refute:R1-3:1, refute:R1-6:1, join:r2, root:c2-4. Narrow the scope, or ask Jackson for a bigger cap with its cost.",
+ "failures": [],
+ "agentsUsed": 40,
+ "helpersOnFailedFixes": 0
+}

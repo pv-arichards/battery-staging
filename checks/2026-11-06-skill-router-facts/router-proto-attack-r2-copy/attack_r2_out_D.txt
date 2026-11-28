@@ -1,0 +1,21 @@
+=== SECTION 8: name forms (U1 covers: bare, plugin-prefixed spike-plug:x, nonexistent, hidden, typed). Real skill names from this session's own skill list.
+
+- required sdlc-assist:planning-and-task-breakdown; agent calls agent-protocols:planning-and-task-breakdown (a different plugin's skill, same tail)
+    prototype (exact match) -> DENY | tail-matching normaliser -> ALLOW | right answer: DENY
+- required jx-research; agent calls pv-arichards/battery-harness:jx-research (marketplace form WITH a slash, listed in this session)
+    prototype (exact match) -> DENY | tail-matching normaliser -> ALLOW | right answer: ALLOW or DENY: same skill? U1 never loads this form
+- required jx-research; agent calls JX-Research (S/skills.md:289: Claude Code ignores case when comparing skill names)
+    prototype (exact match) -> DENY | tail-matching normaliser -> DENY | right answer: ALLOW: same skill
+- required agentic-council:advocate-a11y-audit; agent calls its listed alias agentic-council:a11y-audit
+    prototype (exact match) -> DENY | tail-matching normaliser -> DENY | right answer: ALLOW: same skill
+
+  plan.md U1 names bare + spike-plug:spike-skill-p only (plan.md:78, task 0.2 builds one plugin 'spike-plug'); task 0.5 says 'one name table for bare, plugin and slash forms' (plan.md:100).
+  A name table keyed on the tail wrongly credits row 1; keyed on exact text wrongly refuses rows 2-4 (liveness only: refusal names the missing skill, agent can retry with the listed form).
+
+=== SECTION 9: 'skill cannot be found / is hidden -> dropped from the required list' (plan.md:144) as a way to switch a requirement off
+
+  before: (['jx-research'], [])
+  after one Edit adding the hidden flag: ([], ['jx-research: hidden']) -> required list EMPTY, lock lifted, notice goes only to the agent's context
+  after deleting SKILL.md: ([], ['jx-research: cannot be found'])
+  plan coverage: U10 lists 'a required skill's own file' as a tamper target but gives it a PIVOT of 'go to him'; H9 option A (default-looking, first) leaves it unlocked; no test checks that a vanished requirement still shows to HIM (systemMessage path is F/earlier-work.md:9, not in U1-U12).
+

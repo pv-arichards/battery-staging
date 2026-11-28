@@ -1,0 +1,1 @@
+# Decision matrix keen-field-759 (2026-11-10): scorer change. Criteria (mine): catches false credit 5, same result every run 4, not lenient 4, cost 2. Totals (computed from scores): jury reframe 146; words only plus cross-check 107; meaning check only 61. Two runs identical (disagreement 0).

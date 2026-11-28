@@ -1,0 +1,53 @@
+{
+  "recorded_utc": "2026-11-12T21:02:59.172275+00:00",
+  "scope": "Internal documentation challenge only; no credential read or model/CLI trial.",
+  "claim_under_challenge": "The exact proposed one-file read can return only a whitelisted declared mode or fixed failure, without credential-changing code or secret output. This is not established.",
+  "why_it_matters": "A faulty extractor could disclose credentials or misrepresent stored mode as effective subscription access.",
+  "artifact": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-auth-method-read-proposal.md",
+    "sha256": "5caf9b1ce695a14e56af35f5851be8cd863a5bd8b5c74349a3c05e5e9e70f61b"
+  },
+  "criteria_source": "Current access/model preparation choices; exact AuthDotJson/AuthMode schemas; proposed file-read limits. No new Sound standard adopted.",
+  "review": "RETURNED supplementary documentation challenge; not formal train clearance.",
+  "actual_model_effort": "UNVERIFIED; no different-model claim.",
+  "cross_model_offer": "Actual picker accepted; answer pending. Reconciliation held.",
+  "alternative_method": "Auth-mode/App Server source study and metadata-capture source study have returned. They remain source-only, with no method adopted or runtime/read action authorized; optional credential-file read remains unselected/unapproved.",
+  "administrative_history": [
+    {
+      "recorded_utc": "2026-11-12T21:09:17.634543+00:00",
+      "previous_file_sha256": "33ad82daddd920f711d3f6af3e4f6747233d65f85b8d5edf875e813c8a3a905a",
+      "previous_review": "PENDING fresh-context supplementary documentation challenge; not formal train clearance.",
+      "previous_cross_model_offer": "Required after first review, before reconciliation; not yet sent."
+    },
+    {
+      "recorded_utc": "2026-11-12T21:15:16.338235+00:00",
+      "previous_cycle_sha256": "5334d0e9847f2856e5dab65b15dd9ea41d9e43b379aae2da547466503391d27c",
+      "historical_alternative_method": "Auth-mode filter/App Server source investigation running; optional file read has not been selected or authorized.",
+      "scope": "Correct stale current coordination text only; historical running snapshot retained."
+    }
+  ],
+  "review_report": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/auth-method-read-independent-review.md",
+    "sha256": "8382dfabb6f3c5a89ee24075d1048c8d8bb516ae8213f043ec6caecbe7fe9341",
+    "utf8_bytes": 7774
+  },
+  "status": "AWAITING_REQUIRED_OFFER_ANSWER",
+  "cross_model_choice_pending": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/auth-method-read-cross-model-choice-pending.json",
+    "sha256": "93e897600b0b9555be51c2219bd2fd4d58b07b81868f1f142a433cf4c5413505",
+    "utf8_bytes": 2070
+  },
+  "reported_findings": {
+    "count": 2,
+    "topics": [
+      "cancellation handling",
+      "literal no-retry precision"
+    ],
+    "status": "REPORTED_ONLY_NOT_ROOT_CLASSIFIED_OR_ADOPTED"
+  },
+  "reviewer_context": {
+    "task": "/root/review_auth_read_proposal",
+    "requested_fork_turns": "none",
+    "limit": "Parent-reported fresh dispatch; runtime models/effort and model diversity unverified, not OS-isolation proof."
+  }
+}

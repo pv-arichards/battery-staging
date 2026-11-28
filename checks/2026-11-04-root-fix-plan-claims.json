@@ -1,0 +1,693 @@
+{
+  "evidence_scope": "Draft drafts/root-fix-plan-2026-11-04.md checked only against the files it cites, opened this session: drafts-fail, research (why agents break), audit, mods record, asks, guard-piece-1 spec, check3 receipt, plus tools/predraft_check.py lines and project CLAUDE.md:13. Diagnose only; no rewrite.",
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "Anthropic's docs say rules are text the model reads and nothing makes it obey.",
+      "status": "supported",
+      "evidence": "research:100-102 (C1-C3; Q1,Q3,Q15).",
+      "remedy": "keep",
+      "plan_line": 11
+    },
+    {
+      "id": "C02",
+      "claim": "Of 131 rules, 129 have no program behind them that refuses a break.",
+      "status": "supported",
+      "evidence": "audit:113, audit:20, audit:104-112.",
+      "remedy": "keep",
+      "plan_line": 12
+    },
+    {
+      "id": "C03",
+      "claim": "Helpers start nearly blank; most get the CLAUDE.md files, Explore and Plan get none.",
+      "status": "supported",
+      "evidence": "research:109 (C10; Q33-Q35); audit:9.",
+      "remedy": "keep",
+      "plan_line": 13
+    },
+    {
+      "id": "C04",
+      "claim": "No helper gets memory notes, the voice file, or what was said in chat.",
+      "status": "uncertain",
+      "evidence": "PARTLY. research:110 and audit:13-15 support memory and voice file for non-fork helpers; audit:15 says 'except in a fork' and mods:177 (C57) says styles apply to a fork; nothing in the set says what a fork sees of the chat.",
+      "remedy": "qualify",
+      "plan_line": 13
+    },
+    {
+      "id": "C05",
+      "claim": "Your rules disagree with each other in ten places.",
+      "status": "uncertain",
+      "evidence": "PARTLY. audit:100 counts 10 (6 direct, 4 tension); audit:98 says C10 is 'possible; ask Jackson'; C6 (audit:94) is a rule against an installed hook, not rule against rule.",
+      "remedy": "qualify",
+      "plan_line": 14
+    },
+    {
+      "id": "C06",
+      "claim": "Some of the disagreements are about things that are gone.",
+      "status": "supported",
+      "evidence": "audit:93 (C5, team-is-kitt, rubrix-deprecated); audit:121-123.",
+      "remedy": "keep",
+      "plan_line": 14
+    },
+    {
+      "id": "C07",
+      "claim": "Where two rules disagree, the agent breaks one of them whatever it does.",
+      "status": "uncertain",
+      "evidence": "PARTLY. Plan labels it inference. research:104 (Q17) says Claude 'may pick one arbitrarily', not that one is always broken; applies only to direct contradictions, not the 4 tensions.",
+      "remedy": "qualify",
+      "plan_line": 14
+    },
+    {
+      "id": "C08",
+      "claim": "Longer session, less rule followed: the one result from a test on Claude Code itself, one easy rule.",
+      "status": "supported",
+      "evidence": "research:117 (C18; Q54-Q56). Measure is per function generated, association only.",
+      "remedy": "keep",
+      "plan_line": 15
+    },
+    {
+      "id": "C09",
+      "claim": "Drafts fail review because the checks you wrote are only text.",
+      "status": "uncertain",
+      "evidence": "PARTLY. drafts-fail:11 and :38 say both rules are reminders with nothing running them (supported), but 'because' is the author's reading; drafts-fail:20 says cause labels are inference and research:131 says no source tests the cause.",
+      "remedy": "qualify",
+      "plan_line": 16
+    },
+    {
+      "id": "C10",
+      "claim": "A program written today finds many of the problems before a review starts.",
+      "status": "uncertain",
+      "evidence": "PARTLY. drafts-fail:12 shows 11 failures and 28 warnings on one spec; drafts-fail:113 says the selftest does not prove it catches real defects of other drafts; 'many' is unquantified.",
+      "remedy": "qualify",
+      "plan_line": 16
+    },
+    {
+      "id": "C11",
+      "claim": "Nothing makes the draft-check program run.",
+      "status": "supported",
+      "evidence": "drafts-fail:11, drafts-fail:207; audit:26-38 hook list has no draft check.",
+      "remedy": "keep",
+      "plan_line": 16
+    },
+    {
+      "id": "C12",
+      "claim": "No program can find a line that does not mean what the source says, or a case left out.",
+      "status": "supported",
+      "evidence": "drafts-fail:13, drafts-fail:84.",
+      "remedy": "keep",
+      "plan_line": 17
+    },
+    {
+      "id": "C13",
+      "claim": "No program can find words that are not plain.",
+      "status": "uncertain",
+      "evidence": "PARTLY. Not in drafts-fail:13 or :84. mods:184 (C67) and mods:187 (C66) say no hook point ensures semantic speech rules and a model checker has error rates (mods:175); that is 'not ensured', not 'cannot find'.",
+      "remedy": "qualify",
+      "plan_line": 17
+    },
+    {
+      "id": "C14",
+      "claim": "For those problems a different agent fills a table first.",
+      "status": "non-factual",
+      "evidence": "Plan design (proposal), not a fact.",
+      "remedy": "keep",
+      "plan_line": 17
+    },
+    {
+      "id": "C15",
+      "claim": "The first two build pieces touch none of your files.",
+      "status": "uncertain",
+      "evidence": "PARTLY. B8 L196 says piece two edits the existing script tools/predraft_check.py in the workspace (written by the agent, drafts-fail:12) and adds a wrapper; Part A wording 'none of your files' is not defined.",
+      "remedy": "qualify",
+      "plan_line": 41
+    },
+    {
+      "id": "C16",
+      "claim": "No source measures how often these fixes work in your setup.",
+      "status": "supported",
+      "evidence": "research:129 (C30), research:131 (C32).",
+      "remedy": "keep",
+      "plan_line": 47
+    },
+    {
+      "id": "C17",
+      "claim": "A checker program can be wrong and can be skipped when it crashes.",
+      "status": "supported",
+      "evidence": "mods:149 (C29, fails open), mods:175 (C55 error rates), mods:183 (C63).",
+      "remedy": "keep",
+      "plan_line": 48
+    },
+    {
+      "id": "C18",
+      "claim": "The seven evidence files, the script and project CLAUDE.md were read in full this session.",
+      "status": "unsupported",
+      "evidence": "No evidence in the set shows what the drafter read; no receipt or log. mods:11 records that its own source d.ts was not read in full.",
+      "remedy": "verify",
+      "plan_line": 64
+    },
+    {
+      "id": "C19",
+      "claim": "Two of the four hooks that block guard old Rubrix rules, not current ones.",
+      "status": "supported",
+      "evidence": "audit:108-110, audit:123 (S3), audit:29,31,32,35.",
+      "remedy": "keep",
+      "plan_line": 70
+    },
+    {
+      "id": "C20",
+      "claim": "131 rules, 19 duplicate clusters, 10 contradictions (6 direct), 10 stale items.",
+      "status": "supported",
+      "evidence": "audit:20, audit:81, audit:100, audit:121-130. Two stale items are UNKNOWN in audit:128,:130 (plan says so at L125).",
+      "remedy": "keep",
+      "plan_line": 71
+    },
+    {
+      "id": "C21",
+      "claim": "A direct contradiction makes one of the two rules impossible to follow.",
+      "status": "uncertain",
+      "evidence": "Plan marks it inference. research:104 (Q17) says Claude may pick one arbitrarily; not 'impossible'.",
+      "remedy": "qualify",
+      "plan_line": 71
+    },
+    {
+      "id": "C22",
+      "claim": "The one Claude Code test found no effect of file size, position or contradictions on one trivial rule.",
+      "status": "supported",
+      "evidence": "research:117 (C18; Q54, Q57).",
+      "remedy": "keep",
+      "plan_line": 71
+    },
+    {
+      "id": "C23",
+      "claim": "Explore and Plan load no CLAUDE.md.",
+      "status": "supported",
+      "evidence": "research:109 (Q34).",
+      "remedy": "keep",
+      "plan_line": 72
+    },
+    {
+      "id": "C24",
+      "claim": "No helper gets memory notes or the output style.",
+      "status": "uncertain",
+      "evidence": "PARTLY. audit:15 'except in a fork'; mods:177 (C57) styles apply to a fork. Memory not loaded into subagents: research:110.",
+      "remedy": "qualify",
+      "plan_line": 72
+    },
+    {
+      "id": "C25",
+      "claim": "A project that excludes its CLAUDE.md drops it for the folder.",
+      "status": "supported",
+      "evidence": "audit:22 (claudeMdExcludes in battery-harness); parent-launch case UNKNOWN in audit:149.",
+      "remedy": "keep",
+      "plan_line": 72
+    },
+    {
+      "id": "C26",
+      "claim": "In 1,650 Claude Code sessions with one trivial rule, compliance fell about 5.6 percent in odds per function generated.",
+      "status": "supported",
+      "evidence": "research:117 (Q55, Q56).",
+      "remedy": "keep",
+      "plan_line": 73
+    },
+    {
+      "id": "C27",
+      "claim": "Conversation-only instructions can vanish at compaction.",
+      "status": "supported",
+      "evidence": "research:111 (C12; Q22).",
+      "remedy": "keep",
+      "plan_line": 73
+    },
+    {
+      "id": "C28",
+      "claim": "1,101 findings (counts 'computed').",
+      "status": "uncertain",
+      "evidence": "PARTLY. drafts-fail:7 labels the 1,101 as inference (helper reports; not all 99 files re-read, drafts-fail:18); plan says 'Counts are computed' with the source mark.",
+      "remedy": "qualify",
+      "plan_line": 74
+    },
+    {
+      "id": "C29",
+      "claim": "Per-review counts barely fall by round.",
+      "status": "supported",
+      "evidence": "drafts-fail:8 (14.8, 14.6, 13.1, 12.4).",
+      "remedy": "keep",
+      "plan_line": 74
+    },
+    {
+      "id": "C30",
+      "claim": "313 of 345 later-round findings repeat a kind already found.",
+      "status": "supported",
+      "evidence": "drafts-fail:9 (chance about 272; kinds are helper-coded, drafts-fail:20).",
+      "remedy": "keep",
+      "plan_line": 74
+    },
+    {
+      "id": "C31",
+      "claim": "The rules and the known causes existed before almost every draft.",
+      "status": "supported",
+      "evidence": "drafts-fail:26 (file times; 1 of 95 reviews older).",
+      "remedy": "keep",
+      "plan_line": 74
+    },
+    {
+      "id": "C32",
+      "claim": "Cases left out and meaning-of-a-line cannot be scripted.",
+      "status": "supported",
+      "evidence": "drafts-fail:13, drafts-fail:84.",
+      "remedy": "keep",
+      "plan_line": 75
+    },
+    {
+      "id": "C33",
+      "claim": "One checker model caught 3 of 5 with 2 of 25 false alarms, the other 4 of 5 with 19 of 25.",
+      "status": "supported",
+      "evidence": "mods:175 (C55; Q69, Q70); mods:101 sample too small.",
+      "remedy": "keep",
+      "plan_line": 75
+    },
+    {
+      "id": "C34",
+      "claim": "No code point ensures a semantic speech rule.",
+      "status": "supported",
+      "evidence": "mods:184 (C67).",
+      "remedy": "keep",
+      "plan_line": 75
+    },
+    {
+      "id": "C35",
+      "claim": "The same agent often does and grades the work.",
+      "status": "supported",
+      "evidence": "asks:28 (19 messages, 6 days).",
+      "remedy": "keep",
+      "plan_line": 75
+    },
+    {
+      "id": "C36",
+      "claim": "Quotes: 'works most of the time, not every time'; 'If something has to happen every time...'; Jackson 'You repeat the same mistakes every day...'.",
+      "status": "supported",
+      "evidence": "research:37 (Q3), research:36 (Q2), asks:18. Wording matches.",
+      "remedy": "keep",
+      "plan_line": 77
+    },
+    {
+      "id": "C37",
+      "claim": "Helper launch guard (Sonnet or Haiku, effort set) is 'Built and checked' and ENFORCED.",
+      "status": "uncertain",
+      "evidence": "PARTLY. check3:14 12 pass 0 fail and closure SOUND (check3:62); but check3:5 headline NOT SOUND, tool.call catch untested (check3:19, :24), validate printed '2 problems' (check3:54-55), live run (spec1:39 bar 3) not attached in check3.",
+      "remedy": "qualify",
+      "plan_line": 99
+    },
+    {
+      "id": "C38",
+      "claim": "The guard runs only where the mod is loaded.",
+      "status": "supported",
+      "evidence": "spec1:21; check3:31.",
+      "remedy": "keep",
+      "plan_line": 99
+    },
+    {
+      "id": "C39",
+      "claim": "The guard reaches the main agent and helpers in every project once installed.",
+      "status": "unsupported",
+      "evidence": "No evidence it can be installed for every session; spec1:21 only flag or mods-on; mods:166 shows a user-tier mod hook skipped by a built-in plugin; plan L234 marks it inference.",
+      "remedy": "qualify",
+      "plan_line": 99
+    },
+    {
+      "id": "C40",
+      "claim": "Review gate is ENFORCED for every review launch.",
+      "status": "unsupported",
+      "evidence": "audit:35, audit:40, mods:166 show settings hooks exist and run, but nothing shows a PreToolUse hook matching the Agent tool refuses a launch (plan L230-231 inference); plan L141 says wording can bypass.",
+      "remedy": "qualify",
+      "plan_line": 100
+    },
+    {
+      "id": "C41",
+      "claim": "A hook on the helper's report call is ENFORCED for mechanical words.",
+      "status": "uncertain",
+      "evidence": "PARTLY. mods:79, mods:82, mods:157 support receipt of message text and SubagentStop block; subagent coverage untested (mods:178 C58, mods:182 C62) and a counter-source (mods:181 C61).",
+      "remedy": "qualify",
+      "plan_line": 101
+    },
+    {
+      "id": "C42",
+      "claim": "Everything else is delivered by code at session start and after compaction, REMINDER.",
+      "status": "supported",
+      "evidence": "research:60, research:124 (C25).",
+      "remedy": "keep",
+      "plan_line": 102
+    },
+    {
+      "id": "C43",
+      "claim": "Launch refused when the brief lacks the short-list block, reaching every helper.",
+      "status": "uncertain",
+      "evidence": "PARTLY. mods:59, mods:156 support tool.call refusal; workflow agent() launches go through agent.spawn (spec1:11) and whether it carries the brief is unknown (plan L139).",
+      "remedy": "qualify",
+      "plan_line": 104
+    },
+    {
+      "id": "C44",
+      "claim": "A brief rewrite reaches every helper including Explore and Plan.",
+      "status": "unsupported",
+      "evidence": "mods:156 documents a generic tool.call rewrite only; rewrite on the Agent brief and Explore/Plan reach untested (plan L155).",
+      "remedy": "qualify",
+      "plan_line": 105
+    },
+    {
+      "id": "C45",
+      "claim": "Named helper types preload a rules skill through the skills field.",
+      "status": "supported",
+      "evidence": "research:127 (C28), research:72 (Q38).",
+      "remedy": "keep",
+      "plan_line": 106
+    },
+    {
+      "id": "C46",
+      "claim": "Anthropic supports restating needed rules in the helper brief.",
+      "status": "supported",
+      "evidence": "research:125 (C26).",
+      "remedy": "keep",
+      "plan_line": 107
+    },
+    {
+      "id": "C47",
+      "claim": "Small pieces and fresh helper windows; state saved in files.",
+      "status": "supported",
+      "evidence": "research:108-109, research:126 (C27; Q43).",
+      "remedy": "keep",
+      "plan_line": 108
+    },
+    {
+      "id": "C48",
+      "claim": "A counter plus refusal after a limit is ENFORCED for main agent and helpers.",
+      "status": "uncertain",
+      "evidence": "PARTLY. mods:59 and audit:40 support refusal and helper reach; a session id for the counter is unknown (plan L167, L236).",
+      "remedy": "qualify",
+      "plan_line": 109
+    },
+    {
+      "id": "C49",
+      "claim": "The draft script exits 1 on any failure, includes the stop-at-three check.",
+      "status": "supported",
+      "evidence": "script:519, script:602-603; drafts-fail:80.",
+      "remedy": "keep",
+      "plan_line": 111
+    },
+    {
+      "id": "C50",
+      "claim": "Reviewer brief allowing the answer 'none' reduces forced findings.",
+      "status": "supported",
+      "evidence": "research:114 (C15); drafts-fail:10.",
+      "remedy": "keep",
+      "plan_line": 112
+    },
+    {
+      "id": "C51",
+      "claim": "The gate refuses a draft whose coverage and rules-applied tables are missing or blank.",
+      "status": "unsupported",
+      "evidence": "No check for tables in the script (drafts-fail:64-82 lists 21 checks); drafts-fail:39 calls it HUMAN/AGENT with E1 hint only. Planned, not built.",
+      "remedy": "qualify",
+      "plan_line": 113
+    },
+    {
+      "id": "C52",
+      "claim": "Speech-rule code points are mapped in mods:152 and mods:184.",
+      "status": "supported",
+      "evidence": "mods:152 (C32), mods:184 (C67).",
+      "remedy": "keep",
+      "plan_line": 115
+    },
+    {
+      "id": "C53",
+      "claim": "Each cause addresses the listed asks rows (2,6,13,26,27; 13,27; 8; 4,6,7; 1,5,14,16).",
+      "status": "uncertain",
+      "evidence": "PARTLY. asks:14,:18,:20,:28 cited show rows 2,6,8,16 only; other rows exist in asks but the cause-to-ask mapping is the plan's reasoning.",
+      "remedy": "source",
+      "plan_line": 117
+    },
+    {
+      "id": "C54",
+      "claim": "The ten contradictions listed match the audit's C1 to C10.",
+      "status": "supported",
+      "evidence": "audit:89-98.",
+      "remedy": "keep",
+      "plan_line": 123
+    },
+    {
+      "id": "C55",
+      "claim": "Some installed hooks back rules in no loaded file (audit:108-110).",
+      "status": "supported",
+      "evidence": "audit:110 (stop-verify.sh, gauntlet-gate.sh), audit:109 (two log-only hooks with no loaded rule).",
+      "remedy": "keep",
+      "plan_line": 124
+    },
+    {
+      "id": "C56",
+      "claim": "Stale items: broken pointers, dangling links, middle name, twelve backups, two UNKNOWN, one superseded note; 35 index lines; 11 notes say canon in project rules file.",
+      "status": "supported",
+      "evidence": "audit:121-129, audit:79 (the file is AGENTS.md of battery-harness, not CLAUDE.md).",
+      "remedy": "keep",
+      "plan_line": 125
+    },
+    {
+      "id": "C57",
+      "claim": "19 duplicate clusters; the global rules file reaches every helper except Explore and Plan; memory and voice file do not.",
+      "status": "supported",
+      "evidence": "audit:59-77, audit:9, audit:13-15, research:109.",
+      "remedy": "keep",
+      "plan_line": 126
+    },
+    {
+      "id": "C58",
+      "claim": "Questions asked all at once go against the one-per-message note (audit:85).",
+      "status": "uncertain",
+      "evidence": "PARTLY. audit:85 only says interview-format.md:13 argues against batches; the one-per-message wording is not on the cited line.",
+      "remedy": "source",
+      "plan_line": 127
+    },
+    {
+      "id": "C59",
+      "claim": "The script exits 1 on failure and 2 when it cannot run.",
+      "status": "supported",
+      "evidence": "script:602-603, script:672-674.",
+      "remedy": "keep",
+      "plan_line": 133
+    },
+    {
+      "id": "C60",
+      "claim": "A settings hook already blocks edits; settings hooks apply in helpers; a settings command hook ran when a user-tier mod Stop hook was skipped; hooks run regardless of model.",
+      "status": "supported",
+      "evidence": "audit:35, audit:40, mods:166 (C46), research:57 (Q23).",
+      "remedy": "keep",
+      "plan_line": 137
+    },
+    {
+      "id": "C61",
+      "claim": "Layer A: a user-level PreToolUse settings hook matched to the Agent tool can refuse a launch.",
+      "status": "unsupported",
+      "evidence": "No source shows a settings hook matching the Agent tool name; plan L230 lists it as inference.",
+      "remedy": "verify",
+      "plan_line": 137
+    },
+    {
+      "id": "C62",
+      "claim": "Layer B: tool.call refusal text reaches the model as an error result; built for model and effort.",
+      "status": "supported",
+      "evidence": "mods:59 (Q29, quote exact); spec1:5-9.",
+      "remedy": "keep",
+      "plan_line": 138
+    },
+    {
+      "id": "C63",
+      "claim": "agent.spawn fires for the Agent tool and workflow agent() launches.",
+      "status": "supported",
+      "evidence": "spec1:11.",
+      "remedy": "keep",
+      "plan_line": 139
+    },
+    {
+      "id": "C64",
+      "claim": "Anthropic gives exit code 2 as the code that blocks a stop.",
+      "status": "supported",
+      "evidence": "research:95 (Q60). Exit 1/127 let-through is labelled inference by plan.",
+      "remedy": "keep",
+      "plan_line": 143
+    },
+    {
+      "id": "C65",
+      "claim": "Status UNCHECKED on the draft is the only mark outside the gate (project:13).",
+      "status": "supported",
+      "evidence": "project:13 'No receipt means UNCHECKED'.",
+      "remedy": "keep",
+      "plan_line": 145
+    },
+    {
+      "id": "C66",
+      "claim": "Fresh window, no conversation, no invoked skills; settings hooks apply inside helpers; main agent keeps CLAUDE.md on result.",
+      "status": "supported",
+      "evidence": "research:109, research:125, audit:40.",
+      "remedy": "keep",
+      "plan_line": 149
+    },
+    {
+      "id": "C67",
+      "claim": "A report-call hook receives the message text and a SubagentStop block returns the reason.",
+      "status": "supported",
+      "evidence": "mods:79 (Q49), mods:82 (Q52).",
+      "remedy": "keep",
+      "plan_line": 157
+    },
+    {
+      "id": "C68",
+      "claim": "Docs say longer files reduce adherence; the one Claude Code test found no such effect.",
+      "status": "supported",
+      "evidence": "research:50, research:104, research:117.",
+      "remedy": "keep",
+      "plan_line": 159
+    },
+    {
+      "id": "C69",
+      "claim": "Rule clean-up is supported by the docs but not that study; session control is supported by the study.",
+      "status": "uncertain",
+      "evidence": "PARTLY. First half: research:103-104 yes. Second half: research:117 (Q55) is an association per function generated; no intervention tested, research:131 says no source measures fixes.",
+      "remedy": "qualify",
+      "plan_line": 164
+    },
+    {
+      "id": "C70",
+      "claim": "A crashing, overrunning or wrong-shape hook fails open.",
+      "status": "supported",
+      "evidence": "mods:149 (C29).",
+      "remedy": "keep",
+      "plan_line": 171
+    },
+    {
+      "id": "C71",
+      "claim": "Hooks occasionally fire when they should not and need upkeep (quote).",
+      "status": "supported",
+      "evidence": "research:96 (Q61), research:130.",
+      "remedy": "keep",
+      "plan_line": 172
+    },
+    {
+      "id": "C72",
+      "claim": "The enforced set stays at four gates.",
+      "status": "uncertain",
+      "evidence": "B2 labels ENFORCED at L99, L100, L101, L104, L109, L111, L113 (7 rows); 'four' is not derived anywhere in the set.",
+      "remedy": "qualify",
+      "plan_line": 172
+    },
+    {
+      "id": "C73",
+      "claim": "Blocking hooks may be skipped for helpers.",
+      "status": "supported",
+      "evidence": "mods:181-182 (C61, C62).",
+      "remedy": "keep",
+      "plan_line": 173
+    },
+    {
+      "id": "C74",
+      "claim": "The dev mod loads only where started with a plugin flag (spec1:21).",
+      "status": "uncertain",
+      "evidence": "PARTLY. spec1:21 says '--plugin-dir, or this session with mods turned on'.",
+      "remedy": "qualify",
+      "plan_line": 188
+    },
+    {
+      "id": "C75",
+      "claim": "Throwaway tests need Jackson's yes (research:131).",
+      "status": "supported",
+      "evidence": "research:131 (C32 next step 'needs Jackson's yes').",
+      "remedy": "keep",
+      "plan_line": 188
+    },
+    {
+      "id": "C76",
+      "claim": "A draft with no citations exits 0 with the checks printed NOT RUN.",
+      "status": "uncertain",
+      "evidence": "PARTLY. script:585 and :602-603 plus the plan's own output L316-326 show NOT RUN checks do not fail; my run of a citation-free minimal draft exited FAIL (S0 missing sections, R1 checks dir), so the exit-0 case is not shown for a bare draft.",
+      "remedy": "verify",
+      "plan_line": 197
+    },
+    {
+      "id": "C77",
+      "claim": "Baseline is 704 corrections over 16 days.",
+      "status": "supported",
+      "evidence": "asks:9.",
+      "remedy": "keep",
+      "plan_line": 213
+    },
+    {
+      "id": "C78",
+      "claim": "A user-tier mod exists (mods:166); generic rewrite is documented (mods:156).",
+      "status": "supported",
+      "evidence": "mods:166, mods:156.",
+      "remedy": "keep",
+      "plan_line": 234
+    },
+    {
+      "id": "C79",
+      "claim": "Notes conflict on suggested defaults, confidence level, fourth-response audit, bigger helper models, reach-you rule, Questions section, word check, marks, stating a reading, old leftovers.",
+      "status": "supported",
+      "evidence": "audit:89-98, audit:125-129.",
+      "remedy": "keep",
+      "plan_line": 249
+    },
+    {
+      "id": "C80",
+      "claim": "Global rules file names a team lead as final word and points nine times to the Rubrix rules file; two notes say that team is gone.",
+      "status": "supported",
+      "evidence": "audit:76, audit:93.",
+      "remedy": "keep",
+      "plan_line": 258
+    },
+    {
+      "id": "C81",
+      "claim": "Four installed checks belong to Rubrix: three Stop, one pre-edit; one fires only on a label no loaded file asks for.",
+      "status": "supported",
+      "evidence": "audit:123, audit:29-31, audit:35.",
+      "remedy": "keep",
+      "plan_line": 261
+    },
+    {
+      "id": "C82",
+      "claim": "The same rule often sits in up to three places.",
+      "status": "uncertain",
+      "evidence": "PARTLY. audit:59-77: cluster 4 sits in project, style, AGENTS.md and memory (4 places); cluster 1 in global (3 lines), AGENTS.md, 3 memory files, MEMORY.md.",
+      "remedy": "qualify",
+      "plan_line": 282
+    },
+    {
+      "id": "C83",
+      "claim": "Your notes say one question for each reply.",
+      "status": "uncertain",
+      "evidence": "PARTLY. audit:85 shows interview-format.md:13 against batches; exact wording not in the set.",
+      "remedy": "source",
+      "plan_line": 285
+    },
+    {
+      "id": "C84",
+      "claim": "This request asked for all independent questions together.",
+      "status": "unsupported",
+      "evidence": "About Jackson's message; no cited file in the set holds it.",
+      "remedy": "verify",
+      "plan_line": 285
+    },
+    {
+      "id": "C85",
+      "claim": "The draft check expects one format: a part for you, a part for the builder, a sources list, a questions part.",
+      "status": "supported",
+      "evidence": "script:106-119, script:148, script:622-637 (read by grep this session).",
+      "remedy": "keep",
+      "plan_line": 294
+    },
+    {
+      "id": "C86",
+      "claim": "In the only test on Claude Code itself, the count of functions predicted whether a rule was followed.",
+      "status": "supported",
+      "evidence": "research:117 (Q55).",
+      "remedy": "keep",
+      "plan_line": 297
+    }
+  ]
+}

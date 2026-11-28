@@ -1,0 +1,50 @@
+FFFFF
+======================================================================
+FAIL: test_report_only_built_clean_cannot_pass_even_when_its_test_passed (__main__.TrainPath.test_report_only_built_clean_cannot_pass_even_when_its_test_passed) (fix=False, include_fix=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 112, in test_report_only_built_clean_cannot_pass_even_when_its_test_passed
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_report_only_built_clean_cannot_pass_even_when_its_test_passed (__main__.TrainPath.test_report_only_built_clean_cannot_pass_even_when_its_test_passed) (fix=1, include_fix=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 112, in test_report_only_built_clean_cannot_pass_even_when_its_test_passed
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_report_only_built_clean_cannot_pass_even_when_its_test_passed (__main__.TrainPath.test_report_only_built_clean_cannot_pass_even_when_its_test_passed) (fix='true', include_fix=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 112, in test_report_only_built_clean_cannot_pass_even_when_its_test_passed
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_report_only_built_clean_cannot_pass_even_when_its_test_passed (__main__.TrainPath.test_report_only_built_clean_cannot_pass_even_when_its_test_passed) (fix=None, include_fix=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 112, in test_report_only_built_clean_cannot_pass_even_when_its_test_passed
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+======================================================================
+FAIL: test_report_only_built_clean_cannot_pass_even_when_its_test_passed (__main__.TrainPath.test_report_only_built_clean_cannot_pass_even_when_its_test_passed) (fix=True, include_fix=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_bat_train.py", line 112, in test_report_only_built_clean_cannot_pass_even_when_its_test_passed
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+----------------------------------------------------------------------
+Ran 1 test in 0.366s
+
+FAILED (failures=5)

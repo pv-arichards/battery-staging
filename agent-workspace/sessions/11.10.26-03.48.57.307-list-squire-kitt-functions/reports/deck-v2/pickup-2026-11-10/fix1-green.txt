@@ -1,0 +1,13 @@
+PASS test_colours_only_from_pictures: all colours from pictures 1-2
+PASS test_text_contrast: 2936 text items at 4.5:1 or more
+PASS test_dark_title_and_parts: 78 slides right
+PASS test_layout_style_labels: 78 slides labelled
+PASS test_sections_shown: every slide shows its section; Part 1 opens with a divider
+PASS test_opening_lines_and_footers: 70 content slides have opening line and footer
+PASS test_slice_points_and_links: all 53 links; points per slide [['s0-3', 3], ['s1-3', 3], ['s1-4', 4], ['s1-5', 3], ['s1-6', 3], ['s1-7', 3], ['s1-8', 3], ['s1-9', 3], ['s1-10', 3], ['s1-11', 5], ['s1-12', 4], ['s1-13', 4], ['s1-14', 4], ['s1-15', 3], ['s1-16', 3], ['s1-17', 3], ['s1-18', 3], ['s1-19', 3], ['s1-20', 3], ['s1-21', 3], ['s1-22', 3], ['s1-23', 3], ['s1-24', 3], ['s1-25', 3], ['s1-26', 3], ['s1-27', 4], ['s2-3', 3], ['s2-4', 2], ['s2-5', 2], ['s2-6', 3], ['s2-7', 3], ['s2-8', 3], ['s2-9', 3], ['s2-10', 3], ['s2-11', 3], ['s2-12', 3], ['s2-13', 3], ['s2-14', 4], ['s2-15', 3], ['s2-16', 3], ['s2-17', 4], ['s2-18', 4], ['s2-19', 4], ['s2-20', 3], ['s2-21', 3], ['s2-22', 4], ['s2-23', 3], ['s2-24', 3], ['s2-25', 4], ['s2-26', 3], ['s2-27', 3], ['s2-28', 3], ['s2-29', 3], ['s2-30', 3], ['s3-3', 4], ['s3-4', 3], ['s3-5', 3], ['s3-6', 3], ['s3-7', 3], ['s3-8', 3], ['s3-9', 3], ['s3-10', 3], ['s3-11', 3], ['s3-12', 3], ['s3-13', 3], ['s3-14', 3], ['s3-15', 3], ['s3-16', 3], ['s3-17', 3], ['s3-18', 4]]
+PASS test_sidebar_readable: 70 content slides have a readable sidebar
+PASS test_navigation: keys, buttons, Sections, addresses work (78 slides)
+PASS test_named_words_not_marked_unstated: 4 words the source page explains are not marked Not stated
+PASS test_fits_at_his_sizes: fits at 5 window sizes, text 20px or more on the slide canvas
+PASS test_no_errors_no_internet: no browser errors, nothing from the internet
+SUMMARY: 12 passed, 0 failed

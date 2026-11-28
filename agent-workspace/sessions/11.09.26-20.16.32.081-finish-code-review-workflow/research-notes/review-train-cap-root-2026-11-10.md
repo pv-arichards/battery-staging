@@ -1,0 +1,18 @@
+# Why three review runs in a row blocked with 0 fixes (2026-11-10)
+
+Runs: 2026-11-10-locked-settings-plan-r1 (whole plan), 2026-11-10-task0-plan-r1, 2026-11-10-folder-plan-r1. All BLOCKED at maxAgents 40 in round 1, 0 fixes (each review.json "error").
+
+1. Helpers go to double-checking before any fixing. Task 0 run: 31 of 40 refute; folder-plan run: 30 of 40 refute; root-finders that ran: 1 and 2; fixers that ran: 0 and 0 (journal.jsonl "started" labels). workflow.js gives a high finding 3 refuters and others 1 ("Fresh refuters on one finding: high gets 3 and needs 2 to keep it, others get 1"), and every finding is refuted before root and fix. With about 20 surviving findings, 6 finders + 1 dedupe + refuters use the 40 before the root and fix steps.
+2. Wrong reason written on unreached findings. workflow.js `call()` returns null when the cap refuses a call (gate(): "at the cap no call is made"); rootOne() then writes "no root was found: the investigator returned nothing usable" and fixCause() writes "the fixer returned nothing usable, even after one follow-up" for that null. So findings the cap stopped are reported as helper failures. Task 0 run: 6 findings say the fixer returned nothing usable, yet no fix helper started (journal.jsonl). This breaks the rule "Fail closed; nothing fails silently": the true cause (cap) is hidden behind a false one.
+3. Cost of the three runs: 1,088,246 + 1,111,893 helper tokens for the last two (task output files); about 27,800 per helper.
+
+## Construction waste, checked against Anthropic's workflow guide (workflow-authoring skill, loaded 2026-11-10)
+4. Fixed size, not scaled. Every run starts 6 finders (1 piece + 5 whole-work lenses) and gives high findings 3 refuters, whatever the size of the work (journal labels: find, whole x5). The guide: "Scale to what the user asked for. 'find any bugs' → a few finders, single-vote verify."
+5. Lenses overlap. Duplicates per run: 22 of 54 (whole plan), 14 of 37 (Task 0), 22 of 42 (folder plan) (review.json status counts). About 40 to 52% of what the finders report is the same fault found twice.
+6. Merging done by paid helpers. Dedupe and join are helper calls (labels dedupe:r1, join:r1; dedupe first-turn context 31,983 tokens). The guide's example dedups "vs ALL seen — plain code, not an agent".
+7. Every helper starts with about 20,000 tokens of context (first-turn median per role: refute 20,232, whole 21,290, root 21,676). Of that, 37,909 characters are the CLAUDE.md and Battery AGENTS.md instructions injected into each helper (helper log, "instructions" attachment). The guide: "Subagents get the same CLAUDE.md files injected at start that you did (except built-in agent types that omit them, such as Explore and Plan)". Whether a custom helper type can leave them out: not found ⁱⁿᶠ (not in the guide; needs a docs lookup).
+8. The limit counts calls, not tokens. maxAgents counts helper calls (workflow.js gate()); the guide offers a `budget` hook that tracks tokens spent. The skill sheet's cost note says 14,000 to 21,000 tokens per helper; measured here about 27,800.
+
+## Process, from this session's own record
+9. The Task 0 draft stated, untested, that a session opened in Battery would fall back to the private plans folder; the review found the value resolves inside each project (findings R1-19, R1-27). The rule "Plans pass review in three rounds at most" asks that every fact be checked before the first draft.
+10. After the first block at 40 showed 31 of 40 helpers on double-checking, a second full review (folder plan, 1,111,893 tokens) was started at the same limit without first checking whether the same shape would repeat. It did.

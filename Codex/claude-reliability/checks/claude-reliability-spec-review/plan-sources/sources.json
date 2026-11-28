@@ -1,0 +1,38 @@
+[
+  {
+    "name": "cli-reference",
+    "source_url": "https://code.claude.com/docs/en/cli-reference.md",
+    "error_type": "HTTPError",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "hooks",
+    "source_url": "https://code.claude.com/docs/en/hooks.md",
+    "error_type": "HTTPError",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "permissions",
+    "source_url": "https://code.claude.com/docs/en/permissions.md",
+    "error_type": "HTTPError",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "managed-settings",
+    "source_url": "https://code.claude.com/docs/en/managed-settings.md",
+    "error_type": "HTTPError",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "env-vars",
+    "source_url": "https://code.claude.com/docs/en/env-vars.md",
+    "error_type": "HTTPError",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "setup",
+    "source_url": "https://code.claude.com/docs/en/setup.md",
+    "error_type": "HTTPError",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

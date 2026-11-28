@@ -1,0 +1,659 @@
+{
+  "scope": "FICTIONAL PURE MODEL ONLY",
+  "released_candidate_sha256": {
+    "planning-model.json": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+    "check-planning-model.py": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+    "planning-flow-walkthrough.html": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+    "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37"
+  },
+  "frozen_sha256": {
+    "regression-blind-protocol-20261111.py": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+    "regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a",
+    "regression-blind-r3-protocol-20261111.py": "ff5fc048d418a013940711b4d5f91f4a2d93c79f6a4753803bdd6eb628a825db",
+    "regression-blind-r3-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b",
+    "regression-blind-r3-v2-protocol-20261111.py": "b44a95120af680df211d200f46b51e46c435c4d78672472af1edf354a39c9e26",
+    "regression-blind-r3-v2-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b"
+  },
+  "baseline_green_receipts": [
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-original40-green-20261111.json",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-v2-green-20261111.json"
+  ],
+  "mutations": [
+    {
+      "name": "recovered-applicability",
+      "source": "SPEC / Client authority; Mission and plan; Prove actual current result; Change and recovery",
+      "expected": {
+        "python": "r3-revoked-current-applicability-",
+        "javascript": "r3-revoked-current-applicability-"
+      },
+      "withdrawal": "Disable recovered-applicability predicate and its conditional dependent-evidence invalidation; both layers implement the same current-applicability outcome.",
+      "exact_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawal.patch",
+      "withdrawn_sha256": {
+        "planning-model.json": "ff5f9b77bc016ebfe929d77ca42fc52fc7e16bfd51285b95af1dfcd7c89ed865",
+        "planning-flow-walkthrough.html": "e955e1b3a8f86a8495517e35d2cbd2c8a1c1bdad220ed140edca55cd484abef2",
+        "check-planning-model.py": "bc826728cad5211c5a2f37744f6228da18a3329195477616db52cc7d8893d2ee",
+        "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37"
+      },
+      "independent_intended_detection": {
+        "python": true,
+        "javascript": true
+      },
+      "withdrawn": {
+        "original40": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-original40.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-original40.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-original40.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        },
+        "r3v2": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-r3v2.json"
+          ],
+          "exit_code": 1,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-r3v2.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"actual Python step; direct fixture changes (no HTML setter claim)\", \"passed\": 9, \"failed\": 2, \"setup_errors\": 0}, {\"backend\": \"actual HTML reducer + visible setFictionalFact\", \"passed\": 10, \"failed\": 2, \"setup_errors\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-r3v2.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 9,
+              "failed": 2,
+              "failures": [
+                {
+                  "name": "r3-revoked-current-applicability-CLIENT_SPEC",
+                  "failures": [
+                    "affected action advanced to REPRO_AUTH"
+                  ]
+                },
+                {
+                  "name": "r3-revoked-current-applicability-CLIENT_PLAN",
+                  "failures": [
+                    "affected action advanced to IMPLEMENTATION_HOLD"
+                  ]
+                }
+              ]
+            },
+            {
+              "backend": "javascript",
+              "passed": 10,
+              "failed": 2,
+              "failures": [
+                {
+                  "name": "r3-revoked-current-applicability-CLIENT_SPEC",
+                  "failures": [
+                    "affected action advanced to REPRO_AUTH"
+                  ]
+                },
+                {
+                  "name": "r3-revoked-current-applicability-CLIENT_PLAN",
+                  "failures": [
+                    "affected action advanced to IMPLEMENTATION_HOLD"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "restored_sha256": {
+        "planning-model.json": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+        "planning-flow-walkthrough.html": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+        "check-planning-model.py": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+        "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37"
+      },
+      "restored": {
+        "original40": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-original40.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-original40.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-original40.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        },
+        "r3v2": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-r3v2.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-r3v2.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"actual Python step; direct fixture changes (no HTML setter claim)\", \"passed\": 11, \"failed\": 0, \"setup_errors\": 0}, {\"backend\": \"actual HTML reducer + visible setFictionalFact\", \"passed\": 12, \"failed\": 0, \"setup_errors\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-r3v2.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 11,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 12,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "restored_exact_bytes": true
+    },
+    {
+      "name": "derived-stop-editor",
+      "source": "SPEC / Takeover trigger; Interventions and correction; retained obligations",
+      "expected": {
+        "javascript": "r3-visible-setter-cannot-dismiss-mandatory-takeover"
+      },
+      "withdrawal": "Make the actual derived takeover_pending field editable through the visible setter. Python setter behavior is not exercised by the frozen tests; no Python-setter sensitivity claim.",
+      "exact_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawal.patch",
+      "withdrawn_sha256": {
+        "planning-model.json": "4cc25168f10629475f5fa12e6c1905b92b7bdb588cdff5e0533d907d84c2a2ce",
+        "planning-flow-walkthrough.html": "ac903ccbc3a333fd7660056ec2146309caf2a65aa25cf8efcdc9170647def0f2",
+        "check-planning-model.py": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+        "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37"
+      },
+      "independent_intended_detection": {
+        "javascript": true
+      },
+      "withdrawn": {
+        "original40": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-original40.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-original40.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-original40.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        },
+        "r3v2": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-r3v2.json"
+          ],
+          "exit_code": 1,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-r3v2.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"actual Python step; direct fixture changes (no HTML setter claim)\", \"passed\": 11, \"failed\": 0, \"setup_errors\": 0}, {\"backend\": \"actual HTML reducer + visible setFictionalFact\", \"passed\": 11, \"failed\": 1, \"setup_errors\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-r3v2.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 11,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 11,
+              "failed": 1,
+              "failures": [
+                {
+                  "name": "r3-visible-setter-cannot-dismiss-mandatory-takeover",
+                  "failures": [
+                    "affected action advanced to SPEC_REVIEW_HOLD"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "restored_sha256": {
+        "planning-model.json": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+        "planning-flow-walkthrough.html": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+        "check-planning-model.py": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+        "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37"
+      },
+      "restored": {
+        "original40": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-original40.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-original40.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-original40.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        },
+        "r3v2": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-r3v2.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-r3v2.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"actual Python step; direct fixture changes (no HTML setter claim)\", \"passed\": 11, \"failed\": 0, \"setup_errors\": 0}, {\"backend\": \"actual HTML reducer + visible setFictionalFact\", \"passed\": 12, \"failed\": 0, \"setup_errors\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-r3v2.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 11,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 12,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "restored_exact_bytes": true
+    },
+    {
+      "name": "checkpoint-correction-continuation",
+      "source": "SPEC / Correction and resumption; independent re-review; valid completion without future evidence fabrication",
+      "expected": {
+        "python": "r3-early-reviewed-correction-can-resume-reproduction",
+        "javascript": "r3-early-reviewed-correction-can-resume-reproduction"
+      },
+      "withdrawal": "Remove checkpoint-correction classification, forcing early corrections back through ordinary full-plan prerequisites.",
+      "exact_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawal.patch",
+      "withdrawn_sha256": {
+        "planning-model.json": "86055d5184cd2e34796a06c38acabd5e65940c764b69d2358ff55684f5b7f4ea",
+        "planning-flow-walkthrough.html": "c5ff32ea7c724aab665656343b1caa44614ea921704d924a1db3598072c8d6fd",
+        "check-planning-model.py": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+        "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37"
+      },
+      "independent_intended_detection": {
+        "python": true,
+        "javascript": true
+      },
+      "withdrawn": {
+        "original40": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-original40.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-original40.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-original40.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        },
+        "r3v2": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-r3v2.json"
+          ],
+          "exit_code": 1,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-r3v2.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"actual Python step; direct fixture changes (no HTML setter claim)\", \"passed\": 9, \"failed\": 2, \"setup_errors\": 0}, {\"backend\": \"actual HTML reducer + visible setFictionalFact\", \"passed\": 10, \"failed\": 2, \"setup_errors\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-r3v2.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 9,
+              "failed": 2,
+              "failures": [
+                {
+                  "name": "r3-early-reviewed-correction-can-resume-reproduction",
+                  "failures": [
+                    "expected REPRODUCE; observed REVIEW_HOLD"
+                  ]
+                },
+                {
+                  "name": "r3-held-plan-correction-preserves-interrupted-work",
+                  "failures": [
+                    "expected DRAFT_PLAN; observed REVIEW_HOLD"
+                  ]
+                }
+              ]
+            },
+            {
+              "backend": "javascript",
+              "passed": 10,
+              "failed": 2,
+              "failures": [
+                {
+                  "name": "r3-early-reviewed-correction-can-resume-reproduction",
+                  "failures": [
+                    "expected REPRODUCE; observed REVIEW_HOLD"
+                  ]
+                },
+                {
+                  "name": "r3-held-plan-correction-preserves-interrupted-work",
+                  "failures": [
+                    "expected DRAFT_PLAN; observed REVIEW_HOLD"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "restored_sha256": {
+        "planning-model.json": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+        "planning-flow-walkthrough.html": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+        "check-planning-model.py": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+        "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37"
+      },
+      "restored": {
+        "original40": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-original40.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-original40.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-original40.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        },
+        "r3v2": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-r3v2.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-r3v2.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"actual Python step; direct fixture changes (no HTML setter claim)\", \"passed\": 11, \"failed\": 0, \"setup_errors\": 0}, {\"backend\": \"actual HTML reducer + visible setFictionalFact\", \"passed\": 12, \"failed\": 0, \"setup_errors\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-r3v2.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 11,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 12,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "restored_exact_bytes": true
+    },
+    {
+      "name": "interruption-origin",
+      "source": "SPEC / Work from current spec and plan; unfinished-work recovery; Takeover trigger; Correction and resumption",
+      "expected": {
+        "python": "r3-held-plan-correction-preserves-interrupted-work",
+        "javascript": "r3-held-plan-correction-preserves-interrupted-work"
+      },
+      "withdrawal": "Replace retained interruption origin with the default initial workflow snapshot, recreating loss of interrupted plan origin.",
+      "exact_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawal.patch",
+      "withdrawn_sha256": {
+        "planning-model.json": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+        "planning-flow-walkthrough.html": "6f95ef913fb8875a6b887c697daa8dc03931ea5db1088281320b270cc4cc2d55",
+        "check-planning-model.py": "eb4cd8df5115f5db0967dca82f43be576637cf02263eafd2d587461bf7f2324a",
+        "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37"
+      },
+      "independent_intended_detection": {
+        "python": true,
+        "javascript": true
+      },
+      "withdrawn": {
+        "original40": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-original40.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-original40.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-original40.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        },
+        "r3v2": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-r3v2.json"
+          ],
+          "exit_code": 1,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-r3v2.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"actual Python step; direct fixture changes (no HTML setter claim)\", \"passed\": 10, \"failed\": 1, \"setup_errors\": 0}, {\"backend\": \"actual HTML reducer + visible setFictionalFact\", \"passed\": 11, \"failed\": 1, \"setup_errors\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-r3v2.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 10,
+              "failed": 1,
+              "failures": [
+                {
+                  "name": "r3-held-plan-correction-preserves-interrupted-work",
+                  "failures": [
+                    "expected DRAFT_PLAN; observed SPECIFY"
+                  ]
+                }
+              ]
+            },
+            {
+              "backend": "javascript",
+              "passed": 11,
+              "failed": 1,
+              "failures": [
+                {
+                  "name": "r3-held-plan-correction-preserves-interrupted-work",
+                  "failures": [
+                    "expected DRAFT_PLAN; observed SPECIFY"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "restored_sha256": {
+        "planning-model.json": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+        "planning-flow-walkthrough.html": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+        "check-planning-model.py": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+        "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37"
+      },
+      "restored": {
+        "original40": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-original40.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-original40.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"AST-extracted existing Python step\", \"passed\": 40, \"failed\": 0}, {\"backend\": \"actual extracted HTML reducer\", \"passed\": 40, \"failed\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-original40.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 40,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        },
+        "r3v2": {
+          "command": [
+            "/opt/homebrew/opt/python@3.14/bin/python3.14",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin",
+            "--output",
+            "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-r3v2.json"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"receipt\": \"/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-r3v2.json\", \"targets_unchanged\": true, \"backends\": [{\"backend\": \"actual Python step; direct fixture changes (no HTML setter claim)\", \"passed\": 11, \"failed\": 0, \"setup_errors\": 0}, {\"backend\": \"actual HTML reducer + visible setFictionalFact\", \"passed\": 12, \"failed\": 0, \"setup_errors\": 0}]}\n",
+          "stderr": "",
+          "raw_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-r3v2.json",
+          "backends": [
+            {
+              "backend": "python",
+              "passed": 11,
+              "failed": 0,
+              "failures": []
+            },
+            {
+              "backend": "javascript",
+              "passed": 12,
+              "failed": 0,
+              "failures": []
+            }
+          ]
+        }
+      },
+      "restored_exact_bytes": true
+    }
+  ],
+  "candidate_unchanged": true,
+  "frozen_tests_unchanged": true,
+  "setup_errors": 0,
+  "all_exercised_withdrawals_detected": true,
+  "limits": [
+    "No Python visible-setter sensitivity claim; that frozen case runs only actual HTML setter.",
+    "Combined recovered-applicability withdrawal removes both the explicit gate and redundant dependent-proof invalidation; not a claim that tests isolate each layer.",
+    "Finite exercised checkpoints and cases only; not full workflow/fault-class coverage, genuine chronology/authority, browser/native proof, formal clearance or Sound."
+  ]
+}

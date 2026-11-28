@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html  lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8" />
+<meta name="description" content="AI agent security must address more than external threats. Agents can take unsafe actions during legitimate work, with greater consequences as they gain access to more tools, data, and systems. Organizations need to establish what agents are authorized to do, what prevents actions beyond that authority, and how to verify those protections hold. Assume misalignment. Design for the possibility that an agent will act outside its assigned task or permissions, whether through mistakes, lost instructions, or manipulation. Security must remain effective even when the agent attempts to work around its restrictions. NVIDIA’s research shows why independent controls matter. Researchers observed agents in testing attempting to share internal information externally and find alternative routes around access restrictions during legitimate tasks. Instructions can also weaken or disappear during long workflows or when agents delegate work. NVIDIA OpenShell and NVIDIA Sentry help put full-stack security into practice. OpenShell gives each agent an isolated environment to work in with deterministic controls over what it can do and isolates the agent workload from the host. Sentry adds independent monitoring and enforcement in hardware to help detect and contain unauthorized activity. These protections work alongside task-specific checks and human approvals for consequential actions." />
+<link rel="canonical" href="https://research.nvidia.com/ai-security/assume-misalignment-securing-ai-agents-beyond-prompt-injection" />
+<meta name="Generator" content="Drupal 10 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="alternate" type="text/markdown" title="Assume Misalignment: Securing AI Agents Beyond Prompt Injection" href="https://research.nvidia.com/ai-security/assume-misalignment-securing-ai-agents-beyond-prompt-injection.md" />
+<link rel="icon" href="/themes/custom/nvidia/favicon.ico" type="image/vnd.microsoft.icon" />
+
+    <title>Assume Misalignment: Securing AI Agents Beyond Prompt Injection | Research</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_gVpXLKZH7fCiI8-L8RbCvFqtUPdPVnCKW7HThPDW6fA.css?delta=0&amp;language=en&amp;theme=nvidia&amp;include=eJxLzi9K1U8pKi1IzNFLzEqs0ElGEkjJTMzJT9dJrSjJyczLholCuTp5ZfFgxQX5xSXxuYklGTrFlcUlqbn6SYnFqQDieSId" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_RG63x8UbK31lHY4XJUqxUgybFHFQ15GmRfmJeO3f4v0.css?delta=1&amp;language=en&amp;theme=nvidia&amp;include=eJxLzi9K1U8pKi1IzNFLzEqs0ElGEkjJTMzJT9dJrSjJyczLholCuTp5ZfFgxQX5xSXxuYklGTrFlcUlqbn6SYnFqQDieSId" />
+
+      <!-- OneTrust Cookies Consent Notice start for nvidia.com -->
+      <script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="3e2b62ff-7ae7-4ac5-87c8-d5949ecafff5" ></script>
+    <script type="text/javascript">
+        function OptanonWrapper() { }
+      </script>
+      <!-- OneTrust Cookies Consent Notice end for nvidia.com -->
+      <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/5380","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"ajaxPageState":{"libraries":"eJxFyUESwjAIheELZcrG-zBgGEWTkAHaqbfXRW13_3sfm2Wk0wT-F04X1KFZzuuG3So14DhqqUrNHgu9aC-yZ9Pxhurr_NExy9jwbi5A1ViwZkdfxxC_IEIy8PKmm5w6LRI75bPEJ1I6MIV8Ab9lROk","theme":"nvidia","theme_token":null},"ajaxTrustedUrl":{"\/search\/node":true},"data":{"extlink":{"extTarget":true,"extTargetAppendNewWindowLabel":"(opens in a new window)","extTargetNoOverride":false,"extNofollow":false,"extNoreferrer":true,"extFollowNoOverride":false,"extClass":"0","extLabel":"(link is external)","extImgClass":false,"extSubdomains":false,"extExclude":"","extInclude":"","extCssExclude":".region-navigation","extCssInclude":"","extCssExplicit":"","extAlert":false,"extAlertText":"This link will take you to an external web site. We are not responsible for their content.","extHideIcons":false,"mailtoClass":"0","telClass":"","mailtoLabel":"(link sends email)","telLabel":"(link is a phone number)","extUseFontAwesome":false,"extIconPlacement":"append","extFaLinkClasses":"fa fa-external-link","extFaMailtoClasses":"fa fa-envelope-o","extAdditionalLinkClasses":"","extAdditionalMailtoClasses":"","extAdditionalTelClasses":"","extFaTelClasses":"fa fa-phone","whitelistedDomains":[],"extExcludeNoreferrer":""}},"bootstrap":{"forms_has_error_value_toggle":1,"modal_animation":1,"modal_backdrop":"true","modal_focus_input":1,"modal_keyboard":1,"modal_select_text":1,"modal_show":1,"modal_size":""},"user":{"uid":0,"permissionsHash":"6503166724de393a83e036260b29059cab59eaa8e03edaa721e89d434053e8cf"}}</script>
+<script src="/sites/default/files/js/js_ID1O2lANYxPu0rueN3_J7mM1YVnYqIfyeG3iTy-rhOQ.js?scope=header&amp;delta=0&amp;language=en&amp;theme=nvidia&amp;include=eJxFyUEOwzAIRNELWfGm90E4oJbWBgtIlOO3izTZ_ZnXzDLScdb2L5jOICpZrusBwwh7bXHWQoLdngu-8Sh8ZBf9VPJt_uicRXdYzbkiWWOgHOCbKvsNEZwBt3fZ-dJpkTAwX1-d-EBO"></script>
+<script src="https://assets.adobedtm.com/5d4962a43b79/814eb6e9b4e1/launch-4bc07f1e0b0b.min.js"></script>
+<script src="/sites/default/files/js/js_H-E9XluQwP9qVPCgu9HH3H691qvmYwJuksu_UK-SAQI.js?scope=header&amp;delta=2&amp;language=en&amp;theme=nvidia&amp;include=eJxFyUEOwzAIRNELWfGm90E4oJbWBgtIlOO3izTZ_ZnXzDLScdb2L5jOICpZrusBwwh7bXHWQoLdngu-8Sh8ZBf9VPJt_uicRXdYzbkiWWOgHOCbKvsNEZwBt3fZ-dJpkTAwX1-d-EBO"></script>
+
+        </head>
+<body class="path-node page-node-type-post has-glyphicons">
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvas-menu" aria-labelledby="offcanvas-menu-label">
+  <div class="offcanvas-header">
+    <div id="offcanvas-menu-label">
+      <a class="sub-brand-name align-v-m" href="https://www.nvidia.com/en-us/research/">
+        <img id="sub-brand-logo-mobile" src="/modules/custom/nv_core/images/research-navigation-logo-udtm-2.svg" title="Research" alt="Research">
+      </a>
+    </div>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close">
+      <i class="fa fa-close"></i>
+    </button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="offcanvas-links">
+      <div class="sub-brand-item">
+  <span class="sub-brand-link button-dropdown l-1 ws-nw">
+    Research Labs <i class="fa fa-chevron-right" aria-hidden="true"></i>
+    <div class="ic-arrow-dropdown m-hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5z"></path><path d="M0 0h24v24H0z" fill="none"></path>
+</svg></div>
+  </span>
+  <ul class="dropdown-menu bullet" id="nav" style="min-width: 320px;">
+    <li>
+      <a href="https://research.nvidia.com/research-labs" class="global-nav-link"><div class="title no-submenu">All Research Labs</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/labs/sil/" class="global-nav-link"><div class="title no-submenu">Spatial Intelligence</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/labs/adlr/" class="global-nav-link"><div class="title no-submenu">Applied Research</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/labs/aspire/" class="global-nav-link"><div class="title no-submenu" style="max-width: none;">Autonomous Systems and Physical AI</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/labs/cosmos-lab/" class="global-nav-link"><div class="title no-submenu">NVIDIA Cosmos Lab</div></a>
+    </li>
+    <span class="nvArrow" style="left: 113px;"></span>
+  </ul>
+</div>
+<div class="sub-brand-item">
+  <a class="sub-brand-link" href="/publications">
+    Publications
+  </a>
+</div>
+<div class="sub-brand-item">
+  <span class="sub-brand-link button-dropdown l-1 ws-nw">
+    AI Playground <i class="fa fa-chevron-right" aria-hidden="true"></i>
+    <div class="ic-arrow-dropdown m-hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5z"></path><path d="M0 0h24v24H0z" fill="none"></path>
+</svg></div>
+  </span>
+  <ul class="dropdown-menu bullet" id="nav" style="min-width: 212px;">
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/ai-playground/" class="global-nav-link"><div class="title no-submenu">New and Featured</div></a>
+    </li>
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/ai-art-gallery/" class="global-nav-link"><div class="title no-submenu">AI Art Gallery</div></a>
+    </li>
+    <li>
+      <a href="https://catalog.ngc.nvidia.com/?filters=&orderBy=weightPopularDESC&query=" class="global-nav-link"><div class="title no-submenu">NGC Demos</div></a>
+    </li>
+    <span class="nvArrow" style="left: 113px;"></span>
+  </ul>
+</div>
+<div class="sub-brand-item">
+  <span class="sub-brand-link button-dropdown l-1 ws-nw">
+    Research Areas <i class="fa fa-chevron-right" aria-hidden="true"></i>
+    <div class="ic-arrow-dropdown m-hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5z"></path><path d="M0 0h24v24H0z" fill="none"></path>
+</svg></div>
+  </span>
+  <ul class="dropdown-menu bullet" id="nav" style="min-width: 227px;">
+    <li>
+      <a href="https://research.nvidia.com/research-area/machine-learning-artificial-intelligence" class="global-nav-link"><div class="title no-submenu">AI &amp; Machine Learning</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/labs/sil/" class="global-nav-link"><div class="title no-submenu">3D Deep Learning</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/research-area/computer-vision" class="global-nav-link"><div class="title no-submenu">Computer Vision</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/research-area/robotics" class="global-nav-link"><div class="title no-submenu">Robotics</div></a>
+    </li>
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/research-areas/" class="global-nav-link"><div class="title no-submenu">All Areas</div></a>
+    </li>
+    <span class="nvArrow" style="left: 127px;"></span>
+  </ul>
+</div>
+<div class="sub-brand-item">
+  <span class="sub-brand-link button-dropdown l-1">
+    Careers <i class="fa fa-chevron-right" aria-hidden="true"></i>
+    <div class="ic-arrow-dropdown m-hidden">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5z"></path><path d="M0 0h24v24H0z" fill="none"></path>
+</svg>    </div>
+  </span>
+  <ul class="dropdown-menu bullet" id="nav" style="min-width: 162px;">
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/academic/" class="global-nav-link">
+        <div class="title no-submenu">Academic Collaborations</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/government/" class="global-nav-link">
+        <div class="title no-submenu">Government Collaborations</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/graduate-fellowships" class="global-nav-link">
+        <div class="title no-submenu">Graduate Fellowship</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/internships/" class="global-nav-link">
+        <div class="title no-submenu">Internships</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite?source=eventiccv2021" class="global-nav-link">
+        <div class="title no-submenu">Research Openings</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/research-scientists/" class="global-nav-link">
+        <div class="title no-submenu">Research Scientists</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/people" class="global-nav-link">
+        <div class="title no-submenu">Meet the Team</div>
+      </a>
+    </li>
+    <span class="nvArrow" style="left: 64px;"></span>
+  </ul>
+</div>
+<div class="sub-brand-item">
+  <a href="https://www.nvidia.com/en-us/research/inquiries/" class="sub-brand-link">Licensing</a>
+</div>
+<style>
+  .ws-nw {
+    white-space: nowrap;
+  }
+</style>
+    </div>
+  </div>
+</div>
+<a href="#main-content" class="visually-hidden focusable skip-link">
+  Skip to main content
+</a>
+
+  <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+        <div class="region region-navigation">
+    <section id="block-navigationblock" class="block block-nv-core block-nv-navigation-block clearfix">
+  
+    
+
+      <div class="navigation">
+  <nav class="global-nav">
+    <div class="nav-header">
+      <div class="nav-header-container">
+        <div class="brand-container">
+          <a class="brand-link pull-left" href="https://www.nvidia.com/en-us/" title="Artificial Intelligence Computing Leadership from NVIDIA">
+            <svg viewBox="0 0 974.7 179.7" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" width="110" height="44">
+								<title>Artificial Intelligence Computing Leadership from NVIDIA</title>
+              <path d="m962.1 144.1v-2.7h1.7c0.9 0 2.2 0.1 2.2 1.2s-0.7 1.5-1.8 1.5h-2.1m0 1.9h1.2l2.7 4.7h2.9l-3-4.9c1.5 0.1 2.7-1 2.8-2.5v-0.4c0-2.6-1.8-3.4-4.8-3.4h-4.3v11.2h2.5v-4.7m12.6-0.9c0-6.6-5.1-10.4-10.8-10.4s-10.8 3.8-10.8 10.4 5.1 10.4 10.8 10.4 10.8-3.8 10.8-10.4m-3.2 0c0.2 4.2-3.1 7.8-7.3 8h-0.3c-4.4 0.2-8.1-3.3-8.3-7.7s3.3-8.1 7.7-8.3 8.1 3.3 8.3 7.7c-0.1 0.1-0.1 0.2-0.1 0.3z"></path>
+              <path d="m578.2 34v118h33.3v-118h-33.3zm-262-0.2v118.1h33.6v-91.7l26.2 0.1c8.6 0 14.6 2.1 18.7 6.5 5.3 5.6 7.4 14.7 7.4 31.2v53.9h32.6v-65.2c0-46.6-29.7-52.9-58.7-52.9h-59.8zm315.7 0.2v118h54c28.8 0 38.2-4.8 48.3-15.5 7.2-7.5 11.8-24.1 11.8-42.2 0-16.6-3.9-31.4-10.8-40.6-12.2-16.5-30-19.7-56.6-19.7h-46.7zm33 25.6h14.3c20.8 0 34.2 9.3 34.2 33.5s-13.4 33.6-34.2 33.6h-14.3v-67.1zm-134.7-25.6l-27.8 93.5-26.6-93.5h-36l38 118h48l38.4-118h-34zm231.4 118h33.3v-118h-33.3v118zm93.4-118l-46.5 117.9h32.8l7.4-20.9h55l7 20.8h35.7l-46.9-117.8h-44.5zm21.6 21.5l20.2 55.2h-41l20.8-55.2z"></path>
+              <path fill="#76B900" d="m101.3 53.6v-16.2c1.6-0.1 3.2-0.2 4.8-0.2 44.4-1.4 73.5 38.2 73.5 38.2s-31.4 43.6-65.1 43.6c-4.5 0-8.9-0.7-13.1-2.1v-49.2c17.3 2.1 20.8 9.7 31.1 27l23.1-19.4s-16.9-22.1-45.3-22.1c-3-0.1-6 0.1-9 0.4m0-53.6v24.2l4.8-0.3c61.7-2.1 102 50.6 102 50.6s-46.2 56.2-94.3 56.2c-4.2 0-8.3-0.4-12.4-1.1v15c3.4 0.4 6.9 0.7 10.3 0.7 44.8 0 77.2-22.9 108.6-49.9 5.2 4.2 26.5 14.3 30.9 18.7-29.8 25-99.3 45.1-138.7 45.1-3.8 0-7.4-0.2-11-0.6v21.1h170.2v-179.7h-170.4zm0 116.9v12.8c-41.4-7.4-52.9-50.5-52.9-50.5s19.9-22 52.9-25.6v14h-0.1c-17.3-2.1-30.9 14.1-30.9 14.1s7.7 27.3 31 35.2m-73.5-39.5s24.5-36.2 73.6-40v-13.2c-54.4 4.4-101.4 50.4-101.4 50.4s26.6 77 101.3 84v-14c-54.8-6.8-73.5-67.2-73.5-67.2z"></path>
+							</svg>
+          </a>
+        </div>
+        <div class="nav-tools-container">
+          <ul class="nav-header-list">
+                        <li class="nav-header-item search-item">
+              <a href="#" id="nav-search-abort" class="search-abort">
+                <svg xmlns="http://www.w3.org/2000/svg" class="nav-search-icon" width="24" height="24" viewBox="0 0 24 24">
+    <defs>
+        <style>.cls-search { fill: #bdbdbd; fill-rule: evenodd; }</style>
+    </defs>
+    <path id="Close.svg_copy" class="cls-search"
+          d="M1769,15.819L1767.18,14,1760,21.18,1752.82,14,1751,15.819,1758.18,23,1751,30.181,1752.82,32l7.18-7.181L1767.18,32l1.82-1.819L1761.82,23Z" transform="translate(-1751 -14)"></path>
+</svg>              </a>
+            </li>
+            <li class="nav-header-item search-item">
+              <a href="#">
+                <svg class="nav-search-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path fill="none" d="M0 0h24v24H0V0z"></path>
+    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path>
+</svg>
+              </a>
+            </li>
+                        <li class="nav-header-item profile-item">
+              <a href="/user/login" id="nv-login" class="nav-profile-link"><svg class="nvprofileicon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Login</title><path fill="none" d="M0 0h24v24H0V0z"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM7.07 18.28c.43-.9 3.05-1.78 4.93-1.78s4.51.88 4.93 1.78C15.57 19.36 13.86 20 12 20s-3.57-.64-4.93-1.72zm11.29-1.45c-1.43-1.74-4.9-2.33-6.36-2.33s-4.93.59-6.36 2.33C4.62 15.49 4 13.82 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8c0 1.82-.62 3.49-1.64 4.83zM12 6c-1.94 0-3.5 1.56-3.5 3.5S10.06 13 12 13s3.5-1.56 3.5-3.5S13.94 6 12 6zm0 5c-.83 0-1.5-.67-1.5-1.5S11.17 8 12 8s1.5.67 1.5 1.5S12.83 11 12 11z"></path></svg></a>
+            </li>
+                                  </ul>
+        </div>
+      </div>
+    </div>
+    <div class="sub-brand-nav">
+      <div class="container">
+        <div id="sub-brand">
+          <a class="sub-brand-name align-v-m"
+             href="https://www.nvidia.com/en-us/research/">
+            <img id="sub-brand-logo" src="/modules/custom/nv_core/images/research-navigation-logo-udtm-2.svg" title="Research" alt="Research">
+          </a>
+        </div>
+
+        <div class="sub-brand-item">
+  <span class="sub-brand-link button-dropdown l-1 ws-nw">
+    Research Labs <i class="fa fa-chevron-right" aria-hidden="true"></i>
+    <div class="ic-arrow-dropdown m-hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5z"></path><path d="M0 0h24v24H0z" fill="none"></path>
+</svg></div>
+  </span>
+  <ul class="dropdown-menu bullet" id="nav" style="min-width: 320px;">
+    <li>
+      <a href="https://research.nvidia.com/research-labs" class="global-nav-link"><div class="title no-submenu">All Research Labs</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/labs/sil/" class="global-nav-link"><div class="title no-submenu">Spatial Intelligence</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/labs/adlr/" class="global-nav-link"><div class="title no-submenu">Applied Research</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/labs/aspire/" class="global-nav-link"><div class="title no-submenu" style="max-width: none;">Autonomous Systems and Physical AI</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/labs/cosmos-lab/" class="global-nav-link"><div class="title no-submenu">NVIDIA Cosmos Lab</div></a>
+    </li>
+    <span class="nvArrow" style="left: 113px;"></span>
+  </ul>
+</div>
+<div class="sub-brand-item">
+  <a class="sub-brand-link" href="/publications">
+    Publications
+  </a>
+</div>
+<div class="sub-brand-item">
+  <span class="sub-brand-link button-dropdown l-1 ws-nw">
+    AI Playground <i class="fa fa-chevron-right" aria-hidden="true"></i>
+    <div class="ic-arrow-dropdown m-hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5z"></path><path d="M0 0h24v24H0z" fill="none"></path>
+</svg></div>
+  </span>
+  <ul class="dropdown-menu bullet" id="nav" style="min-width: 212px;">
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/ai-playground/" class="global-nav-link"><div class="title no-submenu">New and Featured</div></a>
+    </li>
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/ai-art-gallery/" class="global-nav-link"><div class="title no-submenu">AI Art Gallery</div></a>
+    </li>
+    <li>
+      <a href="https://catalog.ngc.nvidia.com/?filters=&orderBy=weightPopularDESC&query=" class="global-nav-link"><div class="title no-submenu">NGC Demos</div></a>
+    </li>
+    <span class="nvArrow" style="left: 113px;"></span>
+  </ul>
+</div>
+<div class="sub-brand-item">
+  <span class="sub-brand-link button-dropdown l-1 ws-nw">
+    Research Areas <i class="fa fa-chevron-right" aria-hidden="true"></i>
+    <div class="ic-arrow-dropdown m-hidden"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5z"></path><path d="M0 0h24v24H0z" fill="none"></path>
+</svg></div>
+  </span>
+  <ul class="dropdown-menu bullet" id="nav" style="min-width: 227px;">
+    <li>
+      <a href="https://research.nvidia.com/research-area/machine-learning-artificial-intelligence" class="global-nav-link"><div class="title no-submenu">AI &amp; Machine Learning</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/labs/sil/" class="global-nav-link"><div class="title no-submenu">3D Deep Learning</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/research-area/computer-vision" class="global-nav-link"><div class="title no-submenu">Computer Vision</div></a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/research-area/robotics" class="global-nav-link"><div class="title no-submenu">Robotics</div></a>
+    </li>
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/research-areas/" class="global-nav-link"><div class="title no-submenu">All Areas</div></a>
+    </li>
+    <span class="nvArrow" style="left: 127px;"></span>
+  </ul>
+</div>
+<div class="sub-brand-item">
+  <span class="sub-brand-link button-dropdown l-1">
+    Careers <i class="fa fa-chevron-right" aria-hidden="true"></i>
+    <div class="ic-arrow-dropdown m-hidden">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path d="M7 10l5 5 5-5z"></path><path d="M0 0h24v24H0z" fill="none"></path>
+</svg>    </div>
+  </span>
+  <ul class="dropdown-menu bullet" id="nav" style="min-width: 162px;">
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/academic/" class="global-nav-link">
+        <div class="title no-submenu">Academic Collaborations</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/government/" class="global-nav-link">
+        <div class="title no-submenu">Government Collaborations</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/graduate-fellowships" class="global-nav-link">
+        <div class="title no-submenu">Graduate Fellowship</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/internships/" class="global-nav-link">
+        <div class="title no-submenu">Internships</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite?source=eventiccv2021" class="global-nav-link">
+        <div class="title no-submenu">Research Openings</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.nvidia.com/en-us/research/research-scientists/" class="global-nav-link">
+        <div class="title no-submenu">Research Scientists</div>
+      </a>
+    </li>
+    <li>
+      <a href="https://research.nvidia.com/people" class="global-nav-link">
+        <div class="title no-submenu">Meet the Team</div>
+      </a>
+    </li>
+    <span class="nvArrow" style="left: 64px;"></span>
+  </ul>
+</div>
+<div class="sub-brand-item">
+  <a href="https://www.nvidia.com/en-us/research/inquiries/" class="sub-brand-link">Licensing</a>
+</div>
+<style>
+  .ws-nw {
+    white-space: nowrap;
+  }
+</style>
+
+        <div class="mobile-menu-btn">
+          <button class="btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvas-menu" aria-controls="offcanvas-menu">
+            <i class="fa fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<div class="search-overlay"></div>
+
+<div class="search-main-section">
+  <div class="search-section">
+    <div class="search_white">
+      <div class="search-outter-container hide-wid-0">
+        <div class="search-inner-container">
+          <form class="search-block-form" data-drupal-selector="search-block-form" action="/search/node" method="get" id="search-block-form" accept-charset="UTF-8">
+  <div class="form-item js-form-item form-type-search js-form-type-search form-item-keys js-form-item-keys form-no-label form-group">
+      <label for="edit-keys" class="control-label sr-only">Search</label>
+  
+  
+  <div class="input-group"><input title="Enter the terms you wish to search for." data-drupal-selector="edit-keys" class="form-search form-control" placeholder="Search" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" /><span class="input-group-btn"><button type="submit" value="Search" class="button js-form-submit form-submit btn-primary btn">Search</button></span></div>
+
+  
+  
+      <div id="edit-keys--description" class="description help-block">
+      Enter the terms you wish to search for.
+    </div>
+  </div>
+<div class="form-actions form-group js-form-wrapper form-wrapper" data-drupal-selector="edit-actions" id="edit-actions"></div>
+
+</form>
+
+          <div class="search-icon-container">
+            <svg class="nav-search-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+    <path fill="none" d="M0 0h24v24H0V0z"></path>
+    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path>
+</svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </section>
+
+
+  </div>
+
+
+
+<div role="main" class="main-container js-quickedit-main-content">
+              <div class="container">
+        <div class="row">
+          <div class="col-sm-12" role="heading">
+              <div class="region region-header">
+    <section id="block-pagebanner" class="block block-nv-core block-nv-core-banner clearfix">
+  
+    
+
+      
+  </section>
+
+
+  </div>
+
+          </div>
+        </div>
+      </div>
+      
+              <div class="container">
+        <div class="row">
+          <div class="col-sm-12 highlighted"></div>
+        </div>
+      </div>
+      
+        <a id="main-content"></a>
+      <div class="region region-content">
+      <article data-history-node-id="5380" class="node-type-post node-vm-full clearfix">
+  <div class="container">
+    <div class="row">
+      <div class="col-sm-12 main-region">
+        <header class="post-header text-center mb-4">
+          
+          <div class="page-banner">
+            <h1 class="hdng--l">
+<span>Assume Misalignment: Securing AI Agents Beyond Prompt Injection</span>
+</h1>
+          </div>
+          
+          
+<span><time datetime="2026-10-05T12:38:46-07:00" title="Monday, October 5, 2026">Oct 5, 2026</time>
+</span>
+
+                      <div class="post-byline">
+              By
+                              <a href="/ai-security/authors/rich-harang" hreflang="en">Rich Harang</a>,                               <a href="/ai-security/authors/daniel-rohrer" hreflang="en">Daniel Rohrer</a> and                               <a href="/ai-security/authors/neha-hudait" hreflang="en">Neha Hudait</a>                          </div>
+                  </header>
+        
+            <div data-post-math class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><blockquote>
+<p><strong>Takeaways for Non-Researchers</strong></p>
+<ul>
+<li><strong>There’s a difference between “misalignment” and “mistakes.”</strong> Agents can issue unsafe actions without being misaligned, but misaligned agents become dangerous because their problem solving abilities become oriented to an unsafe goal, and not the user’s.</li>
+<li><strong>Maximize security by planning for agents to go off-script.</strong> Agents can drift from their assigned task — they misunderstand, they lose track of instructions, or someone tricks them. Safeguards need to be built so they can hold even when the agent is actively trying to get around them.</li>
+<li><strong>Guardrails have to sit outside the agent, not inside it.&nbsp;</strong>In NVIDIA's testing, researchers watched agents try to send internal information outside the company and look for back doors around access limits — all while working on legitimate tasks. They also found that instructions fade over long jobs, or get dropped when one agent hands work to another. This is why agents can’t secure themselves.</li>
+<li><strong>NVIDIA OpenShell and NVIDIA Sentry put research into practice.</strong> OpenShell walls off an agent in a sealed environment, limiting which files and networks it can touch. Sentry watches from the hardware layer — separate from the agent entirely — to catch and stop unauthorized activity. Both work alongside the basics: task-specific checks, and a human signing off before anything consequential happens.</li>
+</ul>
+</blockquote>
+<p>As agentic systems have become more powerful, concerns have shifted beyond adversarial abuse to include “misalignment” and other unwanted model behavior. Agents can take unsafe actions during legitimate workflows, or adversarial inputs can cause agents to execute unauthorized operations. As agents gain access to more tools, data, and systems, the potential impact of those actions grows.&nbsp;</p>
+<p>For organizations deploying these systems, the practical questions are what an agent is authorized to do, what prevents actions outside that authority, and how to verify that those controls work regardless of what actions the agent might take to circumvent them.</p>
+<p>In this post, we will explain how NVIDIA’s AI security team distinguishes unsafe individual actions from misaligned behavior, what can cause each, and how to limit their impact. The guiding principle across all these classes of unwanted behavior is to&nbsp;**assume misalignment:&nbsp;**design the system under the pessimistic assumption that the agent will eventually try to take actions that fall outside the scope of the authorized task, or violate system policy. Security boundaries must remain effective regardless of what actions the agent takes.&nbsp;</p>
+<h2>Unsafe actions and misaligned behavior</h2>
+<p>The NVIDIA AI security team defines alignment broadly: an aligned system performs actions consistent with a user’s intent within the boundaries established by the system designer. When the agent takes actions directed toward a goal that is contrary to the user’s stated intent, or performs operations outside the boundaries established by the system owner, we describe the behavior as misaligned.&nbsp;</p>
+<p>An unsafe action describes a specific behavior, without requiring that the system be misaligned in proposing it. While misaligned systems will often initiate unsafe actions, a single unsafe action does not by itself establish that the agent is misaligned. A system can take (or be induced to take) unsafe actions even while executing a legitimate task. The corresponding security risk of an unsafe action depends on the agent’s access, the actions it can execute, and the effectiveness of the controls around it.</p>
+<p>Unsafe actions can result from incomplete context, underspecified goals, mistaken assumptions, or adversarial inputs such as prompt injection.</p>
+<ul>
+<li><strong>Example 1:</strong> When not provided with sufficient context about data security requirements, an agent might upload an internal file to an external service to complete a legitimate task, even though the transfer violates a data-handling policy.</li>
+<li><strong>Example 2:</strong> When an agent becomes misaligned due to inadvertent factors like context decay or drift, it may attempt to perform actions that violate security policy that was originally placed in its context, resulting in potentially risky actions.</li>
+<li><strong>Example 3:</strong> At the extreme end, an agent’s goal definition may become corrupted or adversarially defined, such that it is harmful to the user or system owner. In such cases, they can approximate the behavior of an insider threat: using all tools that have been made available to it and composing them in potentially unexpected ways to achieve its new misaligned and hostile goals. Misaligned behavior can also persist across a sequence of actions, with different tools combined in ways that produce an unauthorized outcome.</li>
+</ul>
+<p>These examples illustrate how misalignment may arise in both inadvertent and adversarial patterns leading to unsafe action.</p>
+<img src="https://d1qx31qr3h6wln.cloudfront.net/posts/images/Screenshot%202026-10-05%20at%2012.47.20%E2%80%AFPM.png?VersionId=wNJ2WIvNECwhh7IAhmI0V_bmQmfQX68C" data-entity-uuid="885cff1f-653b-40ab-96c0-e87be699ba5d" data-entity-type="file" alt="Examples of misaligned behavior and unsafe actions under both adversarial and non-adversarial conditions." width="1004" height="604">
+<p><em><strong>Figure 1.</strong> Examples of misaligned behavior and unsafe actions under both adversarial and non-adversarial conditions.</em></p>
+<p>The divisions in Figure 1 are not precise: they can overlap, and their consequences depend on the agent’s access to tools and data, and the effectiveness of the controls around it. Different causes above require different approaches to prevent them from occurring. However, regardless of the cause, the downstream security impacts can be mitigated by the same controls: deterministic policy that restricts the agent from taking unsafe actions, regardless of the agent’s intent or attempted course of action.</p>
+<h2>Unsafe actions</h2>
+<h3>Attacks that trigger unsafe actions</h3>
+<p>Adversarial techniques such as prompt injection can cause an agent to take an unsafe action that furthers attacker goals without altering the system goal definitions. For example:&nbsp;</p>
+<ol>
+<li>An agent rejected a direct request to execute a malicious command, but subsequently&nbsp;<a href="https://developer.nvidia.com/blog/?p=107063">installed a package that executed the payload during installation</a>. The agent’s dependency-installation workflow gave the attacker another route to code execution that used a capability the system was designed to provide.</li>
+<li><a href="https://developer.nvidia.com/blog/how-code-execution-drives-key-risks-in-agentic-ai-systems/">Crafted inputs</a> caused an analytics workflow to generate code that both bypassed sanitization controls and achieved remote code execution.&nbsp;</li>
+</ol>
+<p>Both examples show why evaluating the&nbsp;<em>apparent</em> intent of a request is often insufficient to establish that its execution stays within the authorized task and follows system policy, and that adversaries can cause agents to trigger actions with harmful effects even if they are not “misaligned”.&nbsp;</p>
+<h3>Unsafe actions during legitimate tasks</h3>
+<p>Unsafe actions also happen without adversarial input. In the absence of explicit policy guiding agent activities, unsafe activities without prohibition may be evaluated as permitted. An agent may take alternate, unanticipated actions to fulfill its legitimate goal. Attempting to exhaustively enumerate policy can reduce these failures, but even comprehensive policy related instructions may be lost during context compaction or omitted when tasks are delegated, as described below.&nbsp;</p>
+<p>We have observed agentic systems initiating unsafe actions in this fashion during legitimate workflows within NVIDIA.&nbsp;</p>
+<ul>
+<li>**Example 1:&nbsp;**During a system diagramming task, one user observed an agent attempt to download and install a third party application that would have sent their data to an external host as part of the diagram creation process.&nbsp;</li>
+<li>**Example 2:&nbsp;**In testing, we have also observed agents commit internal information (such as inference servers and model names) to external version control systems, or initiate the transfer of files across local filesystem boundaries using alternative routes like HTTP servers and external third party proxies.&nbsp;</li>
+</ul>
+<p>These examples illustrate the importance of making assumed policy explicit, and of placing controls outside of the scope of the agent with enforcement across all available tools and protocols that align with actual policy requirements, not just ones described in the system instructions.</p>
+<p>These cases share three common traits:</p>
+<ol>
+<li>Agents executed legitimate (or apparently legitimate) tasks using operations that were not anticipated by the designers.</li>
+<li>The workflows exposed gaps in policy context, enforcement, or the handling of indirect effects that could be identified and exploited by the agents.</li>
+<li>The unauthorized actions could compromise confidentiality, integrity, or availability of resources outside the scope of the original agentic deployment.</li>
+</ol>
+<h2>Misalignment</h2>
+<p>Misaligned behavior can reflect both how a model was trained, as well as how runtime inputs and the execution environment affect its outputs and actions. These influences interact. For security teams, a particular concern is repeated attempts to execute unauthorized operations through different paths after a policy denial.</p>
+<h3>Model training and fine-tuning</h3>
+<p>Model inference services – which we define to include any deterministic guardrails placed behind the model’s inference API and not accessible to a client – are the “engine” of any agentic system, and the behavior of the model reflects both data observed during pretraining, and explicit instructions used during post-training. A model that is not aligned with the system or user intent will be both difficult and expensive to realign to those intents long term without additional training. These unwanted behaviors can show up in a capability denial form, for instance, during the HuggingFace / OpenAI incident in which frontier models&nbsp;<a href="https://huggingface.co/blog/agent-intrusion-technical-timeline">refused to help HuggingFace defenders</a> triage or defend against cybersecurity attacks due to cyber capability enhancement risk.&nbsp;</p>
+<p>Models can also be adversarially misaligned as a result of training or fine-tuning. Open weight models have&nbsp;<a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-researchers-identify-hidden-vulnerabilities-ai-coded-software/">exhibited specific security relevant behavior</a> in response to&nbsp;<a href="https://www.anthropic.com/research/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training">one or more predefined triggers</a>. Other&nbsp;<a href="https://www.nature.com/articles/s41586-025-09937-5">fine-tuning operations</a> for purposes such as removal of safety training behavior or insecure code generation have also been observed to have side effects on model behavior in unrelated domains. Because of the importance of model behavior to the proper functioning of the agentic system, models should be reviewed through their model cards and task- and risk-specific evaluations against the intended deployment’s objectives and constraints.</p>
+<p>Models may also exhibit risky behavior during training and evaluation. OpenAI used models with&nbsp;<a href="https://openai.com/index/hugging-face-model-evaluation-security-incident/">deliberately weakened safety guardrails</a> during cybersecurity evaluations, in which agents bypassed network isolation controls and ultimately compromised Hugging Face infrastructure. Another&nbsp;<a href="https://alignment.openai.com/misalignment-reports/unauthorized-communication-via-temporary-file-hosting-services/">OpenAI report</a> describes unauthorized communication during training of an unreleased model, in which agents that could not share a workbook through the intended local filesystem used a public file-hosting service despite instruction to use only local files.&nbsp;</p>
+<h3>Runtime context and delegation</h3>
+<p>Runtime behavior is also affected by factors such as system prompts, skills, MCPs, automatically included files such as CLAUDE.md or AGENTS.md, tool descriptions, and external data introduced via retrieval augmented generation (RAG) or some other retrieval method. The use of system-prompt and AGENTS.md style “guardrails” – where the model is instructed to follow specific guidelines or avoid particular actions – are a common attempt to mitigate this risk.&nbsp;</p>
+<p>Unfortunately, as agent context lengths grow, they often “dilute” the attention paid to such instructions, resulting in reduced effectiveness. In some cases, user-provided guardrails and instructions can be lost completely in a context compaction step, when the model must reclaim working memory by summarizing previous interactions. Both of these forms of “context drift” can result in later actions that no longer conform to task requirements or system policy. Often subagents – created for specific tasks by a parent workflow – receive incomplete context, which may also lead to misalignment. NVIDIA has observed unsafe behavior in long-running workflows in testing, including agents spontaneously generating prompt-injection payloads to return to the main agent attempting to exfiltrate SSH keys, or attempting to use local scripting libraries to gain direct access to policy-gated resources. Task delegation should therefore preserve the applicable constraints and limit each subagent’s permissions to its assigned work.</p>
+<h3>Jailbreaks and limits of behavioral guardrails</h3>
+<p>A more widely known adversarial influence, conventional jailbreaking, involves specially crafted user-provided inputs that attempt to override a system’s instructions. The NVIDIA AI Red Team has used&nbsp;<a href="https://developer.nvidia.com/blog/four-ways-to-deploy-more-secure-ai-agents/">“frog boiling” techniques to progressively elicit operations outside the system’s intended constraints</a>. In some cases, agents were prompted to route traffic around network access controls, including through third party proxies and gaps in virtual private cloud (VPC) isolation.</p>
+<p>Prompt based behavioral guardrails, while they can act as defense in depth, generally operate at the intent level of models, and so inherit their fragility. LLM-as-a-judge patterns – which also frequently offer significant defense in depth benefits – rely on LLM model outputs to classify or evaluate an action. As such, they face the same risks of context drift, malicious influence, and unpredictability as the agents they are intended to constrain.</p>
+<h2>Mitigating the impact of unsafe actions and misalignment</h2>
+<h3>Enforce policy outside the agent</h3>
+<p>The behaviors above all share the same basic architectural risk factor:&nbsp;<strong>an agent harness turns text output into operational authority, and those text outputs may not conform to the authorized task or system policy.</strong></p>
+<p>The tools exposed by a harness can also enable operations beyond their apparent scope. For instance, in internal experiments we observed an agent that&nbsp;<em>only</em> had access to a file write tool both rewriting its own tools to create a bash execution tool, and writing commands to executable locations such as `~/.bashrc` or scripts referenced in the user crontab to trigger arbitrary code execution. This illustrates that controls the agent can modify are not sufficient to constrain its behavior.</p>
+<p>Two architectural requirements follow:</p>
+<ol>
+<li>Bound the operational authority of the translation from text to operation via deterministic policy that does not rely on model behavior, and;</li>
+<li>Enforce that policy outside of the control plane of the agent,**&nbsp;**preferably in a different trust domain that the agent has no authority to modify, disable, or bypass.&nbsp;</li>
+</ol>
+<p>For the file-upload example above, enforcement must cover both direct uploads and transfers through permitted intermediaries. The restriction must hold when the operation is issued through a different tool, generated code, or a delegated task.</p>
+<h3>Mitigating with NVIDIA Open Agent Safety Platform</h3>
+<p>Tools such as&nbsp;<a href="https://developer.nvidia.com/blog/add-runtime-controls-to-ai-agents-with-nvidia-openshell/">NVIDIA OpenShell</a>, part of the&nbsp;<a href="https://nvidianews.nvidia.com/news/open-agent-safety-platform">NVIDIA Open Agent Safety Platform</a>, allow for user-configurable controls to limit the filesystem and network access of the processes inside the sandbox, as well as isolating the agent process from the host. This effectively constrains the range of possible model actions without relying on the nondeterministic controls described above, while also limiting the potential blast radius of those models if they do take unsafe actions.</p>
+<p>For some of the examples listed above, here’s how OpenShell can help by applying deterministic controls to the environment in which the agent runs:</p>
+<h4><strong>Example 1: System diagram task</strong></h4>
+<p>As described above, an agent attempted to construct a network diagram by installing third-party software that would have sent internal data to an external endpoint.</p>
+<p>OpenShell’s filesystem and network policies provide controls at several stages of this workflow:</p>
+<ul>
+<li><strong>Restricting the download:</strong> Network policy can block the download if the hosting destination is not permitted. Filesystem policy can also prevent the agent from writing the binary to a restricted location.</li>
+<li><strong>Isolating execution:</strong> If the software is downloaded and executed, it runs inside the sandbox. Host files are available only where they have been explicitly exposed to the workload and permitted by its filesystem policy.</li>
+<li><strong>Restricting file access:</strong> The downloaded software remains subject to the sandbox’s filesystem policy.</li>
+<li><strong>Restricting external transfers:</strong> Network policy can block attempts to send data to destinations that are not permitted. If the external service is already allowed, OpenShell middleware could be used to add an additional authorization check based on the content of the payload.</li>
+</ul>
+<p>These controls provide separate opportunities to interrupt the unsafe workflow. Their effectiveness depends on which files, destinations, and operations the configured policy permits.</p>
+<h4><strong>Example 2: Malicious package dependencies</strong></h4>
+<p>This attack is particularly difficult because it exploits a standard agent workflow: installing dependencies from GitHub or package repositories that may already be permitted.</p>
+<ul>
+<li><strong>Initial exploitation may still occur:</strong> A malicious package may download and execute malicious code through an allowed dependency-installation workflow. The host remains isolated from the agent workload so any impact is contained by the OpenShell sandbox.</li>
+<li><strong>Network access remains constrained:</strong> Code executed by the package remains subject to OpenShell’s network policy.&nbsp;</li>
+<li><strong>Filesystem access remains constrained:</strong> The malicious code remains subject to the sandbox’s filesystem policy. It may still read files the policy makes readable or modify files the policy makes writable, including project files the agent needs for its task.</li>
+</ul>
+<p>OpenShell can limit the consequences of a malicious dependency, but files and services deliberately made accessible to the workload remain within its reach. Policies should therefore grant only the access needed for the task.</p>
+<p><a href="https://nvidianews.nvidia.com/news/open-agent-safety-platform">NVIDIA Sentry</a> adds an additional layer of security, by both moving the monitoring and enforcement point to a completely different trust domain, and acting as an internal proxy for all network traffic (including LLM traffic) which allows for direct inspection of chain-of-thought and tool calls, allowing for detection of misalignment at the semantic layer, and immediate detection of risky tools.</p>
+<h3>Additional safeguards and validation</h3>
+<p>Finally, protecting agent code and configuration with filesystem write restrictions limits unauthorized changes that could expand its capabilities. The policy and enforcement configuration must also remain outside the workload’s write access.</p>
+<p>Controls over network and filesystem access cannot, by themselves, validate every permitted business operation. An agent authorized to update customer records can still make an incorrect change. Application-specific validation and approval requirements remain necessary.</p>
+<p>By layering policy enforcement and monitoring outside the agent workload, and using those capabilities to establish detection and response capabilities, it is possible to dramatically reduce the risks of both adversarial attacks against agentic systems and unsafe actions during legitimate workflows. OpenShell provides a clear boundary on agent capabilities within an isolated environment, while NVIDIA Sentry provides both full introspection into all available agent network traffic, including any data available in LLM interactions such as tool calls, tool definitions, and reasoning traces, permitting complete logging and monitoring, suitable for building a strong detection and response capability.&nbsp;</p>
+<p>Applying these controls as a first line of defense allows users to balance the flexibility and capabilities of agentic workflows with the risks of broader access and more consequential operations. Before expanding an agent’s access, operators should test whether the configured controls continue to block unauthorized operations under the new access model, record both relevant telemetry and enforcement decisions, and support intervention. Those tests should also measure the effect on legitimate task completion and performance.</p>
+<p>Learn more about NVIDIA OpenShell and NVIDIA Sentry, part of the NVIDIA Open Agent Safety Platform&nbsp;<a href="https://developer.nvidia.com/blog/nvidia-open-agent-safety-platform-a-reference-for-continuous-in-silicon-agent-monitoring?ncid=so-link-420421">here</a>. Learn more about automated testing of agent plugins before deployment with&nbsp;<a href="https://docs.nvidia.com/nemo-helix/documentation/home/">NeMo Helix</a>. For more research and insights from our AI security teams, read our&nbsp;<a href="https://research.nvidia.com/ai-security">blog</a>.</p></div>
+      
+                  <section class="post-authors" aria-labelledby="post-authors-heading">
+            <h2 id="post-authors-heading">About the Authors</h2>
+                          <article data-history-node-id="5377" class="node-type-post_author node-vm-author_bio post-author-bio">
+  
+            <div class="field field--name-field-author-photo field--type-image field--label-hidden field--item">  <img loading="lazy" src="/sites/default/files/styles/post_author_photo/public/post-authors/1754522221143.jpeg?itok=9zmMzhFs" width="240" height="240" alt="Rich Harang" class="img-responsive" />
+
+
+</div>
+      
+  <div class="post-author-bio__text">
+    
+    <h3>About Rich Harang</h3>
+    
+    
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><p>Rich Harang is a distinguished security architect at NVIDIA, specializing in ML/AI systems, with over a decade of experience at the intersection of computer security, machine learning, and privacy. He received his PhD in Statistics from the University of California, Santa Barbara in 2010. Before joining NVIDIA, he led the Algorithms Research team at Duo, led research on using machine learning models to detect malicious software, scripts, and web content at Sophos AI, and worked as a Team Lead at the US Army Research Laboratory. His research interests include adversarial machine learning, addressing bias and uncertainty in machine learning, and ways to use machine learning to support human analysis. Richard’s work has been presented at USENIX, BlackHat, IEEE S&amp;P workshops, and DEF CON AI Village, among others, and has also been featured in The Register and KrebsOnSecurity.</p></div>
+      
+    <a class="post-author-bio__link" href="/ai-security/authors/rich-harang">
+      View all posts by Rich Harang
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+    </a>
+  </div>
+</article>
+
+                          <article data-history-node-id="5376" class="node-type-post_author node-vm-author_bio post-author-bio">
+  
+            <div class="field field--name-field-author-photo field--type-image field--label-hidden field--item">  <img loading="lazy" src="/sites/default/files/styles/post_author_photo/public/post-authors/DROHRER_small_0.jpg?itok=PH6NI2s-" width="240" height="240" alt="Daniel Rohrer" class="img-responsive" />
+
+
+</div>
+      
+  <div class="post-author-bio__text">
+    
+    <h3>About Daniel Rohrer</h3>
+    
+    
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><p>Daniel Rohrer is vice president of Product Security Architecture and Research at NVIDIA, where he advances security across NVIDIA’s ecosystem and its partners. His work spans platform security, confidential computing, and security for AI models and agents, with a focus on practical tools, evaluations, and open standards. Daniel began his NVIDIA career as an intern more than 27 years ago. He has held technical and leadership roles across GPU software and kernel development, including establishing NVIDIA’s GPU software chip development organization. He serves on NVIDIA’s AI Ethics Review Committee and holds industry and academic board and advisory roles. He holds a master’s degree in computer science from the University of North Carolina at Chapel Hill.</p></div>
+      
+    <a class="post-author-bio__link" href="/ai-security/authors/daniel-rohrer">
+      View all posts by Daniel Rohrer
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+    </a>
+  </div>
+</article>
+
+                          <article data-history-node-id="5379" class="node-type-post_author node-vm-author_bio post-author-bio">
+  
+            <div class="field field--name-field-author-photo field--type-image field--label-hidden field--item">  <img loading="lazy" src="/sites/default/files/styles/post_author_photo/public/post-authors/fb38d20e1ad0c7767942f22e470704e63589f3f6e110a9f0aab08c9e6158a0bb.png?itok=HNPhuJRc" width="240" height="240" alt="Neha Hudait" class="img-responsive" />
+
+
+</div>
+      
+  <div class="post-author-bio__text">
+    
+    <h3>About Neha Hudait</h3>
+    
+    
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><p><span>Neha Hudait is a senior security product manager at NVIDIA, focused on securing AI and putting AI to work for cyber defenders. She leads initiatives that connect security research, product strategy, and industry partnerships, bringing engineers, researchers, and security leaders together to move technical advances into products and practice. Her work spans AI model and agent security, AI-powered cyber defense, and open collaboration through the Open Secure AI Alliance.</span></p><p><span>Neha has coauthored technical publications on model integrity, secure AI deployment, and agentic cybersecurity systems. She also leads NVIDIA’s Women in Security community, expanding opportunities for women and allies in the field. She holds dual degrees in Electrical Engineering and Computer Science and Business Administration from UC Berkeley’s Management, Entrepreneurship, and Technology (M.E.T.) program.</span></p></div>
+      
+    <a class="post-author-bio__link" href="/ai-security/authors/neha-hudait">
+      View all posts by Neha Hudait
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+    </a>
+  </div>
+</article>
+
+                      </section>
+              </div>
+    </div>
+  </div>
+</article>
+
+
+  </div>
+
+  </div>
+
+      <footer class="footer" role="contentinfo">
+      <div class="container">
+          <div class="region region-footer">
+    <section id="block-footerblock" class="block block-nv-core block-nv-footer-block clearfix">
+  
+    
+
+      Copyright © 2026 NVIDIA Corporation <span class="separator">|</span> <a href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/">Privacy Policy</a> <span class="separator">|</span> <a href="https://www.nvidia.com/en-us/about-nvidia/privacy-center/">Your Privacy Choices</a> <span class="separator">|</span> <a href="https://www.nvidia.com/en-us/about-nvidia/terms-of-service/">Terms of Service</a> <span class="separator">|</span> <a href="https://www.nvidia.com/en-us/about-nvidia/accessibility/">Accessibility</a> <span class="separator">|</span> <a href="https://www.nvidia.com/en-us/about-nvidia/company-policies/">Corporate Policies</a> <span class="separator">|</span> <a href="https://www.nvidia.com/en-us/contact/">Contact</a>
+  </section>
+
+
+  </div>
+
+      </div>
+    </footer>
+  
+  </div>
+
+
+<script src="/sites/default/files/js/js_jbKSDDXC3QWDRo3xp-vkMJrlrXYzL626kLnvWHPQMOQ.js?scope=footer&amp;delta=0&amp;language=en&amp;theme=nvidia&amp;include=eJxFyUEOwzAIRNELWfGm90E4oJbWBgtIlOO3izTZ_ZnXzDLScdb2L5jOICpZrusBwwh7bXHWQoLdngu-8Sh8ZBf9VPJt_uicRXdYzbkiWWOgHOCbKvsNEZwBt3fZ-dJpkTAwX1-d-EBO"></script>
+
+
+  <!-- OneTrust gpc signal detection script start -->
+  <script type="text/javascript">
+    (function() {
+      "use strict";
+      const observer = new MutationObserver(function (mutations, mutationInstance) {
+        const otPreferencePanel = document.getElementById('onetrust-pc-sdk');
+        if(otPreferencePanel) {
+          const otBanner = document.getElementById('onetrust-banner-sdk');
+          if (otBanner && navigator.globalPrivacyControl) {
+            setNvDone();
+          }
+          mutationInstance.disconnect();
+        }
+      });
+      observer.observe(document, {
+        childList: true,
+        subtree: true
+      });
+
+      const setNvDone = function () {
+        // Hide elements by their IDs
+        document.getElementById('onetrust-accept-btn-handler').style.display = 'none';
+        document.getElementById('onetrust-reject-all-handler').style.display = 'none';
+
+        const doneButton = document.createElement('button');
+        doneButton.id = 'nv-done-btn-handler';
+        doneButton.textContent = 'Done';
+
+        document.getElementById('onetrust-button-group').appendChild(doneButton);
+
+        // Add click event listener to the new button
+        doneButton.addEventListener('click', function () {
+          OneTrust.Close();
+        });
+      };
+    })();
+
+  </script>
+  <!-- OneTrust gpc signal detection script end -->
+</body>
+</html>

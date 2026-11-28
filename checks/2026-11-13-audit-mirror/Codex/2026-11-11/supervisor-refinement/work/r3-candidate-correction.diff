@@ -1,0 +1,865 @@
+--- frozen-r2/planning-model.json
++++ candidate-r3/planning-model.json
+@@ -95,17 +95,20 @@
+     "repeat_recorded": {
+       "label": "Fictional repeated-error incident retained after resolution",
+       "source": "SPEC: takeover trigger; current state and recovery record",
+-      "kind": "history"
++      "kind": "history",
++      "editable": false
+     },
+     "takeover_specification": {
+       "label": "Fictional pending takeover concerns specification work",
+       "source": "SPEC: correction and independent re-review of affected work",
+-      "kind": "history"
++      "kind": "history",
++      "editable": false
+     },
+     "takeover_pending": {
+       "label": "Fictional mandatory takeover pending; interruption cannot clear it",
+       "source": "SPEC: confirmed takeover trigger; recovery preserves unfinished work and stops",
+-      "kind": "history"
++      "kind": "history",
++      "editable": false
+     }
+   },
+   "edges": [
+@@ -251,11 +254,6 @@
+         "spec_review_pass",
+         "model_validation"
+       ],
+-      "to_by_fact": {
+-        "fact": "takeover_specification",
+-        "true": "SPECIFY",
+-        "false": "REVIEW_HOLD"
+-      },
+       "set": {
+         "repeat_error": false,
+         "takeover_pending": false,
+@@ -506,5 +504,88 @@
+     "review_pass",
+     "spec_review_pass",
+     "model_validation"
+-  ]
++  ],
++  "workflow": {
++    "initial": {
++      "checkpoint": "SPECIFY",
++      "return_phase": "SPECIFY",
++      "review_context": "ordinary",
++      "applicability_required": false
++    },
++    "ordinary_checkpoints": [
++      "SPECIFY",
++      "SPEC_REVIEW_HOLD",
++      "SPEC_REVIEW",
++      "CLIENT_SPEC",
++      "REPRO_AUTH",
++      "REPRODUCE",
++      "DRAFT_PLAN",
++      "REVIEW_HOLD",
++      "REVIEW",
++      "CLIENT_PLAN",
++      "IMPLEMENTATION_HOLD"
++    ],
++    "checkpoint_groups": {
++      "specification": [
++        "SPECIFY",
++        "SPEC_REVIEW_HOLD",
++        "SPEC_REVIEW",
++        "CLIENT_SPEC"
++      ],
++      "checkpoint_correction": [
++        "REPRO_AUTH",
++        "REPRODUCE",
++        "DRAFT_PLAN"
++      ],
++      "plan": [
++        "REVIEW_HOLD",
++        "REVIEW",
++        "CLIENT_PLAN",
++        "IMPLEMENTATION_HOLD"
++      ]
++    }
++  },
++  "contextual_review": {
++    "REVIEW_HOLD": {
++      "advance": {
++        "requires": [
++          "review_route"
++        ],
++        "to": "REVIEW"
++      }
++    },
++    "REVIEW": {
++      "advance": {
++        "requires": [
++          "review_route",
++          "review_pass"
++        ],
++        "return_checkpoint": true
++      },
++      "correct": {
++        "requires": [],
++        "to": "CORRECT"
++      }
++    },
++    "CORRECT": {
++      "corrected": {
++        "requires": [
++          "checked_correction"
++        ],
++        "to": "REVIEW_HOLD"
++      }
++    }
++  },
++  "conditional_dependencies": {
++    "authority_applicable": {
++      "workflow_flag": "applicability_required",
++      "invalidate": [
++        "real_chain",
++        "fresh_failure",
++        "expected_checked",
++        "spec_review_pass",
++        "review_pass"
++      ]
++    }
++  }
+ }
+--- frozen-r2/check-planning-model.py
++++ candidate-r3/check-planning-model.py
+@@ -6,20 +6,87 @@
+ HERE = Path(__file__).resolve().parent
+ MODEL = json.loads((HERE / 'planning-model.json').read_text())
+ 
++def copy_facts(facts):
++    facts = dict(facts)
++    if isinstance(facts.get('_workflow'), dict):
++        facts['_workflow'] = dict(facts['_workflow'])
++    return facts
++
++
++def prepare_facts(model, state, facts):
++    facts = copy_facts(facts)
++    if '_workflow' not in facts and state in model['workflow']['ordinary_checkpoints']:
++        facts['_workflow'] = dict(model['workflow']['initial'], checkpoint=state, return_phase=state)
++    return facts
++
++
++def has_context(model, facts):
++    context = facts.get('_workflow')
++    return isinstance(context, dict) and context.get('checkpoint') in model['workflow']['ordinary_checkpoints'] and context.get('return_phase') in model['workflow']['ordinary_checkpoints'] + ['CORRECT', 'TAKEOVER'] and context.get('review_context') in ('ordinary', 'checkpoint_correction') and isinstance(context.get('applicability_required'), bool)
++
++
+ def clear_evidence(model, facts):
+-    return {key: False if model['facts'][key]['kind']=='evidence' else value for key,value in facts.items()}
++    for key, meta in model['facts'].items():
++        if meta['kind'] == 'evidence':
++            facts[key] = False
++    return facts
++
++
++def remember_interruption(facts, state):
++    if state not in ('HOLD', 'RECONSTRUCT', 'CANCELLED'):
++        facts['_workflow']['return_phase'] = state
++
++
++def move_to(model, state, facts, target):
++    context = facts['_workflow']
++    if target == 'RECONSTRUCT':
++        remember_interruption(facts, state)
++        context['applicability_required'] = True
++    elif target in model['workflow']['ordinary_checkpoints']:
++        if context['review_context'] == 'ordinary':
++            context['checkpoint'] = target
++        context['return_phase'] = target
++    else:
++        context['return_phase'] = target
++    return target
++
+ 
+ def global_step(model, state, facts, event):
+     edge = model['global_events'][event]
+-    if state == 'CANCELLED' and event not in ('cancel', 'report', 'hold'):
+-        return state, facts, 'cancelled; explicit restart required'
+-    if state == 'CANCELLED' and event == 'hold':
+-        return state, facts, 'cancelled; report remains available'
++    if state == 'CANCELLED' and event not in ('cancel', 'report'):
++        return state, facts, 'cancelled; explicit restart required; report remains available'
++    if event == 'report':
++        return state, facts, 'reported' if has_context(model, facts) else 'reported: missing recovery context'
++    if has_context(model, facts):
++        remember_interruption(facts, state)
++        if edge['to'] in ('RECONSTRUCT', 'CANCELLED'):
++            facts['_workflow']['applicability_required'] = True
+     if edge.get('invalidate_evidence'):
+-        facts = clear_evidence(model, facts)
++        clear_evidence(model, facts)
+     for key in edge.get('reset_scoped_decisions', []):
+         facts[key] = False
+-    return edge['to'] or state, facts, 'reported' if event == 'report' else event
++    return edge['to'] or state, facts, event
++
++
++def applicability_missing(facts, event):
++    return event in ('advance', 'present_spec', 'corrected') and facts['_workflow']['applicability_required'] and not facts.get('authority_applicable')
++
++
++def set_fictional_fact(model, state, facts, key, value):
++    if key not in model['facts'] or model['facts'][key].get('editable') is False:
++        return state, copy_facts(facts), 'rejected: derived or unknown field'
++    facts = prepare_facts(model, state, facts)
++    facts[key] = value
++    if not value:
++        for dependent in model.get('dependent_evidence', {}).get(key, []):
++            facts[dependent] = False
++        conditional = model['conditional_dependencies'].get(key)
++        if conditional and has_context(model, facts) and facts['_workflow'][conditional['workflow_flag']]:
++            for dependent in conditional['invalidate']:
++                facts[dependent] = False
++    if takeover_required(model, facts):
++        record_takeover(model, state, facts)
++    return state, facts, 'fictional input updated'
+ 
+ 
+ def advance_step(model, state, facts, event):
+@@ -27,18 +94,28 @@
+     if not edges:
+         return state, facts, 'no transition'
+     edge = edges[0]
++    if state == 'RECONSTRUCT':
++        facts['_workflow']['applicability_required'] = True
+     if edge.get('deny_when_all') and all(facts.get(key, False) for key in edge['deny_when_all']):
+         return state, facts, 'mandatory takeover; worker correction blocked'
+     required = list(edge['requires'])
+     if event in ('advance', 'present_spec'):
+         required += model.get('phase_requires', {}).get(state, [])
++    if applicability_missing(facts, event):
++        required.append('authority_applicable')
+     missing = [key for key in dict.fromkeys(required) if not facts.get(key, False)]
+     if not missing:
+         if edge.get('invalidate_evidence'):
+             facts = clear_evidence(model, facts)
+         for key in edge.get('invalidate', []):
+             facts[key] = False
+-    return (state if missing else edge['to']), facts, ('missing: ' + ', '.join(missing) if missing else 'advanced')
++    if missing:
++        return state, facts, 'missing: ' + ', '.join(missing)
++    if state == 'RECONSTRUCT' and event == 'reconciled':
++        target = 'TAKEOVER' if takeover_required(model, facts) else facts['_workflow']['return_phase']
++        facts['_workflow']['return_phase'] = target
++        return target, facts, 'reconstructed current work; retained obligations'
++    return move_to(model, state, facts, edge['to']), facts, 'advanced'
+ 
+ 
+ def takeover_required(model, facts):
+@@ -48,7 +125,9 @@
+ 
+ def record_takeover(model, state, facts):
+     if not facts.get('takeover_pending'):
+-        facts['takeover_specification'] = model['takeover_sources'][state]
++        facts['review_pass'] = False
++        if has_context(model, facts):
++            facts['takeover_specification'] = facts['_workflow']['checkpoint'] in model['workflow']['checkpoint_groups']['specification']
+     facts['takeover_pending'] = True
+     facts['repeat_recorded'] = True
+ 
+@@ -58,29 +137,66 @@
+         return state, facts, 'mandatory takeover; worker correction blocked'
+     for key in model['takeover_invalidate']:
+         facts[key] = False
++    facts['_workflow']['return_phase'] = 'TAKEOVER'
+     return 'TAKEOVER', facts, 'takeover'
+ 
+ 
+ def complete_takeover(model, facts):
+     edge = next(edge for edge in model['edges'] if edge['from']=='TAKEOVER' and edge['event']=='corrected')
+-    destination = edge['to_by_fact']
+-    target = destination['true' if facts.get(destination['fact']) else 'false']
++    checkpoint = facts['_workflow']['checkpoint']
++    context = facts['_workflow']
++    context['review_context'] = 'checkpoint_correction' if checkpoint in model['workflow']['checkpoint_groups']['checkpoint_correction'] else 'ordinary'
++    target = 'SPECIFY' if checkpoint in model['workflow']['checkpoint_groups']['specification'] else 'REVIEW_HOLD'
+     facts.update(edge['set'])
+     for key in edge['invalidate']:
+         facts[key] = False
++    move_to(model, 'TAKEOVER', facts, target)
+     return target, facts, 'checked takeover solution; independent re-review required'
+ 
+ 
++def contextual_step(model, state, facts, event):
++    edge = model['contextual_review'].get(state, {}).get(event)
++    if not edge:
++        return state, facts, 'held: incomplete-work correction requires its independent re-review'
++    required = list(edge['requires'])
++    if applicability_missing(facts, event):
++        required.append('authority_applicable')
++    missing = [key for key in required if not facts.get(key)]
++    if missing:
++        return state, facts, 'missing: ' + ', '.join(missing)
++    context = facts['_workflow']
++    if edge.get('return_checkpoint'):
++        target = context['checkpoint']
++        context['review_context'] = 'ordinary'
++        facts['review_pass'] = False
++    else:
++        target = edge['to']
++        if event in ('correct', 'corrected'):
++            for key in model['takeover_invalidate']:
++                facts[key] = False
++    return move_to(model, state, facts, target), facts, 'correction review; no downstream proof created'
++
++
+ def step(model, state, facts, event):
+-    facts = dict(facts)
+-    if state in model.get('takeover_sources', {}) and takeover_required(model, facts):
++    facts = prepare_facts(model, state, facts)
++    if takeover_required(model, facts):
+         record_takeover(model, state, facts)
+     if event in model['global_events']:
+         return global_step(model, state, facts, event)
+-    if state in model.get('takeover_sources', {}) and takeover_required(model, facts):
++    if state == 'CANCELLED' and event != 'restart':
++        return state, facts, 'cancelled; explicit restart required; report remains available'
++    if not has_context(model, facts):
++        return state, facts, 'held: missing recovery context'
++    if event in ('resume', 'restart', 'reconciled'):
++        return advance_step(model, state, facts, event)
++    if state == 'TAKEOVER' and event == 'corrected' and facts.get('checked_correction'):
++        if applicability_missing(facts, event):
++            return state, facts, 'missing: authority_applicable'
++        return complete_takeover(model, facts)
++    if takeover_required(model, facts):
+         return takeover_step(model, state, facts, event)
+-    if state == 'TAKEOVER' and event == 'corrected' and facts.get('checked_correction'):
+-        return complete_takeover(model, facts)
++    if facts['_workflow']['review_context'] == 'checkpoint_correction':
++        return contextual_step(model, state, facts, event)
+     return advance_step(model, state, facts, event)
+ 
+ # Independently stated gate expectations drawn from named SPEC criteria, not generated from edges.
+@@ -105,11 +221,19 @@
+     return {key: meta['kind'] != 'history' for key, meta in model['facts'].items()}
+ 
+ 
++def fixture_context(state):
++    # Explicit fixture origins only; production/reducer code never guesses these.
++    checkpoint = 'REVIEW' if state in ('CORRECT', 'TAKEOVER') else 'SPECIFY'
++    return dict(MODEL['workflow']['initial'], checkpoint=checkpoint, return_phase=state if state in ('CORRECT', 'TAKEOVER') else checkpoint, applicability_required=state in ('RECONSTRUCT', 'CANCELLED'))
++
++
+ def enforce_expectations(model):
+     all_true = valid_facts(model)
+     for (state,event), guards in EXPECTED.items():
+         for missing in guards:
+             facts = dict(all_true)
++            if state not in model['workflow']['ordinary_checkpoints']:
++                facts['_workflow'] = fixture_context(state)
+             if event == 'takeover':
+                 facts.update(checked_correction=True, repeat_error=True)
+             facts[missing] = False
+@@ -144,6 +268,8 @@
+     states={MODEL['initial']} | {e['from'] for e in MODEL['edges']} | {e['to'] for e in MODEL['edges']}
+     for state in states:
+         facts={key:True for key in MODEL['facts']}
++        if state not in MODEL['workflow']['ordinary_checkpoints']:
++            facts['_workflow'] = fixture_context(state)
+         after,facts,_=step(MODEL,state,facts,'cancel')
+         assert after=='CANCELLED'
+         assert all(facts[k] for k,v in MODEL['facts'].items() if v['kind']=='client_decision' and k!='restart_client')
+@@ -170,13 +296,16 @@
+         facts['state_reconciled']=True
+         assert step(MODEL,state,facts,'reconciled')[0]=='RECONSTRUCT'
+         facts['authority_applicable']=True
+-        assert step(MODEL,state,facts,'reconciled')[0]=='SPECIFY'
++        restored, invalidated, _ = step(MODEL,state,facts,'reconciled')
++        assert restored == 'REVIEW'
++        assert step(MODEL,restored,invalidated,'advance')[0] == 'REVIEW'
+ check('compaction/change retains client decisions, invalidates evidence and requires reconstruction',resume_invalidates)
+ 
+ def review_again_after_correction(model=MODEL):
+     facts=valid_facts(model)
+     facts.update(checked_correction=True, repeat_error=True)
+     for state in ('CORRECT','TAKEOVER'):
++        facts['_workflow'] = fixture_context(state)
+         if state=='CORRECT':
+             assert step(model,state,facts,'corrected')[0]=='CORRECT'
+             assert step(model,state,facts,'takeover')[0]=='TAKEOVER'
+--- frozen-r2/planning-flow-walkthrough.html
++++ candidate-r3/planning-flow-walkthrough.html
+@@ -103,17 +103,20 @@
+     "repeat_recorded": {
+       "label": "Fictional repeated-error incident retained after resolution",
+       "source": "SPEC: takeover trigger; current state and recovery record",
+-      "kind": "history"
++      "kind": "history",
++      "editable": false
+     },
+     "takeover_specification": {
+       "label": "Fictional pending takeover concerns specification work",
+       "source": "SPEC: correction and independent re-review of affected work",
+-      "kind": "history"
++      "kind": "history",
++      "editable": false
+     },
+     "takeover_pending": {
+       "label": "Fictional mandatory takeover pending; interruption cannot clear it",
+       "source": "SPEC: confirmed takeover trigger; recovery preserves unfinished work and stops",
+-      "kind": "history"
++      "kind": "history",
++      "editable": false
+     }
+   },
+   "edges": [
+@@ -259,11 +262,6 @@
+         "spec_review_pass",
+         "model_validation"
+       ],
+-      "to_by_fact": {
+-        "fact": "takeover_specification",
+-        "true": "SPECIFY",
+-        "false": "REVIEW_HOLD"
+-      },
+       "set": {
+         "repeat_error": false,
+         "takeover_pending": false,
+@@ -514,73 +512,204 @@
+     "review_pass",
+     "spec_review_pass",
+     "model_validation"
+-  ]
++  ],
++  "workflow": {
++    "initial": {
++      "checkpoint": "SPECIFY",
++      "return_phase": "SPECIFY",
++      "review_context": "ordinary",
++      "applicability_required": false
++    },
++    "ordinary_checkpoints": [
++      "SPECIFY",
++      "SPEC_REVIEW_HOLD",
++      "SPEC_REVIEW",
++      "CLIENT_SPEC",
++      "REPRO_AUTH",
++      "REPRODUCE",
++      "DRAFT_PLAN",
++      "REVIEW_HOLD",
++      "REVIEW",
++      "CLIENT_PLAN",
++      "IMPLEMENTATION_HOLD"
++    ],
++    "checkpoint_groups": {
++      "specification": [
++        "SPECIFY",
++        "SPEC_REVIEW_HOLD",
++        "SPEC_REVIEW",
++        "CLIENT_SPEC"
++      ],
++      "checkpoint_correction": [
++        "REPRO_AUTH",
++        "REPRODUCE",
++        "DRAFT_PLAN"
++      ],
++      "plan": [
++        "REVIEW_HOLD",
++        "REVIEW",
++        "CLIENT_PLAN",
++        "IMPLEMENTATION_HOLD"
++      ]
++    }
++  },
++  "contextual_review": {
++    "REVIEW_HOLD": {
++      "advance": {
++        "requires": [
++          "review_route"
++        ],
++        "to": "REVIEW"
++      }
++    },
++    "REVIEW": {
++      "advance": {
++        "requires": [
++          "review_route",
++          "review_pass"
++        ],
++        "return_checkpoint": true
++      },
++      "correct": {
++        "requires": [],
++        "to": "CORRECT"
++      }
++    },
++    "CORRECT": {
++      "corrected": {
++        "requires": [
++          "checked_correction"
++        ],
++        "to": "REVIEW_HOLD"
++      }
++    }
++  },
++  "conditional_dependencies": {
++    "authority_applicable": {
++      "workflow_flag": "applicability_required",
++      "invalidate": [
++        "real_chain",
++        "fresh_failure",
++        "expected_checked",
++        "spec_review_pass",
++        "review_pass"
++      ]
++    }
++  }
+ }
+ </script>
+ <script>
+ 'use strict';
+ const model=JSON.parse(document.getElementById('planning-data').textContent);
+-function initial(){return {phase:model.initial,facts:Object.fromEntries(Object.keys(model.facts).map(k=>[k,false])),message:'All future facts absent. Real scope remains documentation only.'};}
++function initial(){return {phase:model.initial,facts:{...Object.fromEntries(Object.keys(model.facts).map(key=>[key,false])),_workflow:{...model.workflow.initial}},message:'All future facts absent. Real scope remains documentation only.'};}
++function copyState(input){
++  const s={...input,facts:{...input.facts}};
++  if(s.facts._workflow&&typeof s.facts._workflow==='object')s.facts._workflow={...s.facts._workflow};
++  return s;
++}
++function prepareState(input){
++  const s=copyState(input);
++  if(!Object.hasOwn(s.facts,'_workflow')&&model.workflow.ordinary_checkpoints.includes(s.phase)){
++    s.facts._workflow={...model.workflow.initial,checkpoint:s.phase,return_phase:s.phase};
++  }
++  return s;
++}
++function hasContext(s){
++  const context=s.facts._workflow;
++  return context&&model.workflow.ordinary_checkpoints.includes(context.checkpoint)&&[...model.workflow.ordinary_checkpoints,'CORRECT','TAKEOVER'].includes(context.return_phase)&&['ordinary','checkpoint_correction'].includes(context.review_context)&&typeof context.applicability_required==='boolean';
++}
+ function clearEvidence(s){
+-  Object.keys(s.facts).forEach(key=>{if(model.facts[key].kind==='evidence')s.facts[key]=false;});
++  Object.entries(model.facts).forEach(([key,meta])=>{if(meta.kind==='evidence')s.facts[key]=false;});
++}
++function rememberInterruption(s){
++  if(!['HOLD','RECONSTRUCT','CANCELLED'].includes(s.phase))s.facts._workflow.return_phase=s.phase;
++}
++function moveTo(s,target){
++  const context=s.facts._workflow;
++  if(target==='RECONSTRUCT'){
++    rememberInterruption(s);context.applicability_required=true;
++  }else if(model.workflow.ordinary_checkpoints.includes(target)){
++    if(context.review_context==='ordinary')context.checkpoint=target;
++    context.return_phase=target;
++  }else context.return_phase=target;
++  s.phase=target;
++  return s;
+ }
+ function applyGlobalEvent(s,event,edge){
+   if(s.phase==='CANCELLED'&&!['cancel','report'].includes(event)){
+-    s.message='Cancelled: only reporting or explicit fictional restart remains available.';
+-    return s;
++    s.message='Cancelled: explicit restart required; reporting remains available.';return s;
++  }
++  if(event==='report'){
++    s.message=hasContext(s)?'Reporting remains available.':'Reporting remains available: missing recovery context.';return s;
++  }
++  if(hasContext(s)){
++    rememberInterruption(s);
++    if(['RECONSTRUCT','CANCELLED'].includes(edge.to))s.facts._workflow.applicability_required=true;
+   }
+   if(edge.invalidate_evidence)clearEvidence(s);
+   (edge.reset_scoped_decisions||[]).forEach(key=>s.facts[key]=false);
+-  s.phase=edge.to||s.phase;
+-  s.message=event==='report'?'Reporting remains available. This is a local demonstration message.':event+'; fictional evidence invalidated where required; client decisions retained for reconstruction.';
+-  return s;
++  s.phase=edge.to||s.phase;s.message=event+'; retained workflow obligations.';
++  return s;
++}
++function applicabilityMissing(s,event){
++  return ['advance','present_spec','corrected'].includes(event)&&s.facts._workflow.applicability_required&&s.facts.authority_applicable!==true;
+ }
+ function missingRequirements(s,event,edge){
+   const required=[...edge.requires];
+   if(['advance','present_spec'].includes(event))required.push(...(model.phase_requires[s.phase]||[]));
++  if(applicabilityMissing(s,event))required.push('authority_applicable');
+   return [...new Set(required)].filter(key=>s.facts[key]!==true);
+ }
+ function setFictionalFact(input,key,value){
+-  const s={...input,facts:{...input.facts}};
++  if(!Object.hasOwn(model.facts,key)||model.facts[key].editable===false){
++    const rejected=copyState(input);rejected.message='Rejected derived or unknown field.';return rejected;
++  }
++  const s=prepareState(input);
+   s.facts[key]=value;
+-  if(!value)(model.dependent_evidence[key]||[]).forEach(dependent=>s.facts[dependent]=false);
+-  s.message='Fictional fact changed; dependent evidence invalidated where required; canonical status unchanged.';
++  if(!value){
++    (model.dependent_evidence[key]||[]).forEach(dependent=>s.facts[dependent]=false);
++    const conditional=model.conditional_dependencies[key];
++    if(conditional&&hasContext(s)&&s.facts._workflow[conditional.workflow_flag]){
++      conditional.invalidate.forEach(dependent=>s.facts[dependent]=false);
++    }
++  }
++  if(takeoverRequired(s))recordTakeover(s);
++  s.message='Fictional input updated; canonical status unchanged.';
+   return s;
+ }
+ function takeoverRequired(s){
+   return s.facts.takeover_pending===true||(model.takeover_trigger.length>0&&model.takeover_trigger.every(key=>s.facts[key]===true));
+ }
+ function recordTakeover(s){
+-  if(!s.facts.takeover_pending)s.facts.takeover_specification=model.takeover_sources[s.phase];
+-  s.facts.takeover_pending=true;
+-  s.facts.repeat_recorded=true;
++  if(!s.facts.takeover_pending){
++    s.facts.review_pass=false;
++    if(hasContext(s))s.facts.takeover_specification=model.workflow.checkpoint_groups.specification.includes(s.facts._workflow.checkpoint);
++  }
++  s.facts.takeover_pending=true;s.facts.repeat_recorded=true;
+ }
+ function applyTakeover(s,event){
+   if(event!=='takeover'){
+     s.message='HELD: mandatory takeover; worker correction cannot bypass it.';return s;
+   }
+   model.takeover_invalidate.forEach(key=>s.facts[key]=false);
+-  s.phase='TAKEOVER';
++  s.phase='TAKEOVER';s.facts._workflow.return_phase='TAKEOVER';
+   s.message='Fictional takeover; checked in-scope solution and independent re-review required.';
+   return s;
+ }
+ function completeTakeover(s){
+   const edge=model.edges.find(item=>item.from==='TAKEOVER'&&item.event==='corrected');
+-  const destination=edge.to_by_fact;
+-  s.phase=destination[s.facts[destination.fact]?'true':'false'];
++  const context=s.facts._workflow;
++  context.review_context=model.workflow.checkpoint_groups.checkpoint_correction.includes(context.checkpoint)?'checkpoint_correction':'ordinary';
++  const target=model.workflow.checkpoint_groups.specification.includes(context.checkpoint)?'SPECIFY':'REVIEW_HOLD';
+   Object.assign(s.facts,edge.set);
+   edge.invalidate.forEach(key=>s.facts[key]=false);
++  moveTo(s,target);
+   s.message='Fictional checked takeover solution supplied; independent re-review required.';
+   return s;
+ }
+-function transition(input,event){
+-  const s={phase:input.phase,facts:{...input.facts},message:''};
+-  if(Object.hasOwn(model.takeover_sources,s.phase)&&takeoverRequired(s))recordTakeover(s);
+-  const global=model.global_events[event];
+-  if(global)return applyGlobalEvent(s,event,global);
+-  if(Object.hasOwn(model.takeover_sources,s.phase)&&takeoverRequired(s))return applyTakeover(s,event);
+-  if(s.phase==='TAKEOVER'&&event==='corrected'&&s.facts.checked_correction)return completeTakeover(s);
++function advanceTransition(s,event){
+   const edge=model.edges.find(item=>item.from===s.phase&&item.event===event);
++  if(s.phase==='RECONSTRUCT')s.facts._workflow.applicability_required=true;
+   if(!edge){s.message='No permitted transition for this action in this state.';return s;}
+   if(edge.deny_when_all&&edge.deny_when_all.every(key=>s.facts[key]===true)){
+     s.message='HELD: mandatory takeover; worker correction cannot bypass it.';return s;
+@@ -591,15 +720,50 @@
+   }
+   if(edge.invalidate_evidence)clearEvidence(s);
+   (edge.invalidate||[]).forEach(key=>s.facts[key]=false);
+-  s.phase=edge.to;
++  if(s.phase==='RECONSTRUCT'&&event==='reconciled'){
++    s.phase=takeoverRequired(s)?'TAKEOVER':s.facts._workflow.return_phase;
++    s.facts._workflow.return_phase=s.phase;
++    s.message='Reconstructed current work; retained obligations.';return s;
++  }
++  moveTo(s,edge.to);
+   s.message='Fictional transition only. No real permission or proof was created.';
+   return s;
++}
++function contextualTransition(s,event){
++  const edge=(model.contextual_review[s.phase]||{})[event];
++  if(!edge){s.message='HELD: incomplete-work correction requires its independent re-review.';return s;}
++  const required=[...edge.requires];
++  if(applicabilityMissing(s,event))required.push('authority_applicable');
++  const missing=required.filter(key=>s.facts[key]!==true);
++  if(missing.length){s.message='HELD: missing '+missing.map(key=>model.facts[key].label).join('; ');return s;}
++  const context=s.facts._workflow;
++  let target=edge.to;
++  if(edge.return_checkpoint){
++    target=context.checkpoint;context.review_context='ordinary';s.facts.review_pass=false;
++  }else if(['correct','corrected'].includes(event))model.takeover_invalidate.forEach(key=>s.facts[key]=false);
++  moveTo(s,target);s.message='Fictional correction review; no downstream proof created.';
++  return s;
++}
++function transition(input,event){
++  const s=prepareState(input);s.message='';
++  if(takeoverRequired(s))recordTakeover(s);
++  const global=model.global_events[event];
++  if(global)return applyGlobalEvent(s,event,global);
++  if(s.phase==='CANCELLED'&&event!=='restart'){s.message='Cancelled; explicit restart required; report remains available.';return s;}
++  if(!hasContext(s)){s.message='HELD: missing recovery context.';return s;}
++  if(s.phase==='TAKEOVER'&&event==='corrected'&&s.facts.checked_correction){
++    if(applicabilityMissing(s,event)){s.message='HELD: missing '+model.facts.authority_applicable.label;return s;}
++    return completeTakeover(s);
++  }
++  if(!['resume','restart','reconciled'].includes(event)&&takeoverRequired(s))return applyTakeover(s,event);
++  if(s.facts._workflow.review_context==='checkpoint_correction'&&!['resume','restart','reconciled'].includes(event))return contextualTransition(s,event);
++  return advanceTransition(s,event);
+ }
+ const labels={present_spec:'Present fictional package',advance:'Attempt next gate',correct:'Return for correction',corrected:'Checked correction supplied',takeover:'Attempt technical takeover',revise:'Client requests revision',hold:'Hold affected work',report:'Report current problem',compact:'Simulate compaction',changed:'Simulate changed evidence',resume:'Resume held work',cancel:'Simulate cancellation',restart:'Attempt explicit restart',reconciled:'State reconstructed'};
+ let state=initial(),history=[],scenario=null,position=0;
+ function render(){document.getElementById('state').textContent=state.phase;document.getElementById('message').textContent=state.message;document.querySelectorAll('[data-fact]').forEach(el=>el.checked=state.facts[el.dataset.fact]);document.getElementById('log').replaceChildren(...history.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));document.getElementById('next').disabled=!scenario||position>=scenario.steps.length;}
+ function act(event){const before=state.phase;state=transition(state,event);history.unshift(before+' → '+state.phase+': '+labels[event]+'. '+state.message);render();}
+-for(const [key,meta] of Object.entries(model.facts)){const label=document.createElement('label'),checkbox=document.createElement('input'),small=document.createElement('small');checkbox.type='checkbox';checkbox.dataset.fact=key;checkbox.addEventListener('change',()=>{state=setFictionalFact(state,key,checkbox.checked);render();});label.append(checkbox,' '+meta.label);small.textContent=meta.source;label.append(small);document.getElementById('facts').append(label);}
++for(const [key,meta] of Object.entries(model.facts)){const label=document.createElement('label'),checkbox=document.createElement('input'),small=document.createElement('small');checkbox.type='checkbox';checkbox.disabled=meta.editable===false;checkbox.dataset.fact=key;checkbox.addEventListener('change',()=>{state=setFictionalFact(state,key,checkbox.checked);render();});label.append(checkbox,' '+meta.label);small.textContent=meta.source;label.append(small);document.getElementById('facts').append(label);}
+ for(const [event,label] of Object.entries(labels)){const button=document.createElement('button');button.textContent=label;button.addEventListener('click',()=>act(event));document.getElementById('actions').append(button);}
+ const cases=[{name:'Changed scope',description:'A prior fictional approval is retained as a record, but applicability to the changed scope must be established again from the exact canonical record. It does not request a duplicate grant.',steps:[{fact:'spec_client'},{event:'changed'},{fact:'state_reconciled'},{event:'reconciled'},{fact:'authority_applicable'},{event:'reconciled'}]},{name:'Missing gates',description:'A package cannot reach the client approval stage merely because an agent clicks advance.',steps:[{event:'present_spec'},{fact:'spec_package'},{event:'present_spec'},{fact:'model_validation'},{event:'present_spec'},{event:'advance'}]}, {name:'Fictional spec path',description:'Even after fictional validation and required review, the Sound decision remains with Jackson. These events do not represent real approval.',steps:[{fact:'spec_package'},{fact:'model_validation'},{event:'present_spec'},{fact:'review_route'},{event:'advance'},{fact:'spec_review_pass'},{event:'advance'},{event:'advance'}]}, {name:'Cancel and resume',description:'Cancellation invalidates fictional evidence but retains recorded client decisions. Compaction cannot bypass the cancellation. Explicit restart still requires reconstruction.',steps:[{event:'cancel'},{event:'report'},{event:'compact'},{event:'restart'},{fact:'restart_client'},{event:'restart'},{event:'reconciled'},{fact:'state_reconciled'},{event:'reconciled'},{fact:'authority_applicable'},{event:'reconciled'}]}];
+ cases.forEach(item=>{const button=document.createElement('button');button.setAttribute('role','tab');button.textContent=item.name;button.addEventListener('click',()=>{state=initial();history=[];scenario=item;position=0;document.getElementById('caseDescription').textContent=item.description;render();});document.getElementById('scenarios').append(button);});
+--- frozen-r2/check-planning-html-reducer.js
++++ candidate-r3/check-planning-html-reducer.js
+@@ -24,7 +24,14 @@
+ function check(name,body){body();results.push({case:name,result:'PASS'});}
+ // Nominal prerequisites exclude an unresolved repeat incident (SPEC takeover trigger).
+ const allFacts=()=>Object.fromEntries(Object.entries(model.facts).map(([key,meta])=>[key,meta.kind!=='history']));
+-const fakeState=(phase,facts=allFacts())=>({phase,facts,message:''});
++const fakeState=(phase,facts=allFacts())=>{
++ // Explicit fixture origins; the reducer must not use a boolean-origin fallback.
++ if(!model.workflow.ordinary_checkpoints.includes(phase)){
++  const checkpoint=['CORRECT','TAKEOVER'].includes(phase)?'REVIEW':'SPECIFY';
++  facts={...facts,_workflow:{...model.workflow.initial,checkpoint,return_phase:['CORRECT','TAKEOVER'].includes(phase)?phase:checkpoint,applicability_required:['RECONSTRUCT','CANCELLED'].includes(phase)}};
++ }
++ return {phase,facts,message:''};
++};
+ const required={
+  'SPECIFY/present_spec':['spec_package','model_validation'],
+  'SPEC_REVIEW_HOLD/advance':['review_route'],
+@@ -76,7 +83,8 @@
+  changed.facts.state_reconciled=true;
+  assert.equal(transition(changed,'reconciled').phase,'RECONSTRUCT');
+  changed.facts.authority_applicable=true;
+- assert.equal(transition(changed,'reconciled').phase,'SPECIFY');
++ const restored=transition(changed,'reconciled');assert.equal(restored.phase,'CLIENT_PLAN');
++ assert.equal(transition(restored,'advance').phase,'CLIENT_PLAN','restored checkpoint cannot advance on invalidated proof');
+ });
+ const expected={
+  'Changed scope':['SPECIFY','RECONSTRUCT','RECONSTRUCT','RECONSTRUCT','RECONSTRUCT','SPECIFY'],
+@@ -94,7 +102,7 @@
+  });
+ }
+ check('reset has all future fictional fields false',()=>{
+- const reset=initial();assert.equal(reset.phase,'SPECIFY');assert(Object.values(reset.facts).every(value=>value===false));
++ const reset=initial();assert.equal(reset.phase,'SPECIFY');assert(Object.keys(model.facts).every(key=>reset.facts[key]===false));
+ });
+ const hash=text=>crypto.createHash('sha256').update(text).digest('hex');
+ console.log(JSON.stringify({scope:'Actual extracted pure HTML reducer only; every approval/evidence fixture fictional',
+--- frozen-r2/planning-flow-model.md
++++ candidate-r3/planning-flow-model.md
+@@ -27,7 +27,7 @@
+ 
+ | State | Entry evidence / actor | Allowed work | Exit condition → next state | Failure / unresolved path |
+ |---|---|---|---|---|
+-| RECONSTRUCT | New agent, compaction, changed instruction, or interrupted work | Read current canonical spec, exact client answers, artifacts, current permissions and prior evidence | State and authority reconciled → SPECIFY; retained mandatory stop still holds affected work | Missing/contradictory state → HOLD; communicate gap |
++| RECONSTRUCT | New agent, compaction, changed instruction, or interrupted work | Read current canonical spec, exact client answers, artifacts, current permissions and prior evidence | State and authority reconciled → saved return phase/context, or TAKEOVER when pending; no ordinary gate is taken | Missing/contradictory state → HOLD; communicate gap |
+ | SPECIFY — current | Latest rejection plus existing sources | Complete scope, boundaries, decisions, source map, diagrams, open paths and restart record; demonstrate abstract flow | Inspectable package and conclusive required source/model check evidence → SPEC-REVIEW-HOLD | Missing model/source/coverage → remain SPECIFY; no repair-plan drafting |
+ | SPEC-REVIEW-HOLD | Validated specification package | Establish applicable mandated formal review route and exact authorization | Required route available → SPEC-REVIEW | Missing/failed route → HOLD; source audits do not count as formal pass |
+ | SPEC-REVIEW | Authorized required review of current specification | Correct findings and independently re-review under governing route | Required review passes → CLIENT-SPEC-DECISION | Unresolved findings → SPECIFY; no ready-for-approval claim |
+@@ -38,7 +38,7 @@
+ | REVIEW-HOLD | Proposed package and source/quote checks | Verify applicable mandated review route and exact exceptions; execute only separately authorized route | Valid required review available → REVIEW | Route missing or failed → HOLD; helper audits do not count as train pass |
+ | REVIEW | Review artifact against approved contract; reviewer findings are evidence | Reconcile findings against sources; correct within scope and independently re-review | Required review passes → CLIENT-PLAN-DECISION | Actionable finding → CORRECT; unclear contract/scope → HOLD |
+ | CORRECT | Requirement + observed violation + checked correction recorded; Jackson informed | Correct within already-approved scope | Corrected artifact → REVIEW-HOLD only if mandatory takeover is not triggered | Same error repeats after checked correction → TAKEOVER; scope expansion → HOLD |
+-| TAKEOVER | Confirmed repeated error in any modeled active phase; pending stop and affected path retained | Stop failing worker; supervisor/reviewer supplies checked in-scope solution | Checked specification solution → SPECIFY for validation and required specification review; checked plan solution → REVIEW-HOLD | Unchecked solution/unknown authority → HOLD; no bypass of independent re-review |
++| TAKEOVER | Confirmed repeated error in any modeled active phase; pending stop and affected path retained | Stop failing worker; supervisor/reviewer supplies checked in-scope solution | Checked specification solution → SPECIFY; checked plan-review solution → ordinary REVIEW-HOLD; checked incomplete REPRO_AUTH/REPRODUCE/DRAFT_PLAN solution → contextual REVIEW-HOLD/REVIEW → exact saved checkpoint | Unchecked solution/unknown authority → HOLD; no bypass of independent re-review |
+ | CLIENT-PLAN-DECISION | Reviewed plan, evidence, remaining limits and exact requested next permission | Jackson approves or rejects the plan; record exact scope | Plan approved → IMPLEMENTATION-HOLD | Reject/revise → RECONSTRUCT; unclear → HOLD |
+ | IMPLEMENTATION-HOLD | Approved plan, but separate execution permission still required | State next concrete authorized-action request | Separate implementation/test authority → future EXECUTE | No authority → remain held; this model does not execute |
+ | EXECUTE — future boundary | Separately approved implementation and tests | Follow approved tasks and the accepted sensitivity cycle, evidence before each advance | Current required evidence + review + client acceptance where required → ACCEPTED | Missing/failed/inconclusive proof → HOLD/CORRECT; never completion by receipt count |
+@@ -50,13 +50,17 @@
+ 
+ ## Current controls in the fictional reducer
+ 
+-The declared `phase_requires` lists retain prior required prerequisites through later advancement. Both reducers check them on `advance`/`present_spec`; removing current review, authority or fresh-baseline facts therefore holds the affected later gate. The HTML fact setter also clears the declared dependent evidence when a prerequisite is removed. These are abstract checks, not observed browser behavior. Sources: `planning-model.json`, `phase_requires` / `dependent_evidence`; Python `advance_step`; HTML `missingRequirements` / `setFictionalFact`. ˢʳᶜ
++`_workflow` is returned derived metadata: `checkpoint` records affected ordinary work; `return_phase` records the phase interrupted; `review_context` distinguishes ordinary from incomplete-work correction review; `applicability_required` retains the recovery obligation. Nested copies prevent a new transition/setter result from changing prior state. Missing temporary-state origin holds dependent work and remains reportable; the old specification-category boolean cannot supply an origin. Sources: JSON `workflow`; Python `copy_facts` / `prepare_facts` / `has_context`; HTML corresponding helpers; final correction prescription, Explicit metadata and compatibility. ˢʳᶜ
+ 
+-Both client `revise` edges now enter RECONSTRUCT and clear freshness-sensitive evidence, including applicability. Historical client decisions remain. Reconstruction requires state reconciliation and current applicability; the model cannot determine either semantic fact itself. Sources: JSON revision edges; Python `clear_evidence`; HTML `clearEvidence`; SPEC, Change and recovery / Client authority. ˢʳᶜ
++Ordinary `phase_requires` remain checked on advancement. Every entry to reconstruction and its consuming exit activates current applicability for later ordinary and correction/review release gates; a fresh direct-grant path does not gain this recovery requirement. Withdrawing applicability after recovery invalidates its declared dependent proof, while client decisions and correction history remain. Setting it true again restores no discarded proof. Sources: JSON `conditional_dependencies`; reducer applicability/reconstruction and setter helpers; SPEC, Client authority / Change and recovery; checked prescription, Recovery applicability scope. ˢʳᶜ
+ 
+-A confirmed repeated-error trigger blocks ordinary worker advancement/correction across the declared active phases. The explicit takeover action enters TAKEOVER; a checked-solution event returns specification work through specification validation/review and plan work through REVIEW-HOLD. `takeover_pending`, the affected path and repeat/correction history survive compact/change/hold; a checked takeover solution resolves the pending trigger but retains `repeat_recorded`. A later newly supplied repeat incident triggers takeover again. Sources: JSON `takeover_trigger` / `takeover_sources` / TAKEOVER corrected edge; both reducer takeover helpers; SPEC, Takeover trigger / Interventions and correction / recovery. ˢʳᶜ
++The actual setters reject unknown, `_workflow` and `editable:false` derived keys; HTML derived controls are disabled. Incident observation latches immediately, including during interruption, using the retained checkpoint. Clearing an observation cannot dismiss that recognized stop. Reporting/cancellation remain available, while a checked takeover solution consumes the current repeat and pending latch and retains occurrence history. A later newly supplied repeat latches again. Sources: JSON fact editability; both setters / incident helpers / checked-solution handling; SPEC, confirmed Takeover trigger and recovery. ˢʳᶜ
+ 
+-The checked-solution event and history/applicability fields remain fictional inputs. They do not authenticate the actor, identify genuine incidents/artifact versions or prove solution freshness, delivery, worker stopping or real review. Source: model status and existing authority limitation; SPEC, Actual outcome and enforcement. ˢʳᶜ
++Specification and ordinary plan-review takeover destinations remain SPECIFY and ordinary REVIEW-HOLD. Incomplete REPRO_AUTH, REPRODUCE and DRAFT_PLAN corrections use the existing REVIEW-HOLD/REVIEW screens with `checkpoint_correction` context: review entry needs route/current applicability; review exit needs route/current correction-review pass/current applicability. Exit returns to the exact incomplete checkpoint and consumes review_pass. Ordinary events cannot bypass this review, and no reproduction, authorship, expectation or full-plan proof is created. Correction findings can use CORRECT and return to the same contextual review. Sources: JSON `contextual_review`; reducer contextual/checked-solution helpers; SPEC, Interventions and correction / Independent challenge / Sound criteria 1–4; checked prescription, Minimal continuation refinement. ˢʳᶜ
++
++Hold/change/compaction/cancellation retain the checkpoint and return phase/context; nested interruptions do not replace them with a temporary screen. Reconciliation restores that saved phase after current state/applicability checks, routing a pending incident to TAKEOVER. Missing current proof holds the restored work. Sources: both reducers' interruption, reconstruction and movement helpers; SPEC, Work from the current spec and plan / Change and recovery. ˢʳᶜ
++
++All incident observations, checked solutions, decisions, review results and applicability remain fictional. Derived-state protection does not authenticate chronology, actors, artifacts/versions or solution freshness, or establish real review, delivery, worker stopping or enforcement. Source: model status; checked prescription and canonical SPEC execution/proof limits. ˢʳᶜ
+ 
+ ## Inspectable handoff state
+ 
+@@ -115,6 +119,16 @@
+ 
+ The raw supplementary reports exposed later prerequisite removal, revision reuse, phase-local takeover and compaction erasure paths. Scratch candidates add current dependency checks, revision reconstruction, shared takeover blocking and retained stop history. Sources: `review-model-r1.md` / `review-walkthrough-r1.md` in the refinement workspace; changed declarations and reducers above. ˢʳᶜ
+ 
+-Author checks of these candidates pass the frozen forty cases on each reducer; retained legacy groups remain seven for Python and nine for extracted JavaScript. Twenty author-only recovery/completion/second-incident cases also agree on phases/facts. These are pure local fictional-model checks, awaiting root-arranged independent rechecking; no formal review, browser interaction, real reproduction, Sound or native implementation proof follows. Sources: refinement workspace `candidate-final-regressions.json`, `candidate-final-legacy-python.json`, `candidate-final-legacy-js.json`, `candidate-author-diagnostics.json`. ˢʳᶜ
++Historical R2 author checks of the earlier candidate passed the frozen forty cases on each reducer; retained legacy groups remain seven for Python and nine for extracted JavaScript. Twenty author-only recovery/completion/second-incident cases also agree on phases/facts. These are pure local fictional-model checks, awaiting root-arranged independent rechecking; no formal review, browser interaction, real reproduction, Sound or native implementation proof follows. Sources: refinement workspace `candidate-final-regressions.json`, `candidate-final-legacy-python.json`, `candidate-final-legacy-js.json`, `candidate-author-diagnostics.json`. ˢʳᶜ
+ 
+ Legacy test expectation clarification: the nominal fixture previously set both takeover-trigger facts true through “all true”; it now explicitly excludes incident history. Takeover tests still set the trigger explicitly. The sensitivity check withdraws the actual shared trigger, replacing withdrawal of the superseded phase-local guard; expected detection is retained. Sources: SPEC, Takeover trigger; candidate checker `valid_facts` / `enforce_expectations` / `mutation_detected`; retained original-to-candidate diff. ˢʳᶜ
++
++## Final bounded R3 correction record
++
++R3 keeps the R2 folder and original forty-case suite frozen. The separately versioned R3v2 corrects one test-author-confirmed contract misread: beginning an authorized independent review is permitted while affected work remains held. R3v1 remains retained; no pass-before-review-entry condition was added to fit that old screen-phase assertion. Sources: root release/reconciliation messages; R3v1/v2 retained diff; final correction prescription. ˢʳᶜ
++
++The candidate now passes original forty cases on each reducer and additive R3v2 eleven Python / twelve actual-HTML-setter cases, with zero setup errors. Retained legacy groups pass; additional author diagnostics cover restoration/withdrawal, derived setters, missing origins, all ordinary checkpoint destinations, incomplete-work review/continuation, nested interruptions and incident recurrence. These author checks are not independent verification. Sources: workspace `r3-increment-4-original40.json`, `r3-increment-4-both-v2.json`, `r3-final-legacy-python.json`, `r3-final-legacy-js.json`, `r3-author-diagnostics.json`. ˢʳᶜ
++
++Legacy fixtures explicitly supply temporary origins and reset checks still test every declared input field. Root source review authorized only two changed restore expectations: interrupted REVIEW and CLIENT_PLAN now restore those exact checkpoints; a negative check holds their advancement with invalidated proof. Sources: root legacy direction, SPEC succession/current-step obligations, candidate checker diff and retained legacy results. ˢʳᶜ
++
++Independent final verification/review remains with root. Formal train, Sound, real recorder/validator, browser/host operation and native implementation remain held; no new client policy or genuine authority mechanism is selected. Sources: canonical SPEC; root R3 release. ˢʳᶜ
+--- frozen-r2/planning-flow-model.mmd
++++ candidate-r3/planning-flow-model.mmd
+@@ -1,5 +1,6 @@
+ flowchart TD
+-  A["Reconstruct current spec, decisions, artifacts and holds"]
++  A["Reconstruct spec, decisions and saved checkpoint/return/context; require current applicability"]
++  RESTORE["Restore recorded phase/context only; metadata destination, not a new workflow state"]
+   B["NOW: complete inspectable specification and abstract model"]
+   V{"Required source/model validation conclusive?"}
+   SRH["Required specification review: route unresolved"]
+@@ -23,11 +24,30 @@
+   S["Report actual accepted outcome and limits"]
+   HOLD["Hold affected work; preserve evidence; notify; continue independent authorized work"]
+   CHANGE["Global change/compaction: retain decisions, error history and pending stop; invalidate current proof"]
+-  REPEAT["Confirmed repeat after checked correction: ordinary affected work held in every modeled active phase"]
++  REPEAT["Observed confirmed repeat: latch saved affected checkpoint even during interruption; derived stop not editable"]
++  ERH["Contextual REVIEW_HOLD for incomplete checkpoint: route and current applicability"]
++  ER["Contextual REVIEW: current correction pass and applicability required before release"]
++  EC["CORRECT with saved incomplete checkpoint and review context"]
++  EARLY{"Exact incomplete checkpoint; a contextual-review exit consumes its correction-review pass"}
+   CANCEL["Global cancel event: semantics defined in model"]
+   STOP["Stop new affected work; account for active work and unknown effects"]
+   RESTART{"Explicit restart decision?"}
+-  A -->|"state and authority reconciled; pending stop retained"| B
++  A -->|"state/applicability reconciled; pending incident"| N
++  A -->|"reconciled; no pending incident"| RESTORE
++  RESTORE -->|"saved specification work"| B
++  RESTORE -->|"saved specification review hold"| SRH
++  RESTORE -->|"saved specification review"| SR
++  RESTORE -->|"saved specification client decision"| C
++  RESTORE -->|"saved early request / reproduction / draft"| EARLY
++  RESTORE -->|"saved ordinary review"| J
++  RESTORE -->|"saved ordinary review hold"| I
++  RESTORE -->|"saved contextual review hold"| ERH
++  RESTORE -->|"saved contextual review"| ER
++  RESTORE -->|"saved contextual correction"| EC
++  RESTORE -->|"saved ordinary correction"| L
++  RESTORE -->|"saved takeover"| N
++  RESTORE -->|"saved plan client decision"| O
++  RESTORE -->|"saved implementation hold"| P
+   A -->|"missing / contradictory"| HOLD
+   B --> V
+   V -->|"No / missing / inconclusive"| B
+@@ -54,7 +74,16 @@
+   M -->|"Yes"| N
+   REPEAT --> N
+   N -->|"checked specification solution; revalidate and re-review"| B
+-  N -->|"checked plan solution; independent re-review"| I
++  N -->|"checked completed-plan solution; independent re-review"| I
++  N -->|"checked incomplete REPRO_AUTH / REPRODUCE / DRAFT_PLAN solution"| ERH
++  ERH -->|"route/current applicability"| ER
++  ER -->|"no current correction-review pass"| ER
++  ER -->|"finding"| EC
++  EC -->|"checked correction; clear review proof"| ERH
++  ER -->|"pass/current applicability"| EARLY
++  EARLY -->|"REPRO_AUTH: authorization still required"| D
++  EARLY -->|"REPRODUCE: real chain/fresh failure still required"| F
++  EARLY -->|"DRAFT_PLAN: authorship/expected outcomes still required"| H
+   K -->|"Yes"| O
+   O -->|"No: revise; recheck applicability"| A
+   O -->|"Yes"| P

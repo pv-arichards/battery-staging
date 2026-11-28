@@ -1,0 +1,94 @@
+{
+ "hooks": {
+  "UserPromptSubmit": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "cat >> /private/tmp/claude-501/router-probe/logs/UserPromptSubmit.jsonl; echo >> /private/tmp/claude-501/router-probe/logs/UserPromptSubmit.jsonl"
+     }
+    ]
+   }
+  ],
+  "PreToolUse": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "cat >> /private/tmp/claude-501/router-probe/logs/PreToolUse.jsonl; echo >> /private/tmp/claude-501/router-probe/logs/PreToolUse.jsonl"
+     }
+    ]
+   }
+  ],
+  "PostToolUse": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "cat >> /private/tmp/claude-501/router-probe/logs/PostToolUse.jsonl; echo >> /private/tmp/claude-501/router-probe/logs/PostToolUse.jsonl"
+     }
+    ]
+   }
+  ],
+  "PostToolUseFailure": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "cat >> /private/tmp/claude-501/router-probe/logs/PostToolUseFailure.jsonl; echo >> /private/tmp/claude-501/router-probe/logs/PostToolUseFailure.jsonl"
+     }
+    ]
+   }
+  ],
+  "Stop": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "cat >> /private/tmp/claude-501/router-probe/logs/Stop.jsonl; echo >> /private/tmp/claude-501/router-probe/logs/Stop.jsonl"
+     }
+    ]
+   }
+  ],
+  "SubagentStart": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "cat >> /private/tmp/claude-501/router-probe/logs/SubagentStart.jsonl; echo >> /private/tmp/claude-501/router-probe/logs/SubagentStart.jsonl"
+     }
+    ]
+   }
+  ],
+  "SubagentStop": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "cat >> /private/tmp/claude-501/router-probe/logs/SubagentStop.jsonl; echo >> /private/tmp/claude-501/router-probe/logs/SubagentStop.jsonl"
+     }
+    ]
+   }
+  ],
+  "SessionStart": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "cat >> /private/tmp/claude-501/router-probe/logs/SessionStart.jsonl; echo >> /private/tmp/claude-501/router-probe/logs/SessionStart.jsonl"
+     }
+    ]
+   }
+  ],
+  "UserPromptExpansion": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "cat >> /private/tmp/claude-501/router-probe/logs/UserPromptExpansion.jsonl; echo >> /private/tmp/claude-501/router-probe/logs/UserPromptExpansion.jsonl"
+     }
+    ]
+   }
+  ]
+ }
+}

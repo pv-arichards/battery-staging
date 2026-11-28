@@ -1,0 +1,20 @@
+{
+ "pieces": [
+  {
+   "seq": 1,
+   "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md"
+  },
+  {
+   "seq": 2,
+   "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md"
+  },
+  {
+   "seq": 3,
+   "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md"
+  },
+  {
+   "seq": 4,
+   "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-4-done-when.md"
+  }
+ ]
+}

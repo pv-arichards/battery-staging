@@ -1,0 +1,7 @@
+# Front end (React 19 + TypeScript + Vite)
+
+- `/` is the earlier observatory design (`src/App.tsx`, `src/components/`); keep it as it is.
+- The redesigned home is not built yet; it will follow `docs/reference/SPEC.md`.
+- Check every framework API you use against its official docs (react.dev, vite.dev, motion.dev, MDN) and cite the page in a code comment. Code written before this rule has no citations yet.
+- Scene images are served from `public/scene/`; full-size originals in `design/source/` stay out of the build.
+- `npm run shots` and `npm run contrast` need the dev server running.

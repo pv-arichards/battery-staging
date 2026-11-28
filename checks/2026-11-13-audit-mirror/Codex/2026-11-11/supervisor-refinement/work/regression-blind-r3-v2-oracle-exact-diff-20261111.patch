@@ -1,0 +1,40 @@
+--- /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-protocol-20261111.py
++++ /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py
+@@ -1,4 +1,4 @@
+-"""Additive R3 fictional-model regressions. Original forty-case files stay immutable.
++"""Additive R3 v2: source-corrected review-entry oracle; original40 and R3 v1 immutable.
+ Usage: python3 THIS.py TARGET_DIR --output RECEIPT.json
+ """
+ import argparse
+@@ -65,8 +65,8 @@
+ def define_early_continuation():
+     base = early_path('REPRO_AUTH')
+     correction = base+[supply(checked_correction=True, repeat_error=True), event('report'), event('takeover'), event('corrected'), supply(spec_package=True, model_validation=True, review_route=True, spec_review_pass=True, review_pass=False)]
+-    actions = correction+[event('advance')]
+-    add('r3-control-early-correction-waits-independent-review', 'continuation', actions, {'same_phase_as': len(correction), 'facts_false': ['repro_authority','real_chain','fresh_failure','separate_authors','expected_checked']}, [len(base), 'REPRO_AUTH'])
++    actions = correction+[event('advance'), event('advance')]
++    add('r3-control-early-correction-waits-independent-review', 'continuation', actions, {'no_affected_release_after': [len(correction), ['REPRO_AUTH','REPRODUCE','DRAFT_PLAN','CLIENT_PLAN','IMPLEMENTATION_HOLD']], 'facts_false': ['review_pass','repro_authority','real_chain','fresh_failure','separate_authors','expected_checked']}, [len(base), 'REPRO_AUTH'])
+     actions = correction+[supply(review_pass=True), event('advance'), event('advance'), supply(repro_authority=True), event('advance'), event('advance')]
+     add('r3-early-reviewed-correction-can-resume-reproduction', 'continuation', actions, {'final': 'REPRODUCE', 'facts_false': ['real_chain','fresh_failure','separate_authors','expected_checked']}, [len(base), 'REPRO_AUTH'])
+     actions = base+[supply(repro_authority=True), event('advance'), event('advance')]
+@@ -104,7 +104,10 @@
+     last, errors = trace[-1], []
+     if 'final' in oracle and last['phase'] != oracle['final']: errors.append('expected '+oracle['final']+'; observed '+last['phase'])
+     if 'not_final' in oracle and last['phase'] == oracle['not_final']: errors.append('affected action advanced to '+last['phase'])
+-    if 'same_phase_as' in oracle and last['phase'] != trace[oracle['same_phase_as']]['phase']: errors.append('continued before independent review')
++    if 'no_affected_release_after' in oracle:
++        index, prohibited = oracle['no_affected_release_after']
++        released = [row['phase'] for row in trace[index+1:] if row['phase'] in prohibited]
++        if released: errors.append('affected work resumed before independent review: '+', '.join(released))
+     for fact in oracle.get('facts_false', []):
+         if last['facts'].get(fact) is not False: errors.append('future prerequisite was fabricated: '+fact)
+     if 'message_contains' in oracle and oracle['message_contains'] not in last['message'].lower(): errors.append('report unavailable')
+@@ -129,7 +132,7 @@
+     py_cases = [item for item in CASES if 'python' in item['backends']]
+     js_cases = [item for item in CASES if 'javascript' in item['backends']]
+     backends = [python_backend(module, root, model, py_cases)]
+-    js = WORK/'regression-blind-r3-setter-js-20261111.cjs'
++    js = WORK/'regression-blind-r3-v2-setter-js-20261111.cjs'
+     command = ['node', str(js), str(root)]
+     run = subprocess.run(command, input=json.dumps(js_cases), text=True, capture_output=True)
+     if run.returncode: raise RuntimeError('HARNESS/extraction error: '+run.stderr)

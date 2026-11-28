@@ -1,0 +1,6 @@
+Task 0 traces to Jackson's quoted words above, and every choice that is not his is marked (mine) where it is used and listed as a line for him.
+The piece writes nothing to ~/.claude/settings.json, to git, or to any real private folder (~/.claude/plans, ~/.claude/projects/*/memory) before Jackson's yes; any such write a probe run causes is caught by a before and after listing and brought to him, and nothing there is deleted without his yes.
+Every fact the piece states names its source (research record claim, saved page line, or a command run on 2026-11-10) marked ˢʳᶜ, or is marked ⁱⁿᶠ with the reason it could not be sourced.
+The piece holds one task with at most 3 done-points, a check that can fail on a bad outcome (not only on a missing result), and its dependencies; the file is at most 100 lines.
+The way back from a guard that breaks and refuses every command does not apply to this piece, because Task 0 installs nothing and changes no settings file; it stays a criterion for the later tasks.
+Task 0 shows, for each place it tests, whether plan mode writes plan files only inside agent-workspace and whether reading outside agent-workspace stays allowed, per his words.

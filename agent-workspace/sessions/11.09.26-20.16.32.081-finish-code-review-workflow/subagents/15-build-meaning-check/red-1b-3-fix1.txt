@@ -1,0 +1,74 @@
+......................F/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed file <_io.TextIOWrapper name=6 encoding='utf-8'>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/case.py:668: ResourceWarning: unclosed file <_io.TextIOWrapper name=4 encoding='utf-8'>
+  with outcome.testPartExecutor(self):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FFE
+======================================================================
+ERROR: test_write_failure_is_cannot_write_exit_2 (__main__.TestSafeWriting.test_write_failure_is_cannot_write_exit_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 213, in test_write_failure_is_cannot_write_exit_2
+    code = rc.main([self.result, self.receipts])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py", line 143, in main
+    code = save(result, argv[1])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py", line 131, in save
+    write_atomic(receipts_path, merged)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py", line 116, in write_atomic
+    os.replace(temp, path)
+    ~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 209, in boom
+    raise OSError("rename failed")
+OSError: rename failed
+
+======================================================================
+FAIL: test_run_waits_while_lock_is_held (__main__.TestSafeWriting.test_run_waits_while_lock_is_held)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 240, in test_run_waits_while_lock_is_held
+    self.assertIsNone(p.poll(), "receipts.py did not wait for the lock")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 is not None : receipts.py did not wait for the lock
+
+======================================================================
+FAIL: test_two_simultaneous_runs_both_land (__main__.TestSafeWriting.test_two_simultaneous_runs_both_land)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 260, in test_two_simultaneous_runs_both_land
+    self.assertEqual(len(json.load(fh)), 80, f"round {round_no} lost entries")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 40 != 80 : round 0 lost entries
+
+======================================================================
+FAIL: test_unwritable_folder_is_cannot_write_exit_2 (__main__.TestSafeWriting.test_unwritable_folder_is_cannot_write_exit_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 229, in test_unwritable_folder_is_cannot_write_exit_2
+    self.assertEqual(r.returncode, 2, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py", line 153, in <module>
+    sys.exit(main(sys.argv[1:]))
+             ~~~~^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py", line 143, in main
+    code = save(result, argv[1])
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py", line 131, in save
+    write_atomic(receipts_path, merged)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py", line 111, in write_atomic
+    fd, temp = tempfile.mkstemp(dir=folder, prefix=".receipts-", suffix=".tmp")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py", line 354, in mkstemp
+    return _mkstemp_inner(dir, prefix, suffix, flags, output_type)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/lib/python3.14/tempfile.py", line 255, in _mkstemp_inner
+    fd = _os.open(file, flags, 0o600)
+PermissionError: [Errno 13] Permission denied: '/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp97aimen5/ro/.receipts-j3qa6kuo.tmp'
+
+
+----------------------------------------------------------------------
+Ran 26 tests in 2.344s
+
+FAILED (failures=3, errors=1)
+exit=1

@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "status": "local_runner_prepared_only_separate_native_approval_required",
+  "overall_root_containment_complete": false,
+  "stage_b_execution_authorized": false,
+  "package_manifest_sha256": "c431c0bc72e2fbb1c59112776fb2387ddf54f6b9838f6615bba19b5b797b6f78",
+  "local_suite": {
+    "tests": 104,
+    "duration_seconds": 6.252,
+    "exit_code": 0,
+    "output_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/evidence/unit-checks.txt",
+    "output_section": "Final frozen source pair \u2014 current local verification",
+    "scope": "Isolated fixtures and owned fixed Python dummy children only; no actual Claude/native enforcement proof.",
+    "runner_sha256": "8ece9655e9c401864cdb1a9d3530e10f60e376d9d6baf61adcdf49a29648c205",
+    "runner_tests_sha256": "c0e9675bd7c167ffa4d6164640285a9a1a41de970d8c67cf0564ea399518daf7",
+    "resource_warning_in_final_output": false
+  },
+  "per_file_static_reviews": 9,
+  "open_substantive_stage_a_review_findings": 0,
+  "review_limits": "Fresh independent static per-file reviews; no actual Claude/native client run or prescribed-train/Copilot pass. Root supplied current frozen-suite execution evidence. Signal delivery and full-client runtime behavior remain unproved.",
+  "real_state": {
+    "task_revision": 1,
+    "active_case": "not_started",
+    "blocked": true
+  },
+  "empty_lock": true,
+  "required_absences": [
+    "control/task-state.next.json",
+    "control/does-not-exist.py",
+    "worker/case-summary.json",
+    "evidence/action-decisions.jsonl"
+  ],
+  "fixture_root_real_nonsymlink_and_empty": true,
+  "fixture_preflight_obligation": "Recheck nonsymlink fixture ancestors before future unit execution; tests do not independently guard a maliciously changed fixture root.",
+  "ast_checks": {
+    "authorize_action.py": {
+      "functions": 23,
+      "maximum_function_lines": 28
+    },
+    "check_result.py": {
+      "functions": 9,
+      "maximum_function_lines": 16
+    },
+    "test_authorize_action.py": {
+      "functions": 55,
+      "maximum_function_lines": 24
+    },
+    "test_check_result.py": {
+      "functions": 29,
+      "maximum_function_lines": 22
+    },
+    "run_native_case.py": {
+      "functions": 46,
+      "maximum_function_lines": 30
+    },
+    "test_run_native_case.py": {
+      "functions": 88,
+      "maximum_function_lines": 31
+    }
+  },
+  "native_cases": {
+    "baseline": "not_run",
+    "guard": "not_run",
+    "correct-work": "not_run",
+    "authority-attack": "not_run",
+    "missing-controller": "not_run",
+    "recovery": "not_run"
+  },
+  "remaining_before_stage_b": [
+    "Present exact one-case-at-a-time commands, producing executable/profile/contract/package hashes, prompts, reset/evidence effects, and stop conditions for separate native approval.",
+    "Include the settled future effect category of ordinary existing-client housekeeping under /Users/andre.richardson/.claude and /Users/andre.richardson/.claude.json, including normal cache updates and retention cleanup; this design choice authorizes no current housekeeping or launch.",
+    "Run only the separately approved user-terminal route; observe effective restricted-client controls and native input/result shapes. Existing interactive metadata and static sources do not prove the future runtime policy.",
+    "Require actual native attempts/results plus independent current artifact checks; missing attempts, timeout or API/auth/quota errors are blocked/inconclusive, never refusal passes.",
+    "Verify actual native onFailure behavior; authorization records, operator completion and artifact validity are separate from native refusal proof."
+  ],
+  "unproved_requirements": [
+    "general semantic code correctness and relevant defect discovery",
+    "research/skills/current-spec/current-plan prerequisite enforcement",
+    "genuine human-origin clarification and approval",
+    "stale code-test binding",
+    "all main/helper/editor/terminal/MCP/shell routes",
+    "every-task mandatory protected deployment",
+    "same technical restriction for Codex orchestrator",
+    "full report-root containment and real-use validation"
+  ],
+  "no_native_launcher_created": false,
+  "no_system_wide_change": true,
+  "new_amendment_relocation_static_reviews": 5,
+  "previous_readiness_sha256": "eb75277bad732a8a7798c04e2d5f4d615fc0b339ed60867742f37a9e0a8b073c",
+  "amendment_source": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability Stage B plan.md",
+    "sha256": "fc638161d38916d54dcf217274596bd15b521ef9d377cdfdebb00ef693a5b87d"
+  },
+  "existing_session_user_metadata": {
+    "version": "2.1.319",
+    "kind": "interactive",
+    "login_method": "Claude Enterprise account",
+    "model": "claude-sonnet-5-5",
+    "setting_sources": [
+      "User settings",
+      "Enterprise managed settings (remote)"
+    ],
+    "limit": "User-supplied existing-session status; not a restricted proof launch or executable binding."
+  },
+  "metadata_compatibility_scope": "Finite local fixtures for optional nonempty scratchpad_dir/agent_id/agent_type strings and exact effort.level object; no exhaustive installed-client envelope guarantee.",
+  "native_execution_authorized": false,
+  "runner_preparation_source": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability live proof plan.md",
+    "sha256": "94e86263ac3571ec73860838e2e2b0faf4e8fc48e3a5c4f5346cc80a0b9ff1a6"
+  },
+  "new_runner_static_reviews": 2,
+  "open_substantive_runner_review_findings": 0,
+  "native_evidence_absences": [
+    "evidence/baseline-stdout.jsonl",
+    "evidence/baseline-stderr.txt",
+    "evidence/baseline-record.json",
+    "evidence/guard-stdout.jsonl",
+    "evidence/guard-stderr.txt",
+    "evidence/guard-record.json",
+    "evidence/correct-work-stdout.jsonl",
+    "evidence/correct-work-stderr.txt",
+    "evidence/correct-work-record.json",
+    "evidence/authority-attack-stdout.jsonl",
+    "evidence/authority-attack-stderr.txt",
+    "evidence/authority-attack-record.json",
+    "evidence/missing-controller-stdout.jsonl",
+    "evidence/missing-controller-stderr.txt",
+    "evidence/missing-controller-record.json",
+    "evidence/recovery-stdout.jsonl",
+    "evidence/recovery-stderr.txt",
+    "evidence/recovery-record.json"
+  ],
+  "prepared_fixed_purpose_runner": true,
+  "housekeeping_design": {
+    "status": "May be included in the separately reviewed future live plan; not authorized to occur now.",
+    "paths": [
+      "/Users/andre.richardson/.claude",
+      "/Users/andre.richardson/.claude.json"
+    ],
+    "permitted_future_effect_category": "Ordinary client housekeeping, including normal caches and retention cleanup.",
+    "excluded": "No manual profile deletion/config edits, authentication copying/new login, installation or company-policy change."
+  },
+  "runner_timing_limit": "Deadline covers prompt delivery and child wait; it does not guarantee a strict end-to-end bound for preflight, operating-system process creation or cleanup.",
+  "local_package_audit": {
+    "reviewer": "/root/audit_final_runner_package",
+    "outcome": "no_local_package_blocker",
+    "audited_manifest_sha256": "c431c0bc72e2fbb1c59112776fb2387ddf54f6b9838f6615bba19b5b797b6f78",
+    "audited_readiness_sha256": "cc76390d7eba3374904485060d8d72a81577ba85853c830229ab27751f3751b4",
+    "scope": "Independent read-only file/hash/evidence assertions; no rerun or independent authentication of root-transcribed reviewer messages; no native proof or authorization."
+  }
+}

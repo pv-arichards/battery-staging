@@ -1,0 +1,13 @@
+{
+  "captured_utc": "2026-11-12T07:28:05.567732+00:00",
+  "scope": "Existing baseline paths only; no semantic-read or newly-added-file coverage claim.",
+  "changed": [
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/SPEC.md",
+      "baseline": "d52944b799f25c46b817c3732b2801eda96ffbb7325f5de4cf8d7890a7f1da6f",
+      "current": "93ca63899fb425991d36cbe5a8a6ffc8e5abae1551b82ddb908bd683eb6c88bc"
+    }
+  ],
+  "missing": [],
+  "errors": []
+}

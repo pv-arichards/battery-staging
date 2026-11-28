@@ -1,0 +1,77 @@
+predraft_check.py  2026-11-04 20:43:11
+draft: /Users/andre.richardson/Documents/jackson-richards/drafts/guard-piece-2-spec.md (793 lines, sha256 d6463190d6bc1fa0)
+
+id   check                                                 FAIL  WARN  PASS  looked
+P1   cited absolute paths exist                               0     1    21      22
+P2   cited file:line exists and is not blank                  0     0   219     219
+P3   quoted words are at the cited line                       1     4    13      18
+P4   no quote shortened with an ellipsis                      8     0     0       8
+P5   ˢʳᶜ mark has a locator                                   0     8     0       8
+P6   absence claims show the search                           0     2     0       2
+M1   every (mine) tag has an Open question                    0     0     0      26
+M2   every Open question says what it blocks                  0     0     0      14
+M3   Open questions are independent                           0     1     0      15
+M4   chosen limits carry a source or (mine)                   0     3     0      10
+X1   section references resolve                               0     0     0      85
+X2   fail-rule references resolve                             0     0     0      20
+X3   question names resolve                                   0     0     0      29
+X4   every receipt finding has a row                          0     0     1       1
+X5   criteria are used and defined                            1     0     0      17
+C1   no codes in Jackson parts                                0     0     0     194
+C2   no banned words in Jackson parts                         0     1     0     195
+C3   no file:line, backticks or numerals in Jackson parts     0     8     0     202
+R1   draft number within 3                                    1     0     0       1
+R2   status and receipt                                       0     0     0       1
+E1   cited lists echoed (hint only)                           0     0     0      15
+
+TOTAL: 11 FAIL, 28 WARN
+
+[WARN] P1 line 5: 7 cited paths live under /private/tmp (lost on reboot or cleanup); copy the evidence into the workspace before relying on it: guard-piece-2-spec.v3.backup.md; guard-spec-evidence-2026-11-04.txt; guard-spec-evidence-v4-2026-11-04.txt; cases.jsonl; split.py; reference.md
+[WARN] P3 line 219: quote with a citation nearby is not in the cited file (own wording, or the cite belongs to another phrase); read it: "I do not know"
+[WARN] P3 line 250: quote with a citation nearby is not in the cited file (own wording, or the cite belongs to another phrase); read it: "label check unknown"
+[WARN] P3 line 320: quote with a citation nearby is not in the cited file (own wording, or the cite belongs to another phrase); read it: "I think your last question meant my plan treated code as out"
+[FAIL] P3 line 392: quote directly followed by a citation, but the words are not in the cited lines (altered or wrong source): "shown beneath the answer; the transcript's record is never rewritten"
+[WARN] P3 line 392: quote with a citation nearby is not in the cited file (own wording, or the cite belongs to another phrase); read it: "the guard note could not be built; see the log"
+[FAIL] P4 line 299: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "Break it up into partitions so that you are working on a small chunk, "
+[FAIL] P4 line 301: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "So you're creating one mod that controls what models sub-agents are op"
+[FAIL] P4 line 303: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "None of this is sounding like a plan…"
+[FAIL] P4 line 310: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "**The mistake:** I started the three readers…"
+[FAIL] P4 line 311: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "**Fixed it:** the page now copies the saved list…"
+[FAIL] P4 line 318: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "**Storyboard:** your Figma storyboard sets the name in Source Sans 3 B"
+[FAIL] P4 line 337: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "…do I leave them, or will you delete them?"
+[FAIL] P4 line 407: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "a user-role row the person does not see as typed … the model reads it"
+[WARN] P5 line 452: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - Marks: a reply full of ˢʳᶜ and ⁱⁿᶠ, a path and a backtick command comes through intact; 
+[WARN] P5 line 532: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - Keep every ˢʳᶜ and ⁱⁿᶠ mark, path and backtick command on sentences that stay.
+[WARN] P5 line 668: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - `hooks/speech-check-reply.ts` (pure functions), `hooks/speech-hold-reply.ts` (the step h
+[WARN] P5 line 717: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - Sonnet. Gain: in an older test on a different rule it wrongly flagged 2 of 25 fine repli
+[WARN] P5 line 718: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - Haiku. Gain: may be faster and cheaper. ⁱⁿᶠ Cost: in that test it wrongly flagged 19 of 
+[WARN] P5 line 719: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - Another model you name. Anything above Sonnet needs your yes. ˢʳᶜ
+[WARN] P5 line 749: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: **Voice file.** Is the long block of standing rules in your output-style file yours? It is
+[WARN] P5 line 776: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: **Marked guesses.** A sentence that carries the unsourced mark ⁱⁿᶠ says it is a guess. You
+[INFO] P5 line 15: Part A carries 12 ˢʳᶜ marks; their locators must be in B1 (11 rows). Script cannot match them one to one.
+[WARN] P6 line 90: absence claim marked ˢʳᶜ without the search that shows it: - Labels that are not in any file, such as a ticket number like the one you named, are not
+[WARN] P6 line 534: absence claim marked ˢʳᶜ without the search that shows it: - Say things to him in plain words, with no codes, no file:line and no technical terms. ˢʳ
+[INFO] M1 line 0: (mine) tags by question: builder picks=16, code folders=1, examples=8, notes position=1
+[WARN] M3 line 734: Open question 'scope' points at question 'code folders'; the section says none waits on another
+[WARN] M4 line 326: a number that looks like a chosen limit has no source and no (mine) tag: | 15, 8 | "My guess: 5 minutes, shown, icons." | flag |
+[WARN] M4 line 330: a number that looks like a chosen limit has no source and no (mine) tag: | 15, 5 | "Idle time before the screen fades: 5 minutes / other?" | none: options, no pick
+[WARN] M4 line 648: a number that looks like a chosen limit has no source and no (mine) tag: | Cap on his message given to the Unneeded check | the first 4000 characters |
+[FAIL] X5 line 576: criterion 'no jargon check, no length cap' is named nowhere else (no build step or test points at it)
+[WARN] C2 line 97: banned phrase (apology or 'you're right') in a Jackson part: apologies
+[WARN] C3 line 21: numerals in a Jackson part (3): ## What changed since version 3
+[WARN] C3 line 95: numerals in a Jackson part (3): - The quotes of your decisions that version 3 credited to "your messag
+[WARN] C3 line 717: numerals in a Jackson part (2,25): - Sonnet. Gain: in an older test on a different rule it wrongly flagge
+[WARN] C3 line 718: numerals in a Jackson part (19,25): - Haiku. Gain: may be faster and cheaper. ⁱⁿᶠ Cost: in that test it wr
+[WARN] C3 line 723: numerals in a Jackson part (15): - 15 seconds. Gain: short wait. Cost: slow checks fail more often. ⁱⁿᶠ
+[WARN] C3 line 724: numerals in a Jackson part (30): - 30 seconds. Gain: fewer failures. Cost: a long wait in cutting. Fix:
+[WARN] C3 line 725: numerals in a Jackson part (60): - 60 seconds. Gain: almost no failures. Cost: a very long wait. Fix: s
+[WARN] C3 line 787: numerals in a Jackson part (3): **Original message.** The quotes of your decisions that version 3 cred
+[INFO] R1 line 1: title says version 4; 1 receipt(s) in checks/ name this draft: 2026-11-04-speech-spec-v3-doubt.md
+[FAIL] R1 line 1: this is draft 4. Rule (plans-three-drafts-max): a plan passes review in 3 drafts at most; draft 3 failing means stop and tell Jackson what is open
+[INFO] R2 line 3: status UNCHECKED (correct while no separate agent has checked this version)
+[INFO] E1 line 159: cites doubt file:110-114, which holds 4 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 419: cites test results:5-10, which holds 6 list items; 4 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 427: cites block research:20-22, which holds 3 list items; 1 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 661: cites rules file:134-141, which holds 8 list items; 8 show no word echoed on this line (check nothing was left out)
+
+RESULT: FAIL (do not send to review)

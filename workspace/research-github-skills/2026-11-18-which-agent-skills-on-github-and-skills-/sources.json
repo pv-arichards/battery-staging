@@ -1,0 +1,822 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://github.com/obra/superpowers",
+  "time": "2026-11-18T05:29:04",
+  "content_type": "text/html",
+  "bytes": 385856,
+  "sha256": "7d277db5fb2955ddecd5ac7e2d9be300329feab9e1fee36c422a8ab74c982907",
+  "saved_as": "sources/s1.html"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://github.com/anthropics/skills",
+  "time": "2026-11-18T05:29:05",
+  "content_type": "text/html",
+  "bytes": 236236,
+  "sha256": "1ef224b9c724e95d743b437029ebb7f3eb98bd6304481711997766f2dafa6b0d",
+  "saved_as": "sources/s2.html"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://github.com/openai/skills",
+  "time": "2026-11-18T05:29:06",
+  "content_type": "text/html",
+  "bytes": 203322,
+  "sha256": "280ce4e6da1106d899138af4b20c8818fbb77a7a0f48b91d34ff82e014e8309b",
+  "saved_as": "sources/s3.html"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://github.com/addyosmani/agent-skills",
+  "time": "2026-11-18T05:29:06",
+  "content_type": "text/html",
+  "bytes": 382127,
+  "sha256": "c093c81b2f002d96fa1b81ca29142bec9b820ed6854d1396228de50706220b6f",
+  "saved_as": "sources/s4.html"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://github.com/affaan-m/everything-claude-code",
+  "time": "2026-11-18T05:29:07",
+  "content_type": "text/html",
+  "bytes": 1001776,
+  "sha256": "5b5814d2c6a90fefdb64d40e179d75c6fc7a06abf68c993d7faafd08ae58b001",
+  "saved_as": "sources/s5.html"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://github.com/vercel-labs/agent-skills",
+  "time": "2026-11-18T05:29:08",
+  "content_type": "text/html",
+  "bytes": 265293,
+  "sha256": "12746ecf739336b1f7a9c63e9fc6b51f4e29b4093f999c410393295652611b7a",
+  "saved_as": "sources/s6.html"
+ },
+ {
+  "id": "S7",
+  "kind": "web",
+  "address": "https://github.com/github/awesome-copilot",
+  "time": "2026-11-18T05:29:09",
+  "content_type": "text/html",
+  "bytes": 638918,
+  "sha256": "2cf1a3c8d70cc2d0fe8ee95a604bbf355c1e6d6ad04aea79d02ab88bf2f9dec5",
+  "saved_as": "sources/s7.html"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://skills.sh/",
+  "time": "2026-11-18T05:29:09",
+  "content_type": "text/html",
+  "bytes": 925349,
+  "sha256": "08d7ff7b52c7d2de22b24f178f9fc1b22fc2a746c7a2c70ec1b016a2f2c9fcef",
+  "saved_as": "sources/s8.html"
+ },
+ {
+  "id": "S9",
+  "kind": "web",
+  "address": "https://api.github.com/repos/obra/superpowers/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:29:49",
+  "content_type": "application/json",
+  "bytes": 75173,
+  "sha256": "5507613fd7bfab37297352ccdae36abf416b73b264571f2d4a0c66e3c2c698b1",
+  "saved_as": "sources/s9.json"
+ },
+ {
+  "id": "S10",
+  "kind": "web",
+  "address": "https://api.github.com/repos/anthropics/skills/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:29:49",
+  "content_type": "application/json",
+  "bytes": 139723,
+  "sha256": "a8316473a94352bc13ee5908f731ffc99df84885fe0d0f5481265feab2de1eb4",
+  "saved_as": "sources/s10.json"
+ },
+ {
+  "id": "S11",
+  "kind": "web",
+  "address": "https://api.github.com/repos/openai/skills/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:29:49",
+  "content_type": "application/json",
+  "bytes": 266336,
+  "sha256": "850d21a74c93d8e3a6768e6d4679727be63376ee09ae64df48ca7899b8957b28",
+  "saved_as": "sources/s11.json"
+ },
+ {
+  "id": "S12",
+  "kind": "web",
+  "address": "https://api.github.com/repos/addyosmani/agent-skills/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:29:50",
+  "content_type": "application/json",
+  "bytes": 91937,
+  "sha256": "1b1872c2550d03167e21a98a3a18ed8c2d97b8792182f763a7229f3982a538df",
+  "saved_as": "sources/s12.json"
+ },
+ {
+  "id": "S13",
+  "kind": "web",
+  "address": "https://api.github.com/repos/affaan-m/everything-claude-code/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:29:50",
+  "content_type": "application/json",
+  "bytes": 1596512,
+  "sha256": "3bd7638bf496d11ab5e18a50c2bb85bf794c5dcd60f175b6b39099761008853e",
+  "saved_as": "sources/s13.json"
+ },
+ {
+  "id": "S14",
+  "kind": "web",
+  "address": "https://api.github.com/repos/vercel-labs/agent-skills/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:29:51",
+  "content_type": "application/json",
+  "bytes": 130824,
+  "sha256": "d3a9706ccf10e95619e225d94d663f765a4ddb6abfb9c4314d3bc33fdb423cdc",
+  "saved_as": "sources/s14.json"
+ },
+ {
+  "id": "S15",
+  "kind": "web",
+  "address": "https://api.github.com/repos/github/awesome-copilot/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:29:51",
+  "content_type": "application/json",
+  "bytes": 1413564,
+  "sha256": "db7266a3bf5f70072ef16f448ebde55c9024cd1917bfc8caedd5d173ca8e7728",
+  "saved_as": "sources/s15.json"
+ },
+ {
+  "id": "S16",
+  "kind": "web",
+  "address": "https://skills.sh/obra/superpowers/verification-before-completion",
+  "time": "2026-11-18T05:30:03",
+  "content_type": "text/html",
+  "bytes": 86331,
+  "sha256": "8f966c7ba77b79a0a1e7ac285303e62fab499acc6d9737a111318f5490b4db64",
+  "saved_as": "sources/s16.html"
+ },
+ {
+  "id": "S17",
+  "kind": "web",
+  "address": "https://skills.sh/obra/superpowers/requesting-code-review",
+  "time": "2026-11-18T05:30:04",
+  "content_type": "text/html",
+  "bytes": 77382,
+  "sha256": "d3667ef9d18d6d335be8aabcd03e7f41d12c6ecc7e39c74b7d29c0b9edf715c4",
+  "saved_as": "sources/s17.html"
+ },
+ {
+  "id": "S18",
+  "kind": "web",
+  "address": "https://skills.sh/obra/superpowers/systematic-debugging",
+  "time": "2026-11-18T05:30:04",
+  "content_type": "text/html",
+  "bytes": 92670,
+  "sha256": "0d4387d3b3074d87f959dd22c9dd3b18cb5a64cad8dd8e9b18c4ef9b699147e9",
+  "saved_as": "sources/s18.html"
+ },
+ {
+  "id": "S19",
+  "kind": "web",
+  "address": "https://skills.sh/addyosmani/agent-skills/code-review-and-quality",
+  "time": "2026-11-18T05:30:04",
+  "content_type": "text/html",
+  "bytes": 99618,
+  "sha256": "500f87f879a3c88fe10cd4a78110fad890e19caebbc0b69082493df1c8dd2962",
+  "saved_as": "sources/s19.html"
+ },
+ {
+  "id": "S20",
+  "kind": "web",
+  "address": "https://skills.sh/anthropics/skills/webapp-testing",
+  "time": "2026-11-18T05:30:05",
+  "content_type": "text/html",
+  "bytes": 90718,
+  "sha256": "c5556c902129e81cdc69baac9bdd14cda8ed5cce87725cbf0bceb405c83624a6",
+  "saved_as": "sources/s20.html"
+ },
+ {
+  "id": "S21",
+  "kind": "web",
+  "address": "https://skills.sh/affaan-m/everything-claude-code/verification-loop",
+  "time": "2026-11-18T05:30:07",
+  "content_type": "text/html",
+  "bytes": 74277,
+  "sha256": "03115677abe2e5ecca138f53342f4e351bea5364a7e834a0a8f05836c40e13ad",
+  "saved_as": "sources/s21.html"
+ },
+ {
+  "id": "S22",
+  "kind": "web",
+  "address": "https://api.github.com/repos/mattpocock/skills/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:30:25",
+  "content_type": "application/json",
+  "bytes": 68109,
+  "sha256": "0b2d3c576e2907914c8ab6679e615d6e98c23b94cf8baaea7da1f4d27162519d",
+  "saved_as": "sources/s22.json"
+ },
+ {
+  "id": "S23",
+  "kind": "web",
+  "address": "https://github.com/mattpocock/skills",
+  "time": "2026-11-18T05:30:26",
+  "content_type": "text/html",
+  "bytes": 319669,
+  "sha256": "c9e453cd6e2d576af1fd45eb83d40a4da81ac1803db6198f3e7b4fd84899cfdd",
+  "saved_as": "sources/s23.html"
+ },
+ {
+  "id": "S24",
+  "kind": "web",
+  "address": "https://skills.sh/api/search?q=verification",
+  "time": "2026-11-18T05:30:27",
+  "content_type": "application/json",
+  "bytes": 16768,
+  "sha256": "2a9f5ea194aa74db604c985b594d18277457f32cf3d2efc423b280a94b7784db",
+  "saved_as": "sources/s24.json"
+ },
+ {
+  "id": "S25",
+  "kind": "web",
+  "address": "https://skills.sh/api/search?q=code%20review",
+  "time": "2026-11-18T05:30:34",
+  "content_type": "application/json",
+  "bytes": 15801,
+  "sha256": "feba0abe51ca1b50a5a7bdce13815faa0da8d0ae7e001d13e3f802683d801d14",
+  "saved_as": "sources/s25.json"
+ },
+ {
+  "id": "S26",
+  "kind": "web",
+  "address": "https://skills.sh/api/search?q=verify",
+  "time": "2026-11-18T05:30:35",
+  "content_type": "application/json",
+  "bytes": 15861,
+  "sha256": "d4e7e497cbe66436344dbfa24664759c1b7239c66b1cc361c60bfd4e0ad31c63",
+  "saved_as": "sources/s26.json"
+ },
+ {
+  "id": "S27",
+  "kind": "web",
+  "address": "https://skills.sh/api/search?q=qa",
+  "time": "2026-11-18T05:30:35",
+  "content_type": "application/json",
+  "bytes": 15431,
+  "sha256": "41873d6d5692ec78c4c422e9cc6ee8d052ef824c75e72af04e5433c509e7ed2f",
+  "saved_as": "sources/s27.json"
+ },
+ {
+  "id": "S28",
+  "kind": "web",
+  "address": "https://skills.sh/api/search?q=audit",
+  "time": "2026-11-18T05:30:36",
+  "content_type": "application/json",
+  "bytes": 16680,
+  "sha256": "2b940ec26a80c6bf67fb9f4fdfb85fcb36a7bc5ff98eb9ed78b71451c49d6714",
+  "saved_as": "sources/s28.json"
+ },
+ {
+  "id": "S29",
+  "kind": "web",
+  "address": "https://skills.sh/api/search?q=completion",
+  "time": "2026-11-18T05:30:39",
+  "content_type": "application/json",
+  "bytes": 15883,
+  "sha256": "16ee95c89a4233dc680f888ab135ee27f679ad12fae7e95ef0fe74ffe9004f0c",
+  "saved_as": "sources/s29.json"
+ },
+ {
+  "id": "S30",
+  "kind": "web",
+  "address": "https://skills.sh/api/search?q=review",
+  "time": "2026-11-18T05:30:40",
+  "content_type": "application/json",
+  "bytes": 16044,
+  "sha256": "57dfe1fdb263208a2d055a8d8db3749055e353b080f988e3b737d8d276fa2266",
+  "saved_as": "sources/s30.json"
+ },
+ {
+  "id": "S31",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/obra/superpowers/main/skills/verification-before-completion/SKILL.md",
+  "time": "2026-11-18T05:30:50",
+  "content_type": "text/plain",
+  "bytes": 3646,
+  "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+  "saved_as": "sources/s31.txt"
+ },
+ {
+  "id": "S32",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/obra/superpowers/main/skills/requesting-code-review/SKILL.md",
+  "time": "2026-11-18T05:30:51",
+  "content_type": "text/plain",
+  "bytes": 2974,
+  "sha256": "2180e14a448e9410bec88e6646a2d1f0ce7fdd58de27388c1e052e929679d2bc",
+  "saved_as": "sources/s32.txt"
+ },
+ {
+  "id": "S33",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/obra/superpowers/main/skills/systematic-debugging/SKILL.md",
+  "time": "2026-11-18T05:30:51",
+  "content_type": "text/plain",
+  "bytes": 9530,
+  "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+  "saved_as": "sources/s33.txt"
+ },
+ {
+  "id": "S34",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/obra/superpowers/main/skills/receiving-code-review/SKILL.md",
+  "time": "2026-11-18T05:30:51",
+  "content_type": "text/plain",
+  "bytes": 6203,
+  "sha256": "091df1629510af1b92fc4abd6f96732ebedb4cb2c0f3457e8f2740b0504a2438",
+  "saved_as": "sources/s34.txt"
+ },
+ {
+  "id": "S35",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/obra/superpowers/main/skills/finishing-a-development-branch/SKILL.md",
+  "time": "2026-11-18T05:30:51",
+  "content_type": "text/plain",
+  "bytes": 7781,
+  "sha256": "8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65",
+  "saved_as": "sources/s35.txt"
+ },
+ {
+  "id": "S36",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/code-review-and-quality/SKILL.md",
+  "time": "2026-11-18T05:30:51",
+  "content_type": "text/plain",
+  "bytes": 21312,
+  "sha256": "5dc8f98d9d23e74676091a945b2649bb52456e34f293238ee2511281104a94c0",
+  "saved_as": "sources/s36.txt"
+ },
+ {
+  "id": "S37",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/test-driven-development/SKILL.md",
+  "time": "2026-11-18T05:30:51",
+  "content_type": "text/plain",
+  "bytes": 16984,
+  "sha256": "24ff76db6227bd74075381f16a5830add333439968f23c3f73987fac2290fe2a",
+  "saved_as": "sources/s37.txt"
+ },
+ {
+  "id": "S38",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/debugging-and-error-recovery/SKILL.md",
+  "time": "2026-11-18T05:30:52",
+  "content_type": "text/plain",
+  "bytes": 11169,
+  "sha256": "95e393819043b50b3ba6f4d89f0fea620d03e560eb52b592b3eb7a41836aaea1",
+  "saved_as": "sources/s38.txt"
+ },
+ {
+  "id": "S39",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/addyosmani/agent-skills/main/skills/doubt-driven-development/SKILL.md",
+  "time": "2026-11-18T05:30:52",
+  "content_type": "text/plain",
+  "bytes": 16753,
+  "sha256": "7a7d53d9d2b93ca7af8d882718753dc7887716f143e7937ecbc381f26416bda7",
+  "saved_as": "sources/s39.txt"
+ },
+ {
+  "id": "S40",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/affaan-m/everything-claude-code/main/skills/verification-loop/SKILL.md",
+  "time": "2026-11-18T05:30:52",
+  "content_type": "text/plain",
+  "bytes": 3972,
+  "sha256": "9ee288d426660b0c785f534a003a4960fb4d8083a21302d8a4fd9b035b2edbb1",
+  "saved_as": "sources/s40.txt"
+ },
+ {
+  "id": "S41",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/affaan-m/everything-claude-code/main/.agents/skills/verification-loop/SKILL.md",
+  "time": "2026-11-18T05:30:52",
+  "content_type": "text/plain",
+  "bytes": 3480,
+  "sha256": "f6e87522c6ca40473c005a87225344760be632ff363eb9343b675db11a584583",
+  "saved_as": "sources/s41.txt"
+ },
+ {
+  "id": "S42",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/SKILL.md",
+  "time": "2026-11-18T05:30:52",
+  "content_type": "text/plain",
+  "bytes": 3913,
+  "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+  "saved_as": "sources/s42.txt"
+ },
+ {
+  "id": "S43",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/gh-fix-ci/SKILL.md",
+  "time": "2026-11-18T05:30:53",
+  "content_type": "text/plain",
+  "bytes": 3651,
+  "sha256": "7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26",
+  "saved_as": "sources/s43.txt"
+ },
+ {
+  "id": "S44",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/vercel-labs/agent-skills/main/skills/web-design-guidelines/SKILL.md",
+  "time": "2026-11-18T05:30:53",
+  "content_type": "text/plain",
+  "bytes": 1231,
+  "sha256": "f4647ca866a3accf763777f83e7682954f0187cd6bea7eea0399796652414e8f",
+  "saved_as": "sources/s44.txt"
+ },
+ {
+  "id": "S45",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/verify-agent-action/SKILL.md",
+  "time": "2026-11-18T05:30:53",
+  "content_type": "text/plain",
+  "bytes": 8218,
+  "sha256": "13138bebda37fea1fdc235db035a3b43b12545311c20962fe28188b2b8514bb2",
+  "saved_as": "sources/s45.txt"
+ },
+ {
+  "id": "S46",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/github/awesome-copilot/main/skills/doublecheck/SKILL.md",
+  "time": "2026-11-18T05:30:53",
+  "content_type": "text/plain",
+  "bytes": 15891,
+  "sha256": "ea16d7eb9d144a1f8d6287695a71be900a37efda468e899af4016361b233bdc7",
+  "saved_as": "sources/s46.txt"
+ },
+ {
+  "id": "S47",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/github/awesome-copilot/main/.github/skills/code-review/SKILL.md",
+  "time": "2026-11-18T05:30:53",
+  "content_type": "text/plain",
+  "bytes": 9718,
+  "sha256": "6a44dc67254ac4cce7cc3809b76ec3c4cc1dc80b5bd43304e87a473fee4a684b",
+  "saved_as": "sources/s47.txt"
+ },
+ {
+  "id": "S48",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/code-review/SKILL.md",
+  "time": "2026-11-18T05:30:54",
+  "content_type": "text/plain",
+  "bytes": 6721,
+  "sha256": "9c921a8d88138a41401d8897ca1bb852088ab1b7b605cdd04edc13e3e8aab6dd",
+  "saved_as": "sources/s48.txt"
+ },
+ {
+  "id": "S49",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/mattpocock/skills/main/skills/engineering/implement/SKILL.md",
+  "time": "2026-11-18T05:30:54",
+  "content_type": "text/plain",
+  "bytes": 622,
+  "sha256": "483bdc4ccf4ac31d86ac7beeaa0d0db80313e71e120bb8c59b3196ae5decd53d",
+  "saved_as": "sources/s49.txt"
+ },
+ {
+  "id": "S50",
+  "kind": "web",
+  "address": "https://github.com/juliusbrussee/caveman",
+  "time": "2026-11-18T05:30:58",
+  "content_type": "text/html",
+  "bytes": 481754,
+  "sha256": "401237b4cabe2298921d321066e41eba1f4cf08e117b854b01b9d7f3f8f690fd",
+  "saved_as": "sources/s50.html"
+ },
+ {
+  "id": "S51",
+  "kind": "web",
+  "address": "https://github.com/riekelt/principal-engineer",
+  "time": "2026-11-18T05:30:59",
+  "content_type": "text/html",
+  "bytes": 235199,
+  "sha256": "0ccb35de872b986e6b755a7f167c1a810a23c8a2cb7532fb3da319e431158835",
+  "saved_as": "sources/s51.html"
+ },
+ {
+  "id": "S52",
+  "kind": "web",
+  "address": "https://github.com/wshobson/agents",
+  "time": "2026-11-18T05:30:59",
+  "content_type": "text/html",
+  "bytes": 312946,
+  "sha256": "4864a9d163660a8583639a0b943a18343735c11f736938a67219042f85418cac",
+  "saved_as": "sources/s52.html"
+ },
+ {
+  "id": "S53",
+  "kind": "web",
+  "address": "https://github.com/coderabbitai/skills",
+  "time": "2026-11-18T05:31:00",
+  "content_type": "text/html",
+  "bytes": 349672,
+  "sha256": "f60f969a7c992b5ace152abe5a64bae50590d34fc9076ccc2939ab58fe6059b7",
+  "saved_as": "sources/s53.html"
+ },
+ {
+  "id": "S54",
+  "kind": "web",
+  "address": "https://github.com/getsentry/skills",
+  "time": "2026-11-18T05:31:01",
+  "content_type": "text/html",
+  "bytes": 320545,
+  "sha256": "3d291af3821347435597aa9bf98a513fb220980441ef55f16df010fa62523809",
+  "saved_as": "sources/s54.html"
+ },
+ {
+  "id": "S55",
+  "kind": "web",
+  "address": "https://api.github.com/repos/juliusbrussee/caveman/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:31:01",
+  "content_type": "application/json",
+  "bytes": 523258,
+  "sha256": "523ce17275f1d38b55632aa1c7a1000cbf8ee9e9678fa7987d6704867f9fe440",
+  "saved_as": "sources/s55.json"
+ },
+ {
+  "id": "S56",
+  "kind": "web",
+  "address": "https://api.github.com/repos/riekelt/principal-engineer/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:31:02",
+  "content_type": "application/json",
+  "bytes": 13625,
+  "sha256": "4449c61a29bab9a85962d0305b9c008c1a07e2bb61e068366e35096d16c26e61",
+  "saved_as": "sources/s56.json"
+ },
+ {
+  "id": "S57",
+  "kind": "web",
+  "address": "https://api.github.com/repos/wshobson/agents/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:31:02",
+  "content_type": "application/json",
+  "bytes": 506465,
+  "sha256": "c4b99636907fb4a3bdb206eb4f97103ec1dad9e256aaa05f5eef5466a62ec11f",
+  "saved_as": "sources/s57.json"
+ },
+ {
+  "id": "S58",
+  "kind": "web",
+  "address": "https://api.github.com/repos/coderabbitai/skills/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:31:02",
+  "content_type": "application/json",
+  "bytes": 29092,
+  "sha256": "d7f0f398c9543dfff554ee3ccc7e135639bb2d46aa61fbb60bf77d955263d945",
+  "saved_as": "sources/s58.json"
+ },
+ {
+  "id": "S59",
+  "kind": "web",
+  "address": "https://api.github.com/repos/getsentry/skills/git/trees/main?recursive=1",
+  "time": "2026-11-18T05:31:03",
+  "content_type": "application/json",
+  "bytes": 56502,
+  "sha256": "c5f6b3113c32d10dd2971f049818a650249c8d7675a4094c6649b19ce6f7e03b",
+  "saved_as": "sources/s59.json"
+ },
+ {
+  "id": "S60",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/juliusbrussee/caveman/main/skills/verify-and-stop/SKILL.md",
+  "time": "2026-11-18T05:31:10",
+  "content_type": "text/plain",
+  "bytes": 704,
+  "sha256": "3d5599f49771b864eba94f27f456fda295c48c1a37fa6ba2f65fdcb13cc32acb",
+  "saved_as": "sources/s60.txt"
+ },
+ {
+  "id": "S61",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/juliusbrussee/caveman/main/skills/caveman-evidence-review/SKILL.md",
+  "time": "2026-11-18T05:31:11",
+  "content_type": "text/plain",
+  "bytes": 3734,
+  "sha256": "05bd896c76a41918fe7b87113dabe852117727a579a7e445891aa41391ed57c2",
+  "saved_as": "sources/s61.txt"
+ },
+ {
+  "id": "S62",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/riekelt/principal-engineer/main/plugins/principal-engineer/skills/verifying-before-done/SKILL.md",
+  "time": "2026-11-18T05:31:11",
+  "content_type": "text/plain",
+  "bytes": 5614,
+  "sha256": "ccb62467daaa00fe3efe4e4257aad6f133dc207f6610ef7719379c4d82ccb8ae",
+  "saved_as": "sources/s62.txt"
+ },
+ {
+  "id": "S63",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/wshobson/agents/main/plugins/developer-essentials/skills/code-review-excellence/SKILL.md",
+  "time": "2026-11-18T05:31:11",
+  "content_type": "text/plain",
+  "bytes": 6804,
+  "sha256": "1e264e04e7d2db9f4de3d34576f444650233752ba79396ea96c1f8dc8df486ea",
+  "saved_as": "sources/s63.txt"
+ },
+ {
+  "id": "S64",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/coderabbitai/skills/main/skills/code-review/SKILL.md",
+  "time": "2026-11-18T05:31:11",
+  "content_type": "text/plain",
+  "bytes": 8507,
+  "sha256": "d509b74b6322cf479620dce3c253b2afcfe39f9d23294d787bf8c4649dc3924c",
+  "saved_as": "sources/s64.txt"
+ },
+ {
+  "id": "S65",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/getsentry/skills/main/skills/code-review/SKILL.md",
+  "time": "2026-11-18T05:31:11",
+  "content_type": "text/plain",
+  "bytes": 2768,
+  "sha256": "ec5fc8855cb4648b4f2c79b608f8c8824a2da6a683330524c4d6283e4a3954c4",
+  "saved_as": "sources/s65.txt"
+ },
+ {
+  "id": "S66",
+  "kind": "web",
+  "address": "https://developers.openai.com/codex/skills",
+  "time": "2026-11-18T05:32:05",
+  "content_type": "text/html",
+  "bytes": 439641,
+  "sha256": "461826970a30c54f5f620e53cd634ecfee9fde4d2821b08c5ca81baa4213afbf",
+  "saved_as": "sources/s66.html"
+ },
+ {
+  "id": "S67",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/skills.md",
+  "time": "2026-11-18T05:32:05",
+  "content_type": "text/markdown",
+  "bytes": 119799,
+  "sha256": "632e75ce5b55590853a15a1539dbfccfcd02e884a2acf93abc176c3356954fad",
+  "saved_as": "sources/s67.txt"
+ },
+ {
+  "id": "S68",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/obra/superpowers/main/LICENSE",
+  "time": "2026-11-18T05:32:19",
+  "content_type": "text/plain",
+  "bytes": 1070,
+  "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+  "saved_as": "sources/s68.txt"
+ },
+ {
+  "id": "S69",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/addyosmani/agent-skills/main/LICENSE",
+  "time": "2026-11-18T05:32:19",
+  "content_type": "text/plain",
+  "bytes": 1068,
+  "sha256": "6f202f8bd568cd730dbb2b0d1f8e243bc74c2fa1f64dbce9b2c7ea08bd5c9fd7",
+  "saved_as": "sources/s69.txt"
+ },
+ {
+  "id": "S70",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/affaan-m/everything-claude-code/main/LICENSE",
+  "time": "2026-11-18T05:32:19",
+  "content_type": "text/plain",
+  "bytes": 1071,
+  "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+  "saved_as": "sources/s70.txt"
+ },
+ {
+  "id": "S71",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/github/awesome-copilot/main/LICENSE",
+  "time": "2026-11-18T05:32:19",
+  "content_type": "text/plain",
+  "bytes": 1059,
+  "sha256": "e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823",
+  "saved_as": "sources/s71.txt"
+ },
+ {
+  "id": "S72",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/mattpocock/skills/main/LICENSE",
+  "time": "2026-11-18T05:32:20",
+  "content_type": "text/plain",
+  "bytes": 1068,
+  "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
+  "saved_as": "sources/s72.txt"
+ },
+ {
+  "id": "S73",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/wshobson/agents/main/LICENSE",
+  "time": "2026-11-18T05:32:20",
+  "content_type": "text/plain",
+  "bytes": 1068,
+  "sha256": "f89abb55d9f073f38f1703e4518f0613c788c6174be7f13b8dfe48a1c076c746",
+  "saved_as": "sources/s73.txt"
+ },
+ {
+  "id": "S74",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/coderabbitai/skills/main/LICENSE",
+  "time": "2026-11-18T05:32:20",
+  "content_type": "text/plain",
+  "bytes": 1070,
+  "sha256": "eb7e076c386e9863a5309fb30dda1a695c0447e6b1a45325634ab84bfe9377f7",
+  "saved_as": "sources/s74.txt"
+ },
+ {
+  "id": "S75",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/getsentry/skills/main/LICENSE",
+  "time": "2026-11-18T05:32:20",
+  "content_type": "text/plain",
+  "bytes": 10785,
+  "sha256": "96e78a9ce85795b117c8929887bdb78f88bf23f7b85a31f0872cde4dff7e92cd",
+  "saved_as": "sources/s75.txt"
+ },
+ {
+  "id": "S76",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/juliusbrussee/caveman/main/LICENSE",
+  "time": "2026-11-18T05:32:20",
+  "content_type": "text/plain",
+  "bytes": 11358,
+  "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "saved_as": "sources/s76.txt"
+ },
+ {
+  "id": "S77",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/anthropics/skills/main/skills/webapp-testing/LICENSE.txt",
+  "time": "2026-11-18T05:32:20",
+  "content_type": "text/plain",
+  "bytes": 11345,
+  "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+  "saved_as": "sources/s77.txt"
+ },
+ {
+  "id": "S78",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/openai/skills/main/skills/.curated/gh-fix-ci/LICENSE.txt",
+  "time": "2026-11-18T05:32:21",
+  "content_type": "text/plain",
+  "bytes": 10776,
+  "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9",
+  "saved_as": "sources/s78.txt"
+ },
+ {
+  "id": "S79",
+  "kind": "web",
+  "address": "https://skills.sh/api/search?q=systematic%20debugging",
+  "time": "2026-11-18T05:32:55",
+  "content_type": "application/json",
+  "bytes": 16722,
+  "sha256": "35bfbd7acb3693b765c1e3bd49bdb1c6f388925f815ae1522dbceacd8c2c79f5",
+  "saved_as": "sources/s79.json"
+ },
+ {
+  "id": "S80",
+  "kind": "web",
+  "address": "https://skills.sh/api/search?q=pre-completion",
+  "time": "2026-11-18T05:32:55",
+  "content_type": "application/json",
+  "bytes": 3574,
+  "sha256": "2d002523040f0d877d4bf6aef50707a7ee6713ad6bc1ac2074cc51f903d6c7ad",
+  "saved_as": "sources/s80.json"
+ },
+ {
+  "id": "S81",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2603.15401",
+  "time": "2026-11-18T05:36:04",
+  "content_type": "text/html",
+  "bytes": 43218,
+  "sha256": "fab3986747679631b5bd355f70baf19b607f4084af6689daed2d7457d422bef4",
+  "saved_as": "sources/s81.html"
+ },
+ {
+  "id": "S82",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2602.12670",
+  "time": "2026-11-18T05:36:04",
+  "content_type": "text/html",
+  "bytes": 52215,
+  "sha256": "cbe4027a5f34139b619740be287a24eeb162d4df9b03b9ada463709d8a80efc5",
+  "saved_as": "sources/s82.html"
+ }
+]

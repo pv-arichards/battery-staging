@@ -1,0 +1,12 @@
+{
+  "scope": "Plan document/interface consistency only; not code tests or native proof.",
+  "plan_sha256": "3a0c5841475eda89196e6adbc07af11627b346e4ed4e7c5c6ed7814c5a198593",
+  "approved_spec_hash_unchanged": true,
+  "profile_json_parseable": true,
+  "failure_blocking_set": true,
+  "absolute_native_permission_syntax_checked": true,
+  "required_io_paths_order_and_no_success_claim_present": true,
+  "actual_proof_root_exists": false,
+  "result": "PASS",
+  "damaged_log_failure_case_present": true
+}

@@ -1,0 +1,1460 @@
+[
+ {
+  "receipt": "2026-10-31-1942-figma-features-audit.md",
+  "reviewed": "workspace/research/figma-features.md fact-check audit (draft number not stated)",
+  "receipt_date": "2026-10-31",
+  "findings": [
+   {
+    "id": "row 16",
+    "finding": "Price $16/mo stated without noting it is the Monthly option",
+    "severity": "overstated",
+    "quote": "Write \"$16/mo on the Monthly option (annual price not checked)\"",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Stated a price without the billing option the page showed",
+    "knowable_then": "yes: pricing page was fetchable at draft time"
+   },
+   {
+    "id": "row 18",
+    "finding": "MCP canvas write quote is a paraphrase in quote marks; omits 'will eventually become a usage-based paid feature'",
+    "severity": "overstated",
+    "quote": "\"It's free during the beta period and will eventually become a usage-based paid feature.\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Wrapped a paraphrase in quote marks and dropped a planning-relevant clause",
+    "knowable_then": "yes: doc page available then"
+   },
+   {
+    "id": "row 25",
+    "finding": "Whether use_figma counts toward MCP rate limit is not settled by any official page",
+    "severity": "still unverified",
+    "quote": "No page states its rate-limit status.",
+    "is_new": true,
+    "cause": "NEW:unsettled-source-gap",
+    "cause_note": "Left as 'unknown'; auditor confirms no source exists, not a drafter defect",
+    "knowable_then": "no: no official source settles it"
+   },
+   {
+    "id": "row 26",
+    "finding": "File contradicts itself: Part 3 says get_variable_defs counted, Gaps says unknown",
+    "severity": "still unverified",
+    "quote": "The file contradicts itself (Part 3 states counted, Gaps says unknown).",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Two sections of same file give different status for same tool",
+    "knowable_then": "yes: both sections in the same file"
+   },
+   {
+    "id": "row 27",
+    "finding": "generate_diagram called 'not a counted read tool' without source",
+    "severity": "overstated",
+    "quote": "it is not among the four named exempt tools.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Asserted exemption without a source; page lists it as write tool only",
+    "knowable_then": "yes: tools page available"
+   },
+   {
+    "id": "row 32",
+    "finding": "generate_image quote is a paraphrase",
+    "severity": "overstated",
+    "quote": "\"Each image uses AI credits from the destination file's plan, and the cost depends on the image model.\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quote marks around altered wording",
+    "knowable_then": "yes: page text available"
+   },
+   {
+    "id": "row 33",
+    "finding": "send_code_to_figma quote paraphrases and fuses two pages",
+    "severity": "overstated",
+    "quote": "\"The first import doesn't use Figma AI credits.\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Fused two sources into one quoted sentence",
+    "knowable_then": "yes: pages available"
+   },
+   {
+    "id": "row 34",
+    "finding": "Weave quote altered",
+    "severity": "overstated",
+    "quote": "\"Runs use your Weave credits, not your Figma AI credits.\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quoted wording differs from page",
+    "knowable_then": "yes: page available"
+   },
+   {
+    "id": "row 35",
+    "finding": "Said AI credits help article could not be fetched; it exists and was linked from /ai/",
+    "severity": "overstated",
+    "quote": "The /ai/ page itself names \"How AI credits work\"",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Guessed URLs 404'd; did not follow the link on the /ai/ page",
+    "knowable_then": "yes: link was on a page already fetched"
+   },
+   {
+    "id": "row 41",
+    "finding": "Code Connect quote altered",
+    "severity": "overstated",
+    "quote": "\"Professional plans can have one active library and one active framework.\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quote marks around paraphrase",
+    "knowable_then": "yes: page available"
+   },
+   {
+    "id": "row 42",
+    "finding": "tools page quote altered",
+    "severity": "overstated",
+    "quote": "\"On Professional plans, only one framework can be active at a time,\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quote marks around paraphrase",
+    "knowable_then": "yes: page available"
+   },
+   {
+    "id": "row 45",
+    "finding": "get_variable_defs quote wrong",
+    "severity": "wrong",
+    "quote": "\"Returns the variables and styles used in your selection, such as colors, spacing, and typography.\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quoted text does not match page",
+    "knowable_then": "yes: page available"
+   },
+   {
+    "id": "row 46",
+    "finding": "generate_figma_design quotes wrong",
+    "severity": "wrong",
+    "quote": "\"Sends the live UI of your web apps and sites to Figma as design layers.\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Both quoted phrases do not match page",
+    "knowable_then": "yes: page available"
+   },
+   {
+    "id": "row 47",
+    "finding": "Claim that tools page points to rate-limits page not supported; only sentence is 'doesn't count toward' for generate_figma_design",
+    "severity": "still unverified",
+    "quote": "\"This tool doesn't count toward the standard Figma MCP server rate limits.\"",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Wrote a claim about a page's content that the page does not contain",
+    "knowable_then": "yes: page available"
+   },
+   {
+    "id": "row 48",
+    "finding": "generate_figma_design usable from Claude Code not verified; 'select MCP clients' list not opened",
+    "severity": "still unverified",
+    "quote": "\"Available with select MCP clients.\"",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Stated usability without opening the linked clients list",
+    "knowable_then": "yes: link on page"
+   },
+   {
+    "id": "row 40",
+    "finding": "'out of date' about skill line 19 is an inference",
+    "severity": "holds (fix suggested)",
+    "quote": "The word \"out of date\" is an inference (skill could be stricter by design)",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Asserted skill was out of date; could be stricter by design",
+    "knowable_then": "yes: wording choice"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-fix-misses-plan-review.md",
+  "reviewed": "fix-misses plan (Sonnet read-only review; draft number not stated)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "F3",
+    "finding": "Plan said Battery AGENTS.md has 14 rules; it has 15",
+    "severity": "PARTLY FALSE",
+    "quote": "F3 PARTLY FALSE: Battery AGENTS.md has 15 rules (not 14)",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Rule count in plan not counted from the file",
+    "knowable_then": "yes: file was readable; count is a grep"
+   },
+   {
+    "id": "verdict",
+    "finding": "Reviewer lists unspecified 'non-blocking fixes' in a reply not in the receipt",
+    "severity": "READY with non-blocking fixes",
+    "quote": "Verdict: READY with non-blocking fixes (see reply).",
+    "is_new": true,
+    "cause": "NEW:unrecorded-finding",
+    "cause_note": "Findings live in a reply not saved in the receipt; cause cannot be judged",
+    "knowable_then": "unclear: fixes not recorded in the receipt"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-ledger-round2-semantic.md",
+  "reviewed": "ledger-2026-11-02.md round 2 (semantic audit)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "F1",
+    "finding": "GLOSSARY entry 'Military-related' holds assistant's definition against the glossary rule",
+    "severity": "HIGH",
+    "quote": "The entry opens with the assistant's definition \"Military aircraft and defense systems\"",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Broke glossary line 3 rule (terms only after he defines them)",
+    "knowable_then": "yes: rule is on line 3 of same file"
+   },
+   {
+    "id": "F2",
+    "finding": "R206 (his exact words) neither a row nor in left-out list",
+    "severity": "MED",
+    "quote": "R206 is his exact words (\"find all the fixes iteratively and exhaustively and not some each rounf\")",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Omitted a record line from both rows and exclusion list",
+    "knowable_then": "yes: record was in hand"
+   },
+   {
+    "id": "F3",
+    "finding": "Hardware S17 vs S23 listed as Closed; S29 does not name the guess",
+    "severity": "MED",
+    "quote": "Closed overclaims.",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Claimed S29 withdrew S17 without checking what S29 says",
+    "knowable_then": "yes: S29 text in record"
+   },
+   {
+    "id": "F4",
+    "finding": "'CONTRADICTED by S28 and S29' in four places; S29 names no guess",
+    "severity": "MED",
+    "quote": "S29 refers to the S49 reply, names no guess, and cannot contradict",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Cited S29 as contradiction without reading it against R109/R117",
+    "knowable_then": "yes: record in hand"
+   },
+   {
+    "id": "F5",
+    "finding": "Ledger never records he was asked about aviation (D8) and answered 'transportation'",
+    "severity": "MED",
+    "quote": "The ledger never records that he was asked about aviation and answered with the word \"transportation\"",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Did not open the D8 question text in the store",
+    "knowable_then": "yes: store was available"
+   },
+   {
+    "id": "F6",
+    "finding": "S33 'defines proud' overclaims; 'those' not named; positive criterion not stated",
+    "severity": "MED",
+    "quote": "\"those\" is not named",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Read S33 as a definition without checking what it says",
+    "knowable_then": "yes: S33 text in hand"
+   },
+   {
+    "id": "F7",
+    "finding": "Glossary entry breaks process-map rule (DECISION entries only); not flagged",
+    "severity": "MED",
+    "quote": "both say the glossary takes only DECISION entries",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Glossary contradicts process-map and diagnosis rule",
+    "knowable_then": "yes: process docs existed"
+   },
+   {
+    "id": "F8",
+    "finding": "R145 labelled MY-GUESS though defined as offered-to-him; 'CONFIRMED by S28, S29' overclaims",
+    "severity": "MED",
+    "quote": "a guess is defined as one offered to him",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Used a label against the header's own definition",
+    "knowable_then": "yes: header definition in same file"
+   },
+   {
+    "id": "F9",
+    "finding": "Inconsistent omission rule: R121 left out, S50/S22/S51 kept",
+    "severity": "LOW",
+    "quote": "Rule for omissions is inconsistent",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Two omission rules in one ledger",
+    "knowable_then": "yes: same file"
+   },
+   {
+    "id": "F10",
+    "finding": "R146 is assistant paraphrase cited as his instruction",
+    "severity": "LOW",
+    "quote": "R146 is the assistant's paraphrase, not his words",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Cited assistant's words as his",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F11",
+    "finding": "S24 untagged interpretation",
+    "severity": "LOW",
+    "quote": "is an unmarked interpretation",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Header requires MY-READING tag on readings",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F12",
+    "finding": "S27 'Bottleneck stays undefined' untagged",
+    "severity": "LOW",
+    "quote": "\"Gives no definition. 'Bottleneck' stays undefined\" is untagged",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Missed MY-READING tag",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F13",
+    "finding": "S32 reads 'you' as assistant untagged",
+    "severity": "LOW",
+    "quote": "reads \"you\" as the assistant without a tag",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Missed MY-READING tag",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F14",
+    "finding": "S25 vs S12 vs Section 3 disagree on 'answers retraining question'",
+    "severity": "LOW",
+    "quote": "S25 Note says \"Answers the retraining question\"; S12 says \"in part\"",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Same item described three ways",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F15",
+    "finding": "MY-GUESS defined as offered, but cap-feather and B1.23 guesses never offered; hybrid is recommendation",
+    "severity": "LOW",
+    "quote": "never offered to him",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Label definition did not cover items labelled",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F16",
+    "finding": "Method notes labelled MY-READING instead of MY-NOTE",
+    "severity": "LOW",
+    "quote": "are method notes, labelled MY-READING",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Wrong label vs header definition",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F17",
+    "finding": "S04 note says rows raise hardware that do not say hardware",
+    "severity": "LOW",
+    "quote": "neither row's words say hardware",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Characterised S18/S21 without checking their words",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F18",
+    "finding": "S18 note does not say paste was written by another assistant",
+    "severity": "LOW",
+    "quote": "does not say the paste was written in another chat by another assistant",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Left out provenance of pasted text",
+    "knowable_then": "yes: example-project file header"
+   },
+   {
+    "id": "F19",
+    "finding": "STATED defined as view or fact but includes questions and choices",
+    "severity": "LOW",
+    "quote": "STATED is defined as \"his own view or fact\"",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Label definition contradicts rows using it",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F20",
+    "finding": "S16 labelled STATED though S19 calls it an example",
+    "severity": "LOW",
+    "quote": "S19 calls the government mention an example",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Did not cross-check S16 against S19",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F21",
+    "finding": "S17 names only S23 as conflict; S04 and S08 predate and raise hardware",
+    "severity": "LOW",
+    "quote": "S04 (R13) and S08 (R54) predate it",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Conflict list left out earlier rows",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F22",
+    "finding": "S45-S48 'not a preference' untagged reading",
+    "severity": "LOW",
+    "quote": "untagged reading",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Missed MY-READING tag",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F23",
+    "finding": "Missing conflict: A53/S02 Like vs P3 Unsure",
+    "severity": "LOW",
+    "quote": "Missing: S02 and A53",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Conflict pair left out",
+    "knowable_then": "yes: store in hand"
+   },
+   {
+    "id": "F24",
+    "finding": "Missing conflicts: A44/A46/P17 Like vs C1-07 Unsure",
+    "severity": "LOW",
+    "quote": "Missing: A44 Like, A46 Like, P17 Like",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Conflict pairs left out",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F25",
+    "finding": "Missing tension S14 (money) vs S30/S31 (moral)",
+    "severity": "LOW",
+    "quote": "Missing tension: S14",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Tension left out though diagnosis line 55 lists it",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F26",
+    "finding": "Possible tension on 'build something of my own' rank 7 vs S34/S20/S21 not listed",
+    "severity": "LOW",
+    "quote": "Possible tension, not listed",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Tension left out",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F27",
+    "finding": "Unsure item C1-06 appears nowhere",
+    "severity": "LOW",
+    "quote": "appears nowhere",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Unsure-without-note item omitted",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F28",
+    "finding": "A15 vs S28 untagged reading",
+    "severity": "LOW",
+    "quote": "untagged reading (A15 is software for a chip)",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Missed MY-READING tag",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F29",
+    "finding": "Process map and diagnosis stale vs answers; label definitions differ",
+    "severity": "LOW",
+    "quote": "Process map and diagnosis are stale",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Stale cross-reference not noted",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F30",
+    "finding": "S05 date has no dated heading in record",
+    "severity": "LOW",
+    "quote": "has no dated heading in the record",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Date cited without noting heading is undated",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F31",
+    "finding": "S24-S48 words not in quotation marks",
+    "severity": "LOW",
+    "quote": "Words for S24-S48 are not in quotation marks",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Inconsistent quoting across rows",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F32",
+    "finding": "Section 2 omits assistant claims about him (R109, R72, R145)",
+    "severity": "LOW",
+    "quote": "Section 2 omits assistant claims about him",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Assistant claims left out of section",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F33",
+    "finding": "'trusted' attributed to R72 but comes from S11",
+    "severity": "LOW",
+    "quote": "R72 lists only \"reliable\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Wrong source cited",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F34",
+    "finding": "'states interest in government itself (S16)' misreads double negative",
+    "severity": "LOW",
+    "quote": "S16 is a double negative",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Paraphrased S16 without reading its form",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F35",
+    "finding": "Section 3 misses Decision 1 C path and S03 question",
+    "severity": "LOW",
+    "quote": "Decision 1 C (path: hands-on, lead, manager) chosen but which path is not stated",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Open items left out",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F36",
+    "finding": "'Decision 2 answer' implies he answered; S10 says he did not",
+    "severity": "LOW",
+    "quote": "implies he answered; S10 Note says he did not",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Topic contradicts Note",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F37",
+    "finding": "Conflict pairs share a domain, not an activity",
+    "severity": "LOW",
+    "quote": "share a domain, not an activity",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Claimed same-activity pairs without checking",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F38",
+    "finding": "'_Avoid_' line in GLOSSARY is assistant judgment",
+    "severity": "LOW",
+    "quote": "assistant judgment in a file for his words",
+    "is_new": true,
+    "cause": "I",
+    "cause_note": "Glossary holds assistant words against file rule",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-ledger-round3-mechanical.md",
+  "reviewed": "ledger-2026-11-02.md round 3 (mechanical audit)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "S05 Note says 'defined later in S33' but S33 only says what does not make him proud",
+    "severity": "DEFECT MED",
+    "quote": "Says \"Proud\" was \"defined later in S33\"",
+    "is_new": false,
+    "cause": "B",
+    "cause_note": "Overclaim persists/introduced after round-2 F6 edits",
+    "knowable_then": "yes: S33 Note itself says so",
+    "repeat_of": "round2 F6 (S33 'defines proud')"
+   },
+   {
+    "id": "2",
+    "finding": "S34 cited as a project but is a security note",
+    "severity": "DEFECT LOW",
+    "quote": "S34 (P23) is a security note, not a project",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Cited S34 without reading it",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "3",
+    "finding": "GLOSSARY holds S15, S30, S16 not S19; ledger says S19",
+    "severity": "DEFECT MED",
+    "quote": "GLOSSARY.md holds S15, S30 and S16",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "Reference wrong after round-2 glossary rewrite",
+    "knowable_then": "yes: file in hand"
+   },
+   {
+    "id": "4",
+    "finding": "'GLOSSARY.md 7-9' but file has 8 lines",
+    "severity": "DEFECT LOW",
+    "quote": "the file has 8 lines",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "Line numbers stale after glossary edit",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "5",
+    "finding": "'holds his words only' but glossary has two assistant framing sentences",
+    "severity": "DEFECT LOW",
+    "quote": "two assistant framing sentences",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "Claim written after round-2 patch not checked against file",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "6",
+    "finding": "Quoted clauses not verbatim in R109",
+    "severity": "DEFECT LOW",
+    "quote": "Quoted clauses not verbatim in R109",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quote marks around altered wording",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "7",
+    "finding": "Quoted 'hardware-adjacent software is acceptable' not verbatim in R117",
+    "severity": "DEFECT LOW",
+    "quote": "not verbatim in R117",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quote marks around altered wording",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "8",
+    "finding": "Relates-to range S40-S44 includes S44, not a 'not excited' note",
+    "severity": "DEFECT LOW",
+    "quote": "includes S44",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Range written without checking each row",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "9",
+    "finding": "'S32 says he asks the assistant' stated as fact though Note says MY-READING",
+    "severity": "PREFERENCE LOW",
+    "quote": "states as fact what S32's Note marks MY-READING",
+    "is_new": false,
+    "cause": "I",
+    "cause_note": "Untagged reading (repeat class)",
+    "knowable_then": "yes",
+    "repeat_of": "round2 F13 (S32 'you' untagged)"
+   },
+   {
+    "id": "10",
+    "finding": "Glossary exception text names only process-map rule, not GLOSSARY line 3",
+    "severity": "PREFERENCE LOW",
+    "quote": "also broken by the \"Not yet defined by him in full\" entry",
+    "is_new": false,
+    "cause": "J",
+    "cause_note": "Incomplete statement of which rule is broken",
+    "knowable_then": "yes",
+    "repeat_of": "round2 F7"
+   },
+   {
+    "id": "11",
+    "finding": "Header 'only the His exact words column holds his words' while Notes quote him",
+    "severity": "PREFERENCE LOW",
+    "quote": "Only the 'His exact words' column holds his words",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Header claim contradicted by Notes",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-ledger-round4-semantic.md",
+  "reviewed": "ledger-2026-11-02.md round 4 (semantic audit)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "F01",
+    "finding": "Missing row: R214 'so you have enough answers to pin that down?' not in Table 1 or left-out list",
+    "severity": "DEFECT MED",
+    "quote": "is not in Table 1, and is not in the header's left-out list",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Late record line (R214) not added to table",
+    "knowable_then": "yes: record had it"
+   },
+   {
+    "id": "F02",
+    "finding": "Section 2/3 miss assistant claim 'enough to narrow' and recommendation that skips process-map Stage 1 gate",
+    "severity": "DEFECT MED",
+    "quote": "The recommendation skips that gate.",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Assistant claim and open item left out",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F03",
+    "finding": "Line 118 says path 'chosen (S09)' but S09 picked what decision is about, not a path",
+    "severity": "DEFECT MED",
+    "quote": "He picked what the decision is about, not a path.",
+    "is_new": false,
+    "cause": "A",
+    "cause_note": "Read S09 without matching it to R60 question",
+    "knowable_then": "yes",
+    "repeat_of": "round2 F35 (Decision 1 C path not stated)"
+   },
+   {
+    "id": "F04",
+    "finding": "GLOSSARY history wrong: entry cut in round 2 and removed in round 3, ledger says removed after round 3 with assistant sentences",
+    "severity": "DEFECT MED",
+    "quote": "By round 3 the entry no longer carried assistant sentences.",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "History line stale after glossary patches",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F05",
+    "finding": "Missing open item: glossary rule conflict (DECISION entries vs defined-by-himself) and S26 treated as definition",
+    "severity": "DEFECT MED",
+    "quote": "Not reconciled.",
+    "is_new": false,
+    "cause": "J",
+    "cause_note": "Glossary rules conflict across files; not listed",
+    "knowable_then": "yes",
+    "repeat_of": "round2 F7"
+   },
+   {
+    "id": "F06",
+    "finding": "'CONTRADICTED by S28 (he wants to work with hardware)' overstates exploratory S28",
+    "severity": "DEFECT LOW",
+    "quote": "S28 is exploratory",
+    "is_new": false,
+    "cause": "A",
+    "cause_note": "Wording of S28 overstated",
+    "knowable_then": "yes",
+    "repeat_of": "round2 F4 (S28/S29 contradiction)"
+   },
+   {
+    "id": "F07",
+    "finding": "'CONTRADICTED'/'Overturned'/'superseded' without the 'if S17 meant hardware' hedge",
+    "severity": "DEFECT LOW",
+    "quote": "with no \"if\"",
+    "is_new": false,
+    "cause": "B",
+    "cause_note": "Round-2 fix for hedge not applied to all three places",
+    "knowable_then": "yes",
+    "repeat_of": "round2 F3 (Closed overclaims, S17 vs S23)"
+   },
+   {
+    "id": "F08",
+    "finding": "Line 129 says S51 process questions unanswered; line 131 says diagnosis addresses them",
+    "severity": "DEFECT LOW",
+    "quote": "line 131 says process-map and process-diagnosis exist and address the complaint",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Two lines in same ledger disagree",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F09",
+    "finding": "Table 1 Notes carry untagged readings (S18, S19, S31, S34, S16)",
+    "severity": "DEFECT LOW",
+    "quote": "untagged readings",
+    "is_new": false,
+    "cause": "I",
+    "cause_note": "Missed MY-READING tags",
+    "knowable_then": "yes",
+    "repeat_of": "round2 F11/F12/F13 (untagged readings)"
+   },
+   {
+    "id": "F10",
+    "finding": "S23 'Contradicts S17.' lacks hedge",
+    "severity": "DEFECT LOW",
+    "quote": "S17's own Note hedges",
+    "is_new": false,
+    "cause": "A",
+    "cause_note": "No hedge though S17 note hedges",
+    "knowable_then": "yes",
+    "repeat_of": "round2 F3/F4"
+   },
+   {
+    "id": "F11",
+    "finding": "Line 88 omits that he did not answer the format question",
+    "severity": "DEFECT LOW",
+    "quote": "he did not answer the format question",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Left out a fact from R127",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F12",
+    "finding": "Line 117 states S33 'place' while 'those' unnamed",
+    "severity": "DEFECT LOW",
+    "quote": "\"those\" is not named",
+    "is_new": false,
+    "cause": "A",
+    "cause_note": "Repeated overclaim after R2 fix",
+    "knowable_then": "yes",
+    "repeat_of": "round2 F6"
+   },
+   {
+    "id": "F13",
+    "finding": "Missing conflict pair S34 vs Like on security items",
+    "severity": "DEFECT LOW",
+    "quote": "Missing pair",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Conflict pair left out",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F14",
+    "finding": "Missing conflict pair A42 note vs A45 Like",
+    "severity": "DEFECT LOW",
+    "quote": "Missing pair",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Conflict pair left out",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F15",
+    "finding": "Line 99 method judgment labelled MY-READING",
+    "severity": "PREFERENCE LOW",
+    "quote": "method judgment",
+    "is_new": false,
+    "cause": "I",
+    "cause_note": "Wrong label vs header definitions",
+    "knowable_then": "yes",
+    "repeat_of": "round2 F16"
+   },
+   {
+    "id": "F16",
+    "finding": "R206/R161 exclusion inconsistent with S50 kept",
+    "severity": "PREFERENCE LOW",
+    "quote": "states a process preference too",
+    "is_new": false,
+    "cause": "J",
+    "cause_note": "Exclusion rule inconsistent",
+    "knowable_then": "yes",
+    "repeat_of": "round2 F9 / F2"
+   },
+   {
+    "id": "F17",
+    "finding": "'Military and money' pulls in S31 about transportation",
+    "severity": "PREFERENCE LOW",
+    "quote": "pulls in S31, which is about transportation",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Item grouped without reading S31",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F18",
+    "finding": "'military-industrial complex' expands his words",
+    "severity": "PREFERENCE LOW",
+    "quote": "expands his \"military indus complex\"",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Altered his words",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F19",
+    "finding": "S30 Note does not point to Section 3 military-and-money tension",
+    "severity": "PREFERENCE LOW",
+    "quote": "does not point to it",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Missing cross-reference per header rule",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F20",
+    "finding": "S18 Note wording broader than example file",
+    "severity": "PREFERENCE LOW",
+    "quote": "is broader than the example file",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Paraphrase wider than source",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "F21",
+    "finding": "STATED definition misreads S46 'idu'",
+    "severity": "PREFERENCE LOW",
+    "quote": "is \"I don't understand how this works\"",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Defined without reading S46",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-spec-intuitive-review.md",
+  "reviewed": "home-screen spec (docs/specs/2026-10-31-home-screen-proof/spec.md) and canvas v4 (round not stated)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "check 1",
+    "finding": "Six widget names and 'Interim' have no plain meaning on screen",
+    "severity": "CONCERN",
+    "quote": "Two items have no plain answer on screen: the six widget names and \"Interim\"",
+    "is_new": true,
+    "cause": "NEW:no-intuitive-check-pass",
+    "cause_note": "Spec was not run against the 18 intuitive-design principles before review",
+    "knowable_then": "yes: principles file existed"
+   },
+   {
+    "id": "check 4",
+    "finding": "Not-plain names: Primacy, Focals, Flux, KITT, Interim, Advisory used twice",
+    "severity": "CONCERN",
+    "quote": "No decision picks the better titles",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Titling is Jackson's call; not in the open list",
+    "knowable_then": "yes: his own note S161 says titles need work"
+   },
+   {
+    "id": "check 5",
+    "finding": "Widgets do not look clickable (no hover, no chevron)",
+    "severity": "CONCERN",
+    "quote": "The widgets do not: the click target is an invisible link",
+    "is_new": true,
+    "cause": "NEW:no-intuitive-check-pass",
+    "cause_note": "Spec A412 covers icon buttons only; widgets unspec'd",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "check 6",
+    "finding": "Collapsed menu never shows current page",
+    "severity": "CONCERN",
+    "quote": "with the menu collapsed the screen never shows which page is current",
+    "is_new": true,
+    "cause": "NEW:no-intuitive-check-pass",
+    "cause_note": "Gap in spec not seen without the checks",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "check 7",
+    "finding": "Rarely used controls (arrange, notifications) in always-visible row",
+    "severity": "CONCERN",
+    "quote": "Rarely used controls sit in the always-visible row",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Arrange and notifications were author picks not in his words",
+    "knowable_then": "yes: spec author's own picks"
+   },
+   {
+    "id": "check 12",
+    "finding": "Two sun icons; bright gold has three meanings",
+    "severity": "CONCERN",
+    "quote": "Bright gold means three things",
+    "is_new": true,
+    "cause": "NEW:no-intuitive-check-pass",
+    "cause_note": "One symbol for two jobs not caught",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "check 13",
+    "finding": "Nothing explains page-menu hands/dots or leaving Zen",
+    "severity": "CONCERN",
+    "quote": "nothing explains the hands and dots on the page menu",
+    "is_new": true,
+    "cause": "NEW:no-intuitive-check-pass",
+    "cause_note": "Teaching-in-place missing",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "check 17",
+    "finding": "No plain-version comparison; looks judged by eye only",
+    "severity": "CONCERN",
+    "quote": "the spec has no plain-version comparison",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Verification plan cannot separate looks from usability",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "check 18",
+    "finding": "No list of tasks that must need zero learning",
+    "severity": "CONCERN",
+    "quote": "The spec has no list of tasks that must need no learning",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Which tasks need zero gap is Jackson's call; not asked",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "canvas-1",
+    "finding": "Canvas menu starts open; A182 says collapsed",
+    "severity": "canvas vs spec",
+    "quote": "Menu starts open (Main.dc.html:151, `menu: true`); A182 says collapsed.",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Canvas contradicts spec",
+    "knowable_then": "yes: both files in hand"
+   },
+   {
+    "id": "canvas-2",
+    "finding": "No notifications button though A92 and A412",
+    "severity": "canvas vs spec",
+    "quote": "No notifications button (A92, A412 lists six header buttons; the canvas has five).",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Canvas contradicts spec",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "canvas-3",
+    "finding": "Settings opens only a toast; A292 says settings show",
+    "severity": "canvas vs spec",
+    "quote": "Settings opens only a \"Not built yet\" toast",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Canvas contradicts spec",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "canvas-4",
+    "finding": "No moon shown; A53/A186 require sun by day, moon by night",
+    "severity": "canvas vs spec",
+    "quote": "Day/night and centre buttons never show a moon",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Canvas contradicts spec",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "canvas-5",
+    "finding": "Zen: any click leaves; button full white; spec says Esc or button, ~35%",
+    "severity": "canvas vs spec",
+    "quote": "Zen: any click leaves it",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Canvas contradicts spec",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "canvas-6",
+    "finding": "Whole widget is one link; A77/A78 describe clicks on Advisory lines",
+    "severity": "canvas vs spec",
+    "quote": "Whole widget is one link",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Canvas contradicts spec",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "canvas-7",
+    "finding": "No widget age or haze; widgets hold one placeholder line",
+    "severity": "canvas vs spec",
+    "quote": "No widget age or haze item drawn",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Canvas contradicts spec",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "canvas-8",
+    "finding": "Gold greeting caption vs A364/A367; 11-12px labels vs A374",
+    "severity": "canvas vs spec",
+    "quote": "Greeting caption is gold text",
+    "is_new": true,
+    "cause": "J",
+    "cause_note": "Canvas contradicts spec",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "not-opened",
+    "finding": "Spec lines 187-434 and build plan not opened by reviewer",
+    "severity": "reviewer limit",
+    "quote": "Spec lines 187 to 434 and the build plan were not opened",
+    "is_new": true,
+    "cause": "NEW:reviewer-coverage-gap",
+    "cause_note": "Reviewer scope narrow; not a drafter defect",
+    "knowable_then": "unclear: reviewer limit, not draft defect"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-squire-refresh-status-review.md",
+  "reviewed": "Squire refresh status in new home (frontend refreshStatus/useHomeData/WidgetContent); review plus recheck after fixes",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Refused start shows OLD server failure instead of real reason",
+    "severity": "MEDIUM",
+    "quote": "a refused/failed start shows an OLD server failure instead of the real reason",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Tests did not cover click failing over stale server failed state",
+    "knowable_then": "yes: 400 tests passed but no such case"
+   },
+   {
+    "id": "2",
+    "finding": "Click-started run ending interrupted shows 'failed' text; old line lost",
+    "severity": "MEDIUM",
+    "quote": "Old page showed \"Refresh was interrupted\"",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Port claimed to match old page; interrupted path not exercised",
+    "knowable_then": "yes: old page code in hand"
+   },
+   {
+    "id": "3",
+    "finding": "Click failure not remembered in lastFailure as old page did",
+    "severity": "MEDIUM",
+    "quote": "nothing goes to localStorage/lastFailure",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Contract line 'failure remembered' had no test",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "4",
+    "finding": "'Finished' and 'Most recent refresh' disagree until reload",
+    "severity": "LOW-MEDIUM",
+    "quote": "\"Finished <new>\" beside \"Most recent refresh: <old dash.generated>\"",
+    "is_new": true,
+    "cause": "NEW:ordering-race",
+    "cause_note": "Two sources updated at different times; not considered",
+    "knowable_then": "yes: load() order readable"
+   },
+   {
+    "id": "5",
+    "finding": "Missing 'Started' line at click time",
+    "severity": "LOW",
+    "quote": "only \"Still working\" and \"No step-by-step updates\"",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Old page set started=now; port omitted",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "6",
+    "finding": "mark pill never rendered",
+    "severity": "LOW",
+    "quote": "Refresh() in WidgetContent.tsx:61-88 does not render view.mark",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Test 'not carried by color alone' passes while mark invisible",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "7",
+    "finding": "Duplicate React key risk key={l}",
+    "severity": "LOW",
+    "quote": "key={l}",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Used non-unique key without considering duplicates",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "8",
+    "finding": "Stale failed phase sticks after later ok",
+    "severity": "LOW",
+    "quote": "stays after the run later ends ok",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "Preference order of client vs server state introduced it",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "9",
+    "finding": "Interval cleanup unproven (mutation M2 survived)",
+    "severity": "TEST GAP",
+    "quote": "M2 remove clearInterval cleanup -> SURVIVED (399 pass)",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "No test fails if clearInterval is removed",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "recheck-1",
+    "finding": "New: follow-on-open path never records a failure it sees; widget stuck 'Refreshing' forever",
+    "severity": "MEDIUM",
+    "quote": "new, caused by the change",
+    "is_new": true,
+    "cause": "B",
+    "cause_note": "Fix for finding 1/8 made server state win; load() lacks onStatus on failed follow",
+    "knowable_then": "yes: refresh() already had the fix, load() was the twin"
+   },
+   {
+    "id": "recheck-2",
+    "finding": "Mutation M5 (old terminal status guard) survived",
+    "severity": "LOW",
+    "quote": "mutation M5",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Guard has no failing test",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "recheck-3",
+    "finding": "M4 caught only by two HomeApp tests, not unit test",
+    "severity": "LOW",
+    "quote": "M4",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Coverage only at integration level",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "recheck-4",
+    "finding": "key={i} fix has no test",
+    "severity": "LOW",
+    "quote": "Low risk; fix by a test with two identical source lines",
+    "is_new": false,
+    "cause": "H",
+    "cause_note": "Fix without test",
+    "knowable_then": "yes",
+    "repeat_of": "first review finding 7"
+   },
+   {
+    "id": "recheck-5",
+    "finding": "Finding 4 (Finished vs Most recent) rightly left but persists if reload fails",
+    "severity": "LOW",
+    "quote": "RIGHTLY LEFT, only if the reload fails",
+    "is_new": false,
+    "cause": "NEW:known-limit-accepted",
+    "cause_note": "Accepted limit; not a defect",
+    "knowable_then": "unclear: author chose to leave it",
+    "repeat_of": "first review finding 4"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-station-map-mvp-review.md",
+  "reviewed": "station map MVP spike (check_station_map.py, station-map.json); draft number not stated",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "B1",
+    "finding": "Two 'why' quotes do not support their station (Phase 3 under Write the plan; Phase 4 under Challenge)",
+    "severity": "blocking",
+    "quote": "Two \"why\" quotes do not support their station",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quote placed under a station it does not support; checker does text match only",
+    "knowable_then": "yes: quotes readable in source"
+   },
+   {
+    "id": "B2",
+    "finding": "Reviewer's placement check not blind; run placements are one-reader",
+    "severity": "blocking",
+    "quote": "This review's placement check is not blind",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Placement check not independent; cannot fail on reader bias",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "weak",
+    "finding": "Weak support: heading-only quotes (Phase 1,2,5,6,7; 'Carpathy discipline' for Build)",
+    "severity": "none given",
+    "quote": "Weak (heading only)",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Cited headings rather than text supporting the station",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "unsourced",
+    "finding": "Owner, exit_check, does, skills choices have no cited source",
+    "severity": "none given",
+    "quote": "Unsourced: owner, exit_check, does, skills choices have no cited source",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Fields written without a cited source",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "engineer-type-map-task-01-check.md",
+  "reviewed": "engineer-type-map Task 1 files (wgu-program-courses.md, pay-sources.md); draft number not stated",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "'job growth' literal phrase in pay-sources.md line 17 (negation)",
+    "severity": "optional",
+    "quote": "contains the literal phrase \"job growth\"",
+    "is_new": true,
+    "cause": "H",
+    "cause_note": "Banned-phrase gate would trip on a negation",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "2",
+    "finding": "$67.45/hour taken from Quick Facts box but row links Pay tab",
+    "severity": "fix",
+    "quote": "The $67.45 comes from the page's Quick Facts box, not the Pay tab",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Cited a source tab that does not contain the figure",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "3",
+    "finding": "Levels.fyi exact figures confirmed only via WebFetch summary; raw HTML rounded",
+    "severity": "fix",
+    "quote": "exact values come from the visible page text via WebFetch",
+    "is_new": true,
+    "cause": "A",
+    "cause_note": "Exact figures not noted as summary-derived",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "handoff-check-squire-2026-11-04.md",
+  "reviewed": "Squire handoff HANDOVER-2026-11-04.md and COMPACT-PROMPTS.md",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Handover names DL1 appendices without folder",
+    "severity": "wording note",
+    "quote": "They are in `workspace/scratch/`",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Path given without folder",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "g1",
+    "finding": "Company-terms key does not exist; name and shape not stated",
+    "severity": "gap",
+    "quote": "The \"company-terms key\" does not exist yet.",
+    "is_new": true,
+    "cause": "D",
+    "cause_note": "Key design is a choice not stated or marked 'mine'",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "g2",
+    "finding": "Two company terms not stated or where to read them",
+    "severity": "gap",
+    "quote": "The two company terms are not stated",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Needed input omitted for a fresh agent",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "g3",
+    "finding": "'all' mode does not exist; command shape not stated",
+    "severity": "acceptable",
+    "quote": "The \"all\" mode does not exist",
+    "is_new": true,
+    "cause": "NEW:task-statement-only",
+    "cause_note": "Task itself; reviewer calls acceptable",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "g4",
+    "finding": "'Done: real count above 0' gives no way to run without printing work names",
+    "severity": "gap",
+    "quote": "gives no way to run the real count without printing work names",
+    "is_new": true,
+    "cause": "C",
+    "cause_note": "Done criterion not runnable safely",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "g5",
+    "finding": "Allowlist location for KITT/Glean not stated",
+    "severity": "gap",
+    "quote": "the handover does not say where allowed aliases live",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Where aliases live left out",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "g6",
+    "finding": "Agent's withdrawn claims in quote marks not marked as agent claims",
+    "severity": "clarity gap",
+    "quote": "They are not marked as agent claims in quotation form",
+    "is_new": true,
+    "cause": "F",
+    "cause_note": "Quoted strings that are not his words, without label",
+    "knowable_then": "yes"
+   },
+   {
+    "id": "note",
+    "finding": "Wrapper shell in pgrep list could be mistaken for second server",
+    "severity": "note",
+    "quote": "a fresh agent should not read the wrapper as a second server",
+    "is_new": true,
+    "cause": "E",
+    "cause_note": "Process list lacks wrapper note",
+    "knowable_then": "yes"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "handoff-coldstart-2026-11-04/answer-key.md",
+  "reviewed": "answer key for a cold-start handoff test (Q1-Q15)",
+  "receipt_date": "2026-11-04",
+  "findings": [],
+  "no_findings_reason": "Answer key, written before the test; lists expected answers, raises no review findings."
+ },
+ {
+  "receipt": "handoff-coldstart-2026-11-04/answer-key.md5",
+  "reviewed": "md5 of the answer key",
+  "receipt_date": "2026-11-04",
+  "findings": [],
+  "no_findings_reason": "A single md5 hash line; no findings."
+ }
+]

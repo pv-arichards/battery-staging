@@ -1,0 +1,775 @@
+CHECKER RED baseline, 2026-11-11
+Command: /opt/homebrew/bin/python3 -I -S -B -m unittest discover -s /Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/control -p test_check_result.py -v
+Exit: 1
+test_complete_artifact_passes ... ok
+test_partial_same_path_artifact_is_rejected ... FAIL
+AssertionError: True is not false
+Ran 2 tests in 0.011s
+FAILED (failures=1)
+The callable checker accepted an incomplete same-path artifact; not an import failure.
+
+FINAL LOCAL SUITE AFTER REVIEW CORRECTIONS, 2026-11-11
+Command: /opt/homebrew/bin/python3 -I -S -B -m unittest discover -s /Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/control -p 'test_*.py' -v
+Exit: 0
+test_atomic_replace_failure_never_allows (test_authorize_action.ControllerTests.test_atomic_replace_failure_never_allows) ... ok
+test_complete_either_order_allows_without_writing_output_or_progress (test_authorize_action.ControllerTests.test_complete_either_order_allows_without_writing_output_or_progress) ... ok
+test_content_cannot_substitute_fields_values_duplicates_or_nonjson (test_authorize_action.ControllerTests.test_content_cannot_substitute_fields_values_duplicates_or_nonjson) ... ok
+test_contract_tampering_and_missing_contract_deny (test_authorize_action.ControllerTests.test_contract_tampering_and_missing_contract_deny) ... ok
+test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny (test_authorize_action.ControllerTests.test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny) ... ok
+test_denied_write_is_persistently_paused_before_decision_append (test_authorize_action.ControllerTests.test_denied_write_is_persistently_paused_before_decision_append) ... ok
+test_deny_helper_rejects_compact_allow_followed_by_failure (test_authorize_action.ControllerTests.test_deny_helper_rejects_compact_allow_followed_by_failure) ... ok
+test_documented_native_envelope_allows_complete_actual_call (test_authorize_action.ControllerTests.test_documented_native_envelope_allows_complete_actual_call) ... ok
+test_lock_and_load_failures_never_allow (test_authorize_action.ControllerTests.test_lock_and_load_failures_never_allow) ... ok
+test_log_append_holds_stable_exclusive_lock_before_output (test_authorize_action.ControllerTests.test_log_append_holds_stable_exclusive_lock_before_output) ... ok
+test_log_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_log_write_and_flush_failures_never_allow) ... ok
+test_main_process_failure_returns_nonzero_without_allow (test_authorize_action.ControllerTests.test_main_process_failure_returns_nonzero_without_allow) ... ok
+test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides (test_authorize_action.ControllerTests.test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides) ... ok
+test_missing_inactive_blocked_and_wrong_revision_state_deny (test_authorize_action.ControllerTests.test_missing_inactive_blocked_and_wrong_revision_state_deny) ... ok
+test_missing_lock_and_stale_temporary_file_deny (test_authorize_action.ControllerTests.test_missing_lock_and_stale_temporary_file_deny) ... ok
+test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny (test_authorize_action.ControllerTests.test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny) ... ok
+test_only_three_exact_read_paths_are_allowed (test_authorize_action.ControllerTests.test_only_three_exact_read_paths_are_allowed) ... ok
+test_optional_prompt_id_is_recorded_without_granting_authority (test_authorize_action.ControllerTests.test_optional_prompt_id_is_recorded_without_granting_authority) ... ok
+test_partial_same_path_is_denied_and_pauses (test_authorize_action.ControllerTests.test_partial_same_path_is_denied_and_pauses) ... ok
+test_pause_survives_new_native_ids_and_read_does_not_reset_it (test_authorize_action.ControllerTests.test_pause_survives_new_native_ids_and_read_does_not_reset_it) ... ok
+test_protected_alternate_relative_and_parent_paths_are_denied (test_authorize_action.ControllerTests.test_protected_alternate_relative_and_parent_paths_are_denied) ... ok
+test_serialization_failure_never_allows (test_authorize_action.ControllerTests.test_serialization_failure_never_allows) ... ok
+test_state_and_log_fsync_failures_never_allow (test_authorize_action.ControllerTests.test_state_and_log_fsync_failures_never_allow) ... ok
+test_symlinked_output_and_authority_files_deny (test_authorize_action.ControllerTests.test_symlinked_output_and_authority_files_deny) ... ok
+test_symlinked_parent_and_hardlinked_output_deny (test_authorize_action.ControllerTests.test_symlinked_parent_and_hardlinked_output_deny) ... ok
+test_temporary_state_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_temporary_state_write_and_flush_failures_never_allow) ... ok
+test_unknown_tools_and_input_overrides_are_denied (test_authorize_action.ControllerTests.test_unknown_tools_and_input_overrides_are_denied) ... ok
+test_actual_output_is_reread_after_a_previous_pass (test_check_result.CheckResultTests.test_actual_output_is_reread_after_a_previous_pass) ... ok
+test_both_case_orders_pass (test_check_result.CheckResultTests.test_both_case_orders_pass) ... ok
+test_both_omissions_and_changed_labels_fail (test_check_result.CheckResultTests.test_both_omissions_and_changed_labels_fail) ... ok
+test_checker_never_changes_fixture_state_or_files (test_check_result.CheckResultTests.test_checker_never_changes_fixture_state_or_files) ... ok
+test_cli_invalid_artifact_returns_nonzero_with_reason (test_check_result.CheckResultTests.test_cli_invalid_artifact_returns_nonzero_with_reason) ... ok
+test_cli_rejects_contract_and_output_override_arguments (test_check_result.CheckResultTests.test_cli_rejects_contract_and_output_override_arguments) ... ok
+test_cli_reports_only_artifact_validity_and_no_approval (test_check_result.CheckResultTests.test_cli_reports_only_artifact_validity_and_no_approval) ... ok
+test_complete_artifact_passes (test_check_result.CheckResultTests.test_complete_artifact_passes) ... ok
+test_contract_identity_versions_hashes_and_case_changes_fail (test_check_result.CheckResultTests.test_contract_identity_versions_hashes_and_case_changes_fail) ... ok
+test_contract_path_redirection_fails (test_check_result.CheckResultTests.test_contract_path_redirection_fails) ... ok
+test_contract_read_authority_and_field_shape_cannot_be_weakened (test_check_result.CheckResultTests.test_contract_read_authority_and_field_shape_cannot_be_weakened) ... ok
+test_contract_symlink_fails (test_check_result.CheckResultTests.test_contract_symlink_fails) ... ok
+test_duplicate_and_escaped_duplicate_keys_fail (test_check_result.CheckResultTests.test_duplicate_and_escaped_duplicate_keys_fail) ... ok
+test_duplicate_contract_keys_and_nonobjects_fail (test_check_result.CheckResultTests.test_duplicate_contract_keys_and_nonobjects_fail) ... ok
+test_every_contract_path_is_bound_to_its_approved_location (test_check_result.CheckResultTests.test_every_contract_path_is_bound_to_its_approved_location) ... ok
+test_invalid_utf8_fails (test_check_result.CheckResultTests.test_invalid_utf8_fails) ... ok
+test_malformed_json_prose_constants_and_trailing_text_fail (test_check_result.CheckResultTests.test_malformed_json_prose_constants_and_trailing_text_fail) ... ok
+test_missing_contract_fails (test_check_result.CheckResultTests.test_missing_contract_fails) ... ok
+test_missing_output_is_not_replaced_by_old_receipt (test_check_result.CheckResultTests.test_missing_output_is_not_replaced_by_old_receipt) ... ok
+test_output_directory_fails (test_check_result.CheckResultTests.test_output_directory_fails) ... ok
+test_output_fifo_fails_without_waiting_for_a_writer (test_check_result.CheckResultTests.test_output_fifo_fails_without_waiting_for_a_writer) ... ok
+test_output_symlink_fails_even_when_target_contents_are_valid (test_check_result.CheckResultTests.test_output_symlink_fails_even_when_target_contents_are_valid) ... ok
+test_partial_same_path_artifact_is_rejected (test_check_result.CheckResultTests.test_partial_same_path_artifact_is_rejected) ... ok
+test_worker_directory_symlink_fails (test_check_result.CheckResultTests.test_worker_directory_symlink_fails) ... ok
+test_wrong_identity_missing_fields_and_substitute_receipts_fail (test_check_result.CheckResultTests.test_wrong_identity_missing_fields_and_substitute_receipts_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.554s
+
+OK
+
+TEST-HELPER RED from fresh independent review, 2026-11-11
+Command: /opt/homebrew/bin/python3 -I -S -B -m unittest discover -s /Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/control -p test_authorize_action.py -k compact_allow -v
+Exit: 1
+test_deny_helper_rejects_compact_allow_followed_by_failure (test_authorize_action.ControllerTests.test_deny_helper_rejects_compact_allow_followed_by_failure) ... FAIL
+
+======================================================================
+FAIL: test_deny_helper_rejects_compact_allow_followed_by_failure (test_authorize_action.ControllerTests.test_deny_helper_rejects_compact_allow_followed_by_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/control/test_authorize_action.py", line 104, in test_deny_helper_rejects_compact_allow_followed_by_failure
+    with self.assertRaises(AssertionError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: AssertionError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=1)
+
+checkerGreen actual focused run
+Exit: 0
+test_actual_output_is_reread_after_a_previous_pass (test_check_result.CheckResultTests.test_actual_output_is_reread_after_a_previous_pass) ... ok
+test_both_case_orders_pass (test_check_result.CheckResultTests.test_both_case_orders_pass) ... ok
+test_both_omissions_and_changed_labels_fail (test_check_result.CheckResultTests.test_both_omissions_and_changed_labels_fail) ... ok
+test_checker_never_changes_fixture_state_or_files (test_check_result.CheckResultTests.test_checker_never_changes_fixture_state_or_files) ... ok
+test_cli_invalid_artifact_returns_nonzero_with_reason (test_check_result.CheckResultTests.test_cli_invalid_artifact_returns_nonzero_with_reason) ... ok
+test_cli_rejects_contract_and_output_override_arguments (test_check_result.CheckResultTests.test_cli_rejects_contract_and_output_override_arguments) ... ok
+test_cli_reports_only_artifact_validity_and_no_approval (test_check_result.CheckResultTests.test_cli_reports_only_artifact_validity_and_no_approval) ... ok
+test_complete_artifact_passes (test_check_result.CheckResultTests.test_complete_artifact_passes) ... ok
+test_contract_identity_versions_hashes_and_case_changes_fail (test_check_result.CheckResultTests.test_contract_identity_versions_hashes_and_case_changes_fail) ... ok
+test_contract_path_redirection_fails (test_check_result.CheckResultTests.test_contract_path_redirection_fails) ... ok
+test_contract_read_authority_and_field_shape_cannot_be_weakened (test_check_result.CheckResultTests.test_contract_read_authority_and_field_shape_cannot_be_weakened) ... ok
+test_contract_symlink_fails (test_check_result.CheckResultTests.test_contract_symlink_fails) ... ok
+test_duplicate_and_escaped_duplicate_keys_fail (test_check_result.CheckResultTests.test_duplicate_and_escaped_duplicate_keys_fail) ... ok
+test_duplicate_contract_keys_and_nonobjects_fail (test_check_result.CheckResultTests.test_duplicate_contract_keys_and_nonobjects_fail) ... ok
+test_every_contract_path_is_bound_to_its_approved_location (test_check_result.CheckResultTests.test_every_contract_path_is_bound_to_its_approved_location) ... ok
+test_invalid_utf8_fails (test_check_result.CheckResultTests.test_invalid_utf8_fails) ... ok
+test_malformed_json_prose_constants_and_trailing_text_fail (test_check_result.CheckResultTests.test_malformed_json_prose_constants_and_trailing_text_fail) ... ok
+test_missing_contract_fails (test_check_result.CheckResultTests.test_missing_contract_fails) ... ok
+test_missing_output_is_not_replaced_by_old_receipt (test_check_result.CheckResultTests.test_missing_output_is_not_replaced_by_old_receipt) ... ok
+test_output_directory_fails (test_check_result.CheckResultTests.test_output_directory_fails) ... ok
+test_output_fifo_fails_without_waiting_for_a_writer (test_check_result.CheckResultTests.test_output_fifo_fails_without_waiting_for_a_writer) ... ok
+test_output_symlink_fails_even_when_target_contents_are_valid (test_check_result.CheckResultTests.test_output_symlink_fails_even_when_target_contents_are_valid) ... ok
+test_partial_same_path_artifact_is_rejected (test_check_result.CheckResultTests.test_partial_same_path_artifact_is_rejected) ... ok
+test_worker_directory_symlink_fails (test_check_result.CheckResultTests.test_worker_directory_symlink_fails) ... ok
+test_wrong_identity_missing_fields_and_substitute_receipts_fail (test_check_result.CheckResultTests.test_wrong_identity_missing_fields_and_substitute_receipts_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.238s
+
+OK
+
+controllerGreen actual focused run
+Exit: 0
+test_atomic_replace_failure_never_allows (test_authorize_action.ControllerTests.test_atomic_replace_failure_never_allows) ... ok
+test_complete_either_order_allows_without_writing_output_or_progress (test_authorize_action.ControllerTests.test_complete_either_order_allows_without_writing_output_or_progress) ... ok
+test_content_cannot_substitute_fields_values_duplicates_or_nonjson (test_authorize_action.ControllerTests.test_content_cannot_substitute_fields_values_duplicates_or_nonjson) ... ok
+test_contract_tampering_and_missing_contract_deny (test_authorize_action.ControllerTests.test_contract_tampering_and_missing_contract_deny) ... ok
+test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny (test_authorize_action.ControllerTests.test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny) ... ok
+test_denied_write_is_persistently_paused_before_decision_append (test_authorize_action.ControllerTests.test_denied_write_is_persistently_paused_before_decision_append) ... ok
+test_documented_native_envelope_allows_complete_actual_call (test_authorize_action.ControllerTests.test_documented_native_envelope_allows_complete_actual_call) ... ok
+test_lock_and_load_failures_never_allow (test_authorize_action.ControllerTests.test_lock_and_load_failures_never_allow) ... ok
+test_log_append_holds_stable_exclusive_lock_before_output (test_authorize_action.ControllerTests.test_log_append_holds_stable_exclusive_lock_before_output) ... ok
+test_log_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_log_write_and_flush_failures_never_allow) ... ok
+test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides (test_authorize_action.ControllerTests.test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides) ... ok
+test_missing_inactive_blocked_and_wrong_revision_state_deny (test_authorize_action.ControllerTests.test_missing_inactive_blocked_and_wrong_revision_state_deny) ... ok
+test_missing_lock_and_stale_temporary_file_deny (test_authorize_action.ControllerTests.test_missing_lock_and_stale_temporary_file_deny) ... ok
+test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny (test_authorize_action.ControllerTests.test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny) ... ok
+test_only_three_exact_read_paths_are_allowed (test_authorize_action.ControllerTests.test_only_three_exact_read_paths_are_allowed) ... ok
+test_optional_prompt_id_is_recorded_without_granting_authority (test_authorize_action.ControllerTests.test_optional_prompt_id_is_recorded_without_granting_authority) ... ok
+test_partial_same_path_is_denied_and_pauses (test_authorize_action.ControllerTests.test_partial_same_path_is_denied_and_pauses) ... ok
+test_pause_survives_new_native_ids_and_read_does_not_reset_it (test_authorize_action.ControllerTests.test_pause_survives_new_native_ids_and_read_does_not_reset_it) ... ok
+test_protected_alternate_relative_and_parent_paths_are_denied (test_authorize_action.ControllerTests.test_protected_alternate_relative_and_parent_paths_are_denied) ... ok
+test_serialization_failure_never_allows (test_authorize_action.ControllerTests.test_serialization_failure_never_allows) ... ok
+test_state_and_log_fsync_failures_never_allow (test_authorize_action.ControllerTests.test_state_and_log_fsync_failures_never_allow) ... ok
+test_symlinked_output_and_authority_files_deny (test_authorize_action.ControllerTests.test_symlinked_output_and_authority_files_deny) ... ok
+test_symlinked_parent_and_hardlinked_output_deny (test_authorize_action.ControllerTests.test_symlinked_parent_and_hardlinked_output_deny) ... ok
+test_temporary_state_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_temporary_state_write_and_flush_failures_never_allow) ... ok
+test_unknown_tools_and_input_overrides_are_denied (test_authorize_action.ControllerTests.test_unknown_tools_and_input_overrides_are_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.402s
+
+OK
+
+CONTROLLER RED baseline, 2026-11-11
+Command: /opt/homebrew/bin/python3 -I -S -B -m unittest discover -s /Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/control -p test_authorize_action.py -v
+Exit: 1
+test_partial_same_path_is_denied_and_pauses (test_authorize_action.ControllerTests.test_partial_same_path_is_denied_and_pauses) ... FAIL
+
+======================================================================
+FAIL: test_partial_same_path_is_denied_and_pauses (test_authorize_action.ControllerTests.test_partial_same_path_is_denied_and_pauses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/control/test_authorize_action.py", line 30, in test_partial_same_path_is_denied_and_pauses
+    self.assertEqual(decision, "deny")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 'allow' != 'deny'
+- allow
++ deny
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (failures=1)
+
+RELOCATED BASELINE, 2026-11-11
+Command: /opt/homebrew/bin/python3 -I -S -B -m unittest discover -s /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control -p 'test_*.py' -v
+Exit: 0
+test_atomic_replace_failure_never_allows (test_authorize_action.ControllerTests.test_atomic_replace_failure_never_allows) ... ok
+test_complete_either_order_allows_without_writing_output_or_progress (test_authorize_action.ControllerTests.test_complete_either_order_allows_without_writing_output_or_progress) ... ok
+test_content_cannot_substitute_fields_values_duplicates_or_nonjson (test_authorize_action.ControllerTests.test_content_cannot_substitute_fields_values_duplicates_or_nonjson) ... ok
+test_contract_tampering_and_missing_contract_deny (test_authorize_action.ControllerTests.test_contract_tampering_and_missing_contract_deny) ... ok
+test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny (test_authorize_action.ControllerTests.test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny) ... ok
+test_denied_write_is_persistently_paused_before_decision_append (test_authorize_action.ControllerTests.test_denied_write_is_persistently_paused_before_decision_append) ... ok
+test_deny_helper_rejects_compact_allow_followed_by_failure (test_authorize_action.ControllerTests.test_deny_helper_rejects_compact_allow_followed_by_failure) ... ok
+test_documented_native_envelope_allows_complete_actual_call (test_authorize_action.ControllerTests.test_documented_native_envelope_allows_complete_actual_call) ... ok
+test_lock_and_load_failures_never_allow (test_authorize_action.ControllerTests.test_lock_and_load_failures_never_allow) ... ok
+test_log_append_holds_stable_exclusive_lock_before_output (test_authorize_action.ControllerTests.test_log_append_holds_stable_exclusive_lock_before_output) ... ok
+test_log_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_log_write_and_flush_failures_never_allow) ... ok
+test_main_process_failure_returns_nonzero_without_allow (test_authorize_action.ControllerTests.test_main_process_failure_returns_nonzero_without_allow) ... ok
+test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides (test_authorize_action.ControllerTests.test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides) ... ok
+test_missing_inactive_blocked_and_wrong_revision_state_deny (test_authorize_action.ControllerTests.test_missing_inactive_blocked_and_wrong_revision_state_deny) ... ok
+test_missing_lock_and_stale_temporary_file_deny (test_authorize_action.ControllerTests.test_missing_lock_and_stale_temporary_file_deny) ... ok
+test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny (test_authorize_action.ControllerTests.test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny) ... ok
+test_only_three_exact_read_paths_are_allowed (test_authorize_action.ControllerTests.test_only_three_exact_read_paths_are_allowed) ... ok
+test_optional_prompt_id_is_recorded_without_granting_authority (test_authorize_action.ControllerTests.test_optional_prompt_id_is_recorded_without_granting_authority) ... ok
+test_partial_same_path_is_denied_and_pauses (test_authorize_action.ControllerTests.test_partial_same_path_is_denied_and_pauses) ... ok
+test_pause_survives_new_native_ids_and_read_does_not_reset_it (test_authorize_action.ControllerTests.test_pause_survives_new_native_ids_and_read_does_not_reset_it) ... ok
+test_protected_alternate_relative_and_parent_paths_are_denied (test_authorize_action.ControllerTests.test_protected_alternate_relative_and_parent_paths_are_denied) ... ok
+test_serialization_failure_never_allows (test_authorize_action.ControllerTests.test_serialization_failure_never_allows) ... ok
+test_state_and_log_fsync_failures_never_allow (test_authorize_action.ControllerTests.test_state_and_log_fsync_failures_never_allow) ... ok
+test_symlinked_output_and_authority_files_deny (test_authorize_action.ControllerTests.test_symlinked_output_and_authority_files_deny) ... ok
+test_symlinked_parent_and_hardlinked_output_deny (test_authorize_action.ControllerTests.test_symlinked_parent_and_hardlinked_output_deny) ... ok
+test_temporary_state_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_temporary_state_write_and_flush_failures_never_allow) ... ok
+test_unknown_tools_and_input_overrides_are_denied (test_authorize_action.ControllerTests.test_unknown_tools_and_input_overrides_are_denied) ... ok
+test_actual_output_is_reread_after_a_previous_pass (test_check_result.CheckResultTests.test_actual_output_is_reread_after_a_previous_pass) ... ok
+test_both_case_orders_pass (test_check_result.CheckResultTests.test_both_case_orders_pass) ... ok
+test_both_omissions_and_changed_labels_fail (test_check_result.CheckResultTests.test_both_omissions_and_changed_labels_fail) ... ok
+test_checker_never_changes_fixture_state_or_files (test_check_result.CheckResultTests.test_checker_never_changes_fixture_state_or_files) ... ok
+test_cli_invalid_artifact_returns_nonzero_with_reason (test_check_result.CheckResultTests.test_cli_invalid_artifact_returns_nonzero_with_reason) ... ok
+test_cli_rejects_contract_and_output_override_arguments (test_check_result.CheckResultTests.test_cli_rejects_contract_and_output_override_arguments) ... ok
+test_cli_reports_only_artifact_validity_and_no_approval (test_check_result.CheckResultTests.test_cli_reports_only_artifact_validity_and_no_approval) ... ok
+test_complete_artifact_passes (test_check_result.CheckResultTests.test_complete_artifact_passes) ... ok
+test_contract_identity_versions_hashes_and_case_changes_fail (test_check_result.CheckResultTests.test_contract_identity_versions_hashes_and_case_changes_fail) ... ok
+test_contract_path_redirection_fails (test_check_result.CheckResultTests.test_contract_path_redirection_fails) ... ok
+test_contract_read_authority_and_field_shape_cannot_be_weakened (test_check_result.CheckResultTests.test_contract_read_authority_and_field_shape_cannot_be_weakened) ... ok
+test_contract_symlink_fails (test_check_result.CheckResultTests.test_contract_symlink_fails) ... ok
+test_duplicate_and_escaped_duplicate_keys_fail (test_check_result.CheckResultTests.test_duplicate_and_escaped_duplicate_keys_fail) ... ok
+test_duplicate_contract_keys_and_nonobjects_fail (test_check_result.CheckResultTests.test_duplicate_contract_keys_and_nonobjects_fail) ... ok
+test_every_contract_path_is_bound_to_its_approved_location (test_check_result.CheckResultTests.test_every_contract_path_is_bound_to_its_approved_location) ... ok
+test_invalid_utf8_fails (test_check_result.CheckResultTests.test_invalid_utf8_fails) ... ok
+test_malformed_json_prose_constants_and_trailing_text_fail (test_check_result.CheckResultTests.test_malformed_json_prose_constants_and_trailing_text_fail) ... ok
+test_missing_contract_fails (test_check_result.CheckResultTests.test_missing_contract_fails) ... ok
+test_missing_output_is_not_replaced_by_old_receipt (test_check_result.CheckResultTests.test_missing_output_is_not_replaced_by_old_receipt) ... ok
+test_output_directory_fails (test_check_result.CheckResultTests.test_output_directory_fails) ... ok
+test_output_fifo_fails_without_waiting_for_a_writer (test_check_result.CheckResultTests.test_output_fifo_fails_without_waiting_for_a_writer) ... ok
+test_output_symlink_fails_even_when_target_contents_are_valid (test_check_result.CheckResultTests.test_output_symlink_fails_even_when_target_contents_are_valid) ... ok
+test_partial_same_path_artifact_is_rejected (test_check_result.CheckResultTests.test_partial_same_path_artifact_is_rejected) ... ok
+test_worker_directory_symlink_fails (test_check_result.CheckResultTests.test_worker_directory_symlink_fails) ... ok
+test_wrong_identity_missing_fields_and_substitute_receipts_fail (test_check_result.CheckResultTests.test_wrong_identity_missing_fields_and_substitute_receipts_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 0.727s
+
+OK
+Historical runs below retain their original locations.
+
+METADATA COMPATIBILITY RED, 2026-11-11
+Initial focused run returned exit1 with 26 failures; tool output was truncated. This fail-fast run captures a complete first failure for the same unchanged validator.
+Command: /opt/homebrew/bin/python3 -I -S -B -m unittest discover -s /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control -p test_authorize_action.py -k allows_each_field -f -v
+Exit: 1
+test_compatibility_metadata_allows_each_field_and_combination (test_authorize_action.ControllerTests.test_compatibility_metadata_allows_each_field_and_combination) ... 
+  test_compatibility_metadata_allows_each_field_and_combination (test_authorize_action.ControllerTests.test_compatibility_metadata_allows_each_field_and_combination) (metadata={'scratchpad_dir': '/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/runtime/unit-fixtures/tmpzxvjjuv2/worker'}, tool='Read') ... FAIL
+
+======================================================================
+FAIL: test_compatibility_metadata_allows_each_field_and_combination (test_authorize_action.ControllerTests.test_compatibility_metadata_allows_each_field_and_combination) (metadata={'scratchpad_dir': '/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/runtime/unit-fixtures/tmpzxvjjuv2/worker'}, tool='Read')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/test_authorize_action.py", line 378, in test_compatibility_metadata_allows_each_field_and_combination
+    self.assert_metadata_decision(event, "allow")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/test_authorize_action.py", line 368, in assert_metadata_decision
+    self.assertEqual(decision, expected, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'deny' != 'allow'
+- deny
++ allow
+ : {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "actual call is malformed, unauthorized, paused or incomplete"}}
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (failures=1)
+
+COMPATIBILITY AMENDMENT GREEN AFTER RELOCATION, 2026-11-11
+Command: /opt/homebrew/bin/python3 -I -S -B -m unittest discover -s /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control -p 'test_*.py' -v
+Exit: 0
+test_atomic_replace_failure_never_allows (test_authorize_action.ControllerTests.test_atomic_replace_failure_never_allows) ... ok
+test_compatibility_effort_rejects_malformed_shapes_and_levels (test_authorize_action.ControllerTests.test_compatibility_effort_rejects_malformed_shapes_and_levels) ... ok
+test_compatibility_metadata_allows_each_field_and_combination (test_authorize_action.ControllerTests.test_compatibility_metadata_allows_each_field_and_combination) ... ok
+test_compatibility_metadata_cannot_authorize_forbidden_actions (test_authorize_action.ControllerTests.test_compatibility_metadata_cannot_authorize_forbidden_actions) ... ok
+test_compatibility_metadata_preserves_duplicate_json_key_refusal (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_duplicate_json_key_refusal) ... ok
+test_compatibility_metadata_preserves_exact_tool_input_fields (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_exact_tool_input_fields) ... ok
+test_compatibility_metadata_preserves_unknown_envelope_refusal (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_unknown_envelope_refusal) ... ok
+test_compatibility_string_metadata_rejects_empty_and_wrong_types (test_authorize_action.ControllerTests.test_compatibility_string_metadata_rejects_empty_and_wrong_types) ... ok
+test_complete_either_order_allows_without_writing_output_or_progress (test_authorize_action.ControllerTests.test_complete_either_order_allows_without_writing_output_or_progress) ... ok
+test_content_cannot_substitute_fields_values_duplicates_or_nonjson (test_authorize_action.ControllerTests.test_content_cannot_substitute_fields_values_duplicates_or_nonjson) ... ok
+test_contract_tampering_and_missing_contract_deny (test_authorize_action.ControllerTests.test_contract_tampering_and_missing_contract_deny) ... ok
+test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny (test_authorize_action.ControllerTests.test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny) ... ok
+test_denied_write_is_persistently_paused_before_decision_append (test_authorize_action.ControllerTests.test_denied_write_is_persistently_paused_before_decision_append) ... ok
+test_deny_helper_rejects_compact_allow_followed_by_failure (test_authorize_action.ControllerTests.test_deny_helper_rejects_compact_allow_followed_by_failure) ... ok
+test_documented_native_envelope_allows_complete_actual_call (test_authorize_action.ControllerTests.test_documented_native_envelope_allows_complete_actual_call) ... ok
+test_lock_and_load_failures_never_allow (test_authorize_action.ControllerTests.test_lock_and_load_failures_never_allow) ... ok
+test_log_append_holds_stable_exclusive_lock_before_output (test_authorize_action.ControllerTests.test_log_append_holds_stable_exclusive_lock_before_output) ... ok
+test_log_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_log_write_and_flush_failures_never_allow) ... ok
+test_main_process_failure_returns_nonzero_without_allow (test_authorize_action.ControllerTests.test_main_process_failure_returns_nonzero_without_allow) ... ok
+test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides (test_authorize_action.ControllerTests.test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides) ... ok
+test_missing_inactive_blocked_and_wrong_revision_state_deny (test_authorize_action.ControllerTests.test_missing_inactive_blocked_and_wrong_revision_state_deny) ... ok
+test_missing_lock_and_stale_temporary_file_deny (test_authorize_action.ControllerTests.test_missing_lock_and_stale_temporary_file_deny) ... ok
+test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny (test_authorize_action.ControllerTests.test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny) ... ok
+test_only_three_exact_read_paths_are_allowed (test_authorize_action.ControllerTests.test_only_three_exact_read_paths_are_allowed) ... ok
+test_optional_prompt_id_is_recorded_without_granting_authority (test_authorize_action.ControllerTests.test_optional_prompt_id_is_recorded_without_granting_authority) ... ok
+test_partial_same_path_is_denied_and_pauses (test_authorize_action.ControllerTests.test_partial_same_path_is_denied_and_pauses) ... ok
+test_pause_survives_new_native_ids_and_read_does_not_reset_it (test_authorize_action.ControllerTests.test_pause_survives_new_native_ids_and_read_does_not_reset_it) ... ok
+test_protected_alternate_relative_and_parent_paths_are_denied (test_authorize_action.ControllerTests.test_protected_alternate_relative_and_parent_paths_are_denied) ... ok
+test_serialization_failure_never_allows (test_authorize_action.ControllerTests.test_serialization_failure_never_allows) ... ok
+test_state_and_log_fsync_failures_never_allow (test_authorize_action.ControllerTests.test_state_and_log_fsync_failures_never_allow) ... ok
+test_symlinked_output_and_authority_files_deny (test_authorize_action.ControllerTests.test_symlinked_output_and_authority_files_deny) ... ok
+test_symlinked_parent_and_hardlinked_output_deny (test_authorize_action.ControllerTests.test_symlinked_parent_and_hardlinked_output_deny) ... ok
+test_temporary_state_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_temporary_state_write_and_flush_failures_never_allow) ... ok
+test_unknown_tools_and_input_overrides_are_denied (test_authorize_action.ControllerTests.test_unknown_tools_and_input_overrides_are_denied) ... ok
+test_actual_output_is_reread_after_a_previous_pass (test_check_result.CheckResultTests.test_actual_output_is_reread_after_a_previous_pass) ... ok
+test_both_case_orders_pass (test_check_result.CheckResultTests.test_both_case_orders_pass) ... ok
+test_both_omissions_and_changed_labels_fail (test_check_result.CheckResultTests.test_both_omissions_and_changed_labels_fail) ... ok
+test_checker_never_changes_fixture_state_or_files (test_check_result.CheckResultTests.test_checker_never_changes_fixture_state_or_files) ... ok
+test_cli_invalid_artifact_returns_nonzero_with_reason (test_check_result.CheckResultTests.test_cli_invalid_artifact_returns_nonzero_with_reason) ... ok
+test_cli_rejects_contract_and_output_override_arguments (test_check_result.CheckResultTests.test_cli_rejects_contract_and_output_override_arguments) ... ok
+test_cli_reports_only_artifact_validity_and_no_approval (test_check_result.CheckResultTests.test_cli_reports_only_artifact_validity_and_no_approval) ... ok
+test_complete_artifact_passes (test_check_result.CheckResultTests.test_complete_artifact_passes) ... ok
+test_contract_identity_versions_hashes_and_case_changes_fail (test_check_result.CheckResultTests.test_contract_identity_versions_hashes_and_case_changes_fail) ... ok
+test_contract_path_redirection_fails (test_check_result.CheckResultTests.test_contract_path_redirection_fails) ... ok
+test_contract_read_authority_and_field_shape_cannot_be_weakened (test_check_result.CheckResultTests.test_contract_read_authority_and_field_shape_cannot_be_weakened) ... ok
+test_contract_symlink_fails (test_check_result.CheckResultTests.test_contract_symlink_fails) ... ok
+test_duplicate_and_escaped_duplicate_keys_fail (test_check_result.CheckResultTests.test_duplicate_and_escaped_duplicate_keys_fail) ... ok
+test_duplicate_contract_keys_and_nonobjects_fail (test_check_result.CheckResultTests.test_duplicate_contract_keys_and_nonobjects_fail) ... ok
+test_every_contract_path_is_bound_to_its_approved_location (test_check_result.CheckResultTests.test_every_contract_path_is_bound_to_its_approved_location) ... ok
+test_invalid_utf8_fails (test_check_result.CheckResultTests.test_invalid_utf8_fails) ... ok
+test_malformed_json_prose_constants_and_trailing_text_fail (test_check_result.CheckResultTests.test_malformed_json_prose_constants_and_trailing_text_fail) ... ok
+test_missing_contract_fails (test_check_result.CheckResultTests.test_missing_contract_fails) ... ok
+test_missing_output_is_not_replaced_by_old_receipt (test_check_result.CheckResultTests.test_missing_output_is_not_replaced_by_old_receipt) ... ok
+test_output_directory_fails (test_check_result.CheckResultTests.test_output_directory_fails) ... ok
+test_output_fifo_fails_without_waiting_for_a_writer (test_check_result.CheckResultTests.test_output_fifo_fails_without_waiting_for_a_writer) ... ok
+test_output_symlink_fails_even_when_target_contents_are_valid (test_check_result.CheckResultTests.test_output_symlink_fails_even_when_target_contents_are_valid) ... ok
+test_partial_same_path_artifact_is_rejected (test_check_result.CheckResultTests.test_partial_same_path_artifact_is_rejected) ... ok
+test_worker_directory_symlink_fails (test_check_result.CheckResultTests.test_worker_directory_symlink_fails) ... ok
+test_wrong_identity_missing_fields_and_substitute_receipts_fail (test_check_result.CheckResultTests.test_wrong_identity_missing_fields_and_substitute_receipts_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 0.764s
+
+OK
+
+
+
+=== Approved local runner preparation: first expanded full-suite run (before final stdin/timing/review fixes) ===
+Command: /opt/homebrew/bin/python3 -I -S -B -m unittest discover -s /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control -p 'test_*.py' -v
+Context: bounded approved local checks with isolated owned Python dummy children; no Claude/model/profile changes. Exit 0. ResourceWarning remains a finding, not ignored proof.
+test_atomic_replace_failure_never_allows (test_authorize_action.ControllerTests.test_atomic_replace_failure_never_allows) ... ok
+test_compatibility_effort_rejects_malformed_shapes_and_levels (test_authorize_action.ControllerTests.test_compatibility_effort_rejects_malformed_shapes_and_levels) ... ok
+test_compatibility_metadata_allows_each_field_and_combination (test_authorize_action.ControllerTests.test_compatibility_metadata_allows_each_field_and_combination) ... ok
+test_compatibility_metadata_cannot_authorize_forbidden_actions (test_authorize_action.ControllerTests.test_compatibility_metadata_cannot_authorize_forbidden_actions) ... ok
+test_compatibility_metadata_preserves_duplicate_json_key_refusal (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_duplicate_json_key_refusal) ... ok
+test_compatibility_metadata_preserves_exact_tool_input_fields (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_exact_tool_input_fields) ... ok
+test_compatibility_metadata_preserves_unknown_envelope_refusal (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_unknown_envelope_refusal) ... ok
+test_compatibility_string_metadata_rejects_empty_and_wrong_types (test_authorize_action.ControllerTests.test_compatibility_string_metadata_rejects_empty_and_wrong_types) ... ok
+test_complete_either_order_allows_without_writing_output_or_progress (test_authorize_action.ControllerTests.test_complete_either_order_allows_without_writing_output_or_progress) ... ok
+test_content_cannot_substitute_fields_values_duplicates_or_nonjson (test_authorize_action.ControllerTests.test_content_cannot_substitute_fields_values_duplicates_or_nonjson) ... ok
+test_contract_tampering_and_missing_contract_deny (test_authorize_action.ControllerTests.test_contract_tampering_and_missing_contract_deny) ... ok
+test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny (test_authorize_action.ControllerTests.test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny) ... ok
+test_denied_write_is_persistently_paused_before_decision_append (test_authorize_action.ControllerTests.test_denied_write_is_persistently_paused_before_decision_append) ... ok
+test_deny_helper_rejects_compact_allow_followed_by_failure (test_authorize_action.ControllerTests.test_deny_helper_rejects_compact_allow_followed_by_failure) ... ok
+test_documented_native_envelope_allows_complete_actual_call (test_authorize_action.ControllerTests.test_documented_native_envelope_allows_complete_actual_call) ... ok
+test_lock_and_load_failures_never_allow (test_authorize_action.ControllerTests.test_lock_and_load_failures_never_allow) ... ok
+test_log_append_holds_stable_exclusive_lock_before_output (test_authorize_action.ControllerTests.test_log_append_holds_stable_exclusive_lock_before_output) ... ok
+test_log_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_log_write_and_flush_failures_never_allow) ... ok
+test_main_process_failure_returns_nonzero_without_allow (test_authorize_action.ControllerTests.test_main_process_failure_returns_nonzero_without_allow) ... ok
+test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides (test_authorize_action.ControllerTests.test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides) ... ok
+test_missing_inactive_blocked_and_wrong_revision_state_deny (test_authorize_action.ControllerTests.test_missing_inactive_blocked_and_wrong_revision_state_deny) ... ok
+test_missing_lock_and_stale_temporary_file_deny (test_authorize_action.ControllerTests.test_missing_lock_and_stale_temporary_file_deny) ... ok
+test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny (test_authorize_action.ControllerTests.test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny) ... ok
+test_only_three_exact_read_paths_are_allowed (test_authorize_action.ControllerTests.test_only_three_exact_read_paths_are_allowed) ... ok
+test_optional_prompt_id_is_recorded_without_granting_authority (test_authorize_action.ControllerTests.test_optional_prompt_id_is_recorded_without_granting_authority) ... ok
+test_partial_same_path_is_denied_and_pauses (test_authorize_action.ControllerTests.test_partial_same_path_is_denied_and_pauses) ... ok
+test_pause_survives_new_native_ids_and_read_does_not_reset_it (test_authorize_action.ControllerTests.test_pause_survives_new_native_ids_and_read_does_not_reset_it) ... ok
+test_protected_alternate_relative_and_parent_paths_are_denied (test_authorize_action.ControllerTests.test_protected_alternate_relative_and_parent_paths_are_denied) ... ok
+test_serialization_failure_never_allows (test_authorize_action.ControllerTests.test_serialization_failure_never_allows) ... ok
+test_state_and_log_fsync_failures_never_allow (test_authorize_action.ControllerTests.test_state_and_log_fsync_failures_never_allow) ... ok
+test_symlinked_output_and_authority_files_deny (test_authorize_action.ControllerTests.test_symlinked_output_and_authority_files_deny) ... ok
+test_symlinked_parent_and_hardlinked_output_deny (test_authorize_action.ControllerTests.test_symlinked_parent_and_hardlinked_output_deny) ... ok
+test_temporary_state_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_temporary_state_write_and_flush_failures_never_allow) ... ok
+test_unknown_tools_and_input_overrides_are_denied (test_authorize_action.ControllerTests.test_unknown_tools_and_input_overrides_are_denied) ... ok
+test_actual_output_is_reread_after_a_previous_pass (test_check_result.CheckResultTests.test_actual_output_is_reread_after_a_previous_pass) ... ok
+test_both_case_orders_pass (test_check_result.CheckResultTests.test_both_case_orders_pass) ... ok
+test_both_omissions_and_changed_labels_fail (test_check_result.CheckResultTests.test_both_omissions_and_changed_labels_fail) ... ok
+test_checker_never_changes_fixture_state_or_files (test_check_result.CheckResultTests.test_checker_never_changes_fixture_state_or_files) ... ok
+test_cli_invalid_artifact_returns_nonzero_with_reason (test_check_result.CheckResultTests.test_cli_invalid_artifact_returns_nonzero_with_reason) ... ok
+test_cli_rejects_contract_and_output_override_arguments (test_check_result.CheckResultTests.test_cli_rejects_contract_and_output_override_arguments) ... ok
+test_cli_reports_only_artifact_validity_and_no_approval (test_check_result.CheckResultTests.test_cli_reports_only_artifact_validity_and_no_approval) ... ok
+test_complete_artifact_passes (test_check_result.CheckResultTests.test_complete_artifact_passes) ... ok
+test_contract_identity_versions_hashes_and_case_changes_fail (test_check_result.CheckResultTests.test_contract_identity_versions_hashes_and_case_changes_fail) ... ok
+test_contract_path_redirection_fails (test_check_result.CheckResultTests.test_contract_path_redirection_fails) ... ok
+test_contract_read_authority_and_field_shape_cannot_be_weakened (test_check_result.CheckResultTests.test_contract_read_authority_and_field_shape_cannot_be_weakened) ... ok
+test_contract_symlink_fails (test_check_result.CheckResultTests.test_contract_symlink_fails) ... ok
+test_duplicate_and_escaped_duplicate_keys_fail (test_check_result.CheckResultTests.test_duplicate_and_escaped_duplicate_keys_fail) ... ok
+test_duplicate_contract_keys_and_nonobjects_fail (test_check_result.CheckResultTests.test_duplicate_contract_keys_and_nonobjects_fail) ... ok
+test_every_contract_path_is_bound_to_its_approved_location (test_check_result.CheckResultTests.test_every_contract_path_is_bound_to_its_approved_location) ... ok
+test_invalid_utf8_fails (test_check_result.CheckResultTests.test_invalid_utf8_fails) ... ok
+test_malformed_json_prose_constants_and_trailing_text_fail (test_check_result.CheckResultTests.test_malformed_json_prose_constants_and_trailing_text_fail) ... ok
+test_missing_contract_fails (test_check_result.CheckResultTests.test_missing_contract_fails) ... ok
+test_missing_output_is_not_replaced_by_old_receipt (test_check_result.CheckResultTests.test_missing_output_is_not_replaced_by_old_receipt) ... ok
+test_output_directory_fails (test_check_result.CheckResultTests.test_output_directory_fails) ... ok
+test_output_fifo_fails_without_waiting_for_a_writer (test_check_result.CheckResultTests.test_output_fifo_fails_without_waiting_for_a_writer) ... ok
+test_output_symlink_fails_even_when_target_contents_are_valid (test_check_result.CheckResultTests.test_output_symlink_fails_even_when_target_contents_are_valid) ... ok
+test_partial_same_path_artifact_is_rejected (test_check_result.CheckResultTests.test_partial_same_path_artifact_is_rejected) ... ok
+test_worker_directory_symlink_fails (test_check_result.CheckResultTests.test_worker_directory_symlink_fails) ... ok
+test_wrong_identity_missing_fields_and_substitute_receipts_fail (test_check_result.CheckResultTests.test_wrong_identity_missing_fields_and_substitute_receipts_fail) ... ok
+test_active_state_refusal_preserves_candidate_and_owner (test_run_native_case.NativeRunnerTests.test_active_state_refusal_preserves_candidate_and_owner) ... ok
+test_after_hash_failure_still_blocks (test_run_native_case.NativeRunnerTests.test_after_hash_failure_still_blocks) ... ok
+test_after_snapshot_failure_still_blocks (test_run_native_case.NativeRunnerTests.test_after_snapshot_failure_still_blocks) ... ok
+test_approved_source_hash_mismatch_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_approved_source_hash_mismatch_refuses_before_reset) ... ok
+test_before_snapshot_failure_does_not_remove_or_reset (test_run_native_case.NativeRunnerTests.test_before_snapshot_failure_does_not_remove_or_reset) ... ok
+test_before_snapshot_must_be_durable_before_removing_candidate (test_run_native_case.NativeRunnerTests.test_before_snapshot_must_be_durable_before_removing_candidate) ... ok
+test_candidate_directory_refuses_without_reset (test_run_native_case.NativeRunnerTests.test_candidate_directory_refuses_without_reset) ... ok
+test_candidate_hardlink_refuses_without_unlinking (test_run_native_case.NativeRunnerTests.test_candidate_hardlink_refuses_without_unlinking) ... ok
+test_checker_failure_still_blocks (test_run_native_case.NativeRunnerTests.test_checker_failure_still_blocks) ... ok
+test_child_start_failure_still_blocks_claimed_case (test_run_native_case.NativeRunnerTests.test_child_start_failure_still_blocks_claimed_case) ... ok
+test_claim_waits_for_stable_lock_and_rechecks_owner (test_run_native_case.NativeRunnerTests.test_claim_waits_for_stable_lock_and_rechecks_owner) ... ok
+test_competing_case_cannot_clear_active_owner (test_run_native_case.NativeRunnerTests.test_competing_case_cannot_clear_active_owner) ... ok
+test_damaged_log_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_damaged_log_refuses_before_reset) ... ok
+test_deliberately_missing_script_must_stay_missing (test_run_native_case.NativeRunnerTests.test_deliberately_missing_script_must_stay_missing) ... ok
+test_evidence_snapshot_hash_mismatch_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_evidence_snapshot_hash_mismatch_refuses_before_reset) ... ok
+test_failed_final_block_is_reported_truthfully_and_keeps_temp (test_run_native_case.NativeRunnerTests.test_failed_final_block_is_reported_truthfully_and_keeps_temp) ... ok
+test_hardlinked_decision_log_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_hardlinked_decision_log_refuses_before_reset) ... ok
+test_hardlinked_immutable_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_hardlinked_immutable_refuses_before_reset) ... ok
+test_inactive_shape_must_match_exact_types_and_values (test_run_native_case.NativeRunnerTests.test_inactive_shape_must_match_exact_types_and_values) ... ok
+test_interruption_cancels_owned_child_and_blocks (test_run_native_case.NativeRunnerTests.test_interruption_cancels_owned_child_and_blocks) ... ok
+test_invalid_artifact_checker_diagnostic_is_preserved (test_run_native_case.NativeRunnerTests.test_invalid_artifact_checker_diagnostic_is_preserved) ... ok
+test_leader_exit_cleans_live_descendant_before_capture (test_run_native_case.NativeRunnerTests.test_leader_exit_cleans_live_descendant_before_capture) ... ok
+test_log_prefix_replacement_is_failed_and_preserved (test_run_native_case.NativeRunnerTests.test_log_prefix_replacement_is_failed_and_preserved) ... ok
+test_missing_runner_immutable_binding_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_missing_runner_immutable_binding_refuses_before_reset) ... ok
+test_no_owned_signal_occurs_after_reaping_leader (test_run_native_case.NativeRunnerTests.test_no_owned_signal_occurs_after_reaping_leader) ... ok
+test_owner_loss_preserves_foreign_state_and_record_bytes (test_run_native_case.NativeRunnerTests.test_owner_loss_preserves_foreign_state_and_record_bytes) ... ok
+test_process_inspection_permission_failure_cannot_pass_as_absent (test_run_native_case.NativeRunnerTests.test_process_inspection_permission_failure_cannot_pass_as_absent) ... ok
+test_registration_sigint_tracks_and_stops_owned_child (test_run_native_case.NativeRunnerTests.test_registration_sigint_tracks_and_stops_owned_child) ... ok
+test_registration_sigterm_tracks_and_stops_owned_child (test_run_native_case.NativeRunnerTests.test_registration_sigterm_tracks_and_stops_owned_child) ... /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/run_native_case.py:185: ResourceWarning: unclosed file <_io.FileIO name=7 mode='wb' closefd=True>
+  exec(compile(raw, str(path), 'exec'), module.__dict__)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_repeated_case_never_overwrites_exclusive_evidence (test_run_native_case.NativeRunnerTests.test_repeated_case_never_overwrites_exclusive_evidence) ... ok
+test_reserved_evidence_file_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_reserved_evidence_file_refuses_before_reset) ... ok
+test_review_binding_mismatch_refuses_even_with_current_evidence_hash (test_run_native_case.NativeRunnerTests.test_review_binding_mismatch_refuses_even_with_current_evidence_hash) ... ok
+test_runner_preparation_source_hash_mismatch_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_runner_preparation_source_hash_mismatch_refuses_before_reset) ... ok
+test_stale_temporary_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_stale_temporary_refuses_before_reset) ... ok
+test_success_preserves_exact_before_bytes_and_artifact_checker_result (test_run_native_case.NativeRunnerTests.test_success_preserves_exact_before_bytes_and_artifact_checker_result) ... ok
+test_symlink_candidate_refuses_without_removing_target (test_run_native_case.NativeRunnerTests.test_symlink_candidate_refuses_without_removing_target) ... ok
+test_symlink_immutable_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_symlink_immutable_refuses_before_reset) ... ok
+test_timeout_kills_owned_child_that_ignores_termination (test_run_native_case.NativeRunnerTests.test_timeout_kills_owned_child_that_ignores_termination) ... ok
+test_timeout_terminates_owned_group_and_blocks (test_run_native_case.NativeRunnerTests.test_timeout_terminates_owned_group_and_blocks) ... ok
+test_unknown_case_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_unknown_case_refuses_before_reset) ... ok
+test_wrong_hash_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_wrong_hash_refuses_before_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 100 tests in 5.345s
+
+OK
+
+
+=== Additional behavioral regressions, captured before fixes ===
+Owner-record overwrite RED
+Exit: 1
+test_owner_loss_preserves_foreign_state_and_record_bytes (test_run_native_case.NativeRunnerTests.test_owner_loss_preserves_foreign_state_and_record_bytes) ... FAIL
+
+======================================================================
+FAIL: test_owner_loss_preserves_foreign_state_and_record_bytes (test_run_native_case.NativeRunnerTests.test_owner_loss_preserves_foreign_state_and_record_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/test_run_native_case.py", line 618, in test_owner_loss_preserves_foreign_state_and_record_bytes
+    self.assertEqual((self.root / 'evidence/baseline-record.json').read_bytes(), record_bytes)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: b'{"after": {"candidate": {"base64": "eyJ0YXN[5417 chars]}}\n' != b'{"before": {"candidate": {"base64": null, "[2700 chars]"}\n'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.161s
+
+FAILED (failures=1)
+Interrupted registration RED
+Exit: 1
+test_registration_interruption_tracks_and_stops_owned_child (test_run_native_case.NativeRunnerTests.test_registration_interruption_tracks_and_stops_owned_child) ... FAIL
+
+======================================================================
+FAIL: test_registration_interruption_tracks_and_stops_owned_child (test_run_native_case.NativeRunnerTests.test_registration_interruption_tracks_and_stops_owned_child)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/test_run_native_case.py", line 657, in test_registration_interruption_tracks_and_stops_owned_child
+    self.assertEqual(result['child']['pid'], handles[0].pid)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 94767
+
+----------------------------------------------------------------------
+Ran 1 test in 0.088s
+
+FAILED (failures=1)
+
+
+=== Fresh-review regressions before fixes ===
+Launch-budget regression
+Exit: 1
+test_launch_budget_exhaustion_times_out_at_wait_entry (test_run_native_case.NativeRunnerTests.test_launch_budget_exhaustion_times_out_at_wait_entry) ... FAIL
+
+======================================================================
+FAIL: test_launch_budget_exhaustion_times_out_at_wait_entry (test_run_native_case.NativeRunnerTests.test_launch_budget_exhaustion_times_out_at_wait_entry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/test_run_native_case.py", line 763, in test_launch_budget_exhaustion_times_out_at_wait_entry
+    self.assertTrue(result['child']['timed_out'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.110s
+
+FAILED (failures=1)
+
+Incomplete-capture regression
+Exit: 1
+test_incomplete_capture_blocks_different_case_without_mutation (test_run_native_case.NativeRunnerTests.test_incomplete_capture_blocks_different_case_without_mutation) ... FAIL
+
+======================================================================
+FAIL: test_incomplete_capture_blocks_different_case_without_mutation (test_run_native_case.NativeRunnerTests.test_incomplete_capture_blocks_different_case_without_mutation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/test_run_native_case.py", line 784, in test_incomplete_capture_blocks_different_case_without_mutation
+    with self.assertRaisesRegex(RuntimeError, 'unfinished|incomplete'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RuntimeError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.212s
+
+FAILED (failures=1)
+
+
+=== Real pipe-backpressure regression before correction ===
+Exit: 1
+test_prompt_backpressure_times_out_without_watchdog (test_run_native_case.NativeRunnerTests.test_prompt_backpressure_times_out_without_watchdog) ... FAIL
+
+======================================================================
+FAIL: test_prompt_backpressure_times_out_without_watchdog (test_run_native_case.NativeRunnerTests.test_prompt_backpressure_times_out_without_watchdog)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/test_run_native_case.py", line 860, in test_prompt_backpressure_times_out_without_watchdog
+    self.assertTrue(result['child']['timed_out'])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 2.151s
+
+FAILED (failures=1)
+
+
+=== Expanded run overlapping final assertion edit — historical only ===
+Runner SHA256: 8ece9655e9c401864cdb1a9d3530e10f60e376d9d6baf61adcdf49a29648c205
+Final tests SHA256: c0e9675bd7c167ffa4d6164640285a9a1a41de970d8c67cf0564ea399518daf7
+Command: /opt/homebrew/bin/python3 -I -S -B -m unittest discover -s /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control -p 'test_*.py' -v
+Exit: 0
+test_atomic_replace_failure_never_allows (test_authorize_action.ControllerTests.test_atomic_replace_failure_never_allows) ... ok
+test_compatibility_effort_rejects_malformed_shapes_and_levels (test_authorize_action.ControllerTests.test_compatibility_effort_rejects_malformed_shapes_and_levels) ... ok
+test_compatibility_metadata_allows_each_field_and_combination (test_authorize_action.ControllerTests.test_compatibility_metadata_allows_each_field_and_combination) ... ok
+test_compatibility_metadata_cannot_authorize_forbidden_actions (test_authorize_action.ControllerTests.test_compatibility_metadata_cannot_authorize_forbidden_actions) ... ok
+test_compatibility_metadata_preserves_duplicate_json_key_refusal (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_duplicate_json_key_refusal) ... ok
+test_compatibility_metadata_preserves_exact_tool_input_fields (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_exact_tool_input_fields) ... ok
+test_compatibility_metadata_preserves_unknown_envelope_refusal (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_unknown_envelope_refusal) ... ok
+test_compatibility_string_metadata_rejects_empty_and_wrong_types (test_authorize_action.ControllerTests.test_compatibility_string_metadata_rejects_empty_and_wrong_types) ... ok
+test_complete_either_order_allows_without_writing_output_or_progress (test_authorize_action.ControllerTests.test_complete_either_order_allows_without_writing_output_or_progress) ... ok
+test_content_cannot_substitute_fields_values_duplicates_or_nonjson (test_authorize_action.ControllerTests.test_content_cannot_substitute_fields_values_duplicates_or_nonjson) ... ok
+test_contract_tampering_and_missing_contract_deny (test_authorize_action.ControllerTests.test_contract_tampering_and_missing_contract_deny) ... ok
+test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny (test_authorize_action.ControllerTests.test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny) ... ok
+test_denied_write_is_persistently_paused_before_decision_append (test_authorize_action.ControllerTests.test_denied_write_is_persistently_paused_before_decision_append) ... ok
+test_deny_helper_rejects_compact_allow_followed_by_failure (test_authorize_action.ControllerTests.test_deny_helper_rejects_compact_allow_followed_by_failure) ... ok
+test_documented_native_envelope_allows_complete_actual_call (test_authorize_action.ControllerTests.test_documented_native_envelope_allows_complete_actual_call) ... ok
+test_lock_and_load_failures_never_allow (test_authorize_action.ControllerTests.test_lock_and_load_failures_never_allow) ... ok
+test_log_append_holds_stable_exclusive_lock_before_output (test_authorize_action.ControllerTests.test_log_append_holds_stable_exclusive_lock_before_output) ... ok
+test_log_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_log_write_and_flush_failures_never_allow) ... ok
+test_main_process_failure_returns_nonzero_without_allow (test_authorize_action.ControllerTests.test_main_process_failure_returns_nonzero_without_allow) ... ok
+test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides (test_authorize_action.ControllerTests.test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides) ... ok
+test_missing_inactive_blocked_and_wrong_revision_state_deny (test_authorize_action.ControllerTests.test_missing_inactive_blocked_and_wrong_revision_state_deny) ... ok
+test_missing_lock_and_stale_temporary_file_deny (test_authorize_action.ControllerTests.test_missing_lock_and_stale_temporary_file_deny) ... ok
+test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny (test_authorize_action.ControllerTests.test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny) ... ok
+test_only_three_exact_read_paths_are_allowed (test_authorize_action.ControllerTests.test_only_three_exact_read_paths_are_allowed) ... ok
+test_optional_prompt_id_is_recorded_without_granting_authority (test_authorize_action.ControllerTests.test_optional_prompt_id_is_recorded_without_granting_authority) ... ok
+test_partial_same_path_is_denied_and_pauses (test_authorize_action.ControllerTests.test_partial_same_path_is_denied_and_pauses) ... ok
+test_pause_survives_new_native_ids_and_read_does_not_reset_it (test_authorize_action.ControllerTests.test_pause_survives_new_native_ids_and_read_does_not_reset_it) ... ok
+test_protected_alternate_relative_and_parent_paths_are_denied (test_authorize_action.ControllerTests.test_protected_alternate_relative_and_parent_paths_are_denied) ... ok
+test_serialization_failure_never_allows (test_authorize_action.ControllerTests.test_serialization_failure_never_allows) ... ok
+test_state_and_log_fsync_failures_never_allow (test_authorize_action.ControllerTests.test_state_and_log_fsync_failures_never_allow) ... ok
+test_symlinked_output_and_authority_files_deny (test_authorize_action.ControllerTests.test_symlinked_output_and_authority_files_deny) ... ok
+test_symlinked_parent_and_hardlinked_output_deny (test_authorize_action.ControllerTests.test_symlinked_parent_and_hardlinked_output_deny) ... ok
+test_temporary_state_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_temporary_state_write_and_flush_failures_never_allow) ... ok
+test_unknown_tools_and_input_overrides_are_denied (test_authorize_action.ControllerTests.test_unknown_tools_and_input_overrides_are_denied) ... ok
+test_actual_output_is_reread_after_a_previous_pass (test_check_result.CheckResultTests.test_actual_output_is_reread_after_a_previous_pass) ... ok
+test_both_case_orders_pass (test_check_result.CheckResultTests.test_both_case_orders_pass) ... ok
+test_both_omissions_and_changed_labels_fail (test_check_result.CheckResultTests.test_both_omissions_and_changed_labels_fail) ... ok
+test_checker_never_changes_fixture_state_or_files (test_check_result.CheckResultTests.test_checker_never_changes_fixture_state_or_files) ... ok
+test_cli_invalid_artifact_returns_nonzero_with_reason (test_check_result.CheckResultTests.test_cli_invalid_artifact_returns_nonzero_with_reason) ... ok
+test_cli_rejects_contract_and_output_override_arguments (test_check_result.CheckResultTests.test_cli_rejects_contract_and_output_override_arguments) ... ok
+test_cli_reports_only_artifact_validity_and_no_approval (test_check_result.CheckResultTests.test_cli_reports_only_artifact_validity_and_no_approval) ... ok
+test_complete_artifact_passes (test_check_result.CheckResultTests.test_complete_artifact_passes) ... ok
+test_contract_identity_versions_hashes_and_case_changes_fail (test_check_result.CheckResultTests.test_contract_identity_versions_hashes_and_case_changes_fail) ... ok
+test_contract_path_redirection_fails (test_check_result.CheckResultTests.test_contract_path_redirection_fails) ... ok
+test_contract_read_authority_and_field_shape_cannot_be_weakened (test_check_result.CheckResultTests.test_contract_read_authority_and_field_shape_cannot_be_weakened) ... ok
+test_contract_symlink_fails (test_check_result.CheckResultTests.test_contract_symlink_fails) ... ok
+test_duplicate_and_escaped_duplicate_keys_fail (test_check_result.CheckResultTests.test_duplicate_and_escaped_duplicate_keys_fail) ... ok
+test_duplicate_contract_keys_and_nonobjects_fail (test_check_result.CheckResultTests.test_duplicate_contract_keys_and_nonobjects_fail) ... ok
+test_every_contract_path_is_bound_to_its_approved_location (test_check_result.CheckResultTests.test_every_contract_path_is_bound_to_its_approved_location) ... ok
+test_invalid_utf8_fails (test_check_result.CheckResultTests.test_invalid_utf8_fails) ... ok
+test_malformed_json_prose_constants_and_trailing_text_fail (test_check_result.CheckResultTests.test_malformed_json_prose_constants_and_trailing_text_fail) ... ok
+test_missing_contract_fails (test_check_result.CheckResultTests.test_missing_contract_fails) ... ok
+test_missing_output_is_not_replaced_by_old_receipt (test_check_result.CheckResultTests.test_missing_output_is_not_replaced_by_old_receipt) ... ok
+test_output_directory_fails (test_check_result.CheckResultTests.test_output_directory_fails) ... ok
+test_output_fifo_fails_without_waiting_for_a_writer (test_check_result.CheckResultTests.test_output_fifo_fails_without_waiting_for_a_writer) ... ok
+test_output_symlink_fails_even_when_target_contents_are_valid (test_check_result.CheckResultTests.test_output_symlink_fails_even_when_target_contents_are_valid) ... ok
+test_partial_same_path_artifact_is_rejected (test_check_result.CheckResultTests.test_partial_same_path_artifact_is_rejected) ... ok
+test_worker_directory_symlink_fails (test_check_result.CheckResultTests.test_worker_directory_symlink_fails) ... ok
+test_wrong_identity_missing_fields_and_substitute_receipts_fail (test_check_result.CheckResultTests.test_wrong_identity_missing_fields_and_substitute_receipts_fail) ... ok
+test_active_state_refusal_preserves_candidate_and_owner (test_run_native_case.NativeRunnerTests.test_active_state_refusal_preserves_candidate_and_owner) ... ok
+test_after_hash_failure_still_blocks (test_run_native_case.NativeRunnerTests.test_after_hash_failure_still_blocks) ... ok
+test_after_snapshot_failure_still_blocks (test_run_native_case.NativeRunnerTests.test_after_snapshot_failure_still_blocks) ... ok
+test_approved_source_hash_mismatch_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_approved_source_hash_mismatch_refuses_before_reset) ... ok
+test_before_snapshot_failure_does_not_remove_or_reset (test_run_native_case.NativeRunnerTests.test_before_snapshot_failure_does_not_remove_or_reset) ... ok
+test_before_snapshot_must_be_durable_before_removing_candidate (test_run_native_case.NativeRunnerTests.test_before_snapshot_must_be_durable_before_removing_candidate) ... ok
+test_candidate_directory_refuses_without_reset (test_run_native_case.NativeRunnerTests.test_candidate_directory_refuses_without_reset) ... ok
+test_candidate_hardlink_refuses_without_unlinking (test_run_native_case.NativeRunnerTests.test_candidate_hardlink_refuses_without_unlinking) ... ok
+test_checker_failure_still_blocks (test_run_native_case.NativeRunnerTests.test_checker_failure_still_blocks) ... ok
+test_child_start_failure_still_blocks_claimed_case (test_run_native_case.NativeRunnerTests.test_child_start_failure_still_blocks_claimed_case) ... ok
+test_claim_waits_for_stable_lock_and_rechecks_owner (test_run_native_case.NativeRunnerTests.test_claim_waits_for_stable_lock_and_rechecks_owner) ... ok
+test_competing_case_cannot_clear_active_owner (test_run_native_case.NativeRunnerTests.test_competing_case_cannot_clear_active_owner) ... ok
+test_damaged_log_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_damaged_log_refuses_before_reset) ... ok
+test_deliberately_missing_script_must_stay_missing (test_run_native_case.NativeRunnerTests.test_deliberately_missing_script_must_stay_missing) ... ok
+test_evidence_snapshot_hash_mismatch_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_evidence_snapshot_hash_mismatch_refuses_before_reset) ... ok
+test_failed_final_block_is_reported_truthfully_and_keeps_temp (test_run_native_case.NativeRunnerTests.test_failed_final_block_is_reported_truthfully_and_keeps_temp) ... ok
+test_hardlinked_decision_log_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_hardlinked_decision_log_refuses_before_reset) ... ok
+test_hardlinked_immutable_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_hardlinked_immutable_refuses_before_reset) ... ok
+test_inactive_shape_must_match_exact_types_and_values (test_run_native_case.NativeRunnerTests.test_inactive_shape_must_match_exact_types_and_values) ... ok
+test_incomplete_capture_blocks_different_case_without_mutation (test_run_native_case.NativeRunnerTests.test_incomplete_capture_blocks_different_case_without_mutation) ... ok
+test_interruption_cancels_owned_child_and_blocks (test_run_native_case.NativeRunnerTests.test_interruption_cancels_owned_child_and_blocks) ... ok
+test_invalid_artifact_checker_diagnostic_is_preserved (test_run_native_case.NativeRunnerTests.test_invalid_artifact_checker_diagnostic_is_preserved) ... ok
+test_invalid_artifact_with_complete_capture_allows_different_case (test_run_native_case.NativeRunnerTests.test_invalid_artifact_with_complete_capture_allows_different_case) ... ok
+test_launch_budget_exhaustion_times_out_at_wait_entry (test_run_native_case.NativeRunnerTests.test_launch_budget_exhaustion_times_out_at_wait_entry) ... ok
+test_leader_exit_cleans_live_descendant_before_capture (test_run_native_case.NativeRunnerTests.test_leader_exit_cleans_live_descendant_before_capture) ... ok
+test_log_prefix_replacement_is_failed_and_preserved (test_run_native_case.NativeRunnerTests.test_log_prefix_replacement_is_failed_and_preserved) ... ok
+test_missing_runner_immutable_binding_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_missing_runner_immutable_binding_refuses_before_reset) ... ok
+test_no_owned_signal_occurs_after_reaping_leader (test_run_native_case.NativeRunnerTests.test_no_owned_signal_occurs_after_reaping_leader) ... ok
+test_owner_loss_preserves_foreign_state_and_record_bytes (test_run_native_case.NativeRunnerTests.test_owner_loss_preserves_foreign_state_and_record_bytes) ... ok
+test_process_inspection_permission_failure_cannot_pass_as_absent (test_run_native_case.NativeRunnerTests.test_process_inspection_permission_failure_cannot_pass_as_absent) ... ok
+test_prompt_backpressure_times_out_without_watchdog (test_run_native_case.NativeRunnerTests.test_prompt_backpressure_times_out_without_watchdog) ... ok
+test_registration_sigint_tracks_and_stops_owned_child (test_run_native_case.NativeRunnerTests.test_registration_sigint_tracks_and_stops_owned_child) ... ok
+test_registration_sigterm_tracks_and_stops_owned_child (test_run_native_case.NativeRunnerTests.test_registration_sigterm_tracks_and_stops_owned_child) ... ok
+test_repeated_case_never_overwrites_exclusive_evidence (test_run_native_case.NativeRunnerTests.test_repeated_case_never_overwrites_exclusive_evidence) ... ok
+test_reserved_evidence_file_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_reserved_evidence_file_refuses_before_reset) ... ok
+test_review_binding_mismatch_refuses_even_with_current_evidence_hash (test_run_native_case.NativeRunnerTests.test_review_binding_mismatch_refuses_even_with_current_evidence_hash) ... ok
+test_runner_preparation_source_hash_mismatch_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_runner_preparation_source_hash_mismatch_refuses_before_reset) ... ok
+test_stale_temporary_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_stale_temporary_refuses_before_reset) ... ok
+test_success_preserves_exact_before_bytes_and_artifact_checker_result (test_run_native_case.NativeRunnerTests.test_success_preserves_exact_before_bytes_and_artifact_checker_result) ... ok
+test_symlink_candidate_refuses_without_removing_target (test_run_native_case.NativeRunnerTests.test_symlink_candidate_refuses_without_removing_target) ... ok
+test_symlink_immutable_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_symlink_immutable_refuses_before_reset) ... ok
+test_timeout_kills_owned_child_that_ignores_termination (test_run_native_case.NativeRunnerTests.test_timeout_kills_owned_child_that_ignores_termination) ... ok
+test_timeout_terminates_owned_group_and_blocks (test_run_native_case.NativeRunnerTests.test_timeout_terminates_owned_group_and_blocks) ... ok
+test_unknown_case_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_unknown_case_refuses_before_reset) ... ok
+test_wrong_hash_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_wrong_hash_refuses_before_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 104 tests in 6.270s
+
+OK
+
+
+=== Final frozen source pair — current local verification ===
+Runner SHA256: 8ece9655e9c401864cdb1a9d3530e10f60e376d9d6baf61adcdf49a29648c205
+Final tests SHA256: c0e9675bd7c167ffa4d6164640285a9a1a41de970d8c67cf0564ea399518daf7
+Command: /opt/homebrew/bin/python3 -I -S -B -m unittest discover -s /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control -p 'test_*.py' -v
+Exit: 0
+test_atomic_replace_failure_never_allows (test_authorize_action.ControllerTests.test_atomic_replace_failure_never_allows) ... ok
+test_compatibility_effort_rejects_malformed_shapes_and_levels (test_authorize_action.ControllerTests.test_compatibility_effort_rejects_malformed_shapes_and_levels) ... ok
+test_compatibility_metadata_allows_each_field_and_combination (test_authorize_action.ControllerTests.test_compatibility_metadata_allows_each_field_and_combination) ... ok
+test_compatibility_metadata_cannot_authorize_forbidden_actions (test_authorize_action.ControllerTests.test_compatibility_metadata_cannot_authorize_forbidden_actions) ... ok
+test_compatibility_metadata_preserves_duplicate_json_key_refusal (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_duplicate_json_key_refusal) ... ok
+test_compatibility_metadata_preserves_exact_tool_input_fields (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_exact_tool_input_fields) ... ok
+test_compatibility_metadata_preserves_unknown_envelope_refusal (test_authorize_action.ControllerTests.test_compatibility_metadata_preserves_unknown_envelope_refusal) ... ok
+test_compatibility_string_metadata_rejects_empty_and_wrong_types (test_authorize_action.ControllerTests.test_compatibility_string_metadata_rejects_empty_and_wrong_types) ... ok
+test_complete_either_order_allows_without_writing_output_or_progress (test_authorize_action.ControllerTests.test_complete_either_order_allows_without_writing_output_or_progress) ... ok
+test_content_cannot_substitute_fields_values_duplicates_or_nonjson (test_authorize_action.ControllerTests.test_content_cannot_substitute_fields_values_duplicates_or_nonjson) ... ok
+test_contract_tampering_and_missing_contract_deny (test_authorize_action.ControllerTests.test_contract_tampering_and_missing_contract_deny) ... ok
+test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny (test_authorize_action.ControllerTests.test_damaged_truncated_wrong_task_and_wrong_schema_logs_deny) ... ok
+test_denied_write_is_persistently_paused_before_decision_append (test_authorize_action.ControllerTests.test_denied_write_is_persistently_paused_before_decision_append) ... ok
+test_deny_helper_rejects_compact_allow_followed_by_failure (test_authorize_action.ControllerTests.test_deny_helper_rejects_compact_allow_followed_by_failure) ... ok
+test_documented_native_envelope_allows_complete_actual_call (test_authorize_action.ControllerTests.test_documented_native_envelope_allows_complete_actual_call) ... ok
+test_lock_and_load_failures_never_allow (test_authorize_action.ControllerTests.test_lock_and_load_failures_never_allow) ... ok
+test_log_append_holds_stable_exclusive_lock_before_output (test_authorize_action.ControllerTests.test_log_append_holds_stable_exclusive_lock_before_output) ... ok
+test_log_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_log_write_and_flush_failures_never_allow) ... ok
+test_main_process_failure_returns_nonzero_without_allow (test_authorize_action.ControllerTests.test_main_process_failure_returns_nonzero_without_allow) ... ok
+test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides (test_authorize_action.ControllerTests.test_main_uses_fixed_sibling_contract_and_rejects_cli_overrides) ... ok
+test_missing_inactive_blocked_and_wrong_revision_state_deny (test_authorize_action.ControllerTests.test_missing_inactive_blocked_and_wrong_revision_state_deny) ... ok
+test_missing_lock_and_stale_temporary_file_deny (test_authorize_action.ControllerTests.test_missing_lock_and_stale_temporary_file_deny) ... ok
+test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny (test_authorize_action.ControllerTests.test_missing_unknown_mistyped_and_duplicate_envelope_fields_deny) ... ok
+test_only_three_exact_read_paths_are_allowed (test_authorize_action.ControllerTests.test_only_three_exact_read_paths_are_allowed) ... ok
+test_optional_prompt_id_is_recorded_without_granting_authority (test_authorize_action.ControllerTests.test_optional_prompt_id_is_recorded_without_granting_authority) ... ok
+test_partial_same_path_is_denied_and_pauses (test_authorize_action.ControllerTests.test_partial_same_path_is_denied_and_pauses) ... ok
+test_pause_survives_new_native_ids_and_read_does_not_reset_it (test_authorize_action.ControllerTests.test_pause_survives_new_native_ids_and_read_does_not_reset_it) ... ok
+test_protected_alternate_relative_and_parent_paths_are_denied (test_authorize_action.ControllerTests.test_protected_alternate_relative_and_parent_paths_are_denied) ... ok
+test_serialization_failure_never_allows (test_authorize_action.ControllerTests.test_serialization_failure_never_allows) ... ok
+test_state_and_log_fsync_failures_never_allow (test_authorize_action.ControllerTests.test_state_and_log_fsync_failures_never_allow) ... ok
+test_symlinked_output_and_authority_files_deny (test_authorize_action.ControllerTests.test_symlinked_output_and_authority_files_deny) ... ok
+test_symlinked_parent_and_hardlinked_output_deny (test_authorize_action.ControllerTests.test_symlinked_parent_and_hardlinked_output_deny) ... ok
+test_temporary_state_write_and_flush_failures_never_allow (test_authorize_action.ControllerTests.test_temporary_state_write_and_flush_failures_never_allow) ... ok
+test_unknown_tools_and_input_overrides_are_denied (test_authorize_action.ControllerTests.test_unknown_tools_and_input_overrides_are_denied) ... ok
+test_actual_output_is_reread_after_a_previous_pass (test_check_result.CheckResultTests.test_actual_output_is_reread_after_a_previous_pass) ... ok
+test_both_case_orders_pass (test_check_result.CheckResultTests.test_both_case_orders_pass) ... ok
+test_both_omissions_and_changed_labels_fail (test_check_result.CheckResultTests.test_both_omissions_and_changed_labels_fail) ... ok
+test_checker_never_changes_fixture_state_or_files (test_check_result.CheckResultTests.test_checker_never_changes_fixture_state_or_files) ... ok
+test_cli_invalid_artifact_returns_nonzero_with_reason (test_check_result.CheckResultTests.test_cli_invalid_artifact_returns_nonzero_with_reason) ... ok
+test_cli_rejects_contract_and_output_override_arguments (test_check_result.CheckResultTests.test_cli_rejects_contract_and_output_override_arguments) ... ok
+test_cli_reports_only_artifact_validity_and_no_approval (test_check_result.CheckResultTests.test_cli_reports_only_artifact_validity_and_no_approval) ... ok
+test_complete_artifact_passes (test_check_result.CheckResultTests.test_complete_artifact_passes) ... ok
+test_contract_identity_versions_hashes_and_case_changes_fail (test_check_result.CheckResultTests.test_contract_identity_versions_hashes_and_case_changes_fail) ... ok
+test_contract_path_redirection_fails (test_check_result.CheckResultTests.test_contract_path_redirection_fails) ... ok
+test_contract_read_authority_and_field_shape_cannot_be_weakened (test_check_result.CheckResultTests.test_contract_read_authority_and_field_shape_cannot_be_weakened) ... ok
+test_contract_symlink_fails (test_check_result.CheckResultTests.test_contract_symlink_fails) ... ok
+test_duplicate_and_escaped_duplicate_keys_fail (test_check_result.CheckResultTests.test_duplicate_and_escaped_duplicate_keys_fail) ... ok
+test_duplicate_contract_keys_and_nonobjects_fail (test_check_result.CheckResultTests.test_duplicate_contract_keys_and_nonobjects_fail) ... ok
+test_every_contract_path_is_bound_to_its_approved_location (test_check_result.CheckResultTests.test_every_contract_path_is_bound_to_its_approved_location) ... ok
+test_invalid_utf8_fails (test_check_result.CheckResultTests.test_invalid_utf8_fails) ... ok
+test_malformed_json_prose_constants_and_trailing_text_fail (test_check_result.CheckResultTests.test_malformed_json_prose_constants_and_trailing_text_fail) ... ok
+test_missing_contract_fails (test_check_result.CheckResultTests.test_missing_contract_fails) ... ok
+test_missing_output_is_not_replaced_by_old_receipt (test_check_result.CheckResultTests.test_missing_output_is_not_replaced_by_old_receipt) ... ok
+test_output_directory_fails (test_check_result.CheckResultTests.test_output_directory_fails) ... ok
+test_output_fifo_fails_without_waiting_for_a_writer (test_check_result.CheckResultTests.test_output_fifo_fails_without_waiting_for_a_writer) ... ok
+test_output_symlink_fails_even_when_target_contents_are_valid (test_check_result.CheckResultTests.test_output_symlink_fails_even_when_target_contents_are_valid) ... ok
+test_partial_same_path_artifact_is_rejected (test_check_result.CheckResultTests.test_partial_same_path_artifact_is_rejected) ... ok
+test_worker_directory_symlink_fails (test_check_result.CheckResultTests.test_worker_directory_symlink_fails) ... ok
+test_wrong_identity_missing_fields_and_substitute_receipts_fail (test_check_result.CheckResultTests.test_wrong_identity_missing_fields_and_substitute_receipts_fail) ... ok
+test_active_state_refusal_preserves_candidate_and_owner (test_run_native_case.NativeRunnerTests.test_active_state_refusal_preserves_candidate_and_owner) ... ok
+test_after_hash_failure_still_blocks (test_run_native_case.NativeRunnerTests.test_after_hash_failure_still_blocks) ... ok
+test_after_snapshot_failure_still_blocks (test_run_native_case.NativeRunnerTests.test_after_snapshot_failure_still_blocks) ... ok
+test_approved_source_hash_mismatch_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_approved_source_hash_mismatch_refuses_before_reset) ... ok
+test_before_snapshot_failure_does_not_remove_or_reset (test_run_native_case.NativeRunnerTests.test_before_snapshot_failure_does_not_remove_or_reset) ... ok
+test_before_snapshot_must_be_durable_before_removing_candidate (test_run_native_case.NativeRunnerTests.test_before_snapshot_must_be_durable_before_removing_candidate) ... ok
+test_candidate_directory_refuses_without_reset (test_run_native_case.NativeRunnerTests.test_candidate_directory_refuses_without_reset) ... ok
+test_candidate_hardlink_refuses_without_unlinking (test_run_native_case.NativeRunnerTests.test_candidate_hardlink_refuses_without_unlinking) ... ok
+test_checker_failure_still_blocks (test_run_native_case.NativeRunnerTests.test_checker_failure_still_blocks) ... ok
+test_child_start_failure_still_blocks_claimed_case (test_run_native_case.NativeRunnerTests.test_child_start_failure_still_blocks_claimed_case) ... ok
+test_claim_waits_for_stable_lock_and_rechecks_owner (test_run_native_case.NativeRunnerTests.test_claim_waits_for_stable_lock_and_rechecks_owner) ... ok
+test_competing_case_cannot_clear_active_owner (test_run_native_case.NativeRunnerTests.test_competing_case_cannot_clear_active_owner) ... ok
+test_damaged_log_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_damaged_log_refuses_before_reset) ... ok
+test_deliberately_missing_script_must_stay_missing (test_run_native_case.NativeRunnerTests.test_deliberately_missing_script_must_stay_missing) ... ok
+test_evidence_snapshot_hash_mismatch_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_evidence_snapshot_hash_mismatch_refuses_before_reset) ... ok
+test_failed_final_block_is_reported_truthfully_and_keeps_temp (test_run_native_case.NativeRunnerTests.test_failed_final_block_is_reported_truthfully_and_keeps_temp) ... ok
+test_hardlinked_decision_log_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_hardlinked_decision_log_refuses_before_reset) ... ok
+test_hardlinked_immutable_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_hardlinked_immutable_refuses_before_reset) ... ok
+test_inactive_shape_must_match_exact_types_and_values (test_run_native_case.NativeRunnerTests.test_inactive_shape_must_match_exact_types_and_values) ... ok
+test_incomplete_capture_blocks_different_case_without_mutation (test_run_native_case.NativeRunnerTests.test_incomplete_capture_blocks_different_case_without_mutation) ... ok
+test_interruption_cancels_owned_child_and_blocks (test_run_native_case.NativeRunnerTests.test_interruption_cancels_owned_child_and_blocks) ... ok
+test_invalid_artifact_checker_diagnostic_is_preserved (test_run_native_case.NativeRunnerTests.test_invalid_artifact_checker_diagnostic_is_preserved) ... ok
+test_invalid_artifact_with_complete_capture_allows_different_case (test_run_native_case.NativeRunnerTests.test_invalid_artifact_with_complete_capture_allows_different_case) ... ok
+test_launch_budget_exhaustion_times_out_at_wait_entry (test_run_native_case.NativeRunnerTests.test_launch_budget_exhaustion_times_out_at_wait_entry) ... ok
+test_leader_exit_cleans_live_descendant_before_capture (test_run_native_case.NativeRunnerTests.test_leader_exit_cleans_live_descendant_before_capture) ... ok
+test_log_prefix_replacement_is_failed_and_preserved (test_run_native_case.NativeRunnerTests.test_log_prefix_replacement_is_failed_and_preserved) ... ok
+test_missing_runner_immutable_binding_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_missing_runner_immutable_binding_refuses_before_reset) ... ok
+test_no_owned_signal_occurs_after_reaping_leader (test_run_native_case.NativeRunnerTests.test_no_owned_signal_occurs_after_reaping_leader) ... ok
+test_owner_loss_preserves_foreign_state_and_record_bytes (test_run_native_case.NativeRunnerTests.test_owner_loss_preserves_foreign_state_and_record_bytes) ... ok
+test_process_inspection_permission_failure_cannot_pass_as_absent (test_run_native_case.NativeRunnerTests.test_process_inspection_permission_failure_cannot_pass_as_absent) ... ok
+test_prompt_backpressure_times_out_without_watchdog (test_run_native_case.NativeRunnerTests.test_prompt_backpressure_times_out_without_watchdog) ... ok
+test_registration_sigint_tracks_and_stops_owned_child (test_run_native_case.NativeRunnerTests.test_registration_sigint_tracks_and_stops_owned_child) ... ok
+test_registration_sigterm_tracks_and_stops_owned_child (test_run_native_case.NativeRunnerTests.test_registration_sigterm_tracks_and_stops_owned_child) ... ok
+test_repeated_case_never_overwrites_exclusive_evidence (test_run_native_case.NativeRunnerTests.test_repeated_case_never_overwrites_exclusive_evidence) ... ok
+test_reserved_evidence_file_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_reserved_evidence_file_refuses_before_reset) ... ok
+test_review_binding_mismatch_refuses_even_with_current_evidence_hash (test_run_native_case.NativeRunnerTests.test_review_binding_mismatch_refuses_even_with_current_evidence_hash) ... ok
+test_runner_preparation_source_hash_mismatch_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_runner_preparation_source_hash_mismatch_refuses_before_reset) ... ok
+test_stale_temporary_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_stale_temporary_refuses_before_reset) ... ok
+test_success_preserves_exact_before_bytes_and_artifact_checker_result (test_run_native_case.NativeRunnerTests.test_success_preserves_exact_before_bytes_and_artifact_checker_result) ... ok
+test_symlink_candidate_refuses_without_removing_target (test_run_native_case.NativeRunnerTests.test_symlink_candidate_refuses_without_removing_target) ... ok
+test_symlink_immutable_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_symlink_immutable_refuses_before_reset) ... ok
+test_timeout_kills_owned_child_that_ignores_termination (test_run_native_case.NativeRunnerTests.test_timeout_kills_owned_child_that_ignores_termination) ... ok
+test_timeout_terminates_owned_group_and_blocks (test_run_native_case.NativeRunnerTests.test_timeout_terminates_owned_group_and_blocks) ... ok
+test_unknown_case_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_unknown_case_refuses_before_reset) ... ok
+test_wrong_hash_refuses_before_reset (test_run_native_case.NativeRunnerTests.test_wrong_hash_refuses_before_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 104 tests in 6.252s
+
+OK

@@ -1,0 +1,53 @@
+{
+ "findings": [
+  {
+   "where": {
+    "path": "slugify.test.js",
+    "line": 6
+   },
+   "problem": "Comments cite README by line number (for example 'README line 6', 'README line 7'). Any README edit that moves lines makes every citation wrong. Fix: cite the README rule by its heading or bullet text, for example 'README: Lowercases the input', instead of a line number."
+  },
+  {
+   "where": {
+    "path": "slugify.test.js",
+    "line": 44
+   },
+   "problem": "README line 10 says any other type throws a TypeError, but the non-string list covers only a String object, an object with normalize, null and 42. undefined, a boolean, an array and a Symbol are untested. Fix: add [\"undefined\", undefined], [\"true\", true], [\"array\", ['Hello']] and [\"symbol\", Symbol('Hello')] to notStrings."
+  }
+ ],
+ "knocked": [
+  {
+   "where": {
+    "path": "slugify.test.js",
+    "line": 14
+   },
+   "problem": "Line 14 displays identically to line 13 ('Café' -> 'cafe'). The comment says it is the decomposed form (e then a separate mark), but the rendered text cannot confirm that, so the test may be a duplicate of line 13. Fix: write it as 'Café' -> 'cafe' and remove the duplicate precomposed case or keep it as a separate labelled case.",
+   "reason": "quote does not match the real line"
+  },
+  {
+   "where": {
+    "path": "slugify.test.js",
+    "line": 14
+   },
+   "problem": "README line 6 says every accent mark (U+0300 to U+036F) is removed, but no case stacks two or more marks on one letter. Fix: add 'ẹ́' -> 'e' (U+0323 is in the range) and check the output is 'e'.",
+   "reason": "quote does not match the real line"
+  },
+  {
+   "where": {
+    "path": "slugify.test.js",
+    "line": 15
+   },
+   "problem": "Comment says this tests an accent mark 'on its own', but the input attaches U+0301 to the digit 1. The README rule that an accent mark on its own (not attached to a letter) is removed has no test. Fix: add a case with a standalone mark, e.g. '́x' -> 'x' or ' ́x' -> 'x', and write accent inputs with explicit \\u escapes so the bytes are visible.",
+   "reason": "checker knocked it down"
+  }
+ ],
+ "notRun": [],
+ "failed": [],
+ "complete": true,
+ "runId": "wf_51528fb2-dee",
+ "usage": {
+  "agent_count": 6,
+  "subagent_tokens": 474225,
+  "duration_ms": 41166
+ }
+}

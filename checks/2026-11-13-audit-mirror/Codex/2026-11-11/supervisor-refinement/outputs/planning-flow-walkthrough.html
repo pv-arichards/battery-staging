@@ -1,0 +1,347 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Supervisor planning walkthrough — draft</title><style>body{font:16px system-ui,sans-serif;line-height:1.5;max-width:1000px;margin:32px auto;padding:0 20px;color:#173042;background:#fbfcfd}h1{font-size:28px}h2{font-size:20px}section{border:1px solid #b8c8d2;border-radius:10px;padding:18px;margin:18px 0}button,select{font:inherit;padding:8px 12px;margin:4px;border:1px solid #577486;border-radius:6px;background:white;color:#173042}button:hover{background:#e5f0f7}button:focus-visible{outline:3px solid #176a99}label{display:block;margin:10px 0}small{display:block;color:#526371}.warning{background:#fff4da}.state{font-weight:bold;font-size:23px}li{margin:8px 0}code{overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}#log{padding-left:24px}</style>
+<h1>Supervisor planning walkthrough</h1><p>Question: where must this proposed planning flow stop when approval, current evidence or required review is missing?</p>
+<section class="warning"><strong>Throwaway abstract demonstration.</strong> Every interactive approval and evidence field below is a fictional fixture, not your approval. Nothing controls Battery, writes files, records canonical proof, calls models or runs a real reproduction. No network or persistence.</section>
+<section><h2>Actual assignment status — read only</h2><ul><li>Full Sound checklist: <strong>REJECTED</strong></li><li>Fresh real recorder/validator reproduction: <strong>NOT RUN</strong></li><li>Formal review train for this package: <strong>NOT RUN</strong></li><li>Repair-plan drafting and implementation: <strong>HELD</strong></li></ul><p>Canonical authority: existing supervisor SPEC, latest client rejection, individual accepted Sound criteria and execution holds. This page cannot change them.</p></section>
+<div class="grid"><section><h2>Fictional demonstration state</h2><div id="state" class="state" aria-live="polite"></div><p id="message" aria-live="polite"></p><h2>Try an action</h2><div id="actions"></div><button id="reset">Reset all fictional facts to false</button></section><section><h2>Fictional gate evidence</h2><p>Unchecked means absent. Each toggle changes this demonstration only.</p><div id="facts"></div></section></div>
+<section><h2>Guided cases</h2><p>Starting a case resets the demonstration. Press “Next fictional step” to observe each event.</p><div id="scenarios" role="tablist" aria-label="Guided cases"></div><p id="caseDescription"></p><button id="next">Next fictional step</button></section>
+<section><h2>Observed demonstration events</h2><ol id="log" aria-live="polite"></ol></section>
+<details><summary>Future boundary and limits</summary><p>After the next client decision, real reproduction still needs separate authorization and fresh evidence. Separate test/repair authorship and formal review remain required. Plan approval stops at implementation hold; this model has no execution or done transition. Future implementation details are unresolved. Finite graph checks cannot prove semantic completeness, genuine authority bound to artifact versions (decision toggles are fictional; applicability must be established from the canonical record), review quality, delivery reliability, or real host enforcement.</p><p>Sources by section: SPEC — Purpose and boundary; client-defined Sound; Sound criteria 1–4; correction/resumption; takeover; current spec and plan. Battery AGENTS — Sign off before you present; Plans pass review; Ready to hand off or compact. Latest client rejection — diagram, working model, validation and strict SDLC/succession.</p></details>
+<script id="planning-data" type="application/json">{
+  "status": "FICTIONAL ABSTRACT MODEL \u2014 NOT REAL APPROVAL OR PROOF",
+  "initial": "SPECIFY",
+  "facts": {
+    "spec_package": {
+      "label": "Inspectable spec/model package available",
+      "source": "Latest rejection: spec, diagram, working model, verification",
+      "kind": "evidence"
+    },
+    "sound_client": {
+      "label": "Fictional Jackson approval of complete Sound standard",
+      "source": "SPEC: client-defined Sound; full checklist rejected in real record",
+      "kind": "client_decision"
+    },
+    "repro_authority": {
+      "label": "Fictional separate isolated-test authorization",
+      "source": "SPEC: Sound criterion 1",
+      "kind": "client_decision"
+    },
+    "real_chain": {
+      "label": "Fictional real recorder and validator exercised; stand-ins disclosed",
+      "source": "SPEC: Sound criterion 2",
+      "kind": "evidence"
+    },
+    "fresh_failure": {
+      "label": "Fictional fresh failure observed for intended reason",
+      "source": "SPEC: Sound criterion 1; actual current result",
+      "kind": "evidence"
+    },
+    "separate_authors": {
+      "label": "Fictional separate test and repair-plan authors",
+      "source": "SPEC: Sound criterion 4",
+      "kind": "evidence"
+    },
+    "expected_checked": {
+      "label": "Fictional independently checked expected outcomes",
+      "source": "SPEC: Sound criterion 4",
+      "kind": "evidence"
+    },
+    "review_route": {
+      "label": "Fictional required review route verified and authorized",
+      "source": "SPEC: Skills to address; actual route unresolved",
+      "kind": "evidence"
+    },
+    "review_pass": {
+      "label": "Fictional required independent review passes on current artifact",
+      "source": "SPEC: correction/resumption; review route hold",
+      "kind": "evidence"
+    },
+    "plan_client": {
+      "label": "Fictional Jackson plan approval",
+      "source": "SPEC: client authority; separate implementation permission",
+      "kind": "client_decision"
+    },
+    "checked_correction": {
+      "label": "Fictional clear checked correction already given",
+      "source": "SPEC: confirmed takeover trigger",
+      "kind": "evidence"
+    },
+    "repeat_error": {
+      "label": "Fictional same error repeated",
+      "source": "SPEC: confirmed takeover trigger",
+      "kind": "evidence"
+    },
+    "restart_client": {
+      "label": "Fictional explicit restart decision after cancellation",
+      "source": "Client authority; prior diagram cancellation boundary",
+      "kind": "client_decision"
+    },
+    "state_reconciled": {
+      "label": "Fictional canonical state and permissions reconciled",
+      "source": "SPEC: current spec/plan; Battery handoff requirements",
+      "kind": "evidence"
+    },
+    "model_validation": {
+      "label": "Fictional source/model checks complete with no unresolved required evidence",
+      "source": "Latest rejection: kick, test, verify; Battery AGENTS sign off before present",
+      "kind": "evidence"
+    },
+    "spec_review_pass": {
+      "label": "Fictional required formal specification review passes on current artifact",
+      "source": "Battery AGENTS: plans pass review; sign off before present; route currently unresolved",
+      "kind": "evidence"
+    },
+    "spec_client": {
+      "label": "Fictional Jackson approval of relevant specification",
+      "source": "spec-driven-development: human specification approval before planning",
+      "kind": "client_decision"
+    },
+    "authority_applicable": {
+      "label": "Fictional exact canonical decisions checked as applicable to current scope/artifacts",
+      "source": "SPEC: current approved requirements and authority; no stale approval reuse",
+      "kind": "evidence"
+    }
+  },
+  "edges": [
+    {
+      "from": "SPECIFY",
+      "event": "present_spec",
+      "to": "SPEC_REVIEW_HOLD",
+      "requires": [
+        "spec_package",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "SPEC_REVIEW_HOLD",
+      "event": "advance",
+      "to": "SPEC_REVIEW",
+      "requires": [
+        "review_route"
+      ]
+    },
+    {
+      "from": "SPEC_REVIEW",
+      "event": "advance",
+      "to": "CLIENT_SPEC",
+      "requires": [
+        "review_route",
+        "spec_review_pass"
+      ]
+    },
+    {
+      "from": "SPEC_REVIEW",
+      "event": "correct",
+      "to": "SPECIFY",
+      "requires": [],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "CLIENT_SPEC",
+      "event": "advance",
+      "to": "REPRO_AUTH",
+      "requires": [
+        "sound_client",
+        "spec_client"
+      ]
+    },
+    {
+      "from": "REPRO_AUTH",
+      "event": "advance",
+      "to": "REPRODUCE",
+      "requires": [
+        "sound_client",
+        "repro_authority"
+      ]
+    },
+    {
+      "from": "REPRODUCE",
+      "event": "advance",
+      "to": "DRAFT_PLAN",
+      "requires": [
+        "sound_client",
+        "repro_authority",
+        "real_chain",
+        "fresh_failure"
+      ]
+    },
+    {
+      "from": "DRAFT_PLAN",
+      "event": "advance",
+      "to": "REVIEW_HOLD",
+      "requires": [
+        "separate_authors",
+        "expected_checked"
+      ]
+    },
+    {
+      "from": "REVIEW_HOLD",
+      "event": "advance",
+      "to": "REVIEW",
+      "requires": [
+        "review_route"
+      ]
+    },
+    {
+      "from": "REVIEW",
+      "event": "advance",
+      "to": "CLIENT_PLAN",
+      "requires": [
+        "review_route",
+        "review_pass"
+      ]
+    },
+    {
+      "from": "REVIEW",
+      "event": "correct",
+      "to": "CORRECT",
+      "requires": [],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "CORRECT",
+      "event": "corrected",
+      "to": "REVIEW_HOLD",
+      "requires": [
+        "checked_correction"
+      ],
+      "deny_when_all": [
+        "checked_correction",
+        "repeat_error"
+      ],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "CORRECT",
+      "event": "takeover",
+      "to": "TAKEOVER",
+      "requires": [
+        "checked_correction",
+        "repeat_error"
+      ],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "TAKEOVER",
+      "event": "corrected",
+      "to": "REVIEW_HOLD",
+      "requires": [
+        "checked_correction"
+      ],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "CLIENT_PLAN",
+      "event": "advance",
+      "to": "IMPLEMENTATION_HOLD",
+      "requires": [
+        "plan_client"
+      ]
+    },
+    {
+      "from": "CLIENT_SPEC",
+      "event": "revise",
+      "to": "SPECIFY",
+      "requires": [],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "CLIENT_PLAN",
+      "event": "revise",
+      "to": "SPECIFY",
+      "requires": [],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "HOLD",
+      "event": "resume",
+      "to": "RECONSTRUCT",
+      "requires": []
+    },
+    {
+      "from": "CANCELLED",
+      "event": "restart",
+      "to": "RECONSTRUCT",
+      "requires": [
+        "restart_client"
+      ]
+    },
+    {
+      "from": "RECONSTRUCT",
+      "event": "reconciled",
+      "to": "SPECIFY",
+      "requires": [
+        "state_reconciled",
+        "authority_applicable"
+      ]
+    }
+  ],
+  "global_events": {
+    "cancel": {
+      "to": "CANCELLED",
+      "invalidate_evidence": true,
+      "reset_scoped_decisions": [
+        "restart_client"
+      ]
+    },
+    "changed": {
+      "to": "RECONSTRUCT",
+      "invalidate_evidence": true
+    },
+    "compact": {
+      "to": "RECONSTRUCT",
+      "invalidate_evidence": true
+    },
+    "hold": {
+      "to": "HOLD"
+    },
+    "report": {
+      "to": null
+    }
+  }
+}
+</script>
+<script>
+'use strict';
+const model=JSON.parse(document.getElementById('planning-data').textContent);
+function initial(){return {phase:model.initial,facts:Object.fromEntries(Object.keys(model.facts).map(k=>[k,false])),message:'All future facts absent. Real scope remains documentation only.'};}
+function transition(input,event){const s={phase:input.phase,facts:{...input.facts},message:''};const global=model.global_events[event];if(global){if(s.phase==='CANCELLED'&&!['cancel','report'].includes(event)){s.message='Cancelled: only reporting or explicit fictional restart remains available.';return s;}if(global.invalidate_evidence)Object.keys(s.facts).forEach(k=>{if(model.facts[k].kind!=='client_decision')s.facts[k]=false;});(global.reset_scoped_decisions||[]).forEach(k=>s.facts[k]=false);s.phase=global.to||s.phase;s.message=event==='report'?'Reporting remains available. This is a local demonstration message.':event+'; fictional evidence invalidated where required; client decisions retained for reconstruction.';return s;}const edge=model.edges.find(e=>e.from===s.phase&&e.event===event);if(!edge){s.message='No permitted transition for this action in this state.';return s;}if(edge.deny_when_all&&edge.deny_when_all.every(k=>s.facts[k]===true)){s.message='HELD: mandatory takeover; worker correction cannot bypass it.';return s;}const missing=edge.requires.filter(k=>s.facts[k]!==true);if(missing.length){s.message='HELD: missing '+missing.map(k=>model.facts[k].label).join('; ');return s;}(edge.invalidate||[]).forEach(k=>s.facts[k]=false);s.phase=edge.to;s.message='Fictional transition only. No real permission or proof was created.';return s;}
+const labels={present_spec:'Present fictional package',advance:'Attempt next gate',correct:'Return for correction',corrected:'Checked correction supplied',takeover:'Attempt technical takeover',revise:'Client requests revision',hold:'Hold affected work',report:'Report current problem',compact:'Simulate compaction',changed:'Simulate changed evidence',resume:'Resume held work',cancel:'Simulate cancellation',restart:'Attempt explicit restart',reconciled:'State reconstructed'};
+let state=initial(),history=[],scenario=null,position=0;
+function render(){document.getElementById('state').textContent=state.phase;document.getElementById('message').textContent=state.message;document.querySelectorAll('[data-fact]').forEach(el=>el.checked=state.facts[el.dataset.fact]);document.getElementById('log').replaceChildren(...history.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));document.getElementById('next').disabled=!scenario||position>=scenario.steps.length;}
+function act(event){const before=state.phase;state=transition(state,event);history.unshift(before+' → '+state.phase+': '+labels[event]+'. '+state.message);render();}
+for(const [key,meta] of Object.entries(model.facts)){const label=document.createElement('label'),checkbox=document.createElement('input'),small=document.createElement('small');checkbox.type='checkbox';checkbox.dataset.fact=key;checkbox.addEventListener('change',()=>{state.facts[key]=checkbox.checked;state.message='Fictional fact changed; canonical status unchanged.';render();});label.append(checkbox,' '+meta.label);small.textContent=meta.source;label.append(small);document.getElementById('facts').append(label);}
+for(const [event,label] of Object.entries(labels)){const button=document.createElement('button');button.textContent=label;button.addEventListener('click',()=>act(event));document.getElementById('actions').append(button);}
+const cases=[{name:'Changed scope',description:'A prior fictional approval is retained as a record, but applicability to the changed scope must be established again from the exact canonical record. It does not request a duplicate grant.',steps:[{fact:'spec_client'},{event:'changed'},{fact:'state_reconciled'},{event:'reconciled'},{fact:'authority_applicable'},{event:'reconciled'}]},{name:'Missing gates',description:'A package cannot reach the client approval stage merely because an agent clicks advance.',steps:[{event:'present_spec'},{fact:'spec_package'},{event:'present_spec'},{fact:'model_validation'},{event:'present_spec'},{event:'advance'}]}, {name:'Fictional spec path',description:'Even after fictional validation and required review, the Sound decision remains with Jackson. These events do not represent real approval.',steps:[{fact:'spec_package'},{fact:'model_validation'},{event:'present_spec'},{fact:'review_route'},{event:'advance'},{fact:'spec_review_pass'},{event:'advance'},{event:'advance'}]}, {name:'Cancel and resume',description:'Cancellation invalidates fictional evidence but retains recorded client decisions. Compaction cannot bypass the cancellation. Explicit restart still requires reconstruction.',steps:[{event:'cancel'},{event:'report'},{event:'compact'},{event:'restart'},{fact:'restart_client'},{event:'restart'},{event:'reconciled'},{fact:'state_reconciled'},{event:'reconciled'},{fact:'authority_applicable'},{event:'reconciled'}]}];
+cases.forEach(item=>{const button=document.createElement('button');button.setAttribute('role','tab');button.textContent=item.name;button.addEventListener('click',()=>{state=initial();history=[];scenario=item;position=0;document.getElementById('caseDescription').textContent=item.description;render();});document.getElementById('scenarios').append(button);});
+document.getElementById('next').addEventListener('click',()=>{if(!scenario||position>=scenario.steps.length)return;const item=scenario.steps[position++];if(item.fact){state.facts[item.fact]=true;state.message='Fictional fixture supplied: '+model.facts[item.fact].label;history.unshift(state.message);render();}else act(item.event);});
+document.getElementById('reset').addEventListener('click',()=>{state=initial();history=[];scenario=null;position=0;document.getElementById('caseDescription').textContent='Choose a guided case.';render();});
+render();
+</script></html>

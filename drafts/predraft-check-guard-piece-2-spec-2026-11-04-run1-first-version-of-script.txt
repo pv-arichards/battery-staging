@@ -1,0 +1,106 @@
+predraft_check.py  2026-11-04 20:37:00
+draft: /Users/andre.richardson/Documents/jackson-richards/drafts/guard-piece-2-spec.md (793 lines, sha256 d6463190d6bc1fa0)
+
+id   check                                                 FAIL  WARN  PASS
+P1   cited absolute paths exist                               0     1    21
+P2   cited file:line exists and is not blank                  0     0   219
+P3   quoted words are at the cited line                      17     0    13
+P4   no quote shortened with an ellipsis                      8     0     0
+P5   ˢʳᶜ mark has a locator                                   0     8     0
+P6   absence claims show the search                           0     2     0
+M1   every (mine) tag has an Open question                    1     0     0
+M3   Open questions are independent                           0     1     0
+X4   every receipt finding has a row                          0     0     1
+X5   criteria are used and defined                            1     3     0
+C2   no banned words in Jackson parts                         1     0     0
+C3   no file:line, backticks or numerals in Jackson parts     0     8     0
+R1   draft number within 3                                    1     0     0
+R2   status and receipt                                       0     0     0
+E1   cited lists echoed (hint only)                           0     0     0
+
+TOTAL: 29 FAIL, 23 WARN
+
+[WARN] P1 line 5: 7 cited paths live under /private/tmp (lost on reboot or cleanup); copy the evidence into the workspace before relying on it: guard-piece-2-spec.v3.backup.md; guard-spec-evidence-2026-11-04.txt; guard-spec-evidence-v4-2026-11-04.txt; cases.jsonl; split.py; reference.md
+[FAIL] P3 line 219: quote not found in the file(s) cited on this line: "I do not know"
+[FAIL] P3 line 231: quote not found in the file(s) cited on this line: "no great question"
+[FAIL] P3 line 234: quote not found in the file(s) cited on this line: ". The only support is the voice file, whose authorship is un"
+[FAIL] P3 line 248: quote not found in the file(s) cited on this line: "code folders"
+[FAIL] P3 line 250: quote not found in the file(s) cited on this line: "label check unknown"
+[FAIL] P3 line 250: quote not found in the file(s) cited on this line: "label check incomplete"
+[FAIL] P3 line 303: quote not found in the file(s) cited on this line: "None of this is sounding like a plan…"
+[FAIL] P3 line 303: quote not found in the file(s) cited on this line: "Your pushback was a sound argument, not pressure."
+[FAIL] P3 line 320: quote not found in the file(s) cited on this line: "I think your last question meant my plan treated code as out"
+[FAIL] P3 line 355: quote not found in the file(s) cited on this line: " replies break today's rules (a "
+[FAIL] P3 line 392: quote not found in the file(s) cited on this line: "shown beneath the answer; the transcript's record is never r"
+[FAIL] P3 line 392: quote not found in the file(s) cited on this line: "the guard note could not be built; see the log"
+[FAIL] P3 line 399: quote not found in the file(s) cited on this line: " hit the apology pattern (evidence v4:31), so the kind is "
+[FAIL] P3 line 402: quote not found in the file(s) cited on this line: "Speech guard: on, watching. Last reply checked at 16:32."
+[FAIL] P3 line 406: quote not found in the file(s) cited on this line: "Questions for you"
+[FAIL] P3 line 660: quote not found in the file(s) cited on this line: ", lowercase "
+[FAIL] P3 line 660: quote not found in the file(s) cited on this line: " for the team name) pending the question "
+[FAIL] P4 line 299: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "Break it up into partitions so that you are working on a small chunk, "
+[FAIL] P4 line 301: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "So you're creating one mod that controls what models sub-agents are op"
+[FAIL] P4 line 303: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "None of this is sounding like a plan…"
+[FAIL] P4 line 310: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "**The mistake:** I started the three readers…"
+[FAIL] P4 line 311: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "**Fixed it:** the page now copies the saved list…"
+[FAIL] P4 line 318: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "**Storyboard:** your Figma storyboard sets the name in Source Sans 3 B"
+[FAIL] P4 line 337: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "…do I leave them, or will you delete them?"
+[FAIL] P4 line 407: quote is shortened with an ellipsis (rule: exact quotes, never '...'): "a user-role row the person does not see as typed … the model reads it"
+[WARN] P5 line 452: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - Marks: a reply full of ˢʳᶜ and ⁱⁿᶠ, a path and a backtick command comes through intact; 
+[WARN] P5 line 532: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - Keep every ˢʳᶜ and ⁱⁿᶠ mark, path and backtick command on sentences that stay.
+[WARN] P5 line 668: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - `hooks/speech-check-reply.ts` (pure functions), `hooks/speech-hold-reply.ts` (the step h
+[WARN] P5 line 717: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - Sonnet. Gain: in an older test on a different rule it wrongly flagged 2 of 25 fine repli
+[WARN] P5 line 718: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - Haiku. Gain: may be faster and cheaper. ⁱⁿᶠ Cost: in that test it wrongly flagged 19 of 
+[WARN] P5 line 719: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: - Another model you name. Anything above Sonnet needs your yes. ˢʳᶜ
+[WARN] P5 line 749: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: **Voice file.** Is the long block of standing rules in your output-style file yours? It is
+[WARN] P5 line 776: ˢʳᶜ mark with no file:line, path, URL or run note on the same line: **Marked guesses.** A sentence that carries the unsourced mark ⁱⁿᶠ says it is a guess. You
+[INFO] P5 line 15: Part A carries 12 ˢʳᶜ marks; their locators must be in B1 (11 rows). Script cannot match them one to one.
+[WARN] P6 line 90: absence claim marked ˢʳᶜ without the search that shows it: - Labels that are not in any file, such as a ticket number like the one you named, are not
+[WARN] P6 line 534: absence claim marked ˢʳᶜ without the search that shows it: - Say things to him in plain words, with no codes, no file:line and no technical terms. ˢʳ
+[FAIL] M1 line 537: (mine: question name) has no question titled that in the Open section
+[INFO] M1 line 0: (mine) tags by question: builder picks=16, code folders=1, examples=8, notes position=1, question name=1
+[WARN] M3 line 734: Open question 'scope' points at question 'code folders'; the section says none waits on another
+[FAIL] X5 line 576: criterion 'no jargon check, no length cap' is named nowhere else (no build step or test points at it)
+[WARN] X5 line 586: build-step check names 'the note display', which is not a success criterion
+[WARN] X5 line 586: build-step check names 'the status line', which is not a success criterion
+[WARN] X5 line 586: build-step check names 'the delay and the .catch replay', which is not a success criterion
+[FAIL] C2 line 97: banned phrase (apology or 'you're right') in a Jackson part: apologies
+[WARN] C3 line 21: numerals in a Jackson part (3): ## What changed since version 3
+[WARN] C3 line 95: numerals in a Jackson part (3): - The quotes of your decisions that version 3 credited to "your messag
+[WARN] C3 line 717: numerals in a Jackson part (2,25): - Sonnet. Gain: in an older test on a different rule it wrongly flagge
+[WARN] C3 line 718: numerals in a Jackson part (19,25): - Haiku. Gain: may be faster and cheaper. ⁱⁿᶠ Cost: in that test it wr
+[WARN] C3 line 723: numerals in a Jackson part (15): - 15 seconds. Gain: short wait. Cost: slow checks fail more often. ⁱⁿᶠ
+[WARN] C3 line 724: numerals in a Jackson part (30): - 30 seconds. Gain: fewer failures. Cost: a long wait in cutting. Fix:
+[WARN] C3 line 725: numerals in a Jackson part (60): - 60 seconds. Gain: almost no failures. Cost: a very long wait. Fix: s
+[WARN] C3 line 787: numerals in a Jackson part (3): **Original message.** The quotes of your decisions that version 3 cred
+[INFO] R1 line 1: title says version 4; 1 receipt(s) in checks/ name this draft: 2026-11-04-speech-spec-v3-doubt.md
+[FAIL] R1 line 1: this is draft 4. Rule (plans-three-drafts-max): a plan passes review in 3 drafts at most; draft 3 failing means stop and tell Jackson what is open
+[INFO] R2 line 3: status UNCHECKED (correct while no separate agent has checked this version)
+[INFO] E1 line 151: cites types file:14726-14728, which holds 3 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 153: cites types file:14644-14652, which holds 4 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 159: cites doubt file:110-114, which holds 4 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 160: cites types file:2505-2516, which holds 7 list items; 5 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 191: cites types file:14726-14728, which holds 3 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 191: cites types file:14548-14550, which holds 3 list items; 2 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 250: cites types file:3353-3361, which holds 5 list items; 1 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 393: cites types file:14726-14728, which holds 3 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 402: cites types file:2505-2516, which holds 7 list items; 4 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 406: cites types file:9675-9683, which holds 5 list items; 2 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 412: cites types file:1200-1208, which holds 5 list items; 2 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 412: cites types file:4107-4112, which holds 5 list items; 4 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 413: cites types file:13145-13147, which holds 3 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 414: cites types file:14644-14652, which holds 4 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 415: cites types file:14548-14550, which holds 3 list items; 2 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 415: cites types file:14654-14664, which holds 7 list items; 5 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 419: cites test results:5-10, which holds 6 list items; 4 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 419: cites types file:5324-5331, which holds 4 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 420: cites types file:4509-4512, which holds 3 list items; 1 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 427: cites block research:20-22, which holds 3 list items; 1 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 473: cites types file:3376-3382, which holds 3 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 524: cites types file:1200-1208, which holds 5 list items; 5 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 524: cites types file:13141-13152, which holds 7 list items; 7 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 614: cites types file:5324-5331, which holds 4 list items; 3 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 615: cites types file:3478-3484, which holds 4 list items; 4 show no word echoed on this line (check nothing was left out)
+[INFO] E1 line 661: cites rules file:134-141, which holds 8 list items; 8 show no word echoed on this line (check nothing was left out)
+
+RESULT: FAIL (do not send to review)

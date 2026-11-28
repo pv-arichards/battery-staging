@@ -1,0 +1,25 @@
+Independent local child-process check, 2026-11-10
+Real Node processes returned exit 0 and exit 7. Their process status was passed through the existing workflow harness. A separate case supplied no runner result.
+Workflow -> after-review command outputs:
+built fix:true exit0 -> CLEAN -> NEXT copilot, review PASS row present
+built fix:true exit7 -> BLOCKED -> NEXT jackson, no review PASS row
+built fix:true missing -> BLOCKED -> NEXT jackson, no review PASS row
+built fix:false exit0 -> CLEAN -> router refuses, no review PASS row
+built fix:false exit7 -> CLEAN -> router refuses, no review PASS row
+writing fix:false no check -> CLEAN -> NEXT copilot, review PASS row present
+
+Final saved-result check outputs:
+failed test -> refused
+missing test proof -> refused
+missing kind -> refused
+built report-only -> refused
+built repair successful test -> accepted
+writing -> accepted
+
+Independent compatibility runs:
+prepared workflow suite 207 passed
+prepared routing suite 75 passed
+latest ledger G40 four targeted tests passed
+
+The first integration assertion incorrectly expected every NEXT jackson route to exit nonzero. It was corrected to check route and absence of PASS row, matching existing behavior for failed review results. The initial final-approval guard ran before original field diagnosis and broke one existing expected verdict error. The worker moved it after original field checks; four G40 targeted tests then passed. Full ledger result is recorded separately by the worker.
+No live model call or production file write was used in this check.

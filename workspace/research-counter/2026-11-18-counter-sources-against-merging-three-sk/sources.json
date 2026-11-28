@@ -1,0 +1,282 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md",
+  "time": "2026-11-18T05:28:55",
+  "content_type": "text/markdown",
+  "bytes": 42405,
+  "sha256": "cb3f49125d6716342b369145655ec8a129a2baeaff3dd56b3087758f9674bd54",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/skills.md",
+  "time": "2026-11-18T05:28:55",
+  "content_type": "text/markdown",
+  "bytes": 119799,
+  "sha256": "632e75ce5b55590853a15a1539dbfccfcd02e884a2acf93abc176c3356954fad",
+  "saved_as": "sources/s2.txt"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://developers.openai.com/codex/skills.md",
+  "time": "2026-11-18T05:28:56",
+  "content_type": "text/markdown",
+  "bytes": 11396,
+  "sha256": "95b5ef4d0581d9eeeee342ef4718e77ed7574fe9c61ae28e1c2bffa4c6bdb411",
+  "saved_as": "sources/s3.txt"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2404.13076",
+  "time": "2026-11-18T05:28:56",
+  "content_type": "text/html",
+  "bytes": 40280,
+  "sha256": "317b25533e4b05fe16f9fc1d2fbae68894da1c1fcca083a2dedc56a7517f7c5d",
+  "saved_as": "sources/s4.html"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2310.01798",
+  "time": "2026-11-18T05:28:56",
+  "content_type": "text/html",
+  "bytes": 41575,
+  "sha256": "b9a6cee520360f2c1b86754737bf469c7d9110545b158f1c59a3197a731e78fa",
+  "saved_as": "sources/s5.html"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://developers.openai.com/codex/subagents.md",
+  "time": "2026-11-18T05:29:08",
+  "content_type": "text/markdown",
+  "bytes": 22824,
+  "sha256": "cd2b9d3a74eff357c4bc58dd6c58498c6b8f1291200309292b4e34d2c74dfa39",
+  "saved_as": "sources/s6.txt"
+ },
+ {
+  "id": "S7",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2507.11538",
+  "time": "2026-11-18T05:29:09",
+  "content_type": "text/html",
+  "bytes": 40416,
+  "sha256": "9a40b48dce225da0f90cc9a8553ec173df7a4c694bd127599dbc519cc42da252",
+  "saved_as": "sources/s7.html"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2502.08788",
+  "time": "2026-11-18T05:29:09",
+  "content_type": "text/html",
+  "bytes": 42050,
+  "sha256": "981c7704a056fdfa362e7da3bb4e7a22145442cb962e81ad3a2532bc5be0d4d7",
+  "saved_as": "sources/s8.html"
+ },
+ {
+  "id": "S9",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2610.01471",
+  "time": "2026-11-18T05:29:09",
+  "content_type": "text/html",
+  "bytes": 42641,
+  "sha256": "8bf5263082697e13416ef4e02ecf855083cc39178ff2962c4b977236d2a0d159",
+  "saved_as": "sources/s9.html"
+ },
+ {
+  "id": "S10",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2603.12123",
+  "time": "2026-11-18T05:29:09",
+  "content_type": "text/html",
+  "bytes": 41316,
+  "sha256": "2de067d81e5ca1178c286adfa1f4ced0e7391131e631132f2b4756a1b5b03297",
+  "saved_as": "sources/s10.html"
+ },
+ {
+  "id": "S11",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/sub-agents.md",
+  "time": "2026-11-18T05:29:09",
+  "content_type": "text/markdown",
+  "bytes": 116388,
+  "sha256": "5466954a992870d13715b1e5a933a49bebba9ddcfee2e72f7a19b3e4aacc6990",
+  "saved_as": "sources/s11.txt"
+ },
+ {
+  "id": "S12",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/best-practices.md",
+  "time": "2026-11-18T05:29:09",
+  "content_type": "text/markdown",
+  "bytes": 52514,
+  "sha256": "ff7e1495aa129c5ea64c331d382df5eaecc606000ed3f72c3376f71c48a56fa6",
+  "saved_as": "sources/s12.txt"
+ },
+ {
+  "id": "S13",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2604.03196",
+  "time": "2026-11-18T05:29:25",
+  "content_type": "text/html",
+  "bytes": 43674,
+  "sha256": "6d3d7ca19ca87235459b0ddc228a5a832c1861428f48c67576158222158c9bbe",
+  "saved_as": "sources/s13.html"
+ },
+ {
+  "id": "S14",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2607.03316",
+  "time": "2026-11-18T05:29:26",
+  "content_type": "text/html",
+  "bytes": 42031,
+  "sha256": "0d4160aebe3db731a167cf4c58271a7b2e6adf06d95570c780a8422dcdbe0407",
+  "saved_as": "sources/s14.html"
+ },
+ {
+  "id": "S15",
+  "kind": "web",
+  "address": "https://martinfowler.com/articles/practical-test-pyramid.html",
+  "time": "2026-11-18T05:29:26",
+  "content_type": "text/html",
+  "bytes": 114220,
+  "sha256": "5b3a505139d6f48afaa9b90755e0c074d9985b99d8029bf7359f04f735c0359d",
+  "saved_as": "sources/s15.html"
+ },
+ {
+  "id": "S16",
+  "kind": "web",
+  "address": "https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html",
+  "time": "2026-11-18T05:29:26",
+  "content_type": "text/html",
+  "bytes": 376741,
+  "sha256": "2de546e41fbea4484e576041937a877e3ce946b21364729e20b3a656cdb015dd",
+  "saved_as": "sources/s16.html"
+ },
+ {
+  "id": "S17",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2303.17651",
+  "time": "2026-11-18T05:29:26",
+  "content_type": "text/html",
+  "bytes": 44110,
+  "sha256": "626360a4c312ff51d381308d03fcbb8c931912f90b6956f9843fb185e5f1100f",
+  "saved_as": "sources/s17.html"
+ },
+ {
+  "id": "S18",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2510.22344",
+  "time": "2026-11-18T05:29:26",
+  "content_type": "text/html",
+  "bytes": 43589,
+  "sha256": "dffdd38a014f4888c5b17ef0d617efec22416238c6164d69753132cb345dda73",
+  "saved_as": "sources/s18.html"
+ },
+ {
+  "id": "S19",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2507.05598",
+  "time": "2026-11-18T05:29:27",
+  "content_type": "text/html",
+  "bytes": 43013,
+  "sha256": "c70ab241f2466d62c42ea4879710a62d6d8de87b05949e223ec8d98583adca9c",
+  "saved_as": "sources/s19.html"
+ },
+ {
+  "id": "S20",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2307.03172",
+  "time": "2026-11-18T05:29:27",
+  "content_type": "text/html",
+  "bytes": 42517,
+  "sha256": "2a10a9810976badfbb9c693c35579ca818df3759d663f4b63bd8563b6c028d8a",
+  "saved_as": "sources/s20.html"
+ },
+ {
+  "id": "S21",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2303.17651v2",
+  "time": "2026-11-18T05:29:51",
+  "content_type": "text/html",
+  "bytes": 1471409,
+  "sha256": "df1ceeccda8791ece6b43ec2e10b3fb5e53b4403249815990266216ecfc20b8f",
+  "saved_as": "sources/s21.html"
+ },
+ {
+  "id": "S22",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2610.01471",
+  "time": "2026-11-18T05:29:51",
+  "content_type": "text/html",
+  "bytes": 203731,
+  "sha256": "55bbc42c775844075c9a304e61727801f3a7167ea503ed5ffd6eb536e3cab1de",
+  "saved_as": "sources/s22.html"
+ },
+ {
+  "id": "S23",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2507.11538v1",
+  "time": "2026-11-18T05:29:52",
+  "content_type": "text/html",
+  "bytes": 605457,
+  "sha256": "42d2ca07f0962ad4ec409b222810098c0fbf1dfc70e393188e480a532f42ec42",
+  "saved_as": "sources/s23.html"
+ },
+ {
+  "id": "S24",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2602.12670v4",
+  "time": "2026-11-18T05:30:06",
+  "content_type": "text/html",
+  "bytes": 738182,
+  "sha256": "fcc1ff340df94a94123ee60afd9452b2a12843002391d4c51bb785effe39dbd1",
+  "saved_as": "sources/s24.html"
+ },
+ {
+  "id": "S25",
+  "kind": "web",
+  "address": "https://www.anthropic.com/engineering/multi-agent-research-system",
+  "time": "2026-11-18T05:30:07",
+  "content_type": "text/html",
+  "bytes": 209962,
+  "sha256": "fcd283c4ac5e93851d62f72fc42a72f7d2ad8b73aaf03f4644613d65f6b65f9c",
+  "saved_as": "sources/s25.html"
+ },
+ {
+  "id": "S26",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2606.05670",
+  "time": "2026-11-18T05:30:07",
+  "content_type": "text/html",
+  "bytes": 42515,
+  "sha256": "9ce0c30f491c839784cec33910a00098a4dd414edf69b7980e9b3b5a0e0f7d26",
+  "saved_as": "sources/s26.html"
+ },
+ {
+  "id": "S27",
+  "kind": "web",
+  "address": "https://sre.google/sre-book/testing-reliability/",
+  "time": "2026-11-18T05:30:26",
+  "content_type": "text/html",
+  "bytes": 100430,
+  "sha256": "090d12e171de30b49c4228c54314af1f95e021c00270adcff0e5d5609c8e4c2e",
+  "saved_as": "sources/s27.html"
+ },
+ {
+  "id": "S28",
+  "kind": "web",
+  "address": "https://martinfowler.com/articles/nonDeterminism.html",
+  "time": "2026-11-18T05:30:26",
+  "content_type": "text/html",
+  "bytes": 49871,
+  "sha256": "fd0cf67595f3ec06115d82406b306b45668adc23786c3b7619076e1967a7d28a",
+  "saved_as": "sources/s28.html"
+ }
+]

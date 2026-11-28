@@ -1,0 +1,60 @@
+{
+ "schema_version": 1,
+ "session_key": "11.09.26-20.16.32.081-finish-code-review-workflow",
+ "session_id": "a1302aac-cbee-4455-98a6-cc3687d919c8",
+ "session_ids_seen": [
+  "a1302aac-cbee-4455-98a6-cc3687d919c8"
+ ],
+ "registry": "../../agent-registry.json",
+ "status": "active",
+ "status_updated_at": "2026-11-09T20:16:32-05:00",
+ "last_activity": "2026-11-09T20:16:32-05:00",
+ "tags": [
+  "20.16.32.081-finish-code-review-workflow",
+  "install-locked-settings-file",
+  "refuse-oversized-work-pieces",
+  "finish-watcher-cleanup-change",
+  "fix-gate-one-passing",
+  "approve-done-list-first"
+ ],
+ "context": {
+  "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/a1302aac-cbee-4455-98a6-cc3687d919c8.jsonl",
+  "format": "JSONL, one event per line"
+ },
+ "memory": [
+  "memory/rom.md",
+  "memory/ram.md",
+  "memory/jackson-answers-record.md"
+ ],
+ "tasks": [
+  "tasks/task-order.md",
+  "tasks/install-locked-settings-file.md",
+  "tasks/refuse-oversized-work-pieces.md",
+  "tasks/finish-watcher-cleanup-change.md",
+  "tasks/fix-gate-one-passing.md",
+  "tasks/approve-done-list-first.md"
+ ],
+ "plans": [
+  "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-05-bat-code-review-workflow/state.md",
+  "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md (WAITING: router comes after the review workflow)",
+  "plans/locked-settings-review-checklist.md",
+  "plans/locked-settings-plan.md",
+  "plans/locked-settings-plan-draft-2.md"
+ ],
+ "handoff": {
+  "file": "handoff/HANDOVER-2026-11-10-0003.md",
+  "copied_from": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/memory/HANDOVER-2026-11-09-1803.md",
+  "earlier": "handoff/SUPERSEDED-2026-11-09-1803-router-handoff.md (router work, waiting; not the current task)"
+ },
+ "outputs": {
+  "verification_receipts": "left in place under /Users/andre.richardson/Documents/jackson-richards/checks/ (2026-11-09-*); not moved, so existing links keep working"
+ },
+ "moved_from": [
+  "/Users/andre.richardson/.claude/plans/battery-skill-suite.md (copied byte for byte; the old file ends with a pointer here)"
+ ],
+ "subagents": [
+  "subagents/01-gather-size-check-facts",
+  "subagents/02-build-rule-pointer-check",
+  "subagents/04-train-review-plan"
+ ]
+}

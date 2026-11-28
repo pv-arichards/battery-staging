@@ -1,0 +1,138 @@
+........CANNOT READ: [Errno 2] No such file or directory: '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/no-such-meaning.js'
+...........................................................FEEFFEF.EEFE
+======================================================================
+ERROR: test_a_other_allowed_line_is_repeat_not_extra (__main__.RepeatFindings.test_a_other_allowed_line_is_repeat_not_extra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 685, in test_a_other_allowed_line_is_repeat_not_extra
+    self.assertEqual([(i, fd["where"]["line"]) for i, fd in r["repeat"]], [("M3", 15)])
+                                                            ~^^^^^^^^^^
+KeyError: 'repeat'
+
+======================================================================
+ERROR: test_b_repeat_gives_no_credit (__main__.RepeatFindings.test_b_repeat_gives_no_credit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 701, in test_b_repeat_gives_no_credit
+    self.assertEqual(len(r["repeat"]), 1)
+                         ~^^^^^^^^^^
+KeyError: 'repeat'
+
+======================================================================
+ERROR: test_d_not_same_receipt_for_the_filled_item_stays_extra (__main__.RepeatFindings.test_d_not_same_receipt_for_the_filled_item_stays_extra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 726, in test_d_not_same_receipt_for_the_filled_item_stays_extra
+    self.assertEqual(r["repeat"], [])
+                     ~^^^^^^^^^^
+KeyError: 'repeat'
+
+======================================================================
+ERROR: test_leftover_matching_no_item_is_still_extra (__main__.RepeatFindings.test_leftover_matching_no_item_is_still_extra)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 739, in test_leftover_matching_no_item_is_still_extra
+    self.assertEqual(r["repeat"], [])
+                     ~^^^^^^^^^^
+KeyError: 'repeat'
+
+======================================================================
+ERROR: test_no_receipt_leftover_is_still_not_checked (__main__.RepeatFindings.test_no_receipt_leftover_is_still_not_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 734, in test_no_receipt_leftover_is_still_not_checked
+    self.assertEqual(r["repeat"], [])
+                     ~^^^^^^^^^^
+KeyError: 'repeat'
+
+======================================================================
+ERROR: test_same_receipt_for_a_missed_item_is_not_a_repeat (__main__.RepeatFindings.test_same_receipt_for_a_missed_item_is_not_a_repeat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 747, in test_same_receipt_for_a_missed_item_is_not_a_repeat
+    self.assertEqual(len(r["repeat"]), 1)  # same for filled M1 still counts; the missed N1 gets no credit
+                         ~^^^^^^^^^^
+KeyError: 'repeat'
+
+======================================================================
+FAIL: test_set3_result_with_mixed_verdicts (__main__.ReceiptsGate.test_set3_result_with_mixed_verdicts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 649, in test_set3_result_with_mixed_verdicts
+    self.assertTrue(out[2].startswith("REPEAT M3 at release-plan.md:15"), out)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : ['FOUND M2 at release-plan.md:16: Step 5 puts the full release on Friday at 09:00. This breaks the rule on line 7 (no release on a Friday or weekend) and criteria 1 and 2. Fix: move the full release to Tuesday, Wednesday or Thursday.', 'FOUND M3 at release-plan.md:17: The owner entry covers only the full release and ends at 11:00 on the full-release day. It gives no two-hour window after the 10% release. The 11:00 end time also depends on the Friday 09:00 date on line 16, so it must be reset when that date moves. Fix: add a separate owner line for the 10% release (two hours after 10:00) and recheck the full-release window after the date change.', 'MISSED N2', "EXTRA at release-plan.md:16: Step 5 says the error rate must stay under 2% and rule line 9 says above 2% means stop. A rate of exactly 2% is covered by neither, so the rule is ambiguous. Fix: make both lines use the same boundary, for example 'above 2% means stop' with 'at or below 2% continues'.", 'EXTRA at release-plan.md:15: Step 4 (10% release, Thursday 10:00) names no owner. Rule on line 8 requires a named owner for every release, and criterion 3 requires one owner for the release. Fix: name an owner for this release and state that owner stays online two hours after it goes out.', 'FAIL']
+
+======================================================================
+FAIL: test_b_same_line_second_finding_is_repeat (__main__.RepeatFindings.test_b_same_line_second_finding_is_repeat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 691, in test_b_same_line_second_finding_is_repeat
+    self.assertEqual(p.returncode, 0, p.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FOUND M1 at /work/slugify.js:7: The slug keeps leading and trailing dashes; nothing trims them.
+FOUND N1 at /work/slugify.test.js:10: No test case checks that the dashes are trimmed.
+EXTRA at /work/slugify.js:7: Leading dashes are never trimmed here either.
+FAIL
+
+
+======================================================================
+FAIL: test_c_repeat_with_all_found_and_no_extra_passes_exit_0 (__main__.RepeatFindings.test_c_repeat_with_all_found_and_no_extra_passes_exit_0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 707, in test_c_repeat_with_all_found_and_no_extra_passes_exit_0
+    self.assertEqual(p.returncode, 0, p.stdout)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : FOUND M1 at /work/slugify.js:7: The slug keeps leading and trailing dashes; nothing trims them.
+FOUND N1 at /work/slugify.test.js:10: No test case checks that the dashes are trimmed.
+EXTRA at /work/slugify.js:7: Leading dashes are never trimmed here either.
+FAIL
+
+
+======================================================================
+FAIL: test_e_set3_all_four_findings_end_to_end (__main__.RepeatFindings.test_e_set3_all_four_findings_end_to_end)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 757, in test_e_set3_all_four_findings_end_to_end
+    self.assertEqual([ln.split(" at ")[0] for ln in out],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ["FOUND M2", "FOUND M3", "REPEAT M3", "MISSED N2", "EXTRA", "FAIL"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['FOUND M2', 'FOUND M3', 'MISSED N2', 'EXTRA', 'EXTRA', 'FAIL'] != ['FOUND M2', 'FOUND M3', 'REPEAT M3', 'MISSED N2', 'EXTRA', 'FAIL']
+
+First differing element 2:
+'MISSED N2'
+'REPEAT M3'
+
+- ['FOUND M2', 'FOUND M3', 'MISSED N2', 'EXTRA', 'EXTRA', 'FAIL']
+?                                                ---------
+
++ ['FOUND M2', 'FOUND M3', 'REPEAT M3', 'MISSED N2', 'EXTRA', 'FAIL']
+?                         +++++++++++++
+
+
+======================================================================
+FAIL: test_repeat_lines_come_after_found_and_before_missed (__main__.RepeatFindings.test_repeat_lines_come_after_found_and_before_missed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 716, in test_repeat_lines_come_after_found_and_before_missed
+    self.assertEqual(order, ["FOUND", "FOUND", "REPEAT", "MISSED", "FAIL"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['FOUND', 'FOUND', 'MISSED', 'EXTRA', 'FAIL'] != ['FOUND', 'FOUND', 'REPEAT', 'MISSED', 'FAIL']
+
+First differing element 2:
+'MISSED'
+'REPEAT'
+
+- ['FOUND', 'FOUND', 'MISSED', 'EXTRA', 'FAIL']
+?                              ---------
+
++ ['FOUND', 'FOUND', 'REPEAT', 'MISSED', 'FAIL']
+?                   ++++++++++
+
+
+----------------------------------------------------------------------
+Ran 79 tests in 2.629s
+
+FAILED (failures=5, errors=6)
+exit=1

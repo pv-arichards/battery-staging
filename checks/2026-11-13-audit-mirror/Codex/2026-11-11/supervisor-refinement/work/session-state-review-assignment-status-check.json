@@ -1,0 +1,14 @@
+{
+  "checked_utc": "2026-11-12T19:04:27.893413+00:00",
+  "scope": "Index-only administrative insertion and unchanged captured sources; no target review.",
+  "index_sha256": "99579c97bb8b05ab3ddcdf110c11ed45b71f448444251f6daeba15571f05b493",
+  "prior_index_reconstructed_exactly": true,
+  "target_and_all_embedded_full_sources_unchanged": true,
+  "check_errors": [
+    "Initial reverse-insertion checker omitted inserted blank line and asserted mismatching hash.",
+    "Diagnostic found matching one-blank-line reconstruction, then unnecessary next-loop assertion failed.",
+    "Final check uses actual exact insertion including its one blank line and passes."
+  ],
+  "input_status": "PREPARED_NOT_SENT_REVIEW_NOT_RUN_DISPATCH_BLOCKED",
+  "next_action": "Jackson inspects proposed input; route/model verification and separate execution approval remain needed."
+}

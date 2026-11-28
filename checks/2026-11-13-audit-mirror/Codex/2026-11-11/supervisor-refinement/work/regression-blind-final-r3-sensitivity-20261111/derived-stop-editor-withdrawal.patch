@@ -1,0 +1,22 @@
+--- released/planning-model.json
++++ derived-stop-editor/planning-model.json
+@@ -108,7 +108,7 @@
+       "label": "Fictional mandatory takeover pending; interruption cannot clear it",
+       "source": "SPEC: confirmed takeover trigger; recovery preserves unfinished work and stops",
+       "kind": "history",
+-      "editable": false
++      "editable": true
+     }
+   },
+   "edges": [
+--- released/planning-flow-walkthrough.html
++++ derived-stop-editor/planning-flow-walkthrough.html
+@@ -116,7 +116,7 @@
+       "label": "Fictional mandatory takeover pending; interruption cannot clear it",
+       "source": "SPEC: confirmed takeover trigger; recovery preserves unfinished work and stops",
+       "kind": "history",
+-      "editable": false
++      "editable": true
+     }
+   },
+   "edges": [

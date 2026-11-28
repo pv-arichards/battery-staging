@@ -1,0 +1,343 @@
+# PROPOSED RECORD-POINTER REPAIRS — NOT APPLIED
+# Only mutable pointers/status labels and the exact broken N link change.
+# Each target was read before generation. Source identities below are the required pre-apply bytes.
+# Frozen packet, snapshots, manifests, raw receipts, models/checkers and other-owner adaptation are untouched.
+
+# Target: /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/INDEX.md
+# SHA256 before: 7a56c99622267687b1ac0c47807d5396e2e6da060293b7b9377dac2d8fd01caa
+# SHA256 proposed: 11b0499c108c935c165be749efffc68fd064f6e3f444de4b8a434e9f396c9fd9
+--- /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/INDEX.md
++++ /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/INDEX.md
+@@ -1,4 +1,8 @@
+ # CURRENT — R3 STOPPED / BLOCKED — NOT ADOPTED
++
++## Live session record — 2026-11-12
++
++Resume current record/DoD/TODO-alignment work from [SESSION-STATE.md](/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md), which links exact decisions, unfinished tasks, evidence and action boundaries. Canonical supervisor SPEC remains the requirements authority. Older status/next-action wording below is historical wherever superseded by that live record; normative requirements and existing holds remain unchanged. Source: native G10207/D9120/D9486/D9985 register in /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-decision-audit.md. ˢʳᶜ
+ 
+ The supplementary correction loop stopped at round 3. Recovery-context and early first-correction blockers remain. Finite passing cases are not clearance. No fourth loop, canonical model replacement, Sound/formal/native/browser approval, or implementation/activation is authorized. Earlier checkpoints and next-step text below are historical and superseded by this heading. Source: final R3 receipts and R3-STOP-REPORT.md. ˢʳᶜ
+ 
+@@ -10,6 +14,12 @@
+ 
+ Purpose: user-facing exports for supervisor refinement.
+ 
++- SESSION-STATE.md: live session goal, existing completion obligations, current progress, evidence and next permitted action.
++- DECISIONS.md: exact native decision/goal register, provenance and authority limits.
++- TODO.md: owned unfinished obligations, completed finite deliverables, evidence, next actions and gates.
++
++Source: records-only integration assignment and these saved records; independent completion checking remains pending. ˢʳᶜ
++
+ - SUPERVISOR-SELF-AUDIT-CORRECTIONS.md: corrections to the supervisor's last review-status reply, primary-message chronology, disputed reviewer-role boundary, and independent audit receipt links; no new review clearance.
+ 
+ - 2026-11-11-1509-supervisor-progress-claims.md: unchanged user-facing export of the independent progress-claim audit; canonical receipt is in jackson-richards/checks/. Source: verified byte-for-byte export. ˢʳᶜ
+@@ -18,9 +28,9 @@
+ 
+ ## Planning package — draft, not Sound
+ 
+-Canonical requirements remain at /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md. These are byte-for-byte exports of its snapshot and the personal-folder planning artifacts, not a second authoritative spec. Source: export equality checks. ˢʳᶜ
++Canonical requirements remain at /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md. The retained export equality checks describe their recorded snapshot baseline; these copies are not a second authoritative spec or a freshness guarantee after record corrections. Source: retained export checks; live SESSION-STATE.md. ˢʳᶜ
+ 
+-- SUPERVISOR-SPEC-SNAPSHOT.md: current scope, exact decisions, active phase, six specification areas, role responsibilities, lifecycle gates and restart state.
++- SUPERVISOR-SPEC-SNAPSHOT.md: retained historical export; use canonical SPEC for current requirements and SESSION-STATE.md for live session progress.
+ - planning-flow-model.md / .mmd: proposed transition table, source trace, guarded failures and editable flowchart.
+ - planning-package-map.mmd / planning-package-map-sources.md: actual authority versus derived artifacts and fictional inputs.
+ - planning-flow-walkthrough.html / planning-model.json: self-contained fictional working model; browser rendering/interactions remain unverified after policy rejection.
+@@ -30,9 +40,9 @@
+ - planning-model-artifact-hashes.json: exported artifact identities.
+ - supervisor-spec-source-check.json: historical source/quote checks only; its baseline precedes later integration.
+ 
+-Next decision: authorized formal-review route. Real reproduction, repair-plan drafting, implementation and activation remain held. Source: canonical SPEC, Current phase and resumption point. ˢʳᶜ
++Historical next decision at this planning checkpoint: authorized formal-review route. Real reproduction, repair-plan drafting, implementation and activation remain held. Source: canonical SPEC, Current phase and resumption point. ˢʳᶜ
+ 
+-- PAUSE-CHECKPOINT.md: paused before supplementary-review dispatch; exact resume step and carried-forward permission. Current pause supersedes the earlier pending-review-decision next-step text above. Source: canonical SPEC checkpoint. ˢʳᶜ
++- PAUSE-CHECKPOINT.md: paused before supplementary-review dispatch; exact resume step and carried-forward permission. That pause was subsequently resumed; its dispatch instructions are historical, not the current next action. Source: canonical SPEC checkpoint. ˢʳᶜ
+ 
+ ## Supplementary review
+ 
+@@ -55,7 +65,7 @@
+ - r3-admin-before/: exact prior mutable index, status-journal and available SPEC-snapshot bytes saved before the R3 closeout; historical only. Source: preservation script and transfer log. ˢʳᶜ
+ - r3-closeout-integrity.md / .json: separate administrative source, quote and export-identity check; no semantic model clearance. See the receipt for its exact checked scope.
+ 
+-## Current workflow direction — 2026-11-11
++## Historical workflow-direction checkpoint — 2026-11-11
+ 
+ The draft workflow has been located and its source instructions inspected. R3 remains blocked; the latest pending picker decides the review execution route, superseding the earlier proposed re-plan picker. No workflow run or new model review has occurred. Source: latest exact direction in SPEC and source-discovery record. ˢʳᶜ
+ 
+
+# Target: /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md
+# SHA256 before: 3358043e89012572703f18b432e8a3c37ea37ef5739e0376a0c056e4b5e588fd
+# SHA256 proposed: e286dfc5a03ccc4e0018169b5eb75520368f763c6c38d1b7b9b5d38370466668
+--- /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md
++++ /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md
+@@ -1,6 +1,10 @@
+ # Entire-supervisor completeness audit — contract
+ 
+-## Exact assignment
++## Live session record — 2026-11-12
++
++Resume current record/DoD/TODO-alignment work from [SESSION-STATE.md](/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md), which links exact decisions, unfinished tasks, evidence and action boundaries. Canonical supervisor SPEC remains the requirements authority. Older status/next-action wording below is historical wherever superseded by that live record; normative requirements and existing holds remain unchanged. Source: native G10207/D9120/D9486/D9985 register in /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-decision-audit.md. ˢʳᶜ
++
++## Retained earlier audit assignment
+ 
+ Goal: “have it search exhaustively. are you sure you found it all?” with code-verification and subagents. Scope clarification: “Audit the entire supervisor package: include the specification, protocols, skills, diagrams, recovery paths, and capability map.” The user subsequently invoked source-driven-development, doubt-driven-development and reasoning-guide.
+ 
+
+# Target: /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-checkpoint.md
+# SHA256 before: 0b5226ace664992717d7bf98a4a139ed9e3109cb947d32fb104cd711f8295062
+# SHA256 proposed: 9930c55039f454f37423da8ece4dac697346684d6e435e0c9bd273fd7ade04a0
+--- /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-checkpoint.md
++++ /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-checkpoint.md
+@@ -1,8 +1,12 @@
+ # Supervisor exhaustive audit — continuation checkpoint
++
++## Live session record — 2026-11-12
++
++Resume current record/DoD/TODO-alignment work from [SESSION-STATE.md](/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md), which links exact decisions, unfinished tasks, evidence and action boundaries. Canonical supervisor SPEC remains the requirements authority. Older status/next-action wording below is historical wherever superseded by that live record; normative requirements and existing holds remain unchanged. Source: native G10207/D9120/D9486/D9985 register in /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-decision-audit.md. ˢʳᶜ
+ 
+ This is a continuation record, **not a formal ready-to-compact declaration or completion of Battery's ten handoff gates**. No final whole-package reconciliation/verdict has been issued by this helper. Source: parent checkpoint assignment and current audit boundaries. ˢʳᶜ
+ 
+-## Active goal and state
++## Historical audit goal and state
+ 
+ Audit the entire supervisor package: specification, protocols, skills, diagrams, recovery paths and capability map, using code-verification, source-driven-development, doubt-driven-development, reasoning-guide and authorized subagents. The three orthogonal scoped reports are complete; the root has not yet reconciled their findings into the final audit. Sources: work/exhaustive-audit-contract.md; the three reports; parent's current direction. ˢʳᶜ
+ 
+@@ -55,7 +59,7 @@
+ 
+ Codex as primary supervisor/reviewer is recorded in canonical SPEC's contextual Platform choice section. That does not select the exact underlying supervisor model/effort, silently remove the separate Copilot station, approve a send or activate the supervisor. Source: opened canonical Platform choice section. ˢʳᶜ
+ 
+-## Concrete permitted continuation
++## Historical continuation before the manual route choice
+ 
+ Root inspects the prepared packet, route evidence, coverage ledger and current source identities. Resolve the route's actual authentication/readiness gap without presuming permission to authenticate or run. Then present only the exact still-unresolved concrete external invocation/payload approval, if a reviewable route is ready, through the required question format. No external run/send may precede that answer. After the external branch is explicitly resolved, root independently challenges/reconciles the scoped findings and reports the actual evidence/search boundary. Sources: latest selected preparation choice; parent next-action instruction; doubt-driven external-invocation boundary. ˢʳᶜ
+ 
+
+# Target: /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md
+# SHA256 before: 94e04f0d47dc22f03e6c8d7fad620472a241250ff303b702ada901dd1fd52aa9
+# SHA256 proposed: dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7
+--- /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md
++++ /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md
+@@ -1,4 +1,8 @@
+ # Codex supervisor requirements
++
++## Live session record — 2026-11-12
++
++Resume current record/DoD/TODO-alignment work from [SESSION-STATE.md](/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md), which links exact decisions, unfinished tasks, evidence and action boundaries. Canonical supervisor SPEC remains the requirements authority. Older status/next-action wording below is historical wherever superseded by that live record; normative requirements and existing holds remain unchanged. Source: native G10207/D9120/D9486/D9985 register in /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-decision-audit.md. ˢʳᶜ
+ 
+ **REQUIREMENTS DRAFT — INCOMPLETE — NOT APPROVED.** This records client requirements and unresolved work; it is not an implementation plan or permission to run anything. Sources: [N], “Supervisor operating decisions recorded” and “All agents must vet options for feasibility and what is best for Battery.” ˢʳᶜ
+ 
+@@ -13,7 +17,7 @@
+ 
+ ## Current phase and resumption point — 2026-11-11
+ 
+-**Current phase: specify and validate the planning protocol; not repair-plan drafting.** Jackson rejected the consolidated Sound checklist and requested a strict specification, diagram, working flow model, adversarial validation and durable succession record. His exact rejection appears under “Planning-package rejection and SDLC correction.” The earlier individually accepted answers remain recorded; the full Sound standard and this specification remain unapproved. Source: [U], that exact rejection and the individually accepted criteria below. ˢʳᶜ
++**Planning-protocol phase at this checkpoint: specify and validate; not repair-plan drafting.** Jackson rejected the consolidated Sound checklist and requested a strict specification, diagram, working flow model, adversarial validation and durable succession record. His exact rejection appears under “Planning-package rejection and SDLC correction.” The earlier individually accepted answers remain recorded; the full Sound standard and this specification remain unapproved. Source: [U], that exact rejection and the individually accepted criteria below. ˢʳᶜ
+ 
+ | Workstream | Recorded state | Next permitted work / blocking gate |
+ |---|---|---|
+@@ -23,11 +27,11 @@
+ | Repair, integration and activation | Not authorized by the recorded planning decisions. | Hold code changes, native probe/test/model/server runs, settings changes and activation until their separate approval. A planning-model demonstration is not the real defect reproduction or host enforcement proof. Sources: [U], recorded scope limits. ˢʳᶜ |
+ | Independent review | Applicable formal review route still unresolved for this package; helper source audits are not train clearance. | Establish and follow the authorized review route; retain failed/missing review as a hold on readiness. Sources: [B], “Plans pass review in three rounds at most”; Skills to address in the completed contract. ˢʳᶜ |
+ 
+-**Resume from this section.** Read `/Users/andre.richardson/Documents/jackson-richards/AGENTS.md` and its required `/Users/andre.richardson/Documents/jackson-richards/HANDOFF.md`, then [B] and its current imported client directions, Purpose and boundary, the latest exact client answer, and the affected operating/coverage requirements before acting. Then inspect the actual artifacts and current repository state; recover the last evidenced completed step, unfinished step, changed files, verification baseline and remaining approvals from their recorded receipts. Missing or inconsistent state blocks only dependent work and must be reported to Jackson; conversation memory is not permission. Sources: [B], “Ready to hand off or compact,” “Work from the record, not from memory”; installed context-engineering, “Restartable Session Boundaries.” ˢʳᶜ
++**Recovery duties; resume current task from the live session record above.** Read `/Users/andre.richardson/Documents/jackson-richards/AGENTS.md` and its required `/Users/andre.richardson/Documents/jackson-richards/HANDOFF.md`, then [B] and its current imported client directions, Purpose and boundary, the latest exact client answer, and the affected operating/coverage requirements before acting. Then inspect the actual artifacts and current repository state; recover the last evidenced completed step, unfinished step, changed files, verification baseline and remaining approvals from their recorded receipts. Missing or inconsistent state blocks only dependent work and must be reported to Jackson; conversation memory is not permission. Sources: [B], “Ready to hand off or compact,” “Work from the record, not from memory”; installed context-engineering, “Restartable Session Boundaries.” ˢʳᶜ
+ 
+ **Required completion record, not a completion claim:** the active specification must expose the whole scope, current phase, accepted and rejected decisions, completed steps with evidence, unfinished work, exact next permitted action, blockers and permission boundaries. Keep commands/results and their tested baseline with the relevant evidence record; record corrections before dependent work advances. Jackson requires a refreshed or successor agent to recover how to continue and complete from the specification. Sources: [U], latest rejection; [B], handoff and testing rules. ˢʳᶜ
+ 
+-**Immediate status: separate Codex workflow-adaptation chat created; adaptation active.** Jackson redirected the execution-route picker to adapting the draft for all Codex agents in a separate user-discussable agent/chat, with the needed sources, context and skills. The exact instruction appears under “Codex workflow adaptation delegation — 2026-11-11.” The supervisor model remains blocked with its two R3 findings; adaptation belongs to the new agent rather than this supervisor context. After the adaptation is finished, this supervisor may invoke it as directed, subject to the existing applicable readiness and action boundaries. No finished adaptation, model correction, test pass, Sound or formal clearance is claimed. Source: latest exact client direction below and retained R3 records. ˢʳᶜ
++**Historical delegation checkpoint: separate Codex workflow-adaptation chat created; adaptation then active.** Jackson redirected the execution-route picker to adapting the draft for all Codex agents in a separate user-discussable agent/chat, with the needed sources, context and skills. The exact instruction appears under “Codex workflow adaptation delegation — 2026-11-11.” The supervisor model remains blocked with its two R3 findings; adaptation belongs to the new agent rather than this supervisor context. After the adaptation is finished, this supervisor may invoke it as directed, subject to the existing applicable readiness and action boundaries. No finished adaptation, model correction, test pass, Sound or formal clearance is claimed. Source: latest exact client direction below and retained R3 records. ˢʳᶜ
+ 
+ ### Supplementary review approved; paused before dispatch — 2026-11-11
+ 
+
+# Target: /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/INDEX.md
+# SHA256 before: 1da746b0b2f52feb3e48ba5d389c96e9318a95b5e5271c2f937d04bb41230ee2
+# SHA256 proposed: 9dba611fe2b225aa7a00e709bd6ff6bed30bd501185f817b8f610795d620d03e
+--- /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/INDEX.md
++++ /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/INDEX.md
+@@ -1,16 +1,20 @@
+ # Codex supervision investigation
++
++## Live session record — 2026-11-12
++
++Resume current record/DoD/TODO-alignment work from [SESSION-STATE.md](/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md), which links exact decisions, unfinished tasks, evidence and action boundaries. Canonical supervisor SPEC remains the requirements authority. Older status/next-action wording below is historical wherever superseded by that live record; normative requirements and existing holds remain unchanged. Source: native G10207/D9120/D9486/D9985 register in /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-decision-audit.md. ˢʳᶜ
+ 
+ - This folder: metadata and evidence concerning supervision of the current Codex orchestrator; no active supervisor is implied.
+ - SPEC.md: incomplete supervisor requirements record; client decisions, holds and unresolved subjects, not an approved implementation plan.
+ - protocol/: installed-client-generated JSON protocol schemas. Every generated descendant has that same metadata-only purpose; no model or server execution is implied.
+ 
+-The immediate operation is requirements clarification and documentation. Probe preparation remains unapproved; original Claude work remains held. No active supervisor, controller build, configuration change, model call, client/server session, installation, Git write or Battery deployment is implied. Current decisions and evidence: ../../Claude reliability investigation notes.md.
++Historical initial checkpoint: requirements clarification and documentation; probe preparation was then unapproved and original Claude work held. Later resumption and document-preparation decisions supersede those dated holds only within their recorded scope. No active supervisor, controller build, configuration change, model call, client/server session, installation, Git write or Battery deployment is implied. Current decisions and evidence: ../../Claude reliability investigation notes.md.
+ 
+ ## Research-only investigation — 2026-11-11
+ 
+ - research/: public primary-source research records for supervisor requirements; no protocol choice, implementation or activation is approved by these records.
+ - Each research record folder holds record.md (scope, search log, quotes, findings and limits), sources.json (source addresses and fingerprints), and sources/ (unchanged public source copies). Any rendered reading copies are aids, not original evidence.
+-- The supervisor SPEC remains unchanged. This separate chat now exists; its creation does not establish active supervision. The latest client assignment lets the original orchestrator resume its assigned work while supervisor refinement continues here; earlier hold statements above are historical where superseded.
++- At that research checkpoint the supervisor SPEC remained unchanged. This separate chat now exists; its creation does not establish active supervision. The latest client assignment lets the original orchestrator resume its assigned work while supervisor refinement continues here; earlier hold statements above are historical where superseded.
+ 
+ - RESEARCH.md: research-only comparison, gap mapping, evidence limits and interview agenda; no selected protocol.
+ - research/*/*-reading.txt: derived reading aids; originals remain under each record's sources/.
+
+# Target: /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md
+# SHA256 before: 6d9c0de052b3aeaaa11082f0282a481babbddd4993f48fbe3d0a97fcadab9aba
+# SHA256 proposed: 9ec4d3d0da0bc8d3b0ca2731fc66c8d6e046804c79a0e5b2e1fbf96e6e27978c
+--- /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md
++++ /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md
+@@ -1,4 +1,8 @@
+ # CURRENT — R3 STOPPED / BLOCKED — NOT ADOPTED
++
++## Live session record — 2026-11-12
++
++Resume current record/DoD/TODO-alignment work from [SESSION-STATE.md](/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md), which links exact decisions, unfinished tasks, evidence and action boundaries. Canonical supervisor SPEC remains the requirements authority. Older status/next-action wording below is historical wherever superseded by that live record; normative requirements and existing holds remain unchanged. Source: native G10207/D9120/D9486/D9985 register in /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-decision-audit.md. ˢʳᶜ
+ 
+ The supplementary correction loop stopped at round 3. Recovery-context and early first-correction blockers remain. Finite passing cases are not clearance. No fourth loop, canonical model replacement, Sound/formal/native/browser approval, or implementation/activation is authorized. Earlier checkpoints and next-step text below are historical and superseded by this heading. Source: final R3 receipts and R3-STOP-REPORT.md. ˢʳᶜ
+ 
+@@ -64,7 +68,7 @@
+ - r3-admin-before/: exact prior mutable index, status-journal and available SPEC-snapshot bytes saved before the R3 closeout; historical only. Source: preservation script and transfer log. ˢʳᶜ
+ - r3-closeout-integrity.md / .json: separate administrative source, quote and export-identity check; no semantic model clearance. See the receipt for its exact checked scope.
+ 
+-## Current workflow direction — 2026-11-11
++## Historical workflow-direction checkpoint — 2026-11-11
+ 
+ The draft workflow has been located and its source instructions inspected. R3 remains blocked; the latest pending picker decides the review execution route, superseding the earlier proposed re-plan picker. No workflow run or new model review has occurred. Source: latest exact direction in SPEC and source-discovery record. ˢʳᶜ
+ 
+
+# Target: /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPPLEMENTARY-REVIEW.md
+# SHA256 before: bca92b852a1ab59e4869482cf2274ec70fe51ad853644ca306d7572f4dd06704
+# SHA256 proposed: eb8ff447eed56f9e12688e6bf55b349f4be970a04fb56230732fdf3c7ceac622
+--- /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPPLEMENTARY-REVIEW.md
++++ /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPPLEMENTARY-REVIEW.md
+@@ -1,4 +1,8 @@
+ # CURRENT — R3 STOPPED / BLOCKED — NOT ADOPTED
++
++## Live session record — 2026-11-12
++
++Resume current record/DoD/TODO-alignment work from [SESSION-STATE.md](/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md), which links exact decisions, unfinished tasks, evidence and action boundaries. Canonical supervisor SPEC remains the requirements authority. Older status/next-action wording below is historical wherever superseded by that live record; normative requirements and existing holds remain unchanged. Source: native G10207/D9120/D9486/D9985 register in /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-decision-audit.md. ˢʳᶜ
+ 
+ The supplementary correction loop stopped at round 3. Recovery-context and early first-correction blockers remain. Finite passing cases are not clearance. No fourth loop, canonical model replacement, Sound/formal/native/browser approval, or implementation/activation is authorized. Earlier checkpoints and next-step text below are historical and superseded by this heading. Source: final R3 receipts and R3-STOP-REPORT.md. ˢʳᶜ
+ 
+@@ -25,7 +29,7 @@
+ 
+ Sources: review-spec-r1.md, review-model-r1.md, review-walkthrough-r1.md; actual SPEC Skills/Current phase sections, planning-model.json named edges/fact kinds, HTML transition/change-handler source inspected by coordinator this turn. All observed behaviors are fictional reducer behaviors, not production exploits. ˢʳᶜ
+ 
+-## Ordered work and current gates
++## Historical ordered work and gates
+ 
+ 1. Completed: initial fresh-context read-only reviews and scoped source/quote comparison; raw files retained. Source: review receipts. ˢʳᶜ
+ 2. Completed: user selected continuing with GPT findings; no cross-model review occurred. Source: exact answer in SPEC. ˢʳᶜ
+@@ -41,7 +45,7 @@
+ 
+ Browser preview remains policy-blocked; no workaround is allowed. Formal review, full Sound, actual recorder/validator reproduction, repair-plan drafting, production implementation and activation remain held. Source: canonical SPEC and current approved supplementary scope. ˢʳᶜ
+ 
+-## Latest checkpoint — corrections in progress
++## Historical checkpoint — corrections in progress
+ 
+ S1/S2 source/recovery text corrected; fresh-context whole-SPEC recheck found no actionable issue at SHA-256 `28fc892edfccbc1cb0b66c7e41431f5c68bd27db175861dbb44802ed9af2190b`. Raw receipt copied unchanged to jackson-richards/checks/2026-11-11-supervisor-spec-supplementary-recheck.md; no Sound or formal clearance. Source: applied patch, recheck-spec-r2.md and source-check JSON. ˢʳᶜ
+ 
+@@ -51,7 +55,7 @@
+ 
+ Next permitted work: finish bounded model candidate, run unchanged independent regression suite, verify actual sensitivity against withdrawn protection, then fresh-context recheck. Preserve reporting/cancellation and valid progress; no native/browser workaround, genuine-authority, actual repro, Sound or formal clearance claim. Source: approved correction/recheck scope and existing testing requirements. ˢʳᶜ
+ 
+-## Latest checkpoint — second review blocks integration; final correction round
++## Historical checkpoint — second review blocks integration; final correction round
+ 
+ The first scratch candidate passed the frozen forty-case suite on both reducers, and four isolated protection withdrawals failed as intended with exact-byte restoration passing. Fresh adversarial rechecks nevertheless found additional counterexamples. Neither the tests nor their sensitivity establish completeness; canonical model files remain the original draft. Source: regression-blind-independent-verification-20261111.md, recheck-model-r2.md and recheck-walkthrough-r2.md. ˢʳᶜ
+ 
+@@ -61,7 +65,7 @@
+ 
+ Next permitted action: review R3 RED evidence and the proposed correction prescription, then release a separate indexed R3 scratch candidate; no canonical replacement until independent checks/review. All formal train, Sound, actual recorder/validator, browser and production holds remain. Source: approved supplementary scope, existing round limit and current delegated gates. ˢʳᶜ
+ 
+-## Current execution checkpoint — final R3 correction released
++## Historical execution checkpoint — final R3 correction released
+ 
+ Root inspected the revised reviewer prescription and the independent additive RED before release. Current R3 baseline: five Python and six actual HTML/setter failures, six passing controls on each backend, no setup errors; original forty-case suite remains immutable. Source: regression-blind-r3-r2baseline-red-20261111.json and frozen script hashes verified this turn. ˢʳᶜ
+ 
+@@ -73,7 +77,7 @@
+ 
+ Next: obtain stable R3 candidate/hashes; have the independent test author rerun both immutable suites and sensitivity checks; dispatch fresh-context final primary JSON/HTML rechecks with artifact+contract only. No fourth correction/review round if blocking findings remain. Current user chose GPT continuation for this bounded work; all formal train, Sound, actual reproduction, browser and native implementation holds remain. Source: exact recorded user answer, existing round limit and delegated gates. ˢʳᶜ
+ 
+-## Current R3 test version and gate
++## Historical R3 test version and gate
+ 
+ The separate test author identified one R3v1 oracle as a contract misread: it prohibited entering an authorized independent review, rather than prohibiting affected-work release before the review result. Root accepted the source reconciliation before the contextual gate was implemented. R3v1 is retained unchanged; separately versioned regression-blind-r3-v2-protocol-20261111.py changes only that case, adds an attempted review exit and preserves absent future prerequisites. All other cases and the original forty-case suite remain unchanged. Sources: regression-blind-r3-v2-author-receipt-20261111.md, exact diff and case-comparison JSON. ˢʳᶜ
+ 
+
+# Target: /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/OPEN-PATHS.md
+# SHA256 before: 6a6d6776a276daa7feff4079c1046655670e9a3be76f45d8c2feb0333d3713d1
+# SHA256 proposed: b772d8ab6e1cc64eff1122aea6c7b4d792220918853a203c65e9f7d78aad33df
+--- /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/OPEN-PATHS.md
++++ /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/OPEN-PATHS.md
+@@ -1,4 +1,8 @@
+ # Open paths and edge cases
++
++## Live session record — 2026-11-12
++
++Resume current record/DoD/TODO-alignment work from [SESSION-STATE.md](/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md), which links exact decisions, unfinished tasks, evidence and action boundaries. Canonical supervisor SPEC remains the requirements authority. Older status/next-action wording below is historical wherever superseded by that live record; normative requirements and existing holds remain unchanged. Source: native G10207/D9120/D9486/D9985 register in /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-decision-audit.md. ˢʳᶜ
+ 
+ These are unresolved subjects for proposed protocols, not missing parts of a claimed working supervisor. Sources: current SPEC, Open work; OPERATING-RESEARCH.md, Future scenarios to account for. ˢʳᶜ
+ 
+@@ -135,7 +139,7 @@
+ 
+ This decision supersedes current statements that document preparation is held or unanswered only for this named evidence map. Earlier dated records retain their historical meaning. No broader runtime authority is granted. Source: the exact question and selected answer. ˢʳᶜ
+ 
+-Next: prepare SUPERVISOR-EVIDENCE-MAP.md within that scope; retain all unproved claims and review/execution holds. The document and its index pointer are separate subsequent documentation work. Source: the accepted preparation decision and current assignment. ˢʳᶜ
++Historical next action at document authorization (the map is now saved): prepare SUPERVISOR-EVIDENCE-MAP.md within that scope; retain all unproved claims and review/execution holds. The document and its index pointer are separate subsequent documentation work. Source: the accepted preparation decision and current assignment. ˢʳᶜ
+ 
+ ## Planning-package correction and remaining gates — 2026-11-11
+ 
+@@ -145,6 +149,6 @@
+ 
+ Browser verification is BLOCKED: security rejected the local-file preview; no browser interaction was checked, and no prohibited workaround was attempted. Next: retain browser behavior as unverified rather than claiming script syntax/declaration equality proves interaction. The separately retained planning-html-reducer-results.json records nine passing code-level check groups against the actual extracted reducer, without DOM/browser/network; it cannot resolve this browser limit. Source: root browser result and integration report. ˢʳᶜ
+ 
+-**Next client decision: applicable formal-review route for the current specification package.** Required review remains unresolved and hand-launched source/model checks do not substitute. Resolve that boundary before a ready-for-approval or Sound claim; fresh real reproduction still needs its separate authorization and precedes repair-plan drafting. Sources: canonical SPEC, Skills to address in the completed contract / Sound criteria 1–2; Battery AGENTS, “Plans pass review in three rounds at most.” ˢʳᶜ
++**Historical next decision at this planning checkpoint: applicable formal-review route.** Current dependency ownership and readiness are tracked in the live session record above; do not repeat the superseded route picker. Required review remains unresolved and hand-launched source/model checks do not substitute. Resolve that boundary before a ready-for-approval or Sound claim; fresh real reproduction still needs its separate authorization and precedes repair-plan drafting. Sources: canonical SPEC, Skills to address in the completed contract / Sound criteria 1–2; Battery AGENTS, “Plans pass review in three rounds at most.” ˢʳᶜ
+ 
+ Tracking correction: current shared client directions require in-house tracking and no pushes before Battery MVP; the earlier G13 row calling GitHub Issues the current tracker is superseded. Source: Battery docs/agents/2026-11-11-client-directions.md, “Current directions.” ˢʳᶜ
+
+# Target: /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPERVISION-PROBE-INTERFACE-RESPONSE.md
+# SHA256 before: 516c6ab0bb883503a215c2d69191829c1cca848ca5d42c6e2a42811c108103f6
+# SHA256 proposed: 6c2ffa960c96948b4f55bca07c994cab51942ff9011ec5931da3ce68481d8ad8
+--- /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPERVISION-PROBE-INTERFACE-RESPONSE.md
++++ /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPERVISION-PROBE-INTERFACE-RESPONSE.md
+@@ -1,4 +1,8 @@
+ # Supervisor response — probe contract interfaces and readiness
++
++## Live session record — 2026-11-12
++
++Resume current record/DoD/TODO-alignment work from [SESSION-STATE.md](/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md), which links exact decisions, unfinished tasks, evidence and action boundaries. Canonical supervisor SPEC remains the requirements authority. Older status/next-action wording below is historical wherever superseded by that live record; normative requirements and existing holds remain unchanged. Source: native G10207/D9120/D9486/D9985 register in /Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-decision-audit.md. ˢʳᶜ
+ 
+ **No runnable native worker–supervisor connection is supplied or demonstrated by this supervisor package.** The existing chat can inspect supplied documents and communicate judgments; the saved package contains requirements, diagrams, fictional model consumers and retained findings. It does not supply a proved connection to the producing Claude Desktop worker, an exact-action hold, or a corresponding release operation. This is a scoped package finding, not a claim that no relevant interfaces exist elsewhere. Sources: [S], Purpose and boundary / Required operating contract; [I], opening and requested-boundaries matrix. ˢʳᶜ
+ 
+@@ -14,7 +18,7 @@
+ | Supervisor finding or clearance | Requirement-linked findings can be written here and retained as documents. The saved model package remains blocked by two R3 findings. | No runtime verdict-return interface is supplied for a specific current action, and no formal clearance follows from a document or transported status. Sources: [S], Interventions and correction / Actual outcome and enforcement; [R3]; [I], findings row. ˢʳᶜ |
+ | Direct client delivery | Replies/questions in this separate supervisor chat and authorized Codex chat messaging are available communication surfaces. A corrective briefing and acknowledgment were recorded. | No automatic worker-checkpoint-to-client intervention path, receipt/failure handling or complete delivery independent of the worker is demonstrated. The communication tools do not grant callback permission. Sources: [S], Direct client communication / delegation scope correction; [I], delivery row and actual tool descriptions. ˢʳᶜ |
+ | Host hold/intervention and confirmation | Saved host schemas and proposed HOLD states describe possible controls; other components and hooks exist. | No demonstrated control withholds the precise affected Desktop action and confirms its actual state. A message, model HOLD, permission schema or Codex thread-movement interrupt is not that proof. Relevant descendants and already-dispatched effects remain separate obligations. Sources: [E], Action routes / Descendant-process stop; [I], hold row and exclusions. ˢʳᶜ |
+-| Correction and independent re-review | In-scope correction and independent re-review are accepted requirements; repeated same error after clear checked correction triggers takeover. The review-instruction adaptation is still source/requirements work. | No demonstrated native correction/re-review route is supplied. The blocked abstract candidate itself misses an early first-correction review path. A supervisor-authored solution cannot independently clear itself. Sources: [S], Correction and resumption / Takeover trigger / Independent challenge; [A], Current step; [R3]; [C], re-review qualification. ˢʳᶜ |
++| Correction and independent re-review | In-scope correction and independent re-review are accepted requirements; repeated same error after clear checked correction triggers takeover. At this response checkpoint the review-instruction adaptation was source/requirements work; this is not its current readiness status. | No demonstrated native correction/re-review route is supplied. The blocked abstract candidate itself misses an early first-correction review path. A supervisor-authored solution cannot independently clear itself. Sources: [S], Correction and resumption / Takeover trigger / Independent challenge; [A], Current step; [R3]; [C], re-review qualification. ˢʳᶜ |
+ | Bound resumption | Current-source reconstruction, affected-proof invalidation and retained client permission are documented requirements. | No real release operation is demonstrated for only the corresponding current hold after required re-review. The R3 abstract candidate also retains a missing/contradictory recovery-context defect; its transitions are not a live resumption oracle. Sources: [S], Change and recovery; [R3]; [I], resume row. ˢʳᶜ |
+ 
+ These entries distinguish declared behavior, actual communication/document capabilities, retained abstract observations, and missing native proof. No endpoint, transport, actor-authentication rule, release command or activation state is invented here. Sources: [I], source/read scope; [S], Boundaries / Open work. ˢʳᶜ
+@@ -42,7 +46,7 @@
+ 
+ The source inventory also identifies other offline containment components and available communication/control declarations. They have not been ignored; neither their existence nor this package's absence of a supplied connection establishes global capability absence. Source: [I], Search/read scope and exclusions. ˢʳᶜ
+ 
+-## Current permitted next step
++## Historical permitted next step for this response
+ 
+ This account supplies the component-status information requested for blueprint reconciliation. The blueprint can now retain attachment, trusted current evidence, exact-step verdict return, direct automatic delivery, and actual host hold/release as unresolved component dependencies. A live management test is not executable merely because the draft has logical rows or a session label. Sources: [C], actual readiness / next required component evidence; [I], matrix. ˢʳᶜ
+ 
+
+# Target: /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md
+# SHA256 before: 55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805
+# SHA256 proposed: 89d37e2f3331d2023b6daf42e74622502bc082fd93c4be235b63acd776f1a6cc
+--- /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md
++++ /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md
+@@ -98,7 +98,7 @@
+ - S-refinement: /Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/refining-iteratively/SKILL.md.
+ 
+ - R: /Users/andre.richardson/Documents/jackson-richards/reports/Claude root fault report.md; headings named above. Symptom numbers refer to its seven table rows in order.
+-- N: /Users/andre.richardson/Documents/jackson-richards/Claude reliability investigation notes.md; current checkpoint and historical reproduction records. Historical findings retain their recorded evidence limits.
++- N: /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability investigation notes.md; current checkpoint and historical reproduction records. Historical findings retain their recorded evidence limits.
+ - B: /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md; rules named above.
+ - S-spec: /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md.
+ - S-wayfinder: /Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/wayfinder/SKILL.md. Destination-first decision planning applies; no tracker map, tickets or Git operations are claimed.

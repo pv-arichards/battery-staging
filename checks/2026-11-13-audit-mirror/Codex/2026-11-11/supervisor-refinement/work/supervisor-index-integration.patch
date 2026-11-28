@@ -1,0 +1,16 @@
+--- /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md
++++ /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md
+@@ -19,6 +19,13 @@
+ - OPEN-PATHS.md: unresolved requirements, capabilities, edge cases and next proof/decision.
+ - diagram-checks.json: actual file/graph checks for this saved drawing revision; not runtime or formal-review evidence.
+ 
++- planning-flow-model.md / planning-flow-model.mmd: draft planning-state table and editable flowchart; no approval or enforcement authority.
++- planning-package-map.mmd / planning-package-map-sources.md: authority/provenance diagram and source-section annotations; separate actual decisions from fictional fixtures.
++- planning-flow-walkthrough.html / planning-model.json: fictional planning walkthrough and declarations; browser interaction remains unverified.
++- check-planning-model.py / planning-model-check-results.json: executable abstract checks and retained seven-group results; not native Battery tests.
++- planning-model-validation.md / planning-model-artifact-hashes.json: corrected draft failures, scoped check evidence, limits and artifact identities.
++- supervisor-spec-source-check.json: historical source/quote check receipt bound to its recorded SPEC baseline; not proof of later edits or formal review.
++
+ ## Source of requirements and research
+ 
+ - [Supervisor requirements](/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md), especially Settled client answers, Required operating contract, and Open work; no default decisions.

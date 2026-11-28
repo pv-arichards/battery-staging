@@ -1,0 +1,30 @@
+{
+  "recorded_utc": "2026-11-12T15:50:01.919363+00:00",
+  "question_call": "call_59ad79fb624e41c8ab78877a049905ec",
+  "selected_answer_exact": "Authorize one Glean review (Recommended). How it works: send both exact frozen packets in one review request, retain the raw response and check its coverage and reported model before reconciling. Pros: I can perform the next review step. Cons: Claude, tools-off behavior and complete input acceptance are not guaranteed. Fixes: disclose missing proof; stop on rejection or incomplete coverage without silent retries, splitting or substitution. Source: packet manifests and exposed Glean schema. Recommendation is my judgment; Fix: your explicit choice controls the route. ⁱⁿᶠ",
+  "authority": "One Glean request containing both exact frozen packets; no silent retries, splitting or substitution. Provider/model/tools-off and acceptance not guaranteed.",
+  "tool": "mcp__glean_default__chat",
+  "inputs": [
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+      "bytes": 207177,
+      "sha256": "289e1e55755c7251b8cac393014e34c2197feff8fb286774cd90d48a941d38ab"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+      "bytes": 408429,
+      "sha256": "f7d7b3fb64f54f5ecbb7fe80bb34310a5b4d34b68a25cad19a690c7de123b458"
+    }
+  ],
+  "request": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/glean-review-request.txt",
+    "bytes": 619080,
+    "characters": 612527,
+    "sha256": "a797bdb7139d806eb7920121460baaaa09b0f74f289c6a4ebd092db2a5fbb3e7"
+  },
+  "submission_status": "RETURNED_INCOMPLETE_STOPPED",
+  "started_utc": "2026-11-12T15:51:55.292355+00:00",
+  "assembly": "Local character fragments concatenated losslessly; not separate review requests. Both complete packets present.",
+  "response_receipt": "work/glean-review-disposition.json",
+  "raw_response_sha256": "dae7763a4c8b7a2a8fe7075601b65943ff3e762bfdf0f5d767d0d416f45454b0"
+}

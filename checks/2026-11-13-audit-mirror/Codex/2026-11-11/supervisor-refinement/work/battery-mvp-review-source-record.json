@@ -1,0 +1,510 @@
+{
+  "kind": "primary-authority excerpts and bounded source inspection; no runtime test",
+  "claude_source": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/c20ffbe9-bd17-422e-9ce8-55b3b9544e62.jsonl",
+  "human_authority": [
+    {
+      "uuid": "933ec17e-6611-47bc-acc2-d0d3995b2952",
+      "timestamp": "2026-11-13T22:44:05.453Z",
+      "sessionId": "c20ffbe9-bd17-422e-9ce8-55b3b9544e62",
+      "turnOrigin": "human",
+      "origin": {
+        "kind": "human"
+      },
+      "role": "user",
+      "text": "yes it counts. yes you are the reviewer for this. put your response in a file alongside the file i gave you"
+    },
+    {
+      "uuid": "552948b9-40be-4d76-b542-3cc620a8a222",
+      "timestamp": "2026-11-13T22:46:15.412Z",
+      "sessionId": "c20ffbe9-bd17-422e-9ce8-55b3b9544e62",
+      "turnOrigin": "human",
+      "origin": {
+        "kind": "human"
+      },
+      "role": "user",
+      "text": "Yes, open them"
+    }
+  ],
+  "logged_model_records": [
+    {
+      "uuid": "08daff38-a2f1-4fd6-a36b-7ef3240d6844",
+      "timestamp": "2026-11-13T22:44:37.762Z",
+      "logged_model": "claude-opus-5-5",
+      "requested_model": "claude-opus-5-5",
+      "logged_effort": "medium"
+    },
+    {
+      "uuid": "38ddd665-7ecd-419d-9258-a59a0e764d61",
+      "timestamp": "2026-11-13T22:44:43.056Z",
+      "logged_model": "claude-opus-5-5",
+      "requested_model": "claude-opus-5-5",
+      "logged_effort": "medium"
+    }
+  ],
+  "model_limit": "Log fields corroborate the recorded route; no independent provider attestation is claimed.",
+  "findings_snapshot": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-returned-findings-r1.md",
+  "findings_sha256": "7a03ad844c7e81c56cf7e9a27a9aedce195801385411c0b5a6d35a95ac688a8e",
+  "reviewed_target_snapshot": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reviewed-target-r1.md",
+  "reviewed_target_sha256": "30812bb9ae9e035c837f48245d832a8ff53b7e87c845aaabc0d4a88259976d65",
+  "source_excerpts": [
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_ledger.py",
+      "sha256": "5a9a50ba45c77d418c7e196d2dc026ed2bf85978295a3caba770d91e0204970c",
+      "functions": {
+        "fingerprint_now_gap": "def fingerprint_now_gap(data, reviewed):\n    \"\"\"Why the files the review row names no longer match what was reviewed, or None. approve re-takes the fingerprint\n    itself (bat_train.py fingerprint, reused) from the row's root and files, instead of trusting the one it is handed\n    (hole H2, J/checks/2026-11-07-train-independent-check.md).\"\"\"\n    root, files = data.get(\"root\"), data.get(\"files\")\n    if not isinstance(root, str) or not isinstance(files, list) or not files or not all(isinstance(f, str) for f in files):\n        return \"the review row does not say which files were reviewed, so they cannot be checked. Redo: review it again (station 4)\"\n    try:\n        now_fp = bat_train().fingerprint(root, files)\n    except Exception as e:  # bat_train.Blocked (a file is gone or outside root): the reviewed files cannot be read\n        return f\"the reviewed files cannot be fingerprinted now ({e}). Redo: review it again (station 4)\"\n    return None if now_fp.lower() == reviewed.lower() else FILE_CHANGED",
+        "approval_gap": "def approval_gap(rows, run, row=None, harvest=None):\n    \"\"\"Why `approve` must wait, or None. Jackson: review rounds, then the Copilot review, \"then it comes to me for\n    approval\". Needs the latest `review` row PASS, and after it (line order, since times only count whole seconds)\n    a `copilot-check` row OK. The approval's fingerprint must equal data.fingerprint on that latest review PASS row:\n    he approves exactly what was reviewed (finding R1-3).\"\"\"\n    mine = [r for r in rows if r.get(\"kind\") == \"station\" and r.get(\"run\") == run]\n    reviews = [i for i, r in enumerate(mine) if r.get(\"station\") == \"review\"]\n    if not reviews or mine[reviews[-1]].get(\"status\") != \"PASS\":\n        return \"the review has not passed. Redo: finish the review, then Copilot (stations 4 to 8)\"\n    if not any(r.get(\"station\") == \"copilot-check\" and r.get(\"status\") == \"OK\" for r in mine[reviews[-1] + 1:]):\n        return \"the Copilot check has not passed after the review. Redo: finish the review, then Copilot (stations 4 to 8)\"\n    reviewed = (mine[reviews[-1]].get(\"data\") or {}).get(\"fingerprint\")\n    if not isinstance(reviewed, str) or not SHA256.match(reviewed):\n        return \"the review row has no fingerprint, so what was reviewed cannot be matched. Redo: review it again (station 4)\"\n    if row is not None and str(row.get(\"fingerprint\", \"\")).lower() != reviewed.lower():\n        return FILE_CHANGED\n    if row is not None and fingerprint_now_gap(mine[reviews[-1]].get(\"data\") or {}, reviewed):\n        return fingerprint_now_gap(mine[reviews[-1]].get(\"data\") or {}, reviewed)\n    if row is not None:\n        return words_gap(mine, str(row.get(\"words\", \"\")), harvest)\n    return None",
+        "cmd_new_run": "def cmd_new_run(a):\n    project = need(a.project, \"--project\")\n    if (a.work is None) != (a.seq is None):\n        raise Blocked(\"--work and --seq go together. Next: give both, or neither\")\n    run = f\"{datetime.date.today().isoformat()}-{secrets.token_hex(4)}\"\n    row = {\"kind\": \"header\", \"run\": run, \"project\": project, \"time\": now()}\n    check = None\n    if a.work is not None:\n        row.update(work=a.work, seq=whole_number(a.seq, \"--seq\", 0))\n\n        def check(rows, _run, _row):\n            gap = window_gap(rows, row[\"work\"], row[\"seq\"])\n            if gap:\n                raise Blocked(gap)\n    append(row, check=check, gate=(lambda rows, _run, new: piece_return_gap(rows, new)) if a.work is not None else None)\n    print(run)",
+        "piece_return_gap": "def piece_return_gap(rows, new):\n    \"\"\"Reason to refuse a new run that is a second return to a piece `work-complete` refused (Gap G32 loop 3, D2).\n    Counted per job piece: refusals naming the piece (failed_pieces), then the run headers that follow them.\"\"\"\n    work, seq = new[\"work\"], new[\"seq\"]\n    taken, waiting = returns_taken(rows, lambda r: r.get(\"kind\") == \"work\" and r.get(\"name\") == work and seq in r.get(\"failed_pieces\", []),\n                                   lambda r: r.get(\"kind\") == \"header\" and r.get(\"work\") == work and r.get(\"seq\") == seq,\n                                   lambda r: r.get(\"kind\") == \"resume\" and r.get(\"name\") == work and r.get(\"seq\") == seq)\n    if waiting and taken >= 1:\n        return f\"second return to piece {seq} refused: the one way back after work-complete refused it is used up. {ASK_NOW}\"\n    return None",
+        "window_gap": "def window_gap(rows, work, seq):\n    \"\"\"Why piece `seq` of `work` may not start yet, or None. TCP-style window: only pieces inside the window may be in\n    flight, so seq must be at most (lowest piece with no approved run) + window - 1.\"\"\"\n    opened = current_work(rows, work)\n    if not opened:\n        return f\"work {work} has not been opened. Next: open it with `work-open` first\"\n    seqs = [p[\"seq\"] for p in opened[\"pieces\"]]\n    if seq not in seqs:\n        return f\"piece {seq} is not one of work {work}'s pieces (1..{len(seqs)}). Next: use one of those piece numbers\"\n    if any(not run_is_closed(rows, run) for run in live_runs(rows, work, seq)):\n        return f\"piece {seq} of work {work} is already held by a run that is not closed. Next: finish that run, or close it with `close --run <id> --reason ...`\"\n    done = {s for s in seqs if approved_run(rows, work, s)}\n    lowest = min(s for s in seqs if s not in done) if len(done) < len(seqs) else len(seqs) + 1\n    if seq > lowest + opened[\"window\"] - 1:\n        return f\"piece {seq} is beyond the window: piece {lowest} is the lowest not approved and the window is {opened['window']}. Next: get piece {lowest} approved, or start piece {lowest} now\"\n    return None",
+        "returns_taken": "def returns_taken(rows, is_refusal, is_return, is_fresh=lambda r: False):\n    \"\"\"(returns already taken, whether a refusal is waiting for its return), reading the rows in order. A return is a row\n    that comes after a refusal and before the next one (Gap G32). A fresh row (his `resume`, D1) starts the count again.\"\"\"\n    taken, waiting = 0, False\n    for r in rows:\n        if is_fresh(r):\n            taken = 0\n        elif is_refusal(r):\n            waiting = True\n        elif waiting and is_return(r):\n            taken, waiting = taken + 1, False\n    return taken, waiting",
+        "live_runs": "def live_runs(rows, work, seq):\n    \"\"\"The run ids that count for piece `seq` of job `work` under its current list (gap G37). After a work-amend only the\n    runs started after it count, plus the one run the amend row kept for that piece number (\"kept\").\"\"\"\n    at = max((i for i, r in enumerate(rows) if r.get(\"kind\") == \"work\" and r.get(\"name\") == work and r.get(\"amend\")), default=-1)\n    kept = rows[at].get(\"kept\") or {} if at >= 0 else {}\n    after = [r[\"run\"] for i, r in enumerate(rows) if i > at and r.get(\"kind\") == \"header\" and r.get(\"work\") == work and r.get(\"seq\") == seq]\n    return ([kept[str(seq)]] if str(seq) in kept else []) + after",
+        "run_is_closed": "def run_is_closed(rows, run):\n    \"\"\"A run is closed once it has an approval row or a closing row.\"\"\"\n    return any(r.get(\"run\") == run and r.get(\"kind\") in (\"approval\", \"close\") for r in rows)",
+        "waiting_for_jackson": "def waiting_for_jackson(rows, run):\n    \"\"\"True when the run's latest row says it was sent to Jackson (its next field): it waits for him, it is not stuck.\"\"\"\n    last = [r for r in rows if r.get(\"run\") == run][-1:]\n    return bool(last) and \"sent to jackson\" in str(last[0].get(\"next\", \"\")).lower()",
+        "closed_while_stalled": "def closed_while_stalled(rows, run, limit):\n    \"\"\"True when `run` was closed after sitting quiet longer than `limit` seconds, whatever its close text says (gap G33).\n    The quiet time runs from its last row before the close; a run whose last row was sent to Jackson is waiting, not stalled.\"\"\"\n    mine = [r for r in rows if r.get(\"run\") == run]\n    close = next((r for r in mine if r.get(\"kind\") == \"close\"), None)\n    before = [r for r in mine[:mine.index(close)] if parse_time(r.get(\"time\"))] if close else []\n    if limit is None or not before or not parse_time(close.get(\"time\")):\n        return False\n    if \"sent to jackson\" in str(before[-1].get(\"next\", \"\")).lower():\n        return False\n    return (parse_time(close[\"time\"]) - parse_time(before[-1][\"time\"])).total_seconds() > limit"
+      }
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/bat_train.py",
+      "sha256": "d423beccb64ee1eb62aa46610715a14d3f21d590c8128a3cf1a32d1c36c93922",
+      "functions": {
+        "check_job_root": "def check_job_root(run, root):\n    \"\"\"A run that belongs to a job (new-run --work --seq) must be reviewed in that job's folder, the one stored at work-open\n    (Jackson, 2026-11-06: \"Train sets it once\"). Reads the run and work rows with train_ledger.py's own functions.\"\"\"\n    mod = ledger_module()\n    rows, _ = run_log()\n    head = next((r for r in rows if r.get(\"run\") == run and r.get(\"kind\") == \"header\"), None)\n    if head is None or head.get(\"work\") is None:\n        return\n    opened = next((r for r in rows if r.get(\"kind\") == \"work\" and r.get(\"name\") == head[\"work\"]), None)\n    if opened is None:\n        raise Blocked(f\"run {run} belongs to job {head['work']}, which the run log has not opened\", JACKSON)\n    try:\n        stored = mod.stored_root(opened)\n    except Exception as e:\n        raise Blocked(str(e), JACKSON)\n    if os.path.abspath(stored) != root:\n        raise Blocked(f\"--root {root} is not the folder of job {head['work']}, which is {stored}\")",
+        "earlier_row": "def earlier_row(run, station, sha):\n    \"\"\"The first row of this run and station whose data holds this result file's sha256, or None.\"\"\"\n    rows, _ = run_log()\n    for r in rows:\n        if r.get(\"run\") == run and r.get(\"station\") == station and (r.get(\"data\") or {}).get(\"result_sha256\") == sha:\n            return r\n    return None",
+        "check_replan_approved": "def check_replan_approved(run):\n    \"\"\"Jackson, D4 \"Agent writes, I approve\" and 2026-11-07 \"Tool enforces it\": when the run's latest review row is a REPLAN,\n    the next review result is refused (no row written) unless a replan-approved resume row of this run comes after that row\n    in the run log, with its plan file still there and unchanged. A run with no REPLAN is not touched. Safety rules kept:\n    the run log still refuses a second REPLAN, and a result file already recorded is still answered the same way.\"\"\"\n    rows, _ = run_log()\n    mine = [r for r in rows if r.get(\"run\") == run]\n    reviews = [i for i, r in enumerate(mine) if r.get(\"station\") == \"review\"]\n    if not reviews or mine[reviews[-1]].get(\"status\") != \"REPLAN\":\n        return\n    later = mine[reviews[-1] + 1:]\n    if any(r.get(\"kind\") == \"resume\" and r.get(\"answer\") == \"replan-approved\" and approval_is_valid(r) for r in later):\n        return\n    raise Blocked(f\"run {run} ended its last review as REPLAN, and Jackson's approval of the re-plan is not in the run log \"\n                  \"(or its plan file is gone or was changed after he approved it)\", REPLAN_ASK.format(run=run))",
+        "check_clean_review": "def check_clean_review(result):\n    \"\"\"A clean built review needs recorded successful test evidence before it can pass or replay.\"\"\"\n    kind = result.get(\"kind\")\n    if kind not in (\"built\", \"writing\"):\n        raise Blocked(\"CLEAN result has no supported work kind; run a fresh review\", JACKSON)\n    if kind == \"writing\":\n        return\n    if result.get(\"fix\") is not True:\n        raise Blocked(\"CLEAN built result is not a repair review; run a fresh review\", JACKSON)\n    check = result.get(\"check\")\n    if not isinstance(check, dict):\n        raise Blocked(\"CLEAN built result has no test evidence; run a fresh review\", JACKSON)\n    command = check.get(\"command\")\n    exit_code = check.get(\"exitCode\")\n    passed = (check.get(\"required\") is True\n              and isinstance(command, str) and bool(command.strip())\n              and check.get(\"ran\") is True\n              and type(exit_code) in (int, float) and exit_code == 0)\n    if not passed:\n        raise Blocked(\"CLEAN built result does not prove its test passed; run a fresh review\", JACKSON)",
+        "record_review": "def record_review(run, res, files, data):\n    \"\"\"Jackson, 2026-11-06: \"this should never happen anymore: \\\"reviewed all 7 files at once\\\"\". One file per review run,\n    and --files must be that same file (resolved absolute paths). Writes the review row; returns the NEXT word.\"\"\"\n    verdict = res.get(\"verdict\")\n    targets = res.get(\"targets\")\n    one = isinstance(targets, list) and len(targets) == 1 and isinstance(targets[0], str)\n    if not one or len(files) != 1 or pathlib.Path(targets[0]).resolve() != pathlib.Path(files[0]).resolve():\n        why = (\"the review result's targets must hold exactly one file, and --files must name that same file; got targets=\"\n               f\"{targets!r}, --files={files!r}\")\n        write_review_row(run, \"BLOCKED\", why[:400], \"split: start one run per file, smallest first\", {**data, \"train_next\": SPLIT})\n        raise Blocked(why, SPLIT)\n    if verdict == \"CLEAN\":\n        status, reason, nxt, word = \"PASS\", \"CLEAN\", \"copilot review\", \"copilot\"\n    elif verdict == \"REPLAN\":\n        stuck = \"; \".join(str(s.get(\"problem\")) for s in res.get(\"stuck\") or [])[:400]\n        status, word = \"REPLAN\", \"replan\"\n        reason, nxt = \"same finding open in all 3 rounds: \" + (stuck or \"(none listed)\"), \"re-plan once, then review again\"\n    else:\n        status, word, nxt = \"BLOCKED\" if verdict == \"BLOCKED\" else \"FAIL\", JACKSON, \"sent to Jackson\"\n        reason = f\"{verdict}: {res.get('error') or 'not clean'}\"[:400]\n    write_review_row(run, status, reason, nxt, {**data, \"train_next\": word})\n    return word",
+        "fingerprint": "def fingerprint(root, files):\n    if not files:\n        raise Blocked(\"give at least one file\")\n    base = pathlib.Path(root).resolve()\n    items = []\n    for f in files:\n        p = pathlib.Path(f).resolve()\n        try:\n            name = p.relative_to(base).as_posix()\n        except ValueError:\n            raise Blocked(f\"{f} is not inside --root {root}\")\n        try:\n            items.append((name, p.read_bytes()))\n        except OSError as e:\n            raise Blocked(f\"cannot read {f}: {e}\")\n    h = hashlib.sha256()\n    for name, data in sorted(items):\n        h.update(name.encode() + b\"\\0\" + data + b\"\\0\")\n    return h.hexdigest()"
+      }
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+      "sha256": "16c6e86f679db6df117679d518476d5f95138fbc85de9f5f868b30d48161b34e",
+      "functions": {
+        "workspace_root": "def workspace_root():\n    # tools/ -> battery-harness -> pv-arichards -> jackson-richards\n    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))",
+        "default_ledger": "def default_ledger():\n    return os.path.join(workspace_root(), \"checks\", \"train-ledger.jsonl\")",
+        "append_ledger": "def append_ledger(payload, event, decision, reason):\n    row = {\n        \"ts\": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec=\"seconds\"),\n        \"kind\": \"watcher\",\n        \"run\": os.environ.get(\"TRAIN_RUN_ID\") or None,\n        \"session_id\": payload.get(\"session_id\"),\n        \"agent_id\": payload.get(\"agent_id\"),\n        \"agent_type\": payload.get(\"agent_type\"),\n        \"cwd\": payload.get(\"cwd\"),\n        \"event\": event,\n        \"decision\": decision,\n        \"reason\": reason,\n        \"next\": next_step(event, decision, reason),\n        \"tool_name\": payload.get(\"tool_name\"),\n    }\n    path = os.environ.get(\"TRAIN_LEDGER\") or default_ledger()\n    os.makedirs(os.path.dirname(path), exist_ok=True)\n    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)\n    try:\n        fcntl.flock(fd, fcntl.LOCK_EX)\n        os.write(fd, (json.dumps(row) + \"\\n\").encode())\n    finally:\n        os.close(fd)"
+      }
+    }
+  ],
+  "reviewer_observed_tool_calls": [
+    {
+      "name": "Read",
+      "input": {
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE.md"
+      },
+      "timestamp": "2026-11-13T22:40:47.703Z",
+      "uuid": "b5e2b59a-d4f7-4b71-8a4f-6ae0460c102f",
+      "id": "toolu_011NH39LB6oT1TYfZ1ho8FE3"
+    },
+    {
+      "name": "mcp__ccd_turn__update_plan",
+      "input": {
+        "items": [
+          {
+            "content": "Write findings file beside the packet",
+            "status": "in_progress"
+          }
+        ],
+        "scope": "continuation"
+      },
+      "timestamp": "2026-11-13T22:44:09.324Z",
+      "uuid": "4690cb46-e0b8-4e16-a7f6-fce7968444a1",
+      "id": "toolu_01KASxUiok2Bw4Dm5SzhpiJZ"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "ls /Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/",
+        "description": "List files in the packet's folder"
+      },
+      "timestamp": "2026-11-13T22:44:09.919Z",
+      "uuid": "1542dbe2-6629-4d47-ae1c-f97ce20caf77",
+      "id": "toolu_01WMx4ofALZtPEwqz16g19mA"
+    },
+    {
+      "name": "mcp__ccd_turn__update_plan",
+      "input": {
+        "items": [
+          {
+            "content": "Write findings file beside the packet",
+            "status": "in_progress"
+          }
+        ],
+        "scope": "continuation"
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01KASxUiok2Bw4Dm5SzhpiJZ"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "ls /Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/",
+        "description": "List files in the packet's folder"
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01WMx4ofALZtPEwqz16g19mA"
+    },
+    {
+      "name": "Write",
+      "input": {
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE-FINDINGS.md",
+        "content": "# Battery MVP — independent-challenge findings\n\nReviewer: Claude, model identity as stated by its own system prompt: Opus 5.5 (`claude-opus-5-5`), main desktop Code session. Not independently verified. ⁱⁿᶠ Reason: no tool can confirm the serving model.\n\nRoute status: Jackson, 2026-11-13, exactly: \"yes it counts. yes you are the reviewer for this.\" This records that this run counts as the independent challenge and that this reviewer is the reviewer. ˢʳᶜ Source: current chat.\n\nInput: `MVP-PEER-CHALLENGE.md` in this folder, the only file opened. No other source opened, no code run, no hash checked, no helper dispatched. All findings judge only the packet's embedded evidence. ˢʳᶜ\n\nNot a Sound claim, folder choice or architecture selection.\n\n## Findings, ranked by severity\n\n### 1. High — independent re-review of Codex-authored corrections is missing from the target\n\n- Evidence: packet Contract requires preserving \"independent re-review of Codex-authored corrections.\" Blueprint, Fixed role assignment: \"reviewer independence during Codex-authored takeover remain separate obligations.\" The target's \"Fixed scope\" list and coverage rows do not mention it. ˢʳᶜ\n- Violated: packet Contract; O, Fixed role assignment.\n- Fix: add a fixed-scope row — a Codex-written correction is re-reviewed by someone other than Codex before acceptance; cite O and list evidence still needed.\n\n### 2. High — the reuse candidate approval chain puts Copilot and Claude helpers in the reviewer seat\n\n- Evidence: `record_review` sends CLEAN to `\"copilot review\"`; `result_files_gap` and `copilot_trace_gap` require a Copilot result in the `copilot-runs/` layout; `review_trace_gap` requires `jx-*` Claude helpers. ˢʳᶜ Codex appears nowhere in this chain.\n- Violated: O, Fixed role assignment (\"Codex is the reviewer\"). Adding Codex on top makes three reviewers, against the target's \"No duplicate routine checker is selected\" and E11 \"duplicated checks.\" ˢʳᶜ\n- Target gap: it notes CLEAN goes to Copilot but only says \"reconcile with current owners\"; it does not name the role conflict.\n- Fix: add a row stating the conflict; list which existing checks move to the Codex review route and which are dropped as duplicates, before reuse.\n\n### 3. High — no inventoried mechanism for the Jury path, and existing waiting logic would misread it\n\n- Evidence: Jury path required for MVP (O). No reuse-table row covers Jury escalation or return. Inspected escalation goes only to Jackson (`record_review` writes \"sent to Jackson\"). Waiting is detected by substring \"sent to jackson\" in `next` (`waiting_for_jackson`, `piece_sent_row`, `closed_while_stalled`). ˢʳᶜ\n- Consequence: a run waiting on the Jury would not count as waiting; `closed_while_stalled` would treat it as stalled. ⁱⁿᶠ Reason: reasoned from excerpts, not run.\n- Fix: add a Jury escalation/return row marked \"no mechanism found in inspected code\"; require a Jury-aware waiting state, not more wording matches. Open J's owner records for any existing Jury mechanism (held: needs source access).\n\n### 4. Medium-High — route withholding relies on the watcher, which by its own notes cannot withhold\n\n- Evidence: MVP requires unsupported routes \"actually withheld\" (O). Watcher documented limits: Bash-typed paths not checked, Bash writes outside locked places not checked, stalls not detected. ˢʳᶜ The agent `tools:` allowlist (jx-finder: `tools: Read, Grep, Glob`) is the more direct candidate and is not inventoried. ˢʳᶜ jx-finder has no write tools, so it is weak evidence for write containment. ⁱⁿᶠ\n- Fix: add a \"route withholding\" row with both candidates and their known gaps; require desktop Code proof that a withheld tool is actually refused.\n\n### 5. Medium-High — unverified whether approval re-checks current file bytes\n\n- Evidence: `after_review` stores a fingerprint; shown `cmd_approve` only checks the `--fingerprint` format; no shown gate recomputes or compares it. `approval_gap` is not in the packet. ˢʳᶜ R requires changed code to invalidate earlier proof. ˢʳᶜ\n- Fix: open `approval_gap`; record whether it recomputes and compares the fingerprint.\n\n### 6. Medium — new run identity may erase failure history\n\n- Evidence: R: \"Changing labels, run identity or task framing cannot erase an unresolved requirement.\" `earlier_row(run, …)` and `check_replan_approved(run)` are scoped to one run ID. ˢʳᶜ Linkage of a new run to prior work is not shown. ⁱⁿᶠ\n- Fix: inspect `check_job_root` and run creation; record the result under goal-substitution containment.\n\n### 7. Medium — \"writing\" reviews pass with no evidence\n\n- Evidence: `check_clean_review` returns immediately for `kind == \"writing\"`; `result_files_gap` relies on it. Built reviews require `fix is True`, so a first-pass clean built review is blocked. ˢʳᶜ\n- Violated: R, \"Prove the actual current result.\"\n- Fix: add both to the `check_clean_review` obligation column; state whether each is intended.\n\n### 8. Medium — folder alternatives do not match E03's comparison\n\n- Evidence: E03 compares \"overhaul, selective replacement and a new-folder rebuild.\" Target option 2 ties new folder to selective reuse; option 3 names no location; selective replacement in the current root is absent. ˢʳᶜ\n- Fix: lay out two axes — location (current root / new folder) × reuse level (keep / selective / rewrite) — and score every cell the same way.\n\n### 9. Low — fingerprint framing allows collisions\n\n- Evidence: `fingerprint` hashes `name\\0data\\0` with no lengths. One file `a` = `x\\0b\\0y` hashes the same as files `a` = `x`, `b` = `y`. ˢʳᶜ Worked from the excerpt; not run. Low real risk because the file list is stored separately. ⁱⁿᶠ\n- Fix: length-prefix each name and data before hashing; list as a reuse obligation.\n\n### 10. Low-Medium — relocation splits paths\n\n- Evidence: watcher `default_ledger` derives from its location; `train_ledger` `DEFAULT_LEDGER` is absolute. Watcher uses `abspath` (does not follow links); `copilot_check` uses `resolve()` (does). ˢʳᶜ After a move, the watcher locks one ledger while the tool writes another unless `TRAIN_LEDGER` is set; via a link, the two can compute different workspace roots. ⁱⁿᶠ\n- Fix: name both in the path map row.\n\n### 11. Low — some ˢʳᶜ claims point to unretained sources\n\n- Evidence: several target claims cite \"current chat\" or \"this chat's read history.\" ˢʳᶜ A reviewer cannot check these.\n- Fix: point each to a saved transcript or receipt path, or mark ⁱⁿᶠ with reason.\n\n## Checked and found present\n\n- All of E01–E15 appear in the target's coverage table. ˢʳᶜ\n\n## Not verified\n\n- That the packet's \"Complete target\" matches the file with SHA-256 `30812bb9…`; no hash run.\n- Source-file SHA-256 values.\n- All callers, `DECIDERS`, `approval_gap`, `trace_watcher_lines`, `check_job_root`.\n- Whether subagent frontmatter hooks fire in the desktop Code tab.\n- Claims cited to \"current chat\" in the target.\n\n## Held\n\nOpening `approval_gap`, `check_job_root` and J's Jury records to settle findings 3, 5 and 6 was asked of Jackson and not yet answered. Held.\n"
+      },
+      "timestamp": "2026-11-13T22:44:37.762Z",
+      "uuid": "08daff38-a2f1-4fd6-a36b-7ef3240d6844",
+      "id": "toolu_011uZtRpSwZbmGHa26sBXbS2"
+    },
+    {
+      "name": "mcp__ccd_turn__wrap_up",
+      "input": {
+        "recap": "Findings are saved beside the packet as MVP-PEER-CHALLENGE-FINDINGS.md, with your ruling that this run counts recorded in it. Findings 3, 5 and 6 still need three more source files opened.",
+        "ask": "Open the three source files to settle findings 3, 5 and 6?",
+        "actions": [
+          {
+            "label": "Yes, open them"
+          },
+          {
+            "label": "Not now"
+          }
+        ]
+      },
+      "timestamp": "2026-11-13T22:44:39.215Z",
+      "uuid": "81993629-63d7-4420-a90d-f6ec6d61ec49",
+      "id": "toolu_01S4Qxtd2F4PSQ7Wiz2xvHUe"
+    },
+    {
+      "name": "mcp__ccd_turn__update_plan",
+      "input": {
+        "items": [
+          {
+            "content": "Read approval_gap and check_job_root",
+            "status": "in_progress"
+          },
+          {
+            "content": "Search for an existing Jury mechanism",
+            "status": "pending"
+          },
+          {
+            "content": "Update findings file with results",
+            "status": "pending"
+          }
+        ],
+        "scope": "continuation"
+      },
+      "timestamp": "2026-11-13T22:46:18.296Z",
+      "uuid": "4d70178a-4b7c-4561-a596-be036b02afa7",
+      "id": "toolu_011DJvdoEVWcHcSZR9kfUdAY"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "cd /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools && grep -n \"def approval_gap\\|def check_job_root\\|def earlier_row\\|def check_replan_approved\\|def words_gap\\|def fingerprint_gap\\|fingerprint\" train_ledger.py bat_train.py | head -60",
+        "description": "Locate approval and run-check functions"
+      },
+      "timestamp": "2026-11-13T22:46:19.597Z",
+      "uuid": "63b99f8c-1802-4d3e-a31b-ae7b70cc91df",
+      "id": "toolu_01Hdjj4b5tPP9PC3JxHewgAH"
+    },
+    {
+      "name": "mcp__ccd_turn__update_plan",
+      "input": {
+        "items": [
+          {
+            "content": "Read approval_gap and check_job_root",
+            "status": "in_progress"
+          },
+          {
+            "content": "Search for an existing Jury mechanism",
+            "status": "pending"
+          },
+          {
+            "content": "Update findings file with results",
+            "status": "pending"
+          }
+        ],
+        "scope": "continuation"
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_011DJvdoEVWcHcSZR9kfUdAY"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "cd /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools && grep -n \"def approval_gap\\|def check_job_root\\|def earlier_row\\|def check_replan_approved\\|def words_gap\\|def fingerprint_gap\\|fingerprint\" train_ledger.py bat_train.py | head -60",
+        "description": "Locate approval and run-check functions"
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01Hdjj4b5tPP9PC3JxHewgAH"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "sed -n 307,345p train_ledger.py; echo ----; sed -n 188,230p bat_train.py; echo ----; sed -n 283,300p bat_train.py; echo ----; grep -n \"def cmd_open\\|def cmd_start\\|\\\"open\\\"\\|kind\\\": \\\"open\\|def cmd_resume\\|failed_pieces\" train_ledger.py | head -20",
+        "description": "Read approval check, run root check and run-open code"
+      },
+      "timestamp": "2026-11-13T22:46:22.465Z",
+      "uuid": "c172daac-eafd-407a-a1a9-1e73c6ef2d52",
+      "id": "toolu_01XdJKbTFqtRf9hQTV8GySJZ"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "cd /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools && sed -n 307,345p train_ledger.py; echo ----; sed -n 188,230p bat_train.py; echo ----; sed -n 283,300p bat_train.py; echo ----; grep -n \"def cmd_open\\|def cmd_start\\|\\\"open\\\"\\|kind\\\": \\\"open\\|def cmd_resume\\|failed_pieces\" train_ledger.py | head -20",
+        "description": "Read approval check, run root check and run-open code"
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01XdJKbTFqtRf9hQTV8GySJZ"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "grep -n \"def cmd_new_run\\|def returns_taken\\|def new_run\\|RETURN_LIMIT\\|return_limit\\|def piece_returns\" train_ledger.py | head; echo ----; sed -n 600,660p train_ledger.py",
+        "description": "Read how new runs link to earlier failed work"
+      },
+      "timestamp": "2026-11-13T22:46:25.879Z",
+      "uuid": "a4aee9d0-7e90-4df5-93e3-2fa00e1751b7",
+      "id": "toolu_01Ev8evaRAGZRzzgthPqFjA2"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "cd /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools && grep -n \"def cmd_new_run\\|def returns_taken\\|def new_run\\|RETURN_LIMIT\\|return_limit\\|def piece_returns\" train_ledger.py | head; echo ----; sed -n 600,660p train_ledger.py",
+        "description": "Read how new runs link to earlier failed work"
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01Ev8evaRAGZRzzgthPqFjA2"
+    },
+    {
+      "name": "mcp__ccd_turn__update_plan",
+      "input": {
+        "advance": true
+      },
+      "timestamp": "2026-11-13T22:46:30.109Z",
+      "uuid": "80ec695d-4346-4c9a-a723-442445f82b03",
+      "id": "toolu_01Bnd5JmG4obXAs6BfwKpdrr"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "cd /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness && echo \"battery-harness code/agent/skill files naming jury:\"; grep -ril \"jury\" tools .claude/agents .claude/skills 2>/dev/null | head -20; echo ----; J=/Users/andre.richardson/Documents/Codex/2026-11-11/reasoning-services-refining-iteratively-users-andre/outputs/SPEC.md; ls -la \"$J\"; grep -n \"^#\" \"$J\" | head -80",
+        "description": "Search Battery code for Jury and list Jury spec headings"
+      },
+      "timestamp": "2026-11-13T22:46:32.114Z",
+      "uuid": "0ff6b322-85ad-4043-a1c3-80627b7d4bc5",
+      "id": "toolu_01WMsgRhYT7Sf93oTuEtVy3F"
+    },
+    {
+      "name": "mcp__ccd_turn__update_plan",
+      "input": {
+        "advance": true
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01Bnd5JmG4obXAs6BfwKpdrr"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "cd /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness && echo \"battery-harness code/agent/skill files naming jury:\"; grep -ril \"jury\" tools .claude/agents .claude/skills 2>/dev/null | head -20; echo ----; J=/Users/andre.richardson/Documents/Codex/2026-11-11/reasoning-services-refining-iteratively-users-andre/outputs/SPEC.md; ls -la \"$J\"; grep -n \"^#\" \"$J\" | head -80",
+        "description": "Search Battery code for Jury and list Jury spec headings"
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01WMsgRhYT7Sf93oTuEtVy3F"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "J=/Users/andre.richardson/Documents/Codex/2026-11-11/reasoning-services-refining-iteratively-users-andre/outputs/SPEC.md; sed -n 1,30p \"$J\"; echo ....; awk '/^## Technical sections/,/^## Long-term/' \"$J\"; echo ....; awk '/^## Current step — return to Jury/,0' \"$J\" | head -40",
+        "description": "Read Jury spec status, technical and current-step sections"
+      },
+      "timestamp": "2026-11-13T22:46:39.218Z",
+      "uuid": "34073da9-8653-457c-a33f-13182d938f2d",
+      "id": "toolu_01X3Zpa87AKvuhQewNaz3qiw"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "find -L tools .claude/agents .claude/skills -type f 2>/dev/null | xargs grep -il \"jury\" 2>/dev/null | head; echo \"exit-of-search done; files scanned:\"; find -L tools .claude/agents .claude/skills -type f 2>/dev/null | wc -l",
+        "description": "Re-search Battery code for Jury following linked folders"
+      },
+      "timestamp": "2026-11-13T22:46:47.636Z",
+      "uuid": "0aedc990-13ac-4a50-b367-c7d503d8ae6e",
+      "id": "toolu_01TFsjYiGQwpUwMnC9ms48mW"
+    },
+    {
+      "name": "Bash",
+      "input": {
+        "command": "cd /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness && find -L tools .claude/agents .claude/skills -type f 2>/dev/null | xargs grep -il \"jury\" 2>/dev/null | head; echo \"exit-of-search done; files scanned:\"; find -L tools .claude/agents .claude/skills -type f 2>/dev/null | wc -l",
+        "description": "Re-search Battery code for Jury following linked folders"
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01TFsjYiGQwpUwMnC9ms48mW"
+    },
+    {
+      "name": "mcp__ccd_turn__update_plan",
+      "input": {
+        "advance": true
+      },
+      "timestamp": "2026-11-13T22:46:49.363Z",
+      "uuid": "4934fa4c-9066-48eb-adad-24d2cdf490f0",
+      "id": "toolu_01145SjzxZzVYDE1NNn9tQtE"
+    },
+    {
+      "name": "Edit",
+      "input": {
+        "replace_all": false,
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE-FINDINGS.md",
+        "old_string": "- Fix: add a Jury escalation/return row marked \"no mechanism found in inspected code\"; require a Jury-aware waiting state, not more wording matches. Open J's owner records for any existing Jury mechanism (held: needs source access).",
+        "new_string": "- Fix: add a Jury escalation/return row marked \"no mechanism found in inspected code\"; require a Jury-aware waiting state, not more wording matches.\n- Follow-up check, 2026-11-13 (Jackson: \"Yes, open them\"): CONFIRMED. A search of all 260 files under battery-harness `tools/`, `.claude/agents/` and `.claude/skills/` (linked folders followed) found no file naming \"jury\". ˢʳᶜ The Jury owner's SPEC.md says \"Planning only; no implementation, installation, activation\" and, under Technical sections, \"No build/dev/test/install command for this service exists in this draft.\" ˢʳᶜ So the MVP's required Jury path has no built mechanism to reuse; it is new work dependent on the Jury owner's open criteria."
+      },
+      "timestamp": "2026-11-13T22:46:52.855Z",
+      "uuid": "edd7396a-2869-4b5a-bb5e-41b4e97a5ee6",
+      "id": "toolu_013iWTr9Nj1Xqa4qwXeCTKHu"
+    },
+    {
+      "name": "Edit",
+      "input": {
+        "replace_all": false,
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE-FINDINGS.md",
+        "old_string": "### 5. Medium-High — unverified whether approval re-checks current file bytes",
+        "new_string": "### 5. WITHDRAWN — approval does re-check current file bytes\n\n- Follow-up check, 2026-11-13: `train_ledger.py` `approval_gap` requires the approval fingerprint to equal the latest review PASS row's fingerprint, then calls `fingerprint_now_gap`, which recomputes the fingerprint from the row's stored root and files with `bat_train.fingerprint` and refuses with FILE_CHANGED on mismatch. ˢʳᶜ Source inspection only; not run.\n- Remaining fix for the target: state this protection in the reuse table so it is preserved on any move.\n\nOriginal finding, kept for the record:"
+      },
+      "timestamp": "2026-11-13T22:46:55.840Z",
+      "uuid": "3cc835bb-8450-470d-ab32-dc90de3ea2c1",
+      "id": "toolu_013KTpz6gbWg1Tf6T1cX2yCs"
+    },
+    {
+      "name": "Edit",
+      "input": {
+        "replace_all": false,
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE-FINDINGS.md",
+        "old_string": "- Fix: inspect `check_job_root` and run creation; record the result under goal-substitution containment.",
+        "new_string": "- Fix: inspect `check_job_root` and run creation; record the result under goal-substitution containment.\n- Follow-up check, 2026-11-13: PARTLY CONFIRMED. ˢʳᶜ Source inspection only; not run.\n  - `cmd_new_run` makes a fresh random run ID; `--work`/`--seq` are optional. A run without them has no link to any earlier run.\n  - With `--work`/`--seq`, `piece_return_gap` refuses a second return only after `work-complete` listed the piece in `failed_pieces`. It does not count an earlier run's review REPLAN, FAIL or BLOCKED.\n  - `check_replan_approved` and `earlier_row` look only within one run ID.\n  - `check_job_root` only checks the review folder matches the job's stored folder; it does not link runs.\n  - Consequence: after a REPLAN or FAIL review, a new run on the same file appears able to start with a clean review history. ⁱⁿᶠ Reason: inferred from source; no run made. Fix: carry REPLAN/FAIL state by work identity (file or job piece), not run ID, and add a test that a new run on a REPLAN'd file is refused."
+      },
+      "timestamp": "2026-11-13T22:47:00.833Z",
+      "uuid": "ebfbf328-d308-4485-8289-1b0dba2a782f",
+      "id": "toolu_01NhpNgX9g3xAJgTjqhWzHVU"
+    },
+    {
+      "name": "Edit",
+      "input": {
+        "replace_all": false,
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE-FINDINGS.md",
+        "old_string": "- All callers, `DECIDERS`, `approval_gap`, `trace_watcher_lines`, `check_job_root`.",
+        "new_string": "- All callers, `DECIDERS`, `trace_watcher_lines`. (`approval_gap`, `fingerprint_now_gap`, `check_job_root`, `cmd_new_run`, `piece_return_gap` were opened in the follow-up.)"
+      },
+      "timestamp": "2026-11-13T22:47:02.635Z",
+      "uuid": "eeb99c61-9d88-4f9a-b936-8d083878f2f6",
+      "id": "toolu_01Wc3E8vC5gyaKmmgR8aeNFh"
+    },
+    {
+      "name": "Edit",
+      "input": {
+        "replace_all": false,
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE-FINDINGS.md",
+        "old_string": "## Held\n\nOpening `approval_gap`, `check_job_root` and J's Jury records to settle findings 3, 5 and 6 was asked of Jackson and not yet answered. Held.",
+        "new_string": "## Follow-up status\n\nJackson, 2026-11-13, exactly: \"Yes, open them\". ˢʳᶜ Opened read-only: `train_ledger.py` (`fingerprint_now_gap`, `approval_gap`, `cmd_new_run`, `piece_return_gap`), `bat_train.py` (`check_job_root`, `earlier_row`, `check_replan_approved`), the Jury owner's SPEC.md (status, Technical sections, Current step), and a text search of battery-harness tools/agents/skills. Results: finding 3 confirmed, finding 5 withdrawn, finding 6 partly confirmed. Nothing was run, changed or written outside this file."
+      },
+      "timestamp": "2026-11-13T22:47:05.687Z",
+      "uuid": "a0e88f96-da57-4def-925f-fcfd9f05c7cb",
+      "id": "toolu_01EpDB1547ft98iZkTcix8He"
+    },
+    {
+      "name": "mcp__ccd_turn__update_plan",
+      "input": {
+        "advance": true
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01145SjzxZzVYDE1NNn9tQtE"
+    },
+    {
+      "name": "Edit",
+      "input": {
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE-FINDINGS.md",
+        "old_string": "- Fix: add a Jury escalation/return row marked \"no mechanism found in inspected code\"; require a Jury-aware waiting state, not more wording matches. Open J's owner records for any existing Jury mechanism (held: needs source access).",
+        "new_string": "- Fix: add a Jury escalation/return row marked \"no mechanism found in inspected code\"; require a Jury-aware waiting state, not more wording matches.\n- Follow-up check, 2026-11-13 (Jackson: \"Yes, open them\"): CONFIRMED. A search of all 260 files under battery-harness `tools/`, `.claude/agents/` and `.claude/skills/` (linked folders followed) found no file naming \"jury\". ˢʳᶜ The Jury owner's SPEC.md says \"Planning only; no implementation, installation, activation\" and, under Technical sections, \"No build/dev/test/install command for this service exists in this draft.\" ˢʳᶜ So the MVP's required Jury path has no built mechanism to reuse; it is new work dependent on the Jury owner's open criteria."
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_013iWTr9Nj1Xqa4qwXeCTKHu"
+    },
+    {
+      "name": "Edit",
+      "input": {
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE-FINDINGS.md",
+        "old_string": "### 5. Medium-High — unverified whether approval re-checks current file bytes",
+        "new_string": "### 5. WITHDRAWN — approval does re-check current file bytes\n\n- Follow-up check, 2026-11-13: `train_ledger.py` `approval_gap` requires the approval fingerprint to equal the latest review PASS row's fingerprint, then calls `fingerprint_now_gap`, which recomputes the fingerprint from the row's stored root and files with `bat_train.fingerprint` and refuses with FILE_CHANGED on mismatch. ˢʳᶜ Source inspection only; not run.\n- Remaining fix for the target: state this protection in the reuse table so it is preserved on any move.\n\nOriginal finding, kept for the record:"
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_013KTpz6gbWg1Tf6T1cX2yCs"
+    },
+    {
+      "name": "Edit",
+      "input": {
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE-FINDINGS.md",
+        "old_string": "- Fix: inspect `check_job_root` and run creation; record the result under goal-substitution containment.",
+        "new_string": "- Fix: inspect `check_job_root` and run creation; record the result under goal-substitution containment.\n- Follow-up check, 2026-11-13: PARTLY CONFIRMED. ˢʳᶜ Source inspection only; not run.\n  - `cmd_new_run` makes a fresh random run ID; `--work`/`--seq` are optional. A run without them has no link to any earlier run.\n  - With `--work`/`--seq`, `piece_return_gap` refuses a second return only after `work-complete` listed the piece in `failed_pieces`. It does not count an earlier run's review REPLAN, FAIL or BLOCKED.\n  - `check_replan_approved` and `earlier_row` look only within one run ID.\n  - `check_job_root` only checks the review folder matches the job's stored folder; it does not link runs.\n  - Consequence: after a REPLAN or FAIL review, a new run on the same file appears able to start with a clean review history. ⁱⁿᶠ Reason: inferred from source; no run made. Fix: carry REPLAN/FAIL state by work identity (file or job piece), not run ID, and add a test that a new run on a REPLAN'd file is refused."
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01NhpNgX9g3xAJgTjqhWzHVU"
+    },
+    {
+      "name": "Edit",
+      "input": {
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE-FINDINGS.md",
+        "old_string": "- All callers, `DECIDERS`, `approval_gap`, `trace_watcher_lines`, `check_job_root`.",
+        "new_string": "- All callers, `DECIDERS`, `trace_watcher_lines`. (`approval_gap`, `fingerprint_now_gap`, `check_job_root`, `cmd_new_run`, `piece_return_gap` were opened in the follow-up.)"
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01Wc3E8vC5gyaKmmgR8aeNFh"
+    },
+    {
+      "name": "Edit",
+      "input": {
+        "file_path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-CHALLENGE-FINDINGS.md",
+        "old_string": "## Held\n\nOpening `approval_gap`, `check_job_root` and J's Jury records to settle findings 3, 5 and 6 was asked of Jackson and not yet answered. Held.",
+        "new_string": "## Follow-up status\n\nJackson, 2026-11-13, exactly: \"Yes, open them\". ˢʳᶜ Opened read-only: `train_ledger.py` (`fingerprint_now_gap`, `approval_gap`, `cmd_new_run`, `piece_return_gap`), `bat_train.py` (`check_job_root`, `earlier_row`, `check_replan_approved`), the Jury owner's SPEC.md (status, Technical sections, Current step), and a text search of battery-harness tools/agents/skills. Results: finding 3 confirmed, finding 5 withdrawn, finding 6 partly confirmed. Nothing was run, changed or written outside this file."
+      },
+      "timestamp": null,
+      "uuid": null,
+      "id": "toolu_01EpDB1547ft98iZkTcix8He"
+    },
+    {
+      "name": "mcp__ccd_turn__wrap_up",
+      "input": {
+        "recap": "I've updated the findings file: the Jury gap is confirmed, the stale-files concern is withdrawn, and the new-run gap is partly confirmed. All of this comes from reading the code, not running it, and no other files were changed."
+      },
+      "timestamp": "2026-11-13T22:47:08.726Z",
+      "uuid": "0ca95228-884f-476a-ac59-d6dc12578c8c",
+      "id": "toolu_01HGXF5SbXRxztFzC2Yma3so"
+    }
+  ],
+  "activity_scope": "From first observed Read of MVP-PEER-CHALLENGE.md through captured source log; activity records do not certify semantic correctness.",
+  "bounded_jury_name_search": {
+    "argv": [
+      "rg",
+      "-n",
+      "-i",
+      "jury|council|escalat",
+      "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/bat_train.py",
+      "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_ledger.py",
+      "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_watcher.py",
+      "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-finder.md"
+    ],
+    "returncode": 1,
+    "stdout": "",
+    "stderr": "",
+    "limit": "No match in these four source files; not proof of no equivalent implementation elsewhere."
+  }
+}

@@ -1,0 +1,13 @@
+headings: 9  total lines: 87
+sections over 100 lines (own text to next heading | including subsections):
+--- all ---
+L1	h1	own=4	withsub=87	accept=0	checkbox=0	Plan: skill router restart, piece 1: assess what is built an
+L5	h2	own=14	withsub=14	accept=0	checkbox=0	Path roots
+L19	h2	own=7	withsub=7	accept=0	checkbox=0	Words (each defined once, here)
+L26	h2	own=7	withsub=7	accept=0	checkbox=0	1. His words this plan carries out
+L33	h2	own=9	withsub=9	accept=0	checkbox=0	2. Facts (each run or opened this session; command output in
+L42	h2	own=17	withsub=17	accept=0	checkbox=0	3. Tasks (all read-only. Each helper's brief repeats: write 
+L59	h2	own=7	withsub=7	accept=0	checkbox=0	4. Later, one line each (not detailed until he answers at Ch
+L66	h2	own=13	withsub=13	accept=0	checkbox=0	5. How this fails, and the guard
+L79	h2	own=9	withsub=9	accept=0	checkbox=0	6. Questions for you
+exit=0

@@ -1,0 +1,11 @@
+PASS test_colours_only_from_pictures: all colours from pictures 1-2
+PASS test_text_contrast: 85 text items at 4.5:1 or more
+PASS test_dark_title_and_parts: 6 slides right
+PASS test_layout_style_labels: 6 slides labelled
+PASS test_sections_shown: every slide shows its section; Part 1 opens with a divider
+PASS test_opening_lines_and_footers: 2 content slides have opening line and footer
+PASS test_slice_points_and_links: all 9 links; points per slide [['s1-3', 3], ['s1-4', 4]]
+PASS test_navigation: keys, buttons, Sections, addresses work (6 slides)
+PASS test_fits_at_his_sizes: fits, text 20px or more, at both sizes
+PASS test_no_errors_no_internet: no browser errors, nothing from the internet
+SUMMARY: 10 passed, 0 failed

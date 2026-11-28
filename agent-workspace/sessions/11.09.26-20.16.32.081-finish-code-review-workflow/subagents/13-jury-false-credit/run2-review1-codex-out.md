@@ -1,0 +1,9 @@
+REVIEW: First position (A): strongest—preserves deterministic scoring with little build work; weakest—the suggested watch/after and watch/Friday groups still accept boundary complaints quoting the rule and schedule, confirmed using `matches`. Second position (none): strongest—reuses the planned checker and explicitly binds receipts to inputs, with failures preventing passing; weakest—replaying a receipt preserves an initial judgment, including a mistaken one; it does not establish repeatability of fresh judgments. Third position (C): strongest—requires semantic agreement before awarding credit; weakest—fresh-check repeatability is untested, and narrowing words can reject valid descriptions. Using Sonnet also provides no model diversity from the loop’s existing checkers.
+
+EVERYONE MISSED: The benchmark itself needs repair. The boundary complaint identifies a real, unkeyed defect; correctly denying it N2 credit makes it EXTRA under “Any extra fails.” All three proposals therefore leave a correct report penalized unless the fixture or key changes. Also, checking only the maximum word-based pairing can reject a result when another pairing would satisfy the semantic checks.
+
+CHOICE: none: Repair the fixture/key first; define explicit fault descriptions and positive and negative examples; retain deterministic scoring and regressions; reuse the planned semantic review with input-bound receipts and visible failures. Resolve semantic eligibility before choosing the final pairing. Changes require Jackson’s approval.
+
+CONFIDENCE: 91
+
+CHANGED FROM MAJORITY BECAUSE: No unique majority—the actual choices are A, none, and C. The decisive fact is that the observed complaint is a real defect omitted from the key; changing matching alone cannot make this benchmark sound.

@@ -1,0 +1,20 @@
+{
+  "scope": "Stage A preparation plan only",
+  "plan_sha256": "3a0c5841475eda89196e6adbc07af11627b346e4ed4e7c5c6ed7814c5a198593",
+  "approved_spec_sha256": "55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805",
+  "root_judgment": "Endorse for explicit Stage A approval after resolving the fresh-review findings and source/document checks.",
+  "basis": [
+    "first-plan-review-round1.md",
+    "first-plan-review-round2.md",
+    "first-plan-review-round3.md",
+    "first-plan-document-checks.json"
+  ],
+  "not_claimed": [
+    "runtime proof",
+    "implementation readiness of unbuilt code",
+    "prescribed train pass",
+    "MCP measured refinement",
+    "native/client deployment approval"
+  ],
+  "pending": "Jackson approval of Stage A, proof-file review route and local task-status exception. Native launch requires separate Stage B approval."
+}

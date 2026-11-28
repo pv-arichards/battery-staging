@@ -1,0 +1,23 @@
+const fs = require('fs');
+const vm = require('vm');
+const root = '/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/';
+const html = fs.readFileSync(root+'model-correction-candidate/planning-flow-walkthrough.html','utf8');
+const raw = html.match(/<script id="planning-data" type="application\/json">([\s\S]*?)<\/script>/)[1];
+const script = html.match(/<script>\n([\s\S]*?)<\/script>/)[1].split('const labels=')[0];
+const context={document:{getElementById(){return{textContent:raw};}}};
+vm.createContext(context);
+vm.runInContext(script+`;this.api={initial,transition,setFictionalFact,model};`,context);
+const {initial,transition,setFictionalFact,model}=context.api;
+const results=[];
+function run(name,phase,facts,events){let s={phase,facts,message:''};const steps=[];for(const event of events){const before=s.phase;s=transition(s,event);steps.push({event,before,after:s.phase,message:s.message,origin:s.facts.takeover_specification,pending:s.facts.takeover_pending});}results.push({name,steps,facts:s.facts});return s;}
+const base=Object.fromEntries(Object.entries(model.facts).map(([k,v])=>[k,v.kind!=='history']));
+let f={...base};let s={phase:'CLIENT_SPEC',facts:f,message:''};s=setFictionalFact(s,'authority_applicable',false);
+run('withdraw current canonical applicability using actual HTML setter',s.phase,s.facts,['advance']);
+f=initial().facts;Object.assign(f,{spec_package:true,model_validation:true,review_route:true,spec_review_pass:true,sound_client:true,spec_client:true,checked_correction:true,repeat_error:true});
+s=run('early authority-request takeover','REPRO_AUTH',f,['takeover','corrected']);
+for(const k of ['model_validation','spec_review_pass','review_route'])s=setFictionalFact(s,k,true);
+run('early takeover subsequent re-review attempt',s.phase,s.facts,['advance']);
+f={...base,checked_correction:true};s=transition({phase:'DRAFT_PLAN',facts:f},'hold');s=setFictionalFact(s,'repeat_error',true);
+run('repeat discovered while held',s.phase,s.facts,['report','takeover','resume','reconciled','takeover','corrected']);
+fs.writeFileSync(root+'recheck-model-r2-js-probe-results.json',JSON.stringify({scope:'pure extracted JavaScript; DOM stub only for JSON read; no browser',results},null,2)+'\n');
+console.log(JSON.stringify(results,null,2));

@@ -1,0 +1,25 @@
+--- /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md
++++ /Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md
+@@ -18,7 +18,21 @@
+ 
+ **Required completion record, not a completion claim:** the active specification must expose the whole scope, current phase, accepted and rejected decisions, completed steps with evidence, unfinished work, exact next permitted action, blockers and permission boundaries. Keep commands/results and their tested baseline with the relevant evidence record; record corrections before dependent work advances. Jackson requires a refreshed or successor agent to recover how to continue and complete from the specification. Sources: [U], latest rejection; [B], handoff and testing rules. ˢʳᶜ
+ 
+-**Immediate next action:** integrate the requested planning specification, diagram/model and its actual validation evidence into this source-linked record, while keeping unresolved decisions visible. Subsequent work stops at the next unapproved criterion or execution boundary; no rejected checklist item is silently adopted as a new standard. Source: [U], latest rejection and client-defined Sound instruction. ˢʳᶜ
++**Immediate next decision:** resolve the applicable authorized formal-review route for this current specification package. The source/abstract-model checks below do not discharge it; do not ask for full Sound approval or treat a hand-launched helper as a substitute. Browser verification is BLOCKED after the browser rejected the local-file preview; do not retry through a prohibited workaround. Native reproduction and repair-plan drafting remain held. Source: [B], review-train rule; [U], client-defined Sound and fresh-reproduction conditions; root browser result and integration report, 2026-11-11. ˢʳᶜ
++
++### Planning-package artifacts and actual status — 2026-11-11
++
++Artifacts below live in Battery's personal `codex-supervisor` folder; this canonical SPEC remains the authority. Exported output copies are review aids, not competing specifications. Source: personal-folder INDEX; current integration assignment. ˢʳᶜ
++
++| Artifact / check | Actual scope and retained limit |
++|---|---|
++| planning-flow-model.md / planning-flow-model.mmd; planning-package-map.mmd / planning-package-map-sources.md | Draft transition model plus authority/source map. Root reports both Mermaid renders succeeded; rendering does not establish flow correctness or host enforcement. Source: source files and root rendering result. ˢʳᶜ |
++| planning-flow-walkthrough.html; planning-model.json | Interactive fictional walkthrough and its declarations; all actors, permissions, approvals and evidence fields are fixtures. A fixture cannot record Jackson's actual approval. Browser interaction is unverified. Source: HTML/model declarations; planning-model-validation.md. ˢʳᶜ |
++| check-planning-model.py; planning-model-check-results.json; planning-model-validation.md; planning-model-artifact-hashes.json | Seven abstract check groups report PASS, including three deliberately omitted guards detected. Root reran the checker, checked declared/embedded JSON equality, JavaScript syntax and manifest. The extracted JavaScript reducer logic check is pending its separate receipt; it uses no DOM/browser/network. These checks do not establish browser behavior, real recorder/validator behavior, Sound or formal review. Source: retained results/validation receipt and root integration report. ˢʳᶜ |
++| Browser verification — BLOCKED | Local-file preview rejected by browser security policy; no interaction was observed. No workaround/retry authorized by that failure. Source: root browser result, current integration report. ˢʳᶜ |
++| Formal review / actual defect | Required formal review remains unresolved/unperformed; fresh real reproduction remains unperformed here. Abstract source checks are work-in-progress evidence only. Sources: Skills to address in the completed contract; planning-model-validation.md; Sound criteria 1–2. ˢʳᶜ |
++
++Known model defects and corrections are retained in planning-model-validation.md; earlier green checks omitted required expectations and did not establish adequate coverage. The prior supervisor-spec-source-check.json records its historical baseline only and does not certify these later integrations. Source: validation receipt, Draft defects retained; source-check baseline. ˢʳᶜ
+ 
+ ## Purpose and boundary
+ 

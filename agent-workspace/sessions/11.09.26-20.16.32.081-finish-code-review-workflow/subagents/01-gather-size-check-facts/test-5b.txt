@@ -1,0 +1,27 @@
+--- Accept: sample (skill-router/plan.md)
+118:Owner: Haiku low (helper A1). Reads: F/probe-logs/probe-settings.json. Files: P/template/.claude/settings.json. Accept: it logs every event of its source and also PreCompact and PostCompact, with the log folder written as the word LOGDIR; copied to F/pract
+120:Owner: Haiku low (helper A2). Reads: F/probe-logging.md. Files: P/template/notes.txt. Accept: the file holds the word ALPHA on its first line; copied to F/practice-code/template/notes.txt. Check: `grep -q 'ALPHA' /private/tmp/claude-501/router-spike/templa
+--- Done when sample (skill-map-research/pieces.md)
+74:- Done when: a fresh Sonnet, given only this method, scores three finds picked by the reviewer (one Anthropic page, one sweep find, one kept add-on), and every mark can be set from the method, or the method names its rule for "cannot set, row rejected, not 
+81:- Done when: the same three-find reader test, run on three skills the reviewer picks; any mark that cannot be set from the method fails the piece.
+--- checkbox sample (bat-anti-sycophancy/plan.md)
+21:- [x] Write SKILL.md
+22:- [x] Link into ~/.claude/skills
+23:- [x] Glossary entry
+--- Acceptance sample (code-review-workflow/todo.md)
+7:- Acceptance:
+15:- Acceptance:
+--- task_plan.md Check/Pass sample
+167:- Done: W2 R1-45 (68 tests), L2 R1-77 (17 tests), T2 R1-3 first half (10 tests). Checkpoint: all 8 suites PASS. Open: SKILL.md step 6 still uses the old `fingerprint FILE` form (now BLOCKED) - doc task after L4.
+168:- Done: L3 R1-64 (approve refused unless review PASS then copilot-check OK; 18 tests), W3 R1-46 (71 tests; its tests were not seen failing first, so its helper is proving that on a scratch copy). Question on watcher time-window (R1-33) asked; no answer yet
+--- Accept: count per line in router-restart/plan.md
+1: 1 Accept: in this line, line chars=760
+2: 1 Accept: in this line, line chars=1285
+3: 1 Accept: in this line, line chars=1085
+4: 1 Accept: in this line, line chars=583
+5: 1 Accept: in this line, line chars=398
+--- line lengths: skill-router/plan.md lines containing Accept:
+782
+884
+1785
+     333 2026-11-06-skill-router/plan.md

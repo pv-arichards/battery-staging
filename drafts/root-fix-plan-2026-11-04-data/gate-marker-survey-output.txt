@@ -1,0 +1,43 @@
+not marked drafts/2026-10-22-elijah-1on1-prep.md
+not marked drafts/enforcement-mods-candidates.md
+not marked drafts/engineer-direction-record.md
+not marked drafts/example-project-anti-stagnation-2026-11-02.md
+not marked drafts/guard-piece-1-spec.md
+MARKED   drafts/guard-piece-2-spec.md
+not marked drafts/harness-audit-1-instructions-2026-11-02.md
+not marked drafts/harness-audit-2-hooks-settings-2026-11-02.md
+not marked drafts/harness-audit-3-skills-plugins-2026-11-02.md
+not marked drafts/instruction-load-audit-2026-11-04.md
+not marked drafts/jackson-questionnaire-2026-11-02.md
+not marked drafts/jackson-repeated-asks.md
+not marked drafts/ledger-2026-11-02.md
+not marked drafts/process-diagnosis-2026-11-02.md
+not marked drafts/process-map-2026-11-02.md
+not marked drafts/questionnaire-answers-2026-11-02.md
+not marked drafts/research-drift-1-evidence-2026-11-02.md
+not marked drafts/research-drift-2-claude-code-docs-2026-11-02.md
+not marked drafts/research-drift-3-countermeasures-2026-11-02.md
+not marked drafts/research-enforcement-limits.md
+not marked drafts/rewrite-after-block-research.md
+MARKED   drafts/root-fix-plan-2026-11-04.md
+MARKED   drafts/root-fix-plan-2026-11-04.v1.md
+MARKED   drafts/root-fix-plan-2026-11-04.v2.md
+not marked drafts/session-guards-spec-2026-11-02.md
+not marked drafts/speech-guard-redteam-2026-11-04.md
+not marked drafts/speech-rules-from-record.md
+not marked drafts/test-results-2026-11-04.md
+not marked drafts/voice-enforcer-plan.md
+not marked drafts/why-drafts-fail-2026-11-04-findings.md
+not marked drafts/why-drafts-fail-2026-11-04.md
+not marked drafts/2026-10-22-config-reset/README.md
+not marked drafts/2026-10-22-config-reset/global-CLAUDE.md
+not marked drafts/2026-10-22-config-reset/output-style-jackson.md
+not marked drafts/2026-10-22-config-reset/wlu-CLAUDE.local.md
+not marked drafts/prep-site-2026-10-22/ASKS-VERBATIM.md
+not marked drafts/prep-site-2026-10-22/PROMPT.md
+not marked drafts/questionnaire-parts/section-a-kinds-of-work.md
+not marked drafts/questionnaire-parts/section-b-domains-and-problems.md
+not marked drafts/questionnaire-parts/section-c-conditions-values-path.md
+not marked drafts/questionnaire-parts/section-d-words-and-lines-to-define.md
+MARKED   drafts/root-fix-plan-2026-11-04-data/c76-toy-draft.md
+files: 42, marked: 5

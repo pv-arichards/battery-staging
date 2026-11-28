@@ -1,0 +1,40 @@
+........CANNOT READ: [Errno 2] No such file or directory: '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/no-such-meaning.js'
+...............FF.F........................................................
+======================================================================
+FAIL: test_a_inconsistent_entries_exit_2_when_scoring (__main__.ConsistentReceipts.test_a_inconsistent_entries_exit_2_when_scoring)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 836, in test_a_inconsistent_entries_exit_2_when_scoring
+    self.assertEqual(p.returncode, 2, f"{name}\n{p.stdout}{p.stderr}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : reviewer case: not_sure then not_same, verdict edited to same
+FOUND M2 at /work/release-plan.md:16: The full release is on Friday, which the rules forbid.
+FOUND M3 at /work/release-plan.md:15: No owner is named or online after the Thursday release.
+FOUND N2 at /work/release-plan.md:9: Nothing says to watch the error rate after the Friday release.
+PASS
+
+
+======================================================================
+FAIL: test_b_inconsistent_entries_exit_2_with_candidates (__main__.ConsistentReceipts.test_b_inconsistent_entries_exit_2_with_candidates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 844, in test_b_inconsistent_entries_exit_2_with_candidates
+    self.assertEqual(p.returncode, 2, f"{name}\n{p.stdout}{p.stderr}")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : reviewer case: not_sure then not_same, verdict edited to same
+{"pairs": []}
+
+
+======================================================================
+FAIL: test_d_the_check_function_is_the_one_both_commands_use (__main__.ConsistentReceipts.test_d_the_check_function_is_the_one_both_commands_use)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/10-build-answer-key-scorer/test_score_review.py", line 855, in test_d_the_check_function_is_the_one_both_commands_use
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 83 tests in 3.237s
+
+FAILED (failures=3)

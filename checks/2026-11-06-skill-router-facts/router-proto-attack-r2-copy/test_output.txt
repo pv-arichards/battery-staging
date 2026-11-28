@@ -1,0 +1,18 @@
+test_allow_list_with_nothing_recorded (__main__.T.test_allow_list_with_nothing_recorded) ... ok
+test_corrupt_record_denied (__main__.T.test_corrupt_record_denied) ... /private/tmp/claude-501/router-proto/test_proto.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmphdh8ns9v/04ec40c1-84ae-4bd9-b600-233e469c2ac0.jsonl' mode='w' encoding='utf-8'>
+  open(os.path.join(self.d, R1 + ".jsonl"), "w").write("{garbage\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_garbage_stdin_denied (__main__.T.test_garbage_stdin_denied) ... ok
+test_helper_allowed_only_after_preload_credit (__main__.T.test_helper_allowed_only_after_preload_credit) ... ok
+test_read_after_skill_recorded_allowed (__main__.T.test_read_after_skill_recorded_allowed) ... ok
+test_read_before_skill_denied (__main__.T.test_read_before_skill_denied) ... ok
+test_record_fail_closed_garbage (__main__.T.test_record_fail_closed_garbage) ... ok
+test_record_fail_closed_missing_helper (__main__.T.test_record_fail_closed_missing_helper) ... ok
+test_session_start_clears (__main__.T.test_session_start_clears) ... ok
+test_skill_call_allowed (__main__.T.test_skill_call_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.261s
+
+OK

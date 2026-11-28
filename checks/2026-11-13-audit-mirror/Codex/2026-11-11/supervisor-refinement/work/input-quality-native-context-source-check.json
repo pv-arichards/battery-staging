@@ -1,0 +1,13 @@
+{
+  "checked_utc": "2026-11-12T19:47:04.629030+00:00",
+  "checker": "/root",
+  "source_capsule_sha256": "0a3940f297c6b4ed12a28fc29c13b89f5d717adb6d35dfa90c1778a7958aaddd",
+  "independently_reproduced_human_count": 55,
+  "independently_reproduced_goal_count": 2,
+  "frozen_projection_fields_equal_originals": true,
+  "original_selected_record_byte_checks": 57,
+  "historical_read_call_output_byte_checks": 32,
+  "fixed_prefixes_match": true,
+  "scope": "Exact source enumeration/projection/record-byte checks only. No T001 truth verdict, actual reading/understanding or full skill-conduct certification, whole outside-session inventory, readiness endorsement or execution.",
+  "diagnostic_error": "Earlier metadata peek assumed history.records list and raisedKeyError0; actualdict inspected before this completed check. No input mutation."
+}

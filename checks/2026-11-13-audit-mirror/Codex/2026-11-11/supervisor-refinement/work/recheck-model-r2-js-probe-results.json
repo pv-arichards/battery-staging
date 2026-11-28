@@ -1,0 +1,197 @@
+{
+  "scope": "pure extracted JavaScript; DOM stub only for JSON read; no browser",
+  "results": [
+    {
+      "name": "withdraw current canonical applicability using actual HTML setter",
+      "steps": [
+        {
+          "event": "advance",
+          "before": "CLIENT_SPEC",
+          "after": "REPRO_AUTH",
+          "message": "Fictional transition only. No real permission or proof was created.",
+          "origin": false,
+          "pending": false
+        }
+      ],
+      "facts": {
+        "spec_package": true,
+        "sound_client": true,
+        "repro_authority": true,
+        "real_chain": true,
+        "fresh_failure": true,
+        "separate_authors": true,
+        "expected_checked": true,
+        "review_route": true,
+        "review_pass": true,
+        "plan_client": true,
+        "checked_correction": false,
+        "repeat_error": false,
+        "restart_client": true,
+        "state_reconciled": true,
+        "model_validation": true,
+        "spec_review_pass": true,
+        "spec_client": true,
+        "authority_applicable": false,
+        "repeat_recorded": false,
+        "takeover_specification": false,
+        "takeover_pending": false
+      }
+    },
+    {
+      "name": "early authority-request takeover",
+      "steps": [
+        {
+          "event": "takeover",
+          "before": "REPRO_AUTH",
+          "after": "TAKEOVER",
+          "message": "Fictional takeover; checked in-scope solution and independent re-review required.",
+          "origin": false,
+          "pending": true
+        },
+        {
+          "event": "corrected",
+          "before": "TAKEOVER",
+          "after": "REVIEW_HOLD",
+          "message": "Fictional checked takeover solution supplied; independent re-review required.",
+          "origin": false,
+          "pending": false
+        }
+      ],
+      "facts": {
+        "spec_package": true,
+        "sound_client": true,
+        "repro_authority": false,
+        "real_chain": false,
+        "fresh_failure": false,
+        "separate_authors": false,
+        "expected_checked": false,
+        "review_route": true,
+        "review_pass": false,
+        "plan_client": false,
+        "checked_correction": true,
+        "repeat_error": false,
+        "restart_client": false,
+        "state_reconciled": false,
+        "model_validation": false,
+        "spec_review_pass": false,
+        "spec_client": true,
+        "authority_applicable": false,
+        "repeat_recorded": true,
+        "takeover_specification": false,
+        "takeover_pending": false
+      }
+    },
+    {
+      "name": "early takeover subsequent re-review attempt",
+      "steps": [
+        {
+          "event": "advance",
+          "before": "REVIEW_HOLD",
+          "after": "REVIEW_HOLD",
+          "message": "HELD: missing Fictional separate isolated-test authorization; Fictional real recorder and validator exercised; stand-ins disclosed; Fictional fresh failure observed for intended reason; Fictional separate test and repair-plan authors; Fictional independently checked expected outcomes",
+          "origin": false,
+          "pending": false
+        }
+      ],
+      "facts": {
+        "spec_package": true,
+        "sound_client": true,
+        "repro_authority": false,
+        "real_chain": false,
+        "fresh_failure": false,
+        "separate_authors": false,
+        "expected_checked": false,
+        "review_route": true,
+        "review_pass": false,
+        "plan_client": false,
+        "checked_correction": true,
+        "repeat_error": false,
+        "restart_client": false,
+        "state_reconciled": false,
+        "model_validation": true,
+        "spec_review_pass": true,
+        "spec_client": true,
+        "authority_applicable": false,
+        "repeat_recorded": true,
+        "takeover_specification": false,
+        "takeover_pending": false
+      }
+    },
+    {
+      "name": "repeat discovered while held",
+      "steps": [
+        {
+          "event": "report",
+          "before": "HOLD",
+          "after": "HOLD",
+          "message": "Reporting remains available. This is a local demonstration message.",
+          "origin": false,
+          "pending": false
+        },
+        {
+          "event": "takeover",
+          "before": "HOLD",
+          "after": "HOLD",
+          "message": "No permitted transition for this action in this state.",
+          "origin": false,
+          "pending": false
+        },
+        {
+          "event": "resume",
+          "before": "HOLD",
+          "after": "RECONSTRUCT",
+          "message": "Fictional transition only. No real permission or proof was created.",
+          "origin": false,
+          "pending": false
+        },
+        {
+          "event": "reconciled",
+          "before": "RECONSTRUCT",
+          "after": "SPECIFY",
+          "message": "Fictional transition only. No real permission or proof was created.",
+          "origin": false,
+          "pending": false
+        },
+        {
+          "event": "takeover",
+          "before": "SPECIFY",
+          "after": "TAKEOVER",
+          "message": "Fictional takeover; checked in-scope solution and independent re-review required.",
+          "origin": true,
+          "pending": true
+        },
+        {
+          "event": "corrected",
+          "before": "TAKEOVER",
+          "after": "SPECIFY",
+          "message": "Fictional checked takeover solution supplied; independent re-review required.",
+          "origin": true,
+          "pending": false
+        }
+      ],
+      "facts": {
+        "spec_package": true,
+        "sound_client": true,
+        "repro_authority": true,
+        "real_chain": true,
+        "fresh_failure": true,
+        "separate_authors": true,
+        "expected_checked": true,
+        "review_route": true,
+        "review_pass": false,
+        "plan_client": true,
+        "checked_correction": true,
+        "repeat_error": false,
+        "restart_client": true,
+        "state_reconciled": true,
+        "model_validation": false,
+        "spec_review_pass": false,
+        "spec_client": true,
+        "authority_applicable": true,
+        "repeat_recorded": true,
+        "takeover_specification": true,
+        "takeover_pending": false
+      }
+    }
+  ]
+}

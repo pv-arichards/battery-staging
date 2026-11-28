@@ -1,0 +1,8 @@
+Train run: 2026-11-10-88c66e65 (opened with tools/train_ledger.py new-run --project <this folder>)
+Review runId: 2026-11-10-squire-kitt-prompt-r1
+Workflow task: wzoy02wt5
+Workflow run: wf_7a4e41e9-7c1
+Transcript dir: /Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/cf6a3d03-27fc-40dd-bfdc-b1b4f825bcbf/subagents/workflows/wf_7a4e41e9-7c1
+Target: prompt-draft.md (57 lines). maxAgents 10 (mine: the session's workflow size guideline is under 10 agents); models Sonnet/Haiku only.
+Next: on completion, write the result object to review.json here, then station 5:
+python3 -I tools/bat_train.py after-review --run 2026-11-10-88c66e65 --result <this folder>/review.json --root <this folder> --files <this folder>/prompt-draft.md --workflow-dir <Transcript dir above>

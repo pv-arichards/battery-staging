@@ -1,0 +1,555 @@
+{
+ "runId": "2026-11-10-squire-kitt-piece1",
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md"
+ ],
+ "trainRunId": "2026-11-10-e4d36835",
+ "verdict": "BLOCKED",
+ "rounds": 1,
+ "curve": [
+  13
+ ],
+ "blockingCurve": [],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 4
+   },
+   "problem": "Delivery 1 gives each source a binary 'reachable or not-reachable' mark. It never says what 'not-reachable' must carry. It does not name the cause (login failed, no permission, empty result, tool missing) or give options. The Battery rule 'Fail closed; nothing fails silently' requires what failed, the cause and options. It also does not say how reachability is tested, or that Glean's permission-filtered empty result (the Glean server says empty is 'expected behavior, not an error') is told apart from a real miss.",
+   "failure": "The agent tries a source, gets an error or an empty list, and writes only 'not-reachable'. Or it gets an empty permission-filtered answer from Glean and marks the source 'reachable'. Jackson then reads the marks as a yes or no on whether deliveries 2 to 4 can be done (line 11), and the real cause is never reported. A source that cannot be read becomes a bare mark, or a false pass.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-10",
+   "copies": []
+  },
+  {
+   "id": "R1-2",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 16
+   },
+   "problem": "The old Squire is read only by the main agent, who 'quotes what it needs' into the paperwork folder. No step says what happens if that read fails or comes up partial. The guard blocked the helpers, so the failure path is already known to exist. The piece names no report to Jackson and no mark for the gap. Line 24 also says the repo was 'unavailable' to the Glean author, so unread old-Squire facts could pass unmarked.",
+   "failure": "The main agent cannot open part of /Users/andre.richardson/squire, or skips it. Delivery 1 lists the Squire functions from the new project only. The old copy's functions are missing from the list. Nothing tells Jackson, and the list looks complete.",
+   "status": "declined",
+   "evidence": "Problem confirmed in the file as read. Line 16: \"The old Squire at /Users/andre.richardson/squire is outside the folders the review helpers may read (the review guard blocked it), so the main agent reads it itself and quotes what it needs into the paperwork folder.\" It has no failed-read path. Line 24: \"...remain unverified because the Squire repository was unavailable here\". Downloads is not named as blocked. All four edits were refused by the PreToolUse hook: \"BLOCKED drift: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md is outside the allowed roots (/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness, /private/tmp/claude-501/-Users-andre-richardson-Documents-jackson-richards/cf6a3d03-27fc-40dd-bfdc-b1b4f825bcbf/scratchpad); stay inside your task's folders\". The file is the only one I may change, and the guard blocks writing to it. No file was changed.",
+   "fix": "",
+   "proposal": "Jackson or the harness owner must allow writes to /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/ in train_watcher.py's allowed roots, or run the fix from a session whose roots include it. Then apply these four edits to piece-1-goal-sources.md.\n1. Line 16: replace the old-Squire sentence with one that names both /Users/andre.richardson/squire and the two Glean files in /Users/andre.richardson/Downloads as outside the helpers' read area. It says the main agent copies every line it quotes (REQUIREMENTS.md line 11, feasibility file line 5) into a quotes file in the paperwork folder, and that those quotes are marked unchecked until a receipt exists. It also says that if the main agent cannot open part of these sources, or reads only part, it says so at the top of delivery 1, names what is missing, marks those functions not-reachable, and never lists old-Squire functions as complete.\n2. Line 23: add that the old-Squire quote is copied into the quotes file and unchecked until a receipt exists.\n3. Line 24: add that the Downloads files are outside the helpers' read area and the quote is copied into the quotes file. Add that \"unavailable here\" is the Glean author's view, and that any claim resting on these files or an unopened part of old Squire is marked unverified (\u2071\u207f\u1da0).\n4. Add one Context line before \"Team means KITT only\": any source that is unreadable, partial or mismatched is reported to Jackson or left blank (his words from line 20), with no guessing.\nA quotes file in the paperwork folder is a separate new file. It is not in my allowed list, so the main agent must create it.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-3",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 21
+   },
+   "problem": "For Confluence, the agent scans titles and 'report[s] how many were left out'. It reports a count only. It does not list the left-out titles, and it does not say how a page whose title is unclear is handled. A page left out by title alone is never reported to anyone.",
+   "failure": "A page whose title hides its relevance is dropped. Jackson sees 'N left out' and cannot find the page, so a wrongly dropped page is never caught. This also bears on delivery 4 (line 7), which lists only pertaining pages.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-4",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 15
+   },
+   "problem": "Named sources come from sq-private/config.local.json (7 channels, 3 spaces, group 'team KITT') plus three GitHub repos given as loose phrases ('Plan view capabilities, plan view framework, and the dovetail section or slice'). The piece has no step for the case where the config file is missing, has different counts, or a repo phrase does not map to one repo. It does not say whether such a mismatch is reported or filled in.",
+   "failure": "The config holds 6 channels, or a repo phrase matches nothing or several repos. The agent runs on the sources it did find and presents the list as covering 'the named sources'. The shortfall is never reported.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-5",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 15
+   },
+   "problem": "\"KITT facts stay on this Mac only\" is stated as a rule of this work with no source and no (mine) mark. The only matching record line (jackson-answers-record.md line 40) concerns Gallant KITT work data, not this work. Record line 423 says where KITT facts go is \"not yet his words\".",
+   "failure": "A reader takes it as Jackson's decision for this work. A later piece or helper then relies on it as a confirmed constraint. This breaks the rules \"Only tested, sourced facts\" and \"You are never the client\".",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-18",
+   "copies": []
+  },
+  {
+   "id": "R1-6",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 15
+   },
+   "problem": "\"signed in through agent-workspace/agent-registry.json\" is a choice the author made. The record has only his words \"You see an Agent Workspace folder.\", and record line 423 says the subfolder is \"not yet his words\". The file exists on disk, but the requirement to sign in through it has no cited source and no (mine) mark. The \"new folder under sessions/\" placement is also unmarked.",
+   "failure": "The author's pick reads as Jackson's confirmed instruction. This breaks \"You are never the client\" (mark own choices (mine)).",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-18",
+   "copies": []
+  },
+  {
+   "id": "R1-7",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 15
+   },
+   "problem": "The quote \"Plan view capabilities, plan view framework, and the dovetail section or slice that Ryan B is working in\" is attributed to a Glean chat URL that is not in the record and was not opened. The record's own wording (lines 450 and 464) is \"Planview capabilities, Planview framework\", which differs in spelling and shape. The piece does not mark it as unverified.",
+   "failure": "If the quote is not exact, the rules \"Work from the record (quote exactly)\" and \"Only tested, sourced facts\" are broken. The repository scope for the GitHub work could then be read wrongly.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-24",
+   "copies": []
+  },
+  {
+   "id": "R1-8",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 24
+   },
+   "problem": "The quoted line of the feasibility file (\"remain unverified because the Squire repository was unavailable here\") and the quoted line 11 of the old REQUIREMENTS.md both sit outside the folders I may read. I could not confirm either quote, and the piece carries no source-opened evidence for them. Line 16 says the main agent will quote the old Squire into the paperwork folder, but nothing is quoted yet.",
+   "failure": "These stay unconfirmed. They are marked here only as unchecked by me, not as wrong.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-26",
+   "copies": []
+  },
+  {
+   "id": "R1-9",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 3
+   },
+   "problem": "\"one at a time, each waiting for his yes. Only delivery 1 is planned in detail now\" is an author framing. It is not marked (mine). The record's pieces say each of deliveries 2, 3 and 4 waits for his yes, but \"planned in detail only for 1\" echoes a Battery planning rule and not his words.",
+   "failure": "A minor unmarked choice. It breaks the rule \"You are never the client\" in a small way.",
+   "status": "refuted",
+   "evidence": "The finding says \"Only delivery 1 is planned in detail now\" is an unmarked author framing that echoes a Battery rule and not Jackson's words. The record disproves that. The Done when sentence Jackson confirmed with \"Yes, that exact sentence (Recommended)\" (/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/memory/jackson-answers-record.md:462-463, CONFIRMED as written) ends with item (6): \"(6) I stop and you say yes to the list; the digest and the onboarding are planned only after that, each as its own stop.\" (/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/memory/jackson-answers-record.md:474). That is his own confirmed words for \"only delivery 1 is planned in detail now\", and \"each as its own stop\" matches \"each waiting for his yes\". The piece's line 3 (/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md:3) is therefore sourced to his confirmed text. One narrow point stands: the record's own \"Each waits for his yes.\" at jackson-answers-record.md:472 is the note-writer's summary, not his quote, so the piece should cite line 474 rather than line 472. That is a citation tidy-up, not the unmarked-choice failure claimed. The finding's \"breaks never the client\" harm does not hold, because no decision was made by the author.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-10",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 4
+   },
+   "problem": "Delivery 1 asks for a read-only reachable or not-reachable mark per bullet, but nothing in this piece says how a mark is proven (for example, a recorded open-and-read of the source with its output). Reachable is defined only as 'the agent could open and read the source' (line 9).",
+   "failure": "The agent writes 'reachable' for Slack, GitHub, Teams or Confluence without opening anything. No check fails, and Jackson is told deliveries 2 to 4 are possible when they may not be. This is the answer to his question on line 11.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md, /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md, /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+   "fix": "",
+   "proposal": "Rule broken: every rule the agent must obey needs a check that fails when it is broken. Route: piece 1 line 4 (marks), line 15 (read-only, Mac-only, Glean) to piece 2 line 5 (read-only wording) to piece 3 check 3c and step 9 (mark proof). Covers R1-10 and R1-13. Fix: (1) In piece 1, point the marks at piece 3 check 3c and step 9 by name, and add that a mark with no recorded method, path and time is invalid. Piece 1's own text needs no new definition. (2) Add a check in piece 3 that logs every tool call made and fails if any call is a write call (post, comment, edit, git write) or sends KITT text to a service outside the Mac. State whether Glean counts as outside, as a question for Jackson, since it is his tool and no source says either way (mine). (3) Source the Mac-only rule to Jackson's words in jackson-answers-record.md, or mark it (mine). Proof of the fix: run the new check against a sample log holding a write call, and see it fail. Then run it on a read-only log, and see it pass. Also give a bullet with a mark but no method line and see check 3c fail it.",
+   "sameAs": "",
+   "copies": [
+    "R1-1"
+   ]
+  },
+  {
+   "id": "R1-11",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 15
+   },
+   "problem": "The named sources are given by pointer only. The people are 'as above' / 'the people in group team KITT except Stuart Will', and the repos are Jackson's loose words plus a pull-request link. The seven names, the 7 and 3 counts, the exact repo names and the Elijah Manor reviewer role are not written here. The record has the seven names at line 448, but they are marked as a reading (mine).",
+   "failure": "A reader or checker has no fixed list to test against. The helper may include Stuart Will (the config group has eight), count six or eight people, or read some other 'dovetail slice'. A test of 'team of seven, Stuart out, three repos' cannot fail on the wrong set.",
+   "status": "declined",
+   "evidence": "Problem confirmed in piece-1-goal-sources.md line 19: \"- Team means KITT only; the people are as above (his answers, jackson-answers-record.md).\" and line 15 names the people only as 'the people in group \"team KITT\" except Stuart Will'. The record line 448 holds the seven names as \"Reading (mine)\". My Edit was blocked by the PreToolUse hook train_watcher.py: \"BLOCKED drift: .../piece-1-goal-sources.md is outside the allowed roots (/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness, /private/tmp/.../scratchpad); stay inside your task's folders\". The hook is a settings-level guard that I may not change or bypass.",
+   "fix": "",
+   "proposal": "Allow the edit (add the session folder to the hook's allowed roots) or apply it by hand. Replace line 19 of piece-1-goal-sources.md with two lines. Line A: \"Team means KITT only. Fixed list of seven (mine, for his check, from record line 447): Josh Bush, Darren Martin, Ryan Niemeyer, Ryan Baumgardner, Shawn Lacroix, Eric Totte, Elijah Manor (reviewer, not a coder). Stuart Will is out. 'Sean' is not used. The config group 'team KITT' has eight entries; the checker compares the seven with it and expects only Stuart Will to be missing.\" Line B: \"Fixed list of three GitHub repositories (mine, for his check; no exact repo names are in his words, record line 450): (1) Planview capabilities, (2) Planview framework, (3) the dovetail slice Ryan Baumgardner works in, PR github.com/pv-platforma/dovetail/pull/10531. His words: 'Plan view capabilities, plan view framework, and the dovetail section or slice that Ryan B is working in'. Exact repo names are unconfirmed; ask Jackson to confirm them.\" Then rerun the fix. I did not invent exact repo names, since none exist in the record.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-12",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 3
+   },
+   "problem": "The ordering rule (one delivery at a time, each waiting for his yes, only delivery 1 planned in detail) is stated as a goal. This piece has no stop point or receipt that would show delivery 2 was started before his yes.",
+   "failure": "The agent runs the context run or digest in the same turn as the list. The prompt text still reads as followed and no check catches it.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-13",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 15
+   },
+   "problem": "'Read-only' and 'KITT facts stay on this Mac only' are stated with no verification step (for example, a log of the calls made or a check for write calls or outside copies). No source is given for the Mac-only rule. The Glean use named on the same line is not covered either.",
+   "failure": "The agent uses a write-capable call (posting to Slack, a GitHub comment) or sends KITT text to an outside service. Nothing in the piece would flag it.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md, /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-3-steps-checks.md, /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-2-rules-skills.md",
+   "fix": "",
+   "proposal": "Rule broken: every rule the agent must obey needs a check that fails when it is broken. Route: piece 1 line 4 (marks), line 15 (read-only, Mac-only, Glean) to piece 2 line 5 (read-only wording) to piece 3 check 3c and step 9 (mark proof). Covers R1-10 and R1-13. Fix: (1) In piece 1, point the marks at piece 3 check 3c and step 9 by name, and add that a mark with no recorded method, path and time is invalid. Piece 1's own text needs no new definition. (2) Add a check in piece 3 that logs every tool call made and fails if any call is a write call (post, comment, edit, git write) or sends KITT text to a service outside the Mac. State whether Glean counts as outside, as a question for Jackson, since it is his tool and no source says either way (mine). (3) Source the Mac-only rule to Jackson's words in jackson-answers-record.md, or mark it (mine). Proof of the fix: run the new check against a sample log holding a write call, and see it fail. Then run it on a read-only log, and see it pass. Also give a bullet with a mark but no method line and see check 3c fail it.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-14",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 16
+   },
+   "problem": "The claim that 'the review guard blocked it' has no quoted evidence. The piece also gives no test that the old Squire's quoted content in the paperwork folder is exact, and the old Squire's functions feed delivery 1's source lines.",
+   "failure": "The main agent paraphrases the old Squire from memory. Bullets then carry source lines that no reviewer can check, because helpers cannot read the original.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-19"
+   ]
+  },
+  {
+   "id": "R1-15",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 26
+   },
+   "problem": "Three placeholders are left blank on purpose. Nothing says they must stay blank until their stop, or that the agent may not fill them with its own pick.",
+   "failure": "The agent picks a presentation format or a Unit of Work owner (that is, its own pick) and nothing catches it.",
+   "status": "refuted",
+   "evidence": "I opened /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md in full. The finding says nothing requires the placeholders to stay blank until their stop and nothing bars filling them with the agent's own pick. The file's own bytes disprove both parts:\n\n1. /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md:26 reads: \"Left blank for later stops: <presentation format>, <summary style for Slack and Teams digests>, <who takes Unit of Work>.\" This states the three placeholders are kept blank for later stops.\n\n2. /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md:20 quotes Jackson: \"if you find gaps, you either bring them to my attention so that we can brainstorm what to do, or we leave it as blanks\"; \"There is no need for you to insert your opinion\". This is the explicit instruction to leave gaps blank and not add the agent's opinion, so the \"own pick\" failure is covered by the quoted words.\n\nCaveat: the file does not repeat the rule next to each placeholder, and line 20 is a general gap rule, not one naming these three. The gap is small, so severity is low.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-16",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 13
+   },
+   "problem": "'An API is not built now' is stated as a fact. No check shows the agent only presents the list and does not start API or Squire wiring work.",
+   "failure": "The agent drafts an API spec or edits squire-dashboard during delivery 1, and nothing flags it as out of scope.",
+   "status": "refuted",
+   "evidence": "I opened /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md. The finding's failure mode (drafting an API spec or editing squire-dashboard during delivery 1) is guarded in the file's own bytes:\n- /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md:3: \"Goal: Bring Jackson four deliveries, one at a time, each waiting for his yes. Only delivery 1 is planned in detail now.\"\n- .../piece-1-goal-sources.md:5 and :6: deliveries 2 and 3 are \"(one line, planned after 1 is approved)\" and \"(one line, planned after 2 is approved)\".\n- .../piece-1-goal-sources.md:11: \"Delivery 1's reachable or not-reachable marks show ... whether the later deliveries can be done\".\n- .../piece-1-goal-sources.md:13: the claim \"it is not built now\" is attached to Jackson's quoted words \"but thats the next phase.\" and the API is described as \"the next phase\", so the statement is sourced to his words on the same line, not an unsourced fact.\nThe scope limit is explicit in the file, so the \"no check flags it as out of scope\" premise does not hold. The residual point is that the parenthetical is a paraphrase of his \"next phase\" words rather than a separate check, which is a minor sourcing nit only.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-17",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 9
+   },
+   "problem": "The piece defines \"digest\" as \"a short summary with each point's quote and link\". That is not Jackson's definition and it is not marked (mine). His only digest-summary answer was about the Glean contribution digest (\"this answer\" for \"Add a short plain summary\"). The same piece line 26 leaves \"<summary style for Slack and Teams digests>\" blank for a later stop, and the record line 441 lists summary style for Slack and Teams as blank in his words.",
+   "failure": "A reader takes line 9 as the settled digest format. The agent then builds delivery 3 in that format, so the format is chosen without Jackson. That breaks \"You are never the client\". It also contradicts the blank on line 26.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-30",
+   "copies": []
+  },
+  {
+   "id": "R1-18",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 15
+   },
+   "problem": "Several choices in the Where line are stated as settled but carry no (mine) mark and no quote from him. (a) \"signed in through agent-workspace/agent-registry.json\" is not in his words. His only paperwork answer was \"You see an Agent Workspace folder.\" (b) \"KITT facts stay on this Mac only\" comes from his Gallant answer (\"Yes, this Mac only\", record line 40). The Squire section never applies it to this work. (c) \"Slack, Teams, GitHub and Confluence read-only\" and the folder choice \"new folder under sessions/\" are tied to Done when point 5 only for the folder.",
+   "failure": "The prompt presents the agent's own choices as Jackson's decisions. Jackson cannot tell which parts he decided and which parts the agent picked.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+   "fix": "",
+   "proposal": "Rule broken: Battery rule \"You are never the client\". Every choice the author makes must carry (mine) at the moment it is written, and a question his words already answer is not asked again. Route: the choices live in piece-1-goal-sources.md lines 15 and 24. Other pieces of the prompt that copy these lines need the same marks. Covers R1-18 (a, b and c) and R1-20. Edits, in place: (1) Line 15: add \"(mine, for his check)\" to the registry sign-in, quoting his actual words \"You see an Agent Workspace folder.\" beside it. (2) Line 15: state the Mac-only rule as \"his Gallant answer 'Yes, this Mac only' (record line 40); applying it to this work is (mine, for his check)\". (3) Line 15: state read-only as \"(mine, from record line 421)\". (4) Line 24: replace \"Use them as pointers only\" with \"(mine) pointers only; his question 'are they of use?' (record line 426) is still open, put to him as a question\". (5) Add the open items to \"Questions for you\". Proof of the fix: (a) a script check that every sentence on lines 15 and 24 about folder, sign-in, Mac-only, read-only or Glean-file use either quotes his words with a record line or contains \"(mine\"; (b) grep the other pieces for the same four phrases and confirm each is marked; (c) run a fresh train review round and see R1-18 and R1-20 closed.",
+   "sameAs": "",
+   "copies": [
+    "R1-5",
+    "R1-6",
+    "R1-27"
+   ]
+  },
+  {
+   "id": "R1-19",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 16
+   },
+   "problem": "The old Squire at /Users/andre.richardson/squire is read by the main agent, which quotes what it needs into the paperwork folder. This arrangement is the author's own choice and has no (mine) mark. It is also stated as a fact (\"the review guard blocked it\") with no source quoted.",
+   "failure": "Jackson never agreed to old-Squire material being copied into the paperwork folder. The block claim cannot be checked from the piece. A reviewer or Jackson has to take it on trust.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-14",
+   "copies": []
+  },
+  {
+   "id": "R1-20",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 24
+   },
+   "problem": "Jackson asked of the two Glean files, \"are they of use?\" (record line 426). The piece answers for him with \"Use them as pointers only\", unmarked. It does not say whether his question was answered or is still open.",
+   "failure": "The agent's verdict on the two files stands in for his decision. The files may be used or ignored on the agent's judgment, not his.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+   "fix": "",
+   "proposal": "Rule broken: Battery rule \"You are never the client\". Every choice the author makes must carry (mine) at the moment it is written, and a question his words already answer is not asked again. Route: the choices live in piece-1-goal-sources.md lines 15 and 24. Other pieces of the prompt that copy these lines need the same marks. Covers R1-18 (a, b and c) and R1-20. Edits, in place: (1) Line 15: add \"(mine, for his check)\" to the registry sign-in, quoting his actual words \"You see an Agent Workspace folder.\" beside it. (2) Line 15: state the Mac-only rule as \"his Gallant answer 'Yes, this Mac only' (record line 40); applying it to this work is (mine, for his check)\". (3) Line 15: state read-only as \"(mine, from record line 421)\". (4) Line 24: replace \"Use them as pointers only\" with \"(mine) pointers only; his question 'are they of use?' (record line 426) is still open, put to him as a question\". (5) Add the open items to \"Questions for you\". Proof of the fix: (a) a script check that every sentence on lines 15 and 24 about folder, sign-in, Mac-only, read-only or Glean-file use either quotes his words with a record line or contains \"(mine\"; (b) grep the other pieces for the same four phrases and confirm each is marked; (c) run a fresh train review round and see R1-18 and R1-20 closed.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-21",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 7
+   },
+   "problem": "Delivery 4's Confluence step is written as settled: \"lists pages that pertain to the team, reads the KITT pages in full, and Jackson names any others to read\". His recorded pick was \"Index all, read the KITT pages, you pick more\", which lists every page. His newer reply \"if it pertains to the team... then include it\" narrows that. The narrowing is marked (mine) only on line 21, not here. Line 7 cites \"his answers\" for it.",
+   "failure": "A reader of the Goal alone believes Jackson approved the narrowed index. Jackson's \"Index all\" pick is replaced without a flag at the point where it matters.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-25",
+   "copies": []
+  },
+  {
+   "id": "R1-22",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 26
+   },
+   "problem": "The blank \"<who takes Unit of Work>\" uses a term (Unit of Work) that the piece never explains. The \"Plain words only\" rule says a technical term must be explained in the same sentence.",
+   "failure": "Jackson reads a placeholder he cannot decode. He cannot answer the question later without asking what it means.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+   "fix": "",
+   "proposal": "Rule broken: \"Plain words only\" (term explained in the same sentence). Route: the answers record line 419, to prompt-draft.md line 26, to piece-1-goal-sources.md line 26. Edit line 26 of piece-1 to: \"<who takes Unit of Work (the part of KITT's work that the notes say is moving to another team, not yet named)>\". The same line in /subagents/01-train-review-prompt/prompt-draft.md is the same text, so fix it there too if that draft is still live. Do not add a decision about who takes it (it is still open). Proof: grep -n \"Unit of Work\" on both files shows the explanation next to each use, and a fresh reader can say what it means without opening the notes. Covers R1-22 only. No other findings in this root.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-23",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 9
+   },
+   "problem": "Line 9 defines 'digest' as 'a short summary with each point's quote and link'. Line 26 leaves '<summary style for Slack and Teams digests>' blank for a later stop. The definition fixes a style Jackson has not chosen. The record (line 436) says he picked 'this answer' for 'Add a short plain summary', but line 441 lists summary style as blank in his words, and it is unclear whether his earlier no-AI-summaries answer still holds.",
+   "failure": "A later agent builds delivery 3 as a short summary plus quote and link on the strength of the line 9 definition. The blank on line 26 is then already filled by the agent, which is a decision that belongs to Jackson.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-30",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 15
+   },
+   "problem": "The line quotes Jackson as writing 'Plan view capabilities, plan view framework, and the dovetail section or slice that Ryan B is working in' in his Glean chat. It carries no source label and does not show the chat was opened. A search of the answers record finds no such text. The record (line 450) only paraphrases it as 'Planview capabilities, Planview framework'. The piece itself gives the chat URL without a source mark.",
+   "failure": "A reviewer or later agent cannot check the quote against any file. If the quote is wrong, the three repositories to search are wrong. The rules forbid an unlabelled claim, and 'never shorten a quote' covers a quote that cannot be checked.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+   "fix": "",
+   "proposal": "Rule broken: every quote carries a source label, is exact, and is never shortened (Battery rules \"Only tested, sourced facts\" and \"Work from the record\"). Route: the Glean chat feeds Jackson's words into record line 450, which feeds the piece 1 line 15 quote, which feeds the same text in prompt-draft.md line 15, which feeds the three repositories searched. Covers finding R1-24 and the same unlabelled quote in prompt-draft.md. Fix: (a) open the Glean chat (via Glean MCP read_document or chat) and copy Jackson's exact words. (b) If they match, add \u02e2\u02b3\u1d9c with the chat URL, and append the exact quote to the answers record under the same section. (c) If they differ, replace the quote with the exact words. (d) If the chat cannot be opened, remove the quotation marks, restate it as the record's paraphrase (\"Planview capabilities, Planview framework, the dovetail slice Ryan Baumgardner works in\", record line 450, Reading (mine)), mark it \u2071\u207f\u1da0 with the reason, and tell Jackson. Proof: grep the exact quote string in the piece, the draft and the record, and confirm each carries a label. Confirm the quote matches the chat text byte for byte.",
+   "sameAs": "",
+   "copies": [
+    "R1-7",
+    "R1-32"
+   ]
+  },
+  {
+   "id": "R1-25",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 7
+   },
+   "problem": "Delivery 4 says Confluence 'lists pages that pertain to the team, reads the KITT pages in full, and Jackson names any others', and cites 'his answers' for it. His actual pick was 'Index all, read the KITT pages, you pick more' (record line 451). The narrowing to 'pertain' comes from his later free-text 'Index scope' answer, which did not decide whether non-KITT titles may be listed (record line 465). Line 21 marks the narrowing as '(mine)', but line 7 states it as his without that mark.",
+   "failure": "Jackson reads line 7 as his decision. The delivery then lists fewer pages than the 'Index all' he picked, and the page count left out is never offered for his check.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-21",
+    "R1-29",
+    "R1-31"
+   ]
+  },
+  {
+   "id": "R1-26",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 16
+   },
+   "problem": "Only the old Squire is said to be outside the helpers' allowed folders. Line 24 relies on two files in Downloads, and a read of /Users/andre.richardson/Downloads was blocked by the same guard: 'outside the allowed roots'. The piece does not say so. The same goes for the old Squire's REQUIREMENTS.md line 11 on line 23. A reviewer cannot confirm that quote or the 'remain unverified' quote on line 24, and nothing says the main agent quoted them into the paperwork folder.",
+   "failure": "Reviewers and later helpers try to open those quotes and are blocked. The quotes stay unchecked by anyone but the author, while the piece reads as fully sourced.",
+   "status": "declined",
+   "evidence": "Problem confirmed in the file as read. Line 16: \"The old Squire at /Users/andre.richardson/squire is outside the folders the review helpers may read (the review guard blocked it), so the main agent reads it itself and quotes what it needs into the paperwork folder.\" It has no failed-read path. Line 24: \"...remain unverified because the Squire repository was unavailable here\". Downloads is not named as blocked. All four edits were refused by the PreToolUse hook: \"BLOCKED drift: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md is outside the allowed roots (/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness, /private/tmp/claude-501/-Users-andre-richardson-Documents-jackson-richards/cf6a3d03-27fc-40dd-bfdc-b1b4f825bcbf/scratchpad); stay inside your task's folders\". The file is the only one I may change, and the guard blocks writing to it. No file was changed.",
+   "fix": "",
+   "proposal": "Jackson or the harness owner must allow writes to /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/ in train_watcher.py's allowed roots, or run the fix from a session whose roots include it. Then apply these four edits to piece-1-goal-sources.md.\n1. Line 16: replace the old-Squire sentence with one that names both /Users/andre.richardson/squire and the two Glean files in /Users/andre.richardson/Downloads as outside the helpers' read area. It says the main agent copies every line it quotes (REQUIREMENTS.md line 11, feasibility file line 5) into a quotes file in the paperwork folder, and that those quotes are marked unchecked until a receipt exists. It also says that if the main agent cannot open part of these sources, or reads only part, it says so at the top of delivery 1, names what is missing, marks those functions not-reachable, and never lists old-Squire functions as complete.\n2. Line 23: add that the old-Squire quote is copied into the quotes file and unchecked until a receipt exists.\n3. Line 24: add that the Downloads files are outside the helpers' read area and the quote is copied into the quotes file. Add that \"unavailable here\" is the Glean author's view, and that any claim resting on these files or an unopened part of old Squire is marked unverified (\u2071\u207f\u1da0).\n4. Add one Context line before \"Team means KITT only\": any source that is unreadable, partial or mismatched is reported to Jackson or left blank (his words from line 20), with no guessing.\nA quotes file in the paperwork folder is a separate new file. It is not in my allowed list, so the main agent must create it.",
+   "sameAs": "",
+   "copies": [
+    "R1-8"
+   ]
+  },
+  {
+   "id": "R1-27",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 15
+   },
+   "problem": "The line says 'Done when point 5', but this piece has no Done when. It is in another piece. The line also says 'signed in through agent-workspace/agent-registry.json' and 'KITT facts stay on this Mac only' with no source. The registry file does exist. The 'this Mac only' wording matches a Gallant answer in the record (line 40), not a Squire answer.",
+   "failure": "A reader of this piece alone cannot follow 'point 5'. The 'this Mac only' rule may be carried over from a different project's answer without Jackson saying it applies to this work.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-18",
+   "copies": []
+  },
+  {
+   "id": "R1-28",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 20
+   },
+   "problem": "The quote 'There is no need for you to insert your opinion' is cut off. The record has 'There is no need for you to insert your opinion into the information you return, because I am saying we address it or we leave it as is.' The rules say never shorten a quote.",
+   "failure": "The cut quote is exact only as a prefix, but a strict quote check against the record flags it as a mismatch.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+   "fix": "",
+   "proposal": "Rule broken: Work from the record (quote exactly, never shorten). Route: record line 426 -> piece-1-goal-sources.md line 20 (Context bullet 'His words'). Covers R1-28 only. Fix: replace the third quote with the full sentence 'There is no need for you to insert your opinion into the information you return, because I am saying we address it or we leave it as is.' Before the edit, check whether the other two quotes on that line ('I must ensure that you have exhaustively, iteratively looked' and 'if you find gaps, you either bring them to my attention so that we can brainstorm what to do, or we leave it as blanks') are cut short against the record too. Also check whether the same quote appears in other pieces. Proof: grep each quote in jackson-answers-record.md and in the piece. Each quote must appear in the record as a full sentence, or end at the full stop of his sentence, and the quote check must report zero mismatches.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-29",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 7
+   },
+   "problem": "Delivery 4 says Jackson names any other Confluence pages to read and cites his answers. His recorded pick (record line 451) is 'Index all, read the KITT pages, you pick more (Recommended)', where the option text says the agent picks more. 'He names other titles' is only the record's 'Reading (mine, not his words)' (line 452). A note-taker's reading is shown as his answer.",
+   "failure": "The agent reads only the KITT pages and waits for Jackson to name more. He chose 'you pick more'. Or he sees 'his answers' cited for something he never said and approves it believing it was his.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-25",
+   "copies": []
+  },
+  {
+   "id": "R1-30",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 9
+   },
+   "problem": "Line 9 defines a digest as 'a short summary with each point's quote and link' and does not mark this as (mine). Line 26 leaves '<summary style for Slack and Teams digests>' blank. The record (line 441) lists summary style as blank in his words. His 'Add a short plain summary' (line 436) answered the Glean-chat contribution-digest question, not this digest.",
+   "failure": "A later piece or helper treats the digest as already defined, 'short summary plus quote and link', and writes summaries. Jackson never settled that style, and the prompt itself says it is open. The author's choice is passed off as his and as settled.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-17",
+    "R1-23"
+   ]
+  },
+  {
+   "id": "R1-31",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 21
+   },
+   "problem": "The Confluence reading (list only pages that pertain, report how many were left out) is marked (mine). It departs from his earlier pick 'Index all' (record line 451: list the titles of every page in PSP0, PlanviewOne and PortfolioIntelligence). The record (line 465) says whether non-KITT titles may be listed is 'not yet a yes or no'. The piece never says it replaces his 'Index all' pick.",
+   "failure": "Jackson sees only the 'if it pertains' rule and does not learn that his earlier 'Index all' pick was narrowed by the author's reading. Pages he expected in an index are silently dropped.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-25",
+   "copies": []
+  },
+  {
+   "id": "R1-32",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/subagents/02-train-review-pieces/piece-1-goal-sources.md",
+    "line": 15
+   },
+   "problem": "The piece quotes his Glean chat as 'Plan view capabilities, plan view framework, and the dovetail section or slice that Ryan B is working in'. The record spells it 'Planview' and resolves 'Ryan B' to Ryan Baumgardner (line 450), but the Glean chat is not in the record. The piece does not say the chat page was opened, so the quote is unsourced here. 'Ryan B' also fits only one of the two Ryans in the config (Baumgardner, Niemeyer), and the piece does not say which.",
+   "failure": "A helper may take 'Plan view' literally, searching for repo names with a space, or misread 'Ryan B' as a different person. The quote cannot be matched to the record.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-24",
+   "copies": []
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "agent cap reached: maxAgents 40, 40 helper calls made; 5 calls not made, first ones: fix:c1-2, fix:c1-5, fix:c1-4, fix:c1-6, fix:c1-7. Narrow the scope, or ask Jackson for a bigger cap with its cost.",
+ "failures": [],
+ "agentsUsed": 40,
+ "helpersOnFailedFixes": 2
+}

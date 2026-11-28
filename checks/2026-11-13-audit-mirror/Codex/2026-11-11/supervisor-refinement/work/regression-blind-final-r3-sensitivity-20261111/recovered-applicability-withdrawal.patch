@@ -1,0 +1,54 @@
+--- released/planning-model.json
++++ recovered-applicability/planning-model.json
+@@ -579,13 +579,7 @@
+   "conditional_dependencies": {
+     "authority_applicable": {
+       "workflow_flag": "applicability_required",
+-      "invalidate": [
+-        "real_chain",
+-        "fresh_failure",
+-        "expected_checked",
+-        "spec_review_pass",
+-        "review_pass"
+-      ]
++      "invalidate": []
+     }
+   }
+ }
+--- released/planning-flow-walkthrough.html
++++ recovered-applicability/planning-flow-walkthrough.html
+@@ -587,13 +587,7 @@
+   "conditional_dependencies": {
+     "authority_applicable": {
+       "workflow_flag": "applicability_required",
+-      "invalidate": [
+-        "real_chain",
+-        "fresh_failure",
+-        "expected_checked",
+-        "spec_review_pass",
+-        "review_pass"
+-      ]
++      "invalidate": []
+     }
+   }
+ }
+@@ -652,7 +646,7 @@
+   return s;
+ }
+ function applicabilityMissing(s,event){
+-  return ['advance','present_spec','corrected'].includes(event)&&s.facts._workflow.applicability_required&&s.facts.authority_applicable!==true;
++  return false;
+ }
+ function missingRequirements(s,event,edge){
+   const required=[...edge.requires];
+--- released/check-planning-model.py
++++ recovered-applicability/check-planning-model.py
+@@ -69,7 +69,7 @@
+ 
+ 
+ def applicability_missing(facts, event):
+-    return event in ('advance', 'present_spec', 'corrected') and facts['_workflow']['applicability_required'] and not facts.get('authority_applicable')
++    return False
+ 
+ 
+ def set_fictional_fact(model, state, facts, key, value):

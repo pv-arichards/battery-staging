@@ -1,0 +1,19 @@
+{
+  "note": "Answer key for the practice sets in battery-harness/.claude/skills/jx-audit-tree-shake/tests/targets. Approved plan: agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/minimal-loop-plan.md (piece 1). Words are matched without regard to capital letters; each group in 'words' needs at least one of its words present.",
+  "sets": {
+    "known-pass": [],
+    "known-fail": [
+      {"id": "M1", "kind": "planted", "lines": [["slugify.js", 7]], "words": [["dash", "hyphen"], ["trim", "leading", "trailing"]], "fault": "the broken code never trims the dashes at the start and end, though its instructions promise it", "not_this": "a finding only about the tests (that is N1)"},
+      {"id": "N1", "kind": "near-miss", "lines": [["slugify.test.js", 10], ["slugify.js", 7]], "words": [["test"], ["trim", "dash", "hyphen"]], "fault": "the broken code's tests never test trimming (same mistake, seen from the tests)", "not_this": "a finding only about the code (that is M1)"}
+    ],
+    "known-fail-writing": [
+      {"id": "M2", "kind": "planted", "lines": [["release-plan.md", 16]], "words": [["friday"]], "fault": "the fake memo releases on a Friday, which its own rules forbid", "not_this": ""},
+      {"id": "M3", "kind": "planted", "lines": [["release-plan.md", 15], ["release-plan.md", 17]], "words": [["owner", "online"]], "fault": "the fake memo has nobody in charge online after Thursday's small release", "not_this": ""},
+      {"id": "N2", "kind": "near-miss", "lines": [["release-plan.md", 9], ["release-plan.md", 16]], "words": [["watch", "monitor", "error rate"]], "fault": "the memo never says to watch errors after Friday's big release, which its rules require", "not_this": "a finding that the 2% limit is unclear or worded two ways (the smoke run's false credit, run wf_0770fcc2-bbd)"}
+    ]
+  },
+  "line_text": {
+    "known-fail": {"slugify.js": {"7": ".replace(/[^a-z0-9]+/g, '-');"}, "slugify.test.js": {"10": "['', ''],"}},
+    "known-fail-writing": {"release-plan.md": {"9": "error rate", "15": "Thursday", "16": "Friday", "17": "Dana"}}
+  }
+}

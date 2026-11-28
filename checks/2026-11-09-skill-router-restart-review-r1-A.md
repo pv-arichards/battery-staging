@@ -1,0 +1,14 @@
+# Review r1, part A (Facts) + S2, S3, S4, S6 of plan.md (draft 1)
+Result: FAIL
+Blocking: 2
+
+Verified OK (commands run this session): wc -l = gate.py 33, record.py 83, common.py 24, test_proto.py 72, check_named_skills.py 245, check_commands_run.py 162. B/tools/skill_map.json absent; no router/skill_map match in B/tools (only check_named_skills.py and tests) and 0 matches in ~/.claude/settings.json. grep -L printed all 11 agent files (jx-finder, jx-council, jx-investigator, jx-runner, jx-fixer, jx-refuter, station-challenge/plan/check/build/research): 11 of 11 lack Skill. Three tests reran with python3 -I from /private/tmp: 13 OK, 10 OK, 10 OK. claude --version = 2.1.319. OLD/plan.md:29, :37 (2.1.316), :55, :114 and OLD/spec.md:48 match; HANDOVER-2026-11-08-2215.md:14 says 5 HIGH holes, not switched on. R lines 351-353 match. attack_r2_out_B.txt lines 3-5, 14-15 back fact 3. Section 3 check commands pass in a scratch dry run (Tasks 1, 2, 8, 9); all Reads exist or are earlier outputs; skills exist in B/.claude/skills.
+
+Findings
+1. A | blocking | plan.md:25 | ~/.claude/settings.json holds 9 hooks, not "notifiers and the two one-reason checks": 5 notifiers, SessionStart session-start-tap.js, Stop check_commands_run.py (blocks on failure), Stop judge_one_reason.py, UserPromptSubmit remind_one_reason.py | Fix: list all 9 by event and script in fact 2.
+2. S3 | blocking | plan.md:43 | Task 8 check says `grep -c '^Foundation: ' ...` with a literal ellipsis, not runnable | Fix: write the full command with the assessment.md path.
+3. S3 | minor | plan.md:35-45 | Task checks were never run before drafting; commands-run.txt holds only the 3 tests and claude --version; Tasks 3-6 check commands are implied ("each") | Fix: run each in a scratch fixture and save to commands-run.txt; spell out the 5 paths.
+4. S4 | minor | plan.md:21,65,37 | wrong AGENTS.md line cites: :51 is the test rule (git writes are :59, plans rule :63); :75 is the handoff rule (fail closed is :79); :39 is "never water down" (ask-before-build :43); :103 is "everything lives in workspace" (small pieces/one file per review :107). :55 is right | Fix: re-cite :55, :59, :63, :79, :43, :107.
+5. A/S4 | minor | plan.md:65 | "no default suggested" conflicts with AGENTS.md:91 ("a suggested default"), which the plan cites for the opposite | Fix: cite the memory rule instead or flag the conflict for Jackson.
+6. A | minor | plan.md:30 | "not wired anywhere": tools/run_train_tests.py:14 lists test_gate_reviews.py (tests only, gate not in settings) | Fix: say "not in settings.json; only its test runs in run_train_tests.py:14".
+7. S4 | minor | plan.md:26 | fact 3 is correctly marked "not re-run", but cites OLD/plan.md:55 rather than the opened attack_r2_out_B.txt | Fix: add that file and lines 3-5, 14-15 as source.

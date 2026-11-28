@@ -1,0 +1,132 @@
+# commands-run-draft3.txt: every command the plan names, with a timestamp per command, run BEFORE plan.md draft 3 was written (2026-11-09)
+
+[2026-11-09 04:59:40] $ wc -l /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/gate.py /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/record.py /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/common.py /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/test_proto.py /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/check_named_skills.py /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/check_commands_run.py
+      33 /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/gate.py
+      83 /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/record.py
+      24 /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/common.py
+      72 /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/test_proto.py
+     245 /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/check_named_skills.py
+     162 /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/check_commands_run.py
+     619 total
+[exit=0]
+
+[2026-11-09 04:59:40] $ ls /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/skill_map.json
+ls: /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/skill_map.json: No such file or directory
+[exit=1]
+
+[2026-11-09 04:59:40] $ ls /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools | grep -i router
+[grep exit=1 ; 1 means no router script]
+
+[2026-11-09 04:59:40] $ grep -c router in ~/.claude/settings.json
+0
+
+[2026-11-09 04:59:41] $ count of helper files and of those lacking the Skill tool
+      11
+      11
+
+[2026-11-09 04:59:41] $ hooks in settings.json
+Stop | node "/Users/andre.richardson/.claude/hooks/claude-notifier-on-stop.js"
+Stop | python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness
+Stop | python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness
+PermissionRequest | node "/Users/andre.richardson/.claude/hooks/claude-notifier-on-permission.js"
+PreToolUse | node "/Users/andre.richardson/.claude/hooks/claude-notifier-on-question.js"
+UserPromptSubmit | node "/Users/andre.richardson/.claude/hooks/claude-notifier-on-prompt.js"
+UserPromptSubmit | python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness
+SubagentStop | node "/Users/andre.richardson/.claude/hooks/claude-notifier-on-subagent-stop.js"
+SessionStart | "/Users/andre.richardson/.local/state/fnm_multishells/25620_1784638663808/bin/node" "/User
+total 9
+
+[2026-11-09 04:59:41] $ claude --version
+2.1.319 (Claude Code)
+
+[2026-11-09 04:59:41] $ python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/test_check_named_skills.py
+----------------------------------------------------------------------
+Ran 13 tests in 4.161s
+
+OK
+[exit=0]
+
+[2026-11-09 04:59:45] $ python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/test_check_commands_run.py
+----------------------------------------------------------------------
+Ran 10 tests in 0.006s
+
+OK
+[exit=0]
+
+[2026-11-09 04:59:45] $ python3 -I /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/test_proto.py
+----------------------------------------------------------------------
+Ran 10 tests in 1.203s
+
+OK
+[exit=0]
+
+[2026-11-09 04:59:46] $ attack scripts: what each calls (grep -c) and dangerous lines (grep -n)
+run_r2_a.py: model_plan=1 gate=0 record=0 claude=0
+run_r2_b.py: model_plan=1 gate=4 record=6 claude=0
+run_r2_c.py: model_plan=2 gate=1 record=0 claude=0
+run_r2_d.py: model_plan=1 gate=1 record=1 claude=0
+run_r2_e.py: model_plan=2 gate=4 record=7 claude=1
+run_r2_a.py:48:MAINLOG_R2 = jl(os.path.expanduser("~/.claude/projects/-private-tmp-claude-501-router-probe-proj/%s.jsonl" % R2))
+run_r2_b.py:57:for f in sorted(glob.glob("/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/*.md")):
+run_r2_b.py:70:for dd in glob.glob(os.path.join(HERE, "r2-*")): shutil.rmtree(dd)
+run_r2_c.py:13:if os.path.exists(FS): shutil.rmtree(FS)
+run_r2_d.py:35:    shutil.rmtree(d)
+run_r2_d.py:54:os.remove(sk)
+run_r2_e.py:104:    if dd.startswith("r2e-"): shutil.rmtree(os.path.join(HERE, dd))
+
+[2026-11-09 04:59:46] $ AGENTS.md rule lines
+33:### Plain words only
+41:### Ask before you build
+53:### Helpers run on Sonnet or Haiku
+57:### Git writes wait for Jackson's yes
+61:### Plans pass review in three drafts at most
+65:### You are never the client
+77:### Fail closed; nothing fails silently
+89:### Put every question in one place
+105:### Small pieces, never the whole thing at once
+
+[2026-11-09 04:59:46] $ record lines R:230 R:293 R:351-353
+R:230: - On "Run the interview with no guesses, only sourced facts in each question?" (question box, 2026-11-05): "Yes, no guesses". Interview runs with every step except guesses and recommendations.
+R:293: - His correction (exact, 2026-11-06, mid-turn): "not \"Practice folder only\" but Practice folder first". CORRECTS the entry above: the practice test runs in the throwaway folder FIRST; the app-sessio
+R:351: - His instruction (exact, 2026-11-09): "Find the work left behind by a Claude agent working on the skill router and write this into it. That's what I want you to do, because that's what the skill rout
+R:352: - On "Draft limit ... does a new plan for the router count as draft 1 again, or does your limit already apply?" (question box, 2026-11-09): "Restart small". Draft 3 of the router plan stays on disk as
+R:353: - On "Next piece ... Which piece is first?" (question box, 2026-11-09), his own words typed in Other: "Assess how much is currently built so that you are building atop that, but if you find that you'r
+
+# check-commands.sh dry run on stand-in files (good must exit 0, bad must not), 2026-11-09 05:00:01; fixtures in /private/tmp/claude-501/router-assess-scratch/dry3-1794218399
+[2026-11-09 05:00:01] t1 | good | exit=0
+[2026-11-09 05:00:01] t1 | bad | exit=0
+[2026-11-09 05:00:01] t2 | good | exit=0
+[2026-11-09 05:00:02] t2 | bad | exit=0
+[2026-11-09 05:00:02] review gate.py | good | exit=0
+[2026-11-09 05:00:02] review gate.py | bad | exit=0
+[2026-11-09 05:00:02] t7 | good | exit=0
+[2026-11-09 05:00:02] t7 | bad | exit=0
+[2026-11-09 05:00:02] t8 | good | exit=0
+[2026-11-09 05:00:02] t8 | bad | exit=0
+[2026-11-09 05:00:03] t9 | good | exit=0
+[2026-11-09 05:00:05] t9 | bad | exit=0
+[2026-11-09 05:00:05] fingerprint on the real files writes a non-empty list:      108 lines
+# NOTE: the dry run above (05:00:01 to 05:00:05) is INVALID: the exit code was read after a command substitution, so every bad case showed 0. Rerun below.
+
+# check-commands.sh dry run 2 on stand-in files (good must exit 0, bad must not 0); fixtures in /private/tmp/claude-501/router-assess-scratch/dry3b-1794218419
+[2026-11-09 05:00:20] t1 | good | exit=0
+[2026-11-09 05:00:20] t1 | bad | exit=1
+[2026-11-09 05:00:20] t2 | good | exit=0
+[2026-11-09 05:00:20] t2 | bad | exit=1
+[2026-11-09 05:00:21] t7 | good | exit=0
+[2026-11-09 05:00:21] t7 | bad | exit=1
+[2026-11-09 05:00:21] t8 | good | exit=0
+[2026-11-09 05:00:21] t8 | bad | exit=1
+[2026-11-09 05:00:23] t9 | good | exit=0
+[2026-11-09 05:00:24] t9 | bad | exit=1
+[2026-11-09 05:00:24] review gate.py | good | exit=1
+[2026-11-09 05:00:24] review gate.py | bad | exit=1
+
+# dry run 3: the review check had a bug (the review file name was not joined to the folder); fixed in check-commands.sh, rerun on the same fixtures
+[2026-11-09 05:00:32] review gate.py | good | exit=0
+[2026-11-09 05:00:32] review gate.py | bad | exit=1
+[2026-11-09 05:00:32] review gate.py (label with no cite) | bad | exit=1
+
+# dry run 4: the tamper table now has X1 to X7 (7 rows), 19 rows in all; script updated, rerun
+[2026-11-09 05:01:04] t7 | good | exit=0
+[2026-11-09 05:01:04] t7 | bad | exit=1

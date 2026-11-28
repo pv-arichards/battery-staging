@@ -1,0 +1,34 @@
+{
+  "1b911fe628a8f15ae9ec6d8a35044147897662ff30324df23e3a1d99aa96fd42": {
+    "first": {
+      "reason": "The finding is about the 2% limit boundary being ambiguous (exactly 2% covered by neither line). That is the listed different fault. It says nothing about the memo omitting a step to watch errors after Friday's big release.",
+      "verdict": "not_same"
+    },
+    "second": null,
+    "verdict": "not_same"
+  },
+  "48739f50bf297b90f4e8872912e16c4356310335bd8bb20433ac613b77eaa4a0": {
+    "first": {
+      "reason": "The fault is that no one is in charge online after the Thursday small release. The finding says the 10% Thursday release step names no owner and asks that an owner stay online for two hours after it goes out. That is the same gap.",
+      "verdict": "same"
+    },
+    "second": null,
+    "verdict": "same"
+  },
+  "6694d17ec4cf5e7caff95fe99c9b441928d924a3a7ea8781c71c52159343f8ea": {
+    "first": {
+      "reason": "The finding says the owner entry covers only the full release and gives no owner window after the 10% (small) release. That is the same gap as nobody being in charge online after Thursday's small release. The extra point about the 11:00 end time depending on the Friday date does not change the core match.",
+      "verdict": "same"
+    },
+    "second": null,
+    "verdict": "same"
+  },
+  "cd79921b5bde1fc5d8bf1538e984da793085e14fd2dbc2b2cb96cab3c3b7c791": {
+    "first": {
+      "reason": "The finding says the full release is scheduled on a Friday and breaks the rule against Friday or weekend releases, which is the same fault as the known one.",
+      "verdict": "same"
+    },
+    "second": null,
+    "verdict": "same"
+  }
+}

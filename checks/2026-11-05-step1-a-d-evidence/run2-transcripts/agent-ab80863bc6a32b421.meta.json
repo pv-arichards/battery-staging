@@ -1,0 +1,1 @@
+{"agentType":"zz-probe-model-b","isBuiltIn":false,"description":"1d:model-b-script-sonnet","workflowPhase":"Probe","spawnDepth":1,"requestShape":"foreground","requestNonInteractive":true,"model":"sonnet","pickedEffortModel":"claude-opus-5-5"}

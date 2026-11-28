@@ -1,0 +1,212 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/best-practices.md",
+  "time": "2026-11-04T20:26:17",
+  "content_type": "text/markdown",
+  "bytes": 52515,
+  "sha256": "fe692b7566e6d74bc4958d445bfdaa40509e190984914a90f1d0c69b1748c43a",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/memory.md",
+  "time": "2026-11-04T20:26:17",
+  "content_type": "text/markdown",
+  "bytes": 55364,
+  "sha256": "275fe39e8501741ad308ab8ecd4552327cf34e53654841d7a121de80fbe6b595",
+  "saved_as": "sources/s2.txt"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/hooks-guide.md",
+  "time": "2026-11-04T20:26:17",
+  "content_type": "text/markdown",
+  "bytes": 66413,
+  "sha256": "22d4e4c5e593dd4d14f78f785691e9917d4eee811308c7197fa3aa8a18664fc4",
+  "saved_as": "sources/s3.txt"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/skills.md",
+  "time": "2026-11-04T20:26:17",
+  "content_type": "text/markdown",
+  "bytes": 119044,
+  "sha256": "977bb9f8d6a004c37e6731afd94bc3ad7bba1e64a2b2d7e7f22df910d4b06287",
+  "saved_as": "sources/s4.txt"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/sub-agents.md",
+  "time": "2026-11-04T20:26:18",
+  "content_type": "text/markdown",
+  "bytes": 116728,
+  "sha256": "db8a532d4c04d8cec27622b3afd68f86f8d96efa121f4b498dcb430e2bc543b8",
+  "saved_as": "sources/s5.txt"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/output-styles.md",
+  "time": "2026-11-04T20:26:18",
+  "content_type": "text/markdown",
+  "bytes": 17182,
+  "sha256": "74bc7dfd0e61dc4a2cd5ffaca349f40702b49c33f9fba7cb4334b1d623a1bda1",
+  "saved_as": "sources/s6.txt"
+ },
+ {
+  "id": "S7",
+  "kind": "web",
+  "address": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+  "time": "2026-11-04T20:26:24",
+  "content_type": "text/markdown",
+  "bytes": 74732,
+  "sha256": "fb1ad4a72da8e53178816660d42e7740bc6c3d351d2523341f4bb672bcbb2996",
+  "saved_as": "sources/s7.txt"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/long-context-tips.md",
+  "time": "2026-11-04T20:26:24",
+  "content_type": "text/markdown",
+  "bytes": 74732,
+  "sha256": "fb1ad4a72da8e53178816660d42e7740bc6c3d351d2523341f4bb672bcbb2996",
+  "saved_as": "sources/s8.txt"
+ },
+ {
+  "id": "S9",
+  "kind": "web",
+  "address": "https://export.arxiv.org/api/query?id_list=2310.01798&max_results=1",
+  "time": "2026-11-04T20:26:24",
+  "content_type": "application/atom+xml",
+  "bytes": 2821,
+  "sha256": "a13a38619853460fc1797ea7de7cfe4244584ab364683a998313bd61306f3604",
+  "saved_as": "sources/s9.xml"
+ },
+ {
+  "id": "S10",
+  "kind": "web",
+  "address": "https://export.arxiv.org/api/query?search_query=ti:%22How+Many+Instructions+Can+LLMs+Follow+at+Once%22&max_results=3",
+  "time": "2026-11-04T20:26:27",
+  "content_type": "application/atom+xml",
+  "bytes": 2738,
+  "sha256": "d79bf183fdeeeffb68f2ac87f9cada467c491a101220650286011a021f0e0918",
+  "saved_as": "sources/s10.xml"
+ },
+ {
+  "id": "S11",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2507.11538",
+  "time": "2026-11-04T20:26:35",
+  "content_type": "text/html",
+  "bytes": 40416,
+  "sha256": "9a40b48dce225da0f90cc9a8553ec173df7a4c694bd127599dbc519cc42da252",
+  "saved_as": "sources/s11.html"
+ },
+ {
+  "id": "S12",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2307.03172",
+  "time": "2026-11-04T20:26:35",
+  "content_type": "text/html",
+  "bytes": 41931,
+  "sha256": "af63ac4b31d2d47748f3ad62081349ff820ca488c577888c8b0289545915c275",
+  "saved_as": "sources/s12.html"
+ },
+ {
+  "id": "S13",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2310.01798",
+  "time": "2026-11-04T20:26:36",
+  "content_type": "text/html",
+  "bytes": 41575,
+  "sha256": "b9a6cee520360f2c1b86754737bf469c7d9110545b158f1c59a3197a731e78fa",
+  "saved_as": "sources/s13.html"
+ },
+ {
+  "id": "S14",
+  "kind": "web",
+  "address": "https://export.arxiv.org/api/query?search_query=ti:%22Lost+in+the+Middle%22&max_results=3",
+  "time": "2026-11-04T20:26:36",
+  "content_type": "application/atom+xml",
+  "bytes": 7115,
+  "sha256": "3f89cbadab5571945b49d8ab5ee278e7ff6c02a08e606cca63e3121e767fab58",
+  "saved_as": "sources/s14.xml"
+ },
+ {
+  "id": "S15",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/context-window.md",
+  "time": "2026-11-04T20:27:18",
+  "content_type": "text/markdown",
+  "bytes": 9228,
+  "sha256": "2450823ff3996b2596ef3d1c103fdb74ab9928efeb8bf64db043bd4a4ddc6bd0",
+  "saved_as": "sources/s15.txt"
+ },
+ {
+  "id": "S16",
+  "kind": "web",
+  "address": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+  "time": "2026-11-04T20:27:18",
+  "content_type": "text/html",
+  "bytes": 206380,
+  "sha256": "aa7aee383674c5187781d6e95833960e39972e7f67b1d2d58a0aa544c034b259",
+  "saved_as": "sources/s16.html"
+ },
+ {
+  "id": "S17",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2402.10962",
+  "time": "2026-11-04T20:27:37",
+  "content_type": "text/html",
+  "bytes": 41489,
+  "sha256": "711f50bc0d20ac83b86c6263963e0a428206b4e44884f5943c6125c819d49592",
+  "saved_as": "sources/s17.html"
+ },
+ {
+  "id": "S18",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2505.06120",
+  "time": "2026-11-04T20:27:38",
+  "content_type": "text/html",
+  "bytes": 40690,
+  "sha256": "a0efeb1236b18e0b9fc729aaad4a15d731fc096353c0a9f1c718fc9941e80855",
+  "saved_as": "sources/s18.html"
+ },
+ {
+  "id": "S19",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2303.17651",
+  "time": "2026-11-04T20:27:38",
+  "content_type": "text/html",
+  "bytes": 44110,
+  "sha256": "626360a4c312ff51d381308d03fcbb8c931912f90b6956f9843fb185e5f1100f",
+  "saved_as": "sources/s19.html"
+ },
+ {
+  "id": "S20",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2605.10039",
+  "time": "2026-11-04T20:27:42",
+  "content_type": "text/html",
+  "bytes": 42285,
+  "sha256": "ad7fe6ec9081c8ae85b16c09897e19ace284c5fb6bb53aa48114ad0278ad7255",
+  "saved_as": "sources/s20.html"
+ },
+ {
+  "id": "S21",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/hooks.md",
+  "time": "2026-11-04T20:30:19",
+  "content_type": "text/markdown",
+  "bytes": 286102,
+  "sha256": "54d66bf143d888ac0c554becf7cb2762d8265f412a3dc7fde4908e8d1499bcfc",
+  "saved_as": "sources/s21.txt"
+ }
+]

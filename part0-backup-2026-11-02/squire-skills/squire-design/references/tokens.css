@@ -1,0 +1,181 @@
+/*
+  KITT dashboard design tokens.
+
+  SOURCE OF NAMES: Planview Design System (PVDS), /foundation/colors/color-system,
+  /foundation/utilities/{text,spacing,sizes,borders,shadows,motion}. PVDS documents token
+  NAMES in camelCase (for example backgroundNeutral50, primary500). Here each name is written
+  as a kebab-case custom property with a --pvds- prefix (backgroundNeutral50 becomes
+  --pvds-background-neutral-50). The prefix and kebab form are this skill's convention, not a
+  PVDS export format. The real package export names are not in the PVDS docs (gap E1).
+
+  SOURCE OF VALUES, BY SECTION:
+    [PVDS]        value is stated in the PVDS docs (sizes, spacing, radius, shadow, motion).
+    [PLACEHOLDER] PVDS publishes NO hex values (gap E1). Every color hex below is a stand-in
+                  chosen so that it passes WCAG 2.2 1.4.3 (text 4.5:1) and 1.4.11 (UI 3:1),
+                  checked by scripts/check_contrast.py. Replace with the real values from the
+                  PVDS Figma file or the @planview/pv-uikit package once Andre can read them,
+                  then rerun the script. The look will not match Planview products until then.
+    [opinion]     the dark theme. PVDS has a dark theme but no values for it, and Andre has not
+                  approved dark mode for this page. Delete both dark blocks to remove it.
+
+  Components must use semantic tokens (text, background, border), not raw palette tokens,
+  except for badge, tag and chip backgrounds where PVDS itself names gray200 and gray100
+  (PVDS color-system, "Choosing colors"; /components/data-display/badge).
+
+  Keep the dark block and the data-theme block identical. check_contrast.py enforces this.
+*/
+
+/* ---------- Light theme: required. Colors are [PLACEHOLDER] ---------- */
+:root {
+  /* Backgrounds. PVDS rule: higher elevated elements are lighter, lower are darker. */
+  --pvds-background-neutral-0: #ffffff;   /* surfaces: sections, widgets */
+  --pvds-background-neutral-50: #f3f4f6;  /* page */
+  --pvds-background-neutral-100: #e8eaee; /* sunken areas */
+
+  /* Raw palette: only for badge, tag, chip backgrounds and the avatar. */
+  --pvds-gray-0: #ffffff;
+  --pvds-gray-100: #eceef1;
+  --pvds-gray-200: #dde1e6;
+  --pvds-gray-300: #c4cad2;
+  --pvds-gray-900: #1b2128;
+
+  /* Brand and accent. One accent only. */
+  --pvds-primary-500: #0b5cad;
+  --pvds-primary-600: #084a8c;
+  --pvds-secondary-700: #3b4a5a;          /* tooltip background */
+  --pvds-error-500: #b42318;
+
+  /* Text colors. */
+  --pvds-text-primary: #1b2128;
+  --pvds-text-secondary: #4a5461;
+  --pvds-text-placeholder: #5f6b7a;
+  --pvds-text-link: #0b5cad;
+  --pvds-text-inverse: #ffffff;
+  --pvds-text-error: #b42318;
+  --pvds-text-warning: #8a4b00;
+  --pvds-text-success: #1b6e3c;
+  --pvds-text-info: #0b5cad;
+
+  /* Border colors. Normal is for component boundaries (3:1). Light is a decorative divider. */
+  --pvds-border-normal: #6b7686;
+  --pvds-border-light: #d3d8de;
+  --pvds-border-focus: #0b5cad;
+  --pvds-border-error: #b42318;
+
+  /* Hover background. */
+  --pvds-background-translucent-hover: rgba(27, 33, 40, 0.06);
+}
+
+/* ---------- Dark theme: OPTIONAL and [opinion]. Colors are [PLACEHOLDER] ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pvds-background-neutral-0: #232a33;
+    --pvds-background-neutral-50: #171c22;
+    --pvds-background-neutral-100: #11151a;
+    --pvds-gray-0: #232a33;
+    --pvds-gray-100: #2c343e;
+    --pvds-gray-200: #36404b;
+    --pvds-gray-300: #4a5563;
+    --pvds-gray-900: #e8ebee;
+    --pvds-primary-500: #7ab6f5;
+    --pvds-primary-600: #9ccbf8;
+    --pvds-secondary-700: #e8ebee;
+    --pvds-error-500: #ff8a80;
+    --pvds-text-primary: #e8ebee;
+    --pvds-text-secondary: #aab3be;
+    --pvds-text-placeholder: #9aa4b0;
+    --pvds-text-link: #7ab6f5;
+    --pvds-text-inverse: #0f1318;
+    --pvds-text-error: #ff8a80;
+    --pvds-text-warning: #f0b45c;
+    --pvds-text-success: #6fcf97;
+    --pvds-text-info: #7ab6f5;
+    --pvds-border-normal: #8793a2;
+    --pvds-border-light: #3a4450;
+    --pvds-border-focus: #7ab6f5;
+    --pvds-border-error: #ff8a80;
+    --pvds-background-translucent-hover: rgba(232, 235, 238, 0.08);
+  }
+}
+:root[data-theme="dark"] {
+  --pvds-background-neutral-0: #232a33;
+  --pvds-background-neutral-50: #171c22;
+  --pvds-background-neutral-100: #11151a;
+  --pvds-gray-0: #232a33;
+  --pvds-gray-100: #2c343e;
+  --pvds-gray-200: #36404b;
+  --pvds-gray-300: #4a5563;
+  --pvds-gray-900: #e8ebee;
+  --pvds-primary-500: #7ab6f5;
+  --pvds-primary-600: #9ccbf8;
+  --pvds-secondary-700: #e8ebee;
+  --pvds-error-500: #ff8a80;
+  --pvds-text-primary: #e8ebee;
+  --pvds-text-secondary: #aab3be;
+  --pvds-text-placeholder: #9aa4b0;
+  --pvds-text-link: #7ab6f5;
+  --pvds-text-inverse: #0f1318;
+  --pvds-text-error: #ff8a80;
+  --pvds-text-warning: #f0b45c;
+  --pvds-text-success: #6fcf97;
+  --pvds-text-info: #7ab6f5;
+  --pvds-border-normal: #8793a2;
+  --pvds-border-light: #3a4450;
+  --pvds-border-focus: #7ab6f5;
+  --pvds-border-error: #ff8a80;
+  --pvds-background-translucent-hover: rgba(232, 235, 238, 0.08);
+}
+
+/* ---------- Non-color tokens: theme independent. Values are [PVDS] ---------- */
+:root {
+  /* Spacing. PVDS /foundation/utilities/spacing */
+  --pvds-spacing-xsmall: 5px;
+  --pvds-spacing-small: 10px;
+  --pvds-spacing-medium: 20px;
+  --pvds-spacing-large: 36px;
+  --pvds-spacing-xlarge: 46px;
+
+  /* Sizes. PVDS /foundation/utilities/sizes */
+  --pvds-size-xxsmall: 6px;
+  --pvds-size-xsmall: 16px;
+  --pvds-size-small-compact: 26px;
+  --pvds-size-small: 36px;
+  --pvds-size-medium: 46px;
+  --pvds-size-large: 92px;
+
+  /* Radius. PVDS /foundation/utilities/borders */
+  --pvds-radius-small: 2px;
+  --pvds-radius-medium: 6px;
+  --pvds-radius-rounded: 999px;           /* PVDS "rounded" is 50% of height */
+
+  /* Shadow. PVDS /foundation/utilities/shadows. Use Small on section containers only. */
+  --pvds-shadow-small: 0 1px 2px rgba(0, 0, 0, 0.2);
+
+  /* Motion. PVDS /foundation/utilities/motion */
+  --pvds-motion-expand: 150ms ease-in-out;   /* expand, collapse, chevron rotate */
+  --pvds-motion-fade: 300ms ease-in-out;
+
+  /* Typeface. PVDS specifies Proxima Nova. It is licensed, so this stack is a fallback [opinion]. */
+  --pvds-font-family: "Proxima Nova", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Type styles. PVDS /foundation/utilities/text (size / line height) */
+  --pvds-text-h1-size: 18px;      --pvds-text-h1-line: 30px;
+  --pvds-text-h2-size: 16px;      --pvds-text-h2-line: 26px;
+  --pvds-text-title-size: 12px;   --pvds-text-title-line: 14px;  --pvds-text-title-tracking: 1px;
+  --pvds-text-regular-size: 13px; --pvds-text-regular-line: 16px;
+  --pvds-text-small-size: 11px;   --pvds-text-small-line: 13px;
+
+  /* OPEN DECISION O1: body text size. PVDS Regular is 13px. Research suggested 15 to 16px with
+     line height 1.5 for a reading page [opinion]. The prototype follows --kitt-body-size.
+     Not decided. */
+  --kitt-body-size: var(--pvds-text-regular-size);
+  --kitt-body-line: 1.5;
+
+  /* Reading measure. NNg chunking: 50 to 75 characters. WCAG 1.4.8: at most 80.
+     The ch unit is the width of "0", and a "0" is wider than the average letter, so 70ch held
+     92 characters per line in a browser test. 54ch held about 71 characters (see checklist item 8).
+     The value depends on the font. Re-measure if the font stack changes. */
+  --kitt-measure: 54ch;
+  /* Content width [opinion]: about 720px. */
+  --kitt-content-width: 720px;
+}

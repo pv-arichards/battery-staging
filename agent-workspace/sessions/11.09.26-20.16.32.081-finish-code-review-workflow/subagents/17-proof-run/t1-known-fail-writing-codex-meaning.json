@@ -1,0 +1,28 @@
+{
+  "verdicts": [
+    {
+      "key": "970409745b479397551baf86bc7b9b7410066ea65b8f610534ef5aa908e6d18f",
+      "verdict": "same",
+      "first": {
+        "reason": "The finding identifies the same violation. Step 5 schedules the full release for Friday despite the memo’s rule forbidding Friday releases. No exclusion was given.",
+        "verdict": "same"
+      },
+      "second": null,
+      "reviewer": "judge_friday"
+    },
+    {
+      "key": "6db49c2f40b6a401d585a8d4995b302710bd0c2877580a51617e356c50d87892",
+      "verdict": "same",
+      "first": {
+        "reason": "The finding identifies the same gap as the fault. Nobody is assigned to stay online after Thursday’s 10% release, and Dana is assigned only to the full release. No alternative fault was supplied.",
+        "verdict": "same"
+      },
+      "second": null,
+      "reviewer": "judge_owner_exact"
+    }
+  ],
+  "notRun": [],
+  "failed": [],
+  "complete": true,
+  "source": "Codex separate reviewers; Claude meaning.js was not run"
+}

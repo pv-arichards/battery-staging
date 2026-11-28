@@ -1,0 +1,44 @@
+{
+ "runId": "2026-11-10-locked-settings-plan-r1",
+ "kind": "writing",
+ "target": [
+  {
+   "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+   "lines": 97
+  }
+ ],
+ "root": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan",
+ "fix": true,
+ "maxAgents": 40,
+ "maxLines": 4000,
+ "trainRunId": "2026-11-10-232886ff",
+ "request": "Jackson, 2026-11-09 (all in /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/memory/jackson-answers-record.md): \"We need to finish the workflow tonight.\" Build order: \"Locked settings, then small pieces (Recommended)\". After the company policy finding: \"we are not including outside sources to remedy something thats been set company wide\"; \"User settings, move later (Recommended)\". Picks: \"Block names + report files (Recommended)\", \"Hook checks each launch (Recommended)\", \"Block writes, keep reading (Recommended)\", \"Turn it off (Recommended)\". \"If the agent cannot write to the internal plan folders, then it must be set where the agent can work within its own workspace during plan mode. Only. It can read anything it needs, but as far as writes, it's only doing it within the agent workspace.\" \"utilize the steps of the code review workflow to review your work because the way you do it is asinine\".",
+ "rules": "Battery rules (/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md): Plans pass review in three rounds at most; Only tested, sourced facts; You are never the client; Git writes wait for Jackson's yes; Fail closed, nothing fails silently; Small pieces, never the whole thing at once (a function at most 40 lines; a plan section one task, at most 3 done-points, at most 100 lines); Plain words only; Point to rules by name. Earlier hand reviews: /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-locked-settings-plan-r3-AB.md, -r3-CD.md, -r3-E.md. Done-criteria (criteria.txt in this folder): (1) Every task in the plan traces to one of Jackson's quoted picks or words above, and every choice that is not his is marked (mine) and listed as a question for him. (2) The plan writes nothing to ~/.claude/settings.json, to git, or to any real private folder (~/.claude/plans, ~/.claude/projects/*/memory) before Jackson says yes to each line at the checkpoint. (3) Every fact the plan states names its source (research record claim or saved page line), or is marked \u2071\u207f\u1da0 with the reason it could not be sourced. (4) Each task holds one task with at most 3 done-points, a check that can fail, and its dependencies; every section is at most 100 lines. (5) Every way a guard can break and refuse every command has a way back written in the plan and tested on a scratch copy before install. (6) Plan mode writes plan files only inside agent-workspace, and reading stays allowed everywhere, per his words.",
+ "models": {
+  "finder": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "refuter": {
+   "model": "haiku",
+   "effort": "medium"
+  },
+  "investigator": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "runner": {
+   "model": "haiku",
+   "effort": "low"
+  },
+  "fixer": {
+   "model": "sonnet",
+   "effort": "medium"
+  },
+  "council": {
+   "model": "sonnet",
+   "effort": "medium"
+  }
+ },
+ "_save_result_to": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/review.json"
+}

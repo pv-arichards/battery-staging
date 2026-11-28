@@ -1,0 +1,5 @@
+# claude-juror-battery-definition
+Purpose: review-train work folder for the Claude juror's draft definition of Battery (2026-11-18). battery-definition-draft.md here is the copy under review; the canonical workspace copy is /Users/andre.richardson/Documents/Codex/2026-11-16/find-skills-users-andre-richardson-desktop-3/work/battery-definition-draft.md and is synced from this copy after review. request.txt and criteria.txt are the train contract; review.json is the review result.
+sources/: copies of the five harvest files (client quotes) so review helpers can verify quotes inside their allowed read area.
+verified-originals.md: verbatim excerpts copied from original files (U012, Record 764, Claude-juror-chat client messages, AGENTS fail-closed rule, T2 #38-#40).
+harvest_his_words.py.before-2026-11-18: backup before adding the Claude juror chat's log folder to DEFAULT_ROOTS (client picker answer 'Let the tool read this chat (Recommended)'); undo = copy this file back over tools/harvest_his_words.py. Tests after change: 52 OK.

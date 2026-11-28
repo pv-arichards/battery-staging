@@ -1,0 +1,9 @@
+{
+  "checked_utc": "2026-11-12T16:11:20.300940+00:00",
+  "checker": "/root",
+  "target_sha256": "974514a0b1ec524ebcb7f8ef73b125b0a7f226d7e6dd146fa0e4dbd8891d3df1",
+  "scope": "Static source comparison only: all71unit IDs/source paths/full-sourcehash prefixes match inventory, exact Battery adversarial block present; root read initial full draft and changed sections, unchanged mapping checked. No executable workflow test, full-packet semantic review, Sound or formal clearance.",
+  "unit_rows": 71,
+  "exact_adversarial_block_present": true,
+  "independent_recheck": "Separate work/review-unit-plan-recheck.md must supply actual correction verdict; not assumed by this receipt."
+}

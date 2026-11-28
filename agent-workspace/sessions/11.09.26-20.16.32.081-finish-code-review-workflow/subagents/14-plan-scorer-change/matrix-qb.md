@@ -1,0 +1,1 @@
+# Decision matrix warm-core-295 (2026-11-10): Q-b not_sure. Criteria (mine): fail closed 5, correct reviewer not failed 3, cost 2, build size 1. Totals (computed): second fresh checker 87 plus cost (the tool abstained on its cost cell); removes credit 83; counts as same 38. Two runs identical.

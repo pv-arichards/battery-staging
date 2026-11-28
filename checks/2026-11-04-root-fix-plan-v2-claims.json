@@ -1,0 +1,990 @@
+{
+  "evidence_scope": "Only files the draft cites, opened and read this session, incl. hooks.md and hooks-guide.md at cited lines, audit, research, mods, drafts-fail, speech, asks, spec1, check3, script, project, handoff, glean, c76run, count-output, v1 receipts (doubt, claims, atlas), cited memory notes. Mode: diagnose only (no rewrite of the draft).",
+  "draft": "/Users/andre.richardson/Documents/jackson-richards/drafts/root-fix-plan-2026-11-04.md (version 2)",
+  "claims": [
+    {
+      "id": "C01",
+      "plan_line": 11,
+      "claim": "Anthropic says a rule line like this 'works most of the time, not every time'.",
+      "status": "supported",
+      "evidence": "research:37 (Q3, best-practices page) and research:100-102.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C02",
+      "plan_line": 12,
+      "claim": "131 rule notes and sections; a program refuses a break of only two, only in part; count covers installed checks only.",
+      "status": "supported",
+      "evidence": "audit:20 (131), audit:108 (2, partly), audit:113 (129 of 131), audit:104 (counts only settings.json blocking hooks).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C03",
+      "plan_line": 13,
+      "claim": "No helper gets your memory notes or your voice style (Part A states it without 'non-fork').",
+      "status": "uncertain",
+      "evidence": "Memory: audit:13, research:110. Style: audit:15 says not loaded 'except in a fork'; mods:177 says styles apply to main and to a fork. 'No helper' is too wide.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C04",
+      "plan_line": 13,
+      "claim": "Two helper kinds (Explore, Plan) are handed no rules pages.",
+      "status": "supported",
+      "evidence": "research:68 (Q34); audit:9.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C05",
+      "plan_line": 13,
+      "claim": "A helper that is a copy of the session also sees the chat.",
+      "status": "supported",
+      "evidence": "The Agent tool description in this session: a fork inherits the full conversation context; B10 names that source.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C06",
+      "plan_line": 14,
+      "claim": "Rules disagree head on in six places and pull against each other in four more.",
+      "status": "supported",
+      "evidence": "audit:100 (10 total: 6 direct, 4 tension), audit:89-98.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C07",
+      "plan_line": 14,
+      "claim": "Anthropic's page says that when two rules disagree the assistant may pick either one without a reason.",
+      "status": "supported",
+      "evidence": "research:51 (Q17 'may pick one arbitrarily').",
+      "remedy": "keep"
+    },
+    {
+      "id": "C08",
+      "plan_line": 15,
+      "claim": "In the only test on Claude Code itself, the assistant followed a rule less the longer the session ran; one easy rule.",
+      "status": "supported",
+      "evidence": "research:117 (C18), research:129 (C30).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C09",
+      "plan_line": 16,
+      "claim": "Your two written draft rules (run every check first; stop at three) are only text; nothing runs them.",
+      "status": "supported",
+      "evidence": "drafts-fail:11; plans-three-drafts-max memory note lines 8-10.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C10",
+      "plan_line": 17,
+      "claim": "Same kinds of mistake come back; chance alone explains most of the repeat, so the repeat is real but modest.",
+      "status": "supported",
+      "evidence": "drafts-fail:9 (313 of 345 vs about 272 by chance).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C11",
+      "plan_line": 18,
+      "claim": "About one in six reviewer findings are a kind that a program alone is meant to handle.",
+      "status": "supported",
+      "evidence": "drafts-fail:40, :45, :51: (147+31)/1012 = 17.6%; cause table marks those two kinds SCRIPT only.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C12",
+      "plan_line": 18,
+      "claim": "'The rest need an agent or you.'",
+      "status": "uncertain",
+      "evidence": "drafts-fail:47 and :49 mark new-fact (4) and one-off (4) findings 'none' - they need nobody. Also 'Earlier finding not applied' is SCRIPT-only (0 first-time).",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C13",
+      "plan_line": 24,
+      "claim": "Source marks are not codes (his answer).",
+      "status": "supported",
+      "evidence": "speech:210.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C14",
+      "plan_line": 25,
+      "claim": "Ask every independent question at once; hold dependent ones (his answer).",
+      "status": "supported",
+      "evidence": "speech:190.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C15",
+      "plan_line": 26,
+      "claim": "No guesses, ever (his answer).",
+      "status": "supported",
+      "evidence": "no-guesses-ever memory :8; speech:220.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C16",
+      "plan_line": 27,
+      "claim": "Do not report my own mistakes (his answer).",
+      "status": "supported",
+      "evidence": "asks:45; speech:70; fix-dont-report-mistakes memory :8.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C17",
+      "plan_line": 28,
+      "claim": "Always alert him to outside problems so nothing fails silently (his answer).",
+      "status": "supported",
+      "evidence": "speech:209; speech:73.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C18",
+      "plan_line": 29,
+      "claim": "Never withhold uncertainty (his answer).",
+      "status": "supported",
+      "evidence": "speech:196.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C19",
+      "plan_line": 38,
+      "claim": "Version 1's refuse-edits-in-long-sessions piece was dropped because the docs cannot show such a refusal has no way around it.",
+      "status": "supported",
+      "evidence": "hooks:1735 (tool list is 'such as'), hooks:434 (Bash if filter best-effort).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C20",
+      "plan_line": 42,
+      "claim": "None of the thirty complaints is fully enforced by this plan; 6 in part, 9 reminders, 15 not covered.",
+      "status": "supported",
+      "evidence": "Recounted B6 rows 1-30 by hand: IN PART 1,4,14,15,16,27 = 6; REMINDER 2,3,5,6,7,8,12,19,26 = 9; NOT COVERED = 15; also count-output.txt:5.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C21",
+      "plan_line": 46,
+      "claim": "The thirty complaints exist as listed (29 grouped plus one added).",
+      "status": "supported",
+      "evidence": "asks:13-41 (29 rows) and asks:45 (row 30).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C22",
+      "plan_line": 49,
+      "claim": "Every check that stops something also tells you, in three ways: screen message, terminal alert, desktop notification (marked source-checked).",
+      "status": "uncertain",
+      "evidence": "Each channel has a documented gap: osascript notification can fail silently (guide:114); terminalSequence ignored in -p and SDK (hooks:1094); systemMessage dropped on Notification and ConfigChange (hooks:2545, hooks:2981). Plan itself says delivery to him is untested (plan line 53, B5b).",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C23",
+      "plan_line": 50,
+      "claim": "If a check cannot start, crashes or runs too long, it stops the action and tells you; it never lets the action through quietly.",
+      "status": "uncertain",
+      "evidence": "Holds only where onFailure block applies (hooks:904). onFailure has no effect on Stop, SubagentStop (hooks:953); SubagentStart cannot block (hooks:2568); plan B7 line 315 admits the wrapper-cannot-start case. 'Never' is too wide.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C24",
+      "plan_line": 51,
+      "claim": "In an untrusted folder none of your checks run; in cloud sessions personal settings are not read.",
+      "status": "supported",
+      "evidence": "hooks:4175 (interactive sessions hold hooks until trust dialog accepted), hooks:251 (cloud). Scope is interactive for the trust case.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C25",
+      "plan_line": 52,
+      "claim": "A helper can start without your rules even if delivery fails; no check may stop a helper from starting.",
+      "status": "supported",
+      "evidence": "hooks:2568 (SubagentStart cannot block).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C26",
+      "plan_line": 69,
+      "claim": "No source measures how often these fixes work in your setup.",
+      "status": "supported",
+      "evidence": "research:131 (C32), research:129 (C30).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C27",
+      "plan_line": 70,
+      "claim": "A program cannot tell whether a case was left out or whether a line means what its source says.",
+      "status": "supported",
+      "evidence": "drafts-fail:13, drafts-fail:84.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C28",
+      "plan_line": 123,
+      "claim": "71 source findings (21 doubt, 29 claims not supported, 8 atlas, 13 glean), all present in 41 rows: 36 acted on, 4 trade-offs, 1 noise.",
+      "status": "supported",
+      "evidence": "Recounted: doubt receipt has 21 numbered findings (grep); claims JSON 86 = 56 supported + 22 uncertain + 7 unsupported + 1 non-factual (29 non-supported); atlas 8 (atlas:5-12); glean 13 (glean:6-22); count-output.txt:1-4.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C29",
+      "plan_line": 81,
+      "claim": "Row R01-R41 descriptions and mappings (what each receipt finding said) match the receipts.",
+      "status": "uncertain",
+      "evidence": "Spot-checked R04 (D3, D21), R09, R13, R14, R17-R20, R24, R41 against doubt, claims, atlas, glean receipts: consistent. Not checked one by one for all 41 rows.",
+      "remedy": "verify"
+    },
+    {
+      "id": "C30",
+      "plan_line": 89,
+      "claim": "Toy draft with headings and no citations exits zero with ten checks NOT RUN.",
+      "status": "supported",
+      "evidence": "c76run:6, c76run:35 (exit code 0); ten NOT RUN rows counted in c76run:6-25.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C31",
+      "plan_line": 104,
+      "claim": "tool.call and agent.spawn are mod events, not documented settings hook events; Explore/Plan load no rules page is sourced.",
+      "status": "supported",
+      "evidence": "mods:156 (tool.call), spec1:11 (agent.spawn), glean:3 (summary-only input), research:68.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C32",
+      "plan_line": 97,
+      "claim": "The ten places = six direct plus four tension; 'impossible to obey' overstated.",
+      "status": "supported",
+      "evidence": "audit:100, audit:98 (C10 'possible; ask').",
+      "remedy": "keep"
+    },
+    {
+      "id": "C33",
+      "plan_line": 94,
+      "claim": "R14: Part A and B4 say non-fork helpers.",
+      "status": "unsupported",
+      "evidence": "Part A line 13 says 'No helper gets your memory notes or your voice style' with no 'non-fork'. Only B4 row 3 (line 196) says non-fork.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C34",
+      "plan_line": 95,
+      "claim": "The project rules page also reaches helpers.",
+      "status": "supported",
+      "evidence": "audit:9-12.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C35",
+      "plan_line": 99,
+      "claim": "Rules and causes existed before almost every draft, by file date.",
+      "status": "supported",
+      "evidence": "drafts-fail:26 (stat dates).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C36",
+      "plan_line": 93,
+      "claim": "The helper launch guard mod has one surviving mutation (tool.call catch) and gaps; labelled built with one untested catch path.",
+      "status": "supported",
+      "evidence": "check3:19 (SURVIVES), check3:24; spec1:35.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C37",
+      "plan_line": 92,
+      "claim": "The study (arXiv 2605.10039) gives no cutoff; finding is an association.",
+      "status": "supported",
+      "evidence": "research:117 (C18 'associated with'), research:129.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C38",
+      "plan_line": 86,
+      "claim": "R06/R20: a reply check on the agent's words leaked in v0.5.",
+      "status": "supported",
+      "evidence": "handoff:124 ('The approach itself leaks').",
+      "remedy": "keep"
+    },
+    {
+      "id": "C39",
+      "plan_line": 129,
+      "claim": "'ˢʳᶜ/ⁱⁿᶠ are not codes' at speech:210.",
+      "status": "supported",
+      "evidence": "speech:210.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C40",
+      "plan_line": 130,
+      "claim": "Quotes 'Ask as many questions up front as possible' and 'predicated upon the initial batch...hold those off' at speech:190.",
+      "status": "supported",
+      "evidence": "speech:190.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C41",
+      "plan_line": 131,
+      "claim": "Quote 'I don't ever want your guesses' is at no-guesses-ever memory :8; 'Neither speech nor asks holds this sentence'.",
+      "status": "unsupported",
+      "evidence": "Memory :8 holds it. But speech:220 now holds 'I don't ever want your guesses' (appended section 'Jackson's words on guesses'). The negative claim is contradicted by the file as it stands (file is 220 lines; plan recorded 216).",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C42",
+      "plan_line": 131,
+      "claim": "Nearest line in speech is 'I still don't want you to guess or think about anything' at speech:84.",
+      "status": "supported",
+      "evidence": "speech:84.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C43",
+      "plan_line": 132,
+      "claim": "'I don't care about you reporting what went wrong' at asks:45 and speech:70.",
+      "status": "supported",
+      "evidence": "asks:45, speech:70.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C44",
+      "plan_line": 133,
+      "claim": "Quote 'always alert to what goes wrong so that you dont skip them to remain as silent fails' at speech:209.",
+      "status": "supported",
+      "evidence": "speech:209.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C45",
+      "plan_line": 134,
+      "claim": "Quote 'never withhold your uncertainty' at speech:196.",
+      "status": "supported",
+      "evidence": "speech:196.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C46",
+      "plan_line": 135,
+      "claim": "Quote 'Fail closed in this instance means that if there's an issue, you bring it to my attention' with project:14.",
+      "status": "supported",
+      "evidence": "fail-closed-means-tell-jackson memory :8; project:14 ('Fail closed').",
+      "remedy": "keep"
+    },
+    {
+      "id": "C47",
+      "plan_line": 136,
+      "claim": "'If I don't understand a word, I will just call it out' at speech:203.",
+      "status": "supported",
+      "evidence": "speech:203.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C48",
+      "plan_line": 137,
+      "claim": "'do not speak to me in rule numbers' at speech:204.",
+      "status": "supported",
+      "evidence": "speech:204.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C49",
+      "plan_line": 138,
+      "claim": "'the former until i see it cutting the right things' at speech:211, about speech checkers.",
+      "status": "supported",
+      "evidence": "speech:211.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C50",
+      "plan_line": 140,
+      "claim": "The ten conflicts at audit:89-98 and their mapping to Recorded/Open items.",
+      "status": "supported",
+      "evidence": "audit:89-98; speech:97, speech:108 for conflict 7.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C51",
+      "plan_line": 161,
+      "claim": "A settings hook can match the Agent tool by name; tool list includes Agent and Workflow.",
+      "status": "supported",
+      "evidence": "hooks:1735.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C52",
+      "plan_line": 162,
+      "claim": "Exit 2 blocks; exit 1, not starting and a timeout are non-blocking unless onFailure block.",
+      "status": "supported",
+      "evidence": "hooks:783-784, hooks:873, hooks:879.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C53",
+      "plan_line": 163,
+      "claim": "onFailure exists on command and http hooks from v2.1.295; no effect on Stop and SubagentStop; build is 2.1.317.",
+      "status": "supported",
+      "evidence": "hooks:447, hooks:904, hooks:951-953, mods:2.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C54",
+      "plan_line": 164,
+      "claim": "User-level settings apply in every project, not in cloud sessions, and only after the trust dialog interactively.",
+      "status": "supported",
+      "evidence": "hooks:243, hooks:251, hooks:4175.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C55",
+      "plan_line": 165,
+      "claim": "A project setting can turn his hooks off (value left after precedence).",
+      "status": "supported",
+      "evidence": "hooks:712.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C56",
+      "plan_line": 166,
+      "claim": "Settings hooks run inside helpers with agent_id and agent_type.",
+      "status": "supported",
+      "evidence": "hooks:255.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C57",
+      "plan_line": 167,
+      "claim": "Hook input carries a session id.",
+      "status": "supported",
+      "evidence": "hooks:732.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C58",
+      "plan_line": 168,
+      "claim": "SubagentStart additionalContext can reach any agent type including Explore and Plan; it cannot block.",
+      "status": "supported",
+      "evidence": "hooks:298, hooks:2568, hooks:2572.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C59",
+      "plan_line": 169,
+      "claim": "A failed SubagentStart hook's error shows in the helper's own transcript, not the parent's.",
+      "status": "supported",
+      "evidence": "hooks:1007, hooks:1025.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C60",
+      "plan_line": 170,
+      "claim": "A hook can read a helper's report via last_assistant_message or SubagentHandback tool_input.message; internal agents have an empty type.",
+      "status": "supported",
+      "evidence": "hooks:1928, hooks:2591, hooks:2593-2595.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C61",
+      "plan_line": 171,
+      "claim": "A hook can refuse a Handback report; Claude Code tells the helper up to three times, then the helper ends without a report.",
+      "status": "supported",
+      "evidence": "hooks:1997.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C62",
+      "plan_line": 172,
+      "claim": "A stop hook can keep a helper or agent going eight consecutive continuations, then the turn ends.",
+      "status": "uncertain",
+      "evidence": "hooks:2746 and hooks:2825 document the cap in the Stop sections (turn language). hooks:2808 says Stop and SubagentStop share continue control, but no cited line states the cap for SubagentStop helpers. Plan relies on it at lines 211 and 325.",
+      "remedy": "verify"
+    },
+    {
+      "id": "C63",
+      "plan_line": 173,
+      "claim": "systemMessage is shown as a warning; terminalSequence gives a desktop alert in an interactive terminal.",
+      "status": "supported",
+      "evidence": "hooks:724, hooks:1067-1068, hooks:1094.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C64",
+      "plan_line": 174,
+      "claim": "Notification and ConfigChange drop systemMessage; terminalSequence still works on Notification.",
+      "status": "supported",
+      "evidence": "hooks:2545, hooks:2981.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C65",
+      "plan_line": 175,
+      "claim": "A hook can prompt instead of refusing (permissionDecision ask).",
+      "status": "supported",
+      "evidence": "hooks:1961.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C66",
+      "plan_line": 176,
+      "claim": "A deny holds in every permission mode.",
+      "status": "supported",
+      "evidence": "guide:972.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C67",
+      "plan_line": 177,
+      "claim": "A mod can override a blocked call when no managed settings and no Team/Enterprise login.",
+      "status": "supported",
+      "evidence": "guide:976-978.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C68",
+      "plan_line": 178,
+      "claim": "The Agent tool input table lists prompt, description, subagent_type and model only.",
+      "status": "supported",
+      "evidence": "hooks:1909-1912; table ends at 1913.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C69",
+      "plan_line": 179,
+      "claim": "The Bash if filter is best-effort, not a hard gate.",
+      "status": "supported",
+      "evidence": "hooks:434.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C70",
+      "plan_line": 180,
+      "claim": "additionalContext is capped; over the cap it is replaced by a file path and a preview.",
+      "status": "supported",
+      "evidence": "hooks:1050 (cap 10,000 chars); replacement behavior is stated at hooks:1053, three lines past the cited line.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C71",
+      "plan_line": 186,
+      "claim": "Pr1 gap: the desktop app is not named in the docs' message-channel text.",
+      "status": "uncertain",
+      "evidence": "hooks.md:13 names 'the Desktop app' as a place hooks fire. The channel sections (hooks:724, :1067-1068, :1094) do not say which message reaches Desktop. Wording 'not named' is too wide.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C72",
+      "plan_line": 187,
+      "claim": "Docs table lists no effort field, but this session's Agent tool takes one.",
+      "status": "supported",
+      "evidence": "hooks:1909-1912; the Agent tool schema in this session has an effort parameter.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C73",
+      "plan_line": 188,
+      "claim": "Docs do not name launches made by a workflow script's agent() call for PreToolUse.",
+      "status": "supported",
+      "evidence": "hooks:1735 lists Workflow only; spec1:11 names workflow agent() only for the mod event. No grep hit for PreToolUse plus agent() in hooks.md was found in read sections.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C74",
+      "plan_line": 194,
+      "claim": "Rules are context, not enforced configuration; 129 of 131 units have nothing that blocks a break; installed checks only; two installed blockers guard old rules.",
+      "status": "supported",
+      "evidence": "research:100-102, audit:108-113, audit:20, audit:110.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C75",
+      "plan_line": 195,
+      "claim": "19 duplicate clusters; 10 conflicts; docs say Claude may pick one arbitrarily; the one Claude Code test found no effect of contradictions on one easy rule.",
+      "status": "supported",
+      "evidence": "audit:81, audit:100, research:51, research:117.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C76",
+      "plan_line": 196,
+      "claim": "Helpers: fresh window; Explore and Plan load no rules page; memory and style do not reach non-fork helpers; project page and main rules page do.",
+      "status": "supported",
+      "evidence": "research:68, research:70, audit:9-15, mods:177.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C77",
+      "plan_line": 197,
+      "claim": "Compliance fell about 5.6 percent in odds per function written; one easy rule; nothing tested as a fix.",
+      "status": "supported",
+      "evidence": "research:117, research:129, research:131.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C78",
+      "plan_line": 198,
+      "claim": "1,101 findings; per-review counts barely fall by round; 313 of 345 later findings repeat a kind vs about 272 by chance.",
+      "status": "supported",
+      "evidence": "drafts-fail:7-9. drafts-fail:7 itself marks the 1,101 as helper reports (inference).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C79",
+      "plan_line": 199,
+      "claim": "No code point ensures a semantic speech rule; one checker 3 of 5 with 2 of 25 false alarms, the other 4 of 5 with 19 of 25.",
+      "status": "supported",
+      "evidence": "mods:99-101, mods:184. drafts-fail:13 (also cited) does not speak to speech rules.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C80",
+      "plan_line": 209,
+      "claim": "Effort is not checkable from a settings hook (hooks:1909-1912), so it stays a reminder unless Pr2 finds the field.",
+      "status": "uncertain",
+      "evidence": "The docs table is silent on effort, which is absence of evidence, not proof; this session's Agent tool has an effort field; plan hedges with Pr2 here but B6 row 27 (line 303) says 'not visible'.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C81",
+      "plan_line": 209,
+      "claim": "The built mod covers effort only where loaded; its tool.call catch path is untested.",
+      "status": "supported",
+      "evidence": "spec1:7, spec1:21, check3:19, check3:24.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C82",
+      "plan_line": 210,
+      "claim": "Handback report check: deny up to three times, then the helper ends and a note is returned.",
+      "status": "supported",
+      "evidence": "hooks:1997.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C83",
+      "plan_line": 211,
+      "claim": "SubagentStop matcher .+ skips internal agents with an empty type; a block keeps the helper going; onFailure has no effect here.",
+      "status": "supported",
+      "evidence": "hooks:2595, hooks:2618, hooks:953. (Eight-block cap: see eight-continuation claim.)",
+      "remedy": "keep"
+    },
+    {
+      "id": "C84",
+      "plan_line": 212,
+      "claim": "SubagentStart statements should be plain factual text.",
+      "status": "supported",
+      "evidence": "hooks:1148.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C85",
+      "plan_line": 213,
+      "claim": "SessionStart compact matcher re-injects context after compaction.",
+      "status": "supported",
+      "evidence": "hooks:294; research:60.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C86",
+      "plan_line": 216,
+      "claim": "The three-part return shape is 'taken from his words' (sources as path+line, address, or command with exit code at speech:80).",
+      "status": "uncertain",
+      "evidence": "speech:80, speech:73, speech:196 support sourcing, telling failures and uncertainty. 'command with its exit code' is the plan's own definition, not in speech:80.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C87",
+      "plan_line": 222,
+      "claim": "Intended refusal exits zero with a deny decision; any other exit code is a failure.",
+      "status": "supported",
+      "evidence": "hooks:944 (other than 0 or 2 is a failure; JSON decisions need exit 0), hooks:1961 (deny). hooks:969 is about warn vs crash, adjacent.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C88",
+      "plan_line": 224,
+      "claim": "Wrapper with onFailure block makes a start failure or a timeout block.",
+      "status": "supported",
+      "evidence": "hooks:904, hooks:879, hooks:932-937.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C89",
+      "plan_line": 225,
+      "claim": "If the wrapper cannot start, his only view is the hook-error notice in the transcript.",
+      "status": "supported",
+      "evidence": "hooks:784, hooks:932-937.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C90",
+      "plan_line": 242,
+      "claim": "The draft script counts only .md receipts in checks/.",
+      "status": "supported",
+      "evidence": "script:509.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C91",
+      "plan_line": 245,
+      "claim": "The stop-at-three rule is the plans-three-drafts-max note, quoted at drafts-fail:57.",
+      "status": "supported",
+      "evidence": "drafts-fail:57; memory plans-three-drafts-max :8.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C92",
+      "plan_line": 254,
+      "claim": "Resume: SubagentStart fires on resume but cannot block.",
+      "status": "supported",
+      "evidence": "hooks:2549, hooks:2568.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C93",
+      "plan_line": 253,
+      "claim": "Settings hooks run in helpers, so a launch inside a helper is covered.",
+      "status": "supported",
+      "evidence": "hooks:255.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C94",
+      "plan_line": 256,
+      "claim": "Forked skills have no hook point.",
+      "status": "supported",
+      "evidence": "spec1:25.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C95",
+      "plan_line": 259,
+      "claim": "Cloud session and untrusted folder: hooks not run.",
+      "status": "supported",
+      "evidence": "hooks:251, hooks:4175.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C96",
+      "plan_line": 264,
+      "claim": "The wrapper can record the helper agent id from SubagentStop.",
+      "status": "supported",
+      "evidence": "hooks:2591.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C97",
+      "plan_line": 268,
+      "claim": "Docs name built-in tools 'such as', so an allow list cannot be completed; the one study tested one easy rule and no fix.",
+      "status": "supported",
+      "evidence": "hooks:1735, hooks:434, research:117, research:129.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C98",
+      "plan_line": 269,
+      "claim": "Remaining mitigations: small pieces and fresh helper windows (research:108-109).",
+      "status": "uncertain",
+      "evidence": "research:108-109 (C9, C10) say sessions and helpers start with fresh windows; they do not mention small pieces. Closest is research:126 (C27).",
+      "remedy": "source"
+    },
+    {
+      "id": "C99",
+      "plan_line": 273,
+      "claim": "Row numbers refer to the table in asks (asks:13-43, asks:45).",
+      "status": "uncertain",
+      "evidence": "Rows 1-29 sit at asks:13-41; asks:43 is the 'Added' header; row 30 is asks:45. Range overstated by two lines.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C100",
+      "plan_line": 289,
+      "claim": "He asked that the skill check not be a hook.",
+      "status": "supported",
+      "evidence": "audit:115.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C101",
+      "plan_line": 290,
+      "claim": "The draft script checks each self-made (mine) tag has a question; unmarked choices are not caught.",
+      "status": "supported",
+      "evidence": "script:317-337 (M1 loop); drafts-fail:72.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C102",
+      "plan_line": 292,
+      "claim": "The script refuses a draft whose status says checked without a newer receipt; it does not check a separate agent made it.",
+      "status": "supported",
+      "evidence": "script:524-533.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C103",
+      "plan_line": 300,
+      "claim": "A path-exists check is mechanical (speech:51).",
+      "status": "supported",
+      "evidence": "speech:51.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C104",
+      "plan_line": 303,
+      "claim": "Effort is not visible to a settings hook (hooks:1909-1912), so pending Pr2.",
+      "status": "uncertain",
+      "evidence": "Same gap as the effort claim at line 209: docs table is silent; live Agent tool has an effort field; visibility to a hook is untested.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C105",
+      "plan_line": 308,
+      "claim": "30 rows: 0 fully enforced, 6 in part, 9 reminders, 15 not covered.",
+      "status": "supported",
+      "evidence": "Hand recount of B6 table; count-output.txt:5.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C106",
+      "plan_line": 316,
+      "claim": "Hooks list command exists to inspect configured hooks.",
+      "status": "supported",
+      "evidence": "hooks:702.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C107",
+      "plan_line": 326,
+      "claim": "Existing notifier hooks fire for an unseen Opus prompt.",
+      "status": "supported",
+      "evidence": "audit:28-37 lists the notifier hooks incl. PermissionRequest at audit:33. Whether it reaches him is Pr1.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C108",
+      "plan_line": 325,
+      "claim": "Report-check loops end after three denials on Handback and eight blocks on SubagentStop.",
+      "status": "uncertain",
+      "evidence": "Three: hooks:1997 supported. Eight on SubagentStop: same gap as the eight-continuation claim.",
+      "remedy": "verify"
+    },
+    {
+      "id": "C109",
+      "plan_line": 393,
+      "claim": "B10: (147+31) of 1,012 first-time = about one in six.",
+      "status": "supported",
+      "evidence": "drafts-fail:40, :45, :51; arithmetic 17.6%.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C110",
+      "plan_line": 429,
+      "claim": "Line counts from wc: speech (216) and the other listed files.",
+      "status": "uncertain",
+      "evidence": "wc this session: speech-rules-from-record.md is 220 lines (plan says 216); every other listed count matches (v1 357, doubt 172, claims 37, claims json 692, atlas 14, glean 22, asks 45, handoff 179, project 23, audit 149, research 140, mods 212, drafts-fail 207, spec1 39, check3 62, script 674, hooks 4244, guide 1080). File changed after reading or count wrong.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C111",
+      "plan_line": 429,
+      "claim": "Reading-depth statement: which line ranges of hooks.md and hooks-guide.md were read, and that the listed files were read in full.",
+      "status": "uncertain",
+      "evidence": "Not checkable from the evidence set; this is a statement about process.",
+      "remedy": "verify"
+    },
+    {
+      "id": "C112",
+      "plan_line": 5,
+      "claim": "Nothing in settings, rules or memory has been changed by this file; version 1 is saved unchanged.",
+      "status": "uncertain",
+      "evidence": "v1 exists (357 lines); that it is unchanged and that nothing else changed cannot be shown from the cited files.",
+      "remedy": "verify"
+    },
+    {
+      "id": "C113",
+      "plan_line": 441,
+      "claim": "Confidence: voice style says give a confidence level; the 4 Nov note says no confidence guess or recommendation; all three 'read this session'.",
+      "status": "uncertain",
+      "evidence": "Content matches: jackson-voice.md:17, interview-format memory (override at :18), speech:196. But B0's read list omits jackson-voice.md and interview-format; 'read this session' conflicts with B0.",
+      "remedy": "source"
+    },
+    {
+      "id": "C114",
+      "plan_line": 446,
+      "claim": "Bigger helper models: one note needs a yes for above Sonnet; another allows the strongest model for hard checks with no asking step; his quote.",
+      "status": "supported",
+      "evidence": "helpers-sonnet-or-haiku memory :11, :13; orchestrate-dont-do-hard-work memory :18; audit:92.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C115",
+      "plan_line": 452,
+      "claim": "Main rules page names a team lead as final word on old team's code and points nine times to an old Rubrix rules file; two notes say that team is gone and Rubrix not to be built on.",
+      "status": "supported",
+      "evidence": "global CLAUDE.md TL Authority line (read); audit:76 (9 pointer lines), team-is-kitt memory :17, rubrix-deprecated-for-battery memory :13, audit:93. Marked 'read this session' though global CLAUDE.md is not in B0's read list.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C116",
+      "plan_line": 458,
+      "claim": "Four installed checks belong to Rubrix: two-word block, follow-up-without-fix block, length log, old-repo edit block.",
+      "status": "supported",
+      "evidence": "audit:29-31, audit:35, audit:123.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C117",
+      "plan_line": 464,
+      "claim": "A rule says end every message with 'Questions for you', even to say none; other notes say fewest words, no filler.",
+      "status": "supported",
+      "evidence": "battery-harness AGENTS.md:87 (read), audit:96; talk-simply memory; project:19.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C118",
+      "plan_line": 470,
+      "claim": "Project page sends 'check' to the teaching skill and also says 'check' means an independent audit with a receipt.",
+      "status": "supported",
+      "evidence": "project:7, project:23.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C119",
+      "plan_line": 476,
+      "claim": "Main rules page and project page reach helpers except two kinds; memory notes and voice style reach none.",
+      "status": "uncertain",
+      "evidence": "audit:9-15 supports the first half; 'voice style reaches none' ignores forks (audit:15, mods:177).",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C120",
+      "plan_line": 488,
+      "claim": "The three-draft rule was written for plans; the ledger is a record.",
+      "status": "supported",
+      "evidence": "drafts-fail:57 (marked inference there), plans-three-drafts-max memory :8.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C121",
+      "plan_line": 500,
+      "claim": "The audit found four stale items: two dead pointers, two dead memory links, twelve backup copies, middle name in living memory files.",
+      "status": "supported",
+      "evidence": "audit:125 (S5), :126 (S6), :129 (S9), :124 (S4).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C122",
+      "plan_line": 506,
+      "claim": "He chose watch-only for speech checkers; whether it applies to launch/review checks is not recorded.",
+      "status": "supported",
+      "evidence": "speech:211; absence of a record for launch checks (no hit in speech or asks).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C123",
+      "plan_line": 441,
+      "claim": "'(read this session)' marks in the Open section, for files AGENTS.md, global CLAUDE.md, jackson-voice.md, settings.json hooks.",
+      "status": "uncertain",
+      "evidence": "B0's reading list names none of these; the content was available through audit:9-15, audit:29-37, audit:89-98. Content I checked matches; the 'read' claim does not match B0.",
+      "remedy": "source"
+    }
+  ]
+}

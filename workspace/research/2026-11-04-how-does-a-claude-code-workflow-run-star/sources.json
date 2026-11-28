@@ -1,0 +1,52 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/agent-sdk/typescript.md",
+  "time": "2026-11-04T19:41:17",
+  "content_type": "text/markdown",
+  "bytes": 331024,
+  "sha256": "6aa043a1651aae557d4420530618e5c1c32a7a52b9cfea7d3c7712b991713eae",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/workflows.md",
+  "time": "2026-11-04T19:41:17",
+  "content_type": "text/markdown",
+  "bytes": 43672,
+  "sha256": "b940968734f59d5e7f3b58c9513d1b90c69c9a429436eadf6b9d1d95873bf4c5",
+  "saved_as": "sources/s2.txt"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/llms.txt",
+  "time": "2026-11-04T19:41:31",
+  "content_type": "text/plain",
+  "bytes": 63679,
+  "sha256": "173e13fd948351b8541918d56e7d0fa6ac931ff2c2b5dbf9b1c231cf11e1024f",
+  "saved_as": "sources/s3.txt"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/agents.md",
+  "time": "2026-11-04T19:41:37",
+  "content_type": "text/markdown",
+  "bytes": 9383,
+  "sha256": "de72ed10bf4598b409997457f9c8d3c8402751488eb1d5c897339ef0d51c1ea4",
+  "saved_as": "sources/s4.txt"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/claude-directory.md",
+  "time": "2026-11-04T19:41:37",
+  "content_type": "text/markdown",
+  "bytes": 32033,
+  "sha256": "9880e3f6486d03d0ded58c3eb6f82655cc5eee554f029f59169d182df0af8d04",
+  "saved_as": "sources/s5.txt"
+ }
+]

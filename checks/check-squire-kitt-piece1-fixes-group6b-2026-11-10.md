@@ -1,0 +1,19 @@
+Verdict: FAIL
+
+Scope: changes t6d, t6e, t6f. Backups in /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.10.26-02.26.22.615-refine-squire-kitt-prompt/backups/. Checker: fresh, read-only, no git.
+
+## Checked and correct (opened this session)
+- Diffs (diff of consecutive backups): t6d changes line 21 only; t6e changes line 25 only; t6f changes line 27 only. One line each, nothing else touched.
+- t6d renames "scope check" to "team-list check". Grep of the live piece file for "scope check|team-list check" gives one hit, piece-1-goal-sources.md:21 (the new name). No other piece-*.md file has either term. The only "scope check" hits are in review-1.json (lines 54, 190, 205, 420, 550), which is review history quoting the old name; nothing breaks.
+- t6e quote "One decision per file in this folder, numbered" is exact: docs/adr/README.md line 3 (pv-engineering/squire-dashboard/docs/adr/README.md).
+- t6f "README.md line 8" is the Refresh line: squire-dashboard/README.md line 8 reads "3. Press **Refresh** on the page to update it. Stop the server with Ctrl-C."
+- MDN source text exists in the saved copy (research/2026-11-10-plain-definitions-cache-mdn-confluence-s/record.md Q1; sources/s1.html line 1539): "A cache (web cache or HTTP cache) is a component that stores HTTP responses temporarily so that it can be used for subsequent HTTP requests as long as it meets certain conditions." Address https://developer.mozilla.org/en-US/docs/Glossary/Cache (sources.json).
+
+## Blocking
+1. t6d explanation is unsourced and may be wrong. The added text "(the check that the config's team list matches these seven names; a name used only in this prompt)" has no source: record.md line 9 says "Quotes file / scope check: not searched on purpose (names made up in the prompt)". The text also conflicts with itself: the config group has eight entries and the check "expects only Stuart Will to be missing", so the config list does not "match these seven names". Fix: write only what the author or Jackson's record says the check does, quoted and cited (or mark it "(mine)" and ask Jackson to define the check); drop "matches these seven names" unless a source says so.
+2. t6f cache wording claims more than MDN. "temporarily keeps responses already received so they can be reused": MDN says "stores HTTP responses temporarily so that it can be used for subsequent HTTP requests as long as it meets certain conditions". "already received" is not in MDN; "responses ... can be reused" drops "HTTP", "subsequent requests" and "certain conditions". Fix: use "a cache stores HTTP responses temporarily so they can be used for later HTTP requests when conditions are met" (record.md C1) and cite MDN Glossary/Cache.
+3. t6f "the code behind Squire's Refresh button, README.md line 8" claims more than the source. README line 8 only says to press Refresh on the page to update it; it does not say any "code" or "handler" sits behind the button. Also "README.md" is ambiguous (several READMEs exist). Fix: say "the Refresh button (squire-dashboard/README.md line 8: 'Press **Refresh** on the page to update it')" and drop "the code behind", or cite a file that names the handler.
+4. t6e "an ADR, a decision record" is not in the cited line. docs/adr/README.md line 3 never expands "ADR" (the file title is "Squire decisions: index"; line 3 begins "One decision per file in this folder, numbered"). Fix: quote only "One decision per file in this folder, numbered" as the explanation, or cite a source that expands ADR (adr.github.io, which line 3 names, opened this session).
+
+## Non-blocking
+- Each of the three changes puts explanation in a parenthetical inside a long sentence; splitting into a short sentence would read plainer. Fix: after the sourced wording is settled, move the parenthetical into its own sentence.

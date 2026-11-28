@@ -1,0 +1,30 @@
+--- released/planning-model.json
++++ checkpoint-correction-continuation/planning-model.json
+@@ -532,11 +532,7 @@
+         "SPEC_REVIEW",
+         "CLIENT_SPEC"
+       ],
+-      "checkpoint_correction": [
+-        "REPRO_AUTH",
+-        "REPRODUCE",
+-        "DRAFT_PLAN"
+-      ],
++      "checkpoint_correction": [],
+       "plan": [
+         "REVIEW_HOLD",
+         "REVIEW",
+--- released/planning-flow-walkthrough.html
++++ checkpoint-correction-continuation/planning-flow-walkthrough.html
+@@ -540,11 +540,7 @@
+         "SPEC_REVIEW",
+         "CLIENT_SPEC"
+       ],
+-      "checkpoint_correction": [
+-        "REPRO_AUTH",
+-        "REPRODUCE",
+-        "DRAFT_PLAN"
+-      ],
++      "checkpoint_correction": [],
+       "plan": [
+         "REVIEW_HOLD",
+         "REVIEW",

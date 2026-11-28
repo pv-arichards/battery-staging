@@ -1,0 +1,147 @@
+{
+  "read_scope": "Only assigned source contract, required baseline/applicable testing skill bodies, four allowed target sources, and this author own files. No reviewer reports, supplementary findings, validation history, candidates, remedy paragraphs, or other agents scratch opened.",
+  "read_inventory": [
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "sha256": "d7d53629a789affdc7e886bfb24ffca46bba6fe05082b5531d1f246088913f4b",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "sha256": "2736adccb390298b5390e49547cfb7ae163a48399d125a7e6bd4d5b19e31d1b1",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/agents/2026-11-11-client-directions.md",
+      "sha256": "cfa3107928466a169e354a20d36ac23fb671e9999292b3ea26a6ef04e5588f02",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/agents/agent-help-work-contract.md",
+      "sha256": "e6b4cacaa1be77447d7d4a55954ed15ccb7b3f3b7b4a458e2ec93dbd22a43c58",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md",
+      "sha256": "b9d05b4259c14550bbffbaafd8201492129926d37ede716db352c6e4f91b404d",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/context-engineering/SKILL.md",
+      "sha256": "5ee2929d3aded01587aa24fc9907693c8820f87f807ea0c52a263af718b62d0b",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/constraint-driven-development/SKILL.md",
+      "sha256": "5a690018d415fa972d1ecc85aed943a4f86b0d3c2305eea84f286ff391422008",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/doubt-driven-development/SKILL.md",
+      "sha256": "7a7d53d9d2b93ca7af8d882718753dc7887716f143e7937ecbc381f26416bda7",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/wayfinder/SKILL.md",
+      "sha256": "0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/planning-and-task-breakdown/SKILL.md",
+      "sha256": "ed0f90cc5951ddd4bcab7f871f64efec93a49af9279ef93bc470da77ad8da3f7",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/incremental-implementation/SKILL.md",
+      "sha256": "df66536610071727feae1ca95f3c391c248ad828041750ccd3699cce763aa00b",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/sequential-thinking/SKILL.md",
+      "sha256": "6fd918ff1fc8eb8685a09a186855cb5d26d90402eeecd9ffd2a0bbe6d387768e",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/performance-optimization/SKILL.md",
+      "sha256": "82af71540457cf853893685211f64509cd1e781c0de09d0186f16960f2d6eeba",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/karpathy-guidelines/SKILL.md",
+      "sha256": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/code-simplification/SKILL.md",
+      "sha256": "e13b433345e6bf425c3625442ac1b3507b371c18d7ea3e3db822da7a7f742a29",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/interview-me/SKILL.md",
+      "sha256": "ace4b675999bb504593d572e0f73f3d7e803ad6fddf318445598c82c11939db2",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/grilling/SKILL.md",
+      "sha256": "5ba5727ce698e1e35bb85683ef0a534caa48a2cb9059f51a9b40642a87772e85",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/using-superpowers/SKILL.md",
+      "sha256": "316e29381219adf0cac62190c67aeabf427d6e6e5f2735541d502b3d339be7aa",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/test-driven-development/SKILL.md",
+      "sha256": "8fcaa57cf445ca6111fd20d2321bcfc0f424db7cfe526836db7b9bf8828fee39",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/code-review-and-quality/SKILL.md",
+      "sha256": "a47551daf26e3cc5670f5286f9e4850c2fc662d5ba08b86eee895254f3851797",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/.codex/plugins/cache/openai-curated-remote/codex-dev-workflows/0.4.2/skills/feature-testing/SKILL.md",
+      "sha256": "95bf9b4817925462704b38f93b6a33c0c6ada11a165253a82eb21e86b0b9a83a",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/.codex/plugins/cache/openai-curated-remote/codex-engineering-guardrails/1.1.1/skills/code-verification/SKILL.md",
+      "sha256": "4aab85003f547ac6e1ee12e3ceb3f89d5744af56f3b22a3643e545007474fc87",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    },
+    {
+      "path": "/Users/andre.richardson/.codex/plugins/cache/openai-curated-remote/codex-engineering-guardrails/1.1.1/skills/code-verification/references/verification-matrix.md",
+      "sha256": "81c8db337f17078a3985875822508cdc24ed568824fe3d9ddeb4ab0cb8cc5675",
+      "depth": "full; truncated displays re-read in smaller ranges"
+    }
+  ],
+  "target_inventory_at_execution": {
+    "planning-model.json": "d5f2e92be1f10ab3b60bff3f07a808455b6b273ea64c1b119113839e668eee27",
+    "planning-flow-walkthrough.html": "e4b6296b73375166a3d8ff61807921535d3cf7de6fa1d774e26a38cb10031292",
+    "check-planning-model.py": "646f1f6083fb569b08bae754e36c641a41ac9e06d15b13f2da6f40e053d5e90e",
+    "check-planning-html-reducer.js": "3ed77c7b5e17251243729e136c1917b6957622cd3439fc3eef47b5e56497cb2a"
+  },
+  "test_inventory": {
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a"
+  },
+  "receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-original-red-explicit-fixtures-20261111.json",
+  "scope_limits": [
+    "genuine authority or actor/artifact binding",
+    "browser/DOM interaction",
+    "real recorder and validator reproduction",
+    "host enforcement",
+    "complete workflow coverage",
+    "formal review train clearance",
+    "Sound",
+    "native implementation permission"
+  ],
+  "superseded_test_inventory": {
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py": "35be2eb30e41a542869a0040c90a3861de92dafd27fe32f94f07778192727ffb",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a"
+  },
+  "prior_test_snapshot": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-pre-explicit-fixtures-20261111.py",
+  "all_baseline_case_results_and_traces_identical_after_fixture_isolation": true
+}

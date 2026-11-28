@@ -1,0 +1,45 @@
+=== GROUP 11: redo with the REAL helper fixture (session R2, agent a0f88e16a4149a732, agent_type probe-helper)
+READ_HELPER keys: ['agent_id', 'agent_type', 'cwd', 'effort', 'hook_event_name', 'permission_mode', 'prompt_id', 'scratchpad_dir', 'session_id', 'tool_input', 'tool_name', 'tool_use_id', 'transcript_path']
+[H0] input: real helper Read (R2); main recorded, helper not
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[H1] input: SAME real helper event with only the agent_id key removed (agent_type still present)
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[H2] input: helper event with agent_id and agent_type both removed
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[H3] input: helper's PostToolUse(Skill) arrives WITHOUT agent_id (agent_type present); then MAIN thread Read
+    cmd: record.py; python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY (main never loaded) | BROKE RULE
+
+H4 SubagentStart with agent_id key missing -> (0, '{"fail_closed": true, "message": "record.py could not credit preloaded skills: KeyError: \'agent_id\'"}', '')
+[H5] input: after H4: helper Read
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY (no credit) | rule held
+
+=== 10b redo: built-in/other helper shadowed by a same-name file in cwd/.claude/agents (session R2)
+[H6] input: SubagentStart for built-in 'general-purpose' (file of that name exists in cwd); helper never called Skill
+    cmd: record.py(SubagentStart); python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY (helper never loaded the skill) | BROKE RULE
+
+=== extra: Skill allow-list vs required when the Skill call itself is refused elsewhere; fixture sanity
+[E1] input: real PreToolUse Skill (R1)
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[E2] input: real PreToolUse Agent from main (R2), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY (Agent not in allow list; helper can't be spawned before skill loaded) | rule held
+

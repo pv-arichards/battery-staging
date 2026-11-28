@@ -1,0 +1,510 @@
+{
+  "status": "FICTIONAL ABSTRACT MODEL \u2014 NOT REAL APPROVAL OR PROOF",
+  "initial": "SPECIFY",
+  "facts": {
+    "spec_package": {
+      "label": "Inspectable spec/model package available",
+      "source": "Latest rejection: spec, diagram, working model, verification",
+      "kind": "evidence"
+    },
+    "sound_client": {
+      "label": "Fictional Jackson approval of complete Sound standard",
+      "source": "SPEC: client-defined Sound; full checklist rejected in real record",
+      "kind": "client_decision"
+    },
+    "repro_authority": {
+      "label": "Fictional separate isolated-test authorization",
+      "source": "SPEC: Sound criterion 1",
+      "kind": "client_decision"
+    },
+    "real_chain": {
+      "label": "Fictional real recorder and validator exercised; stand-ins disclosed",
+      "source": "SPEC: Sound criterion 2",
+      "kind": "evidence"
+    },
+    "fresh_failure": {
+      "label": "Fictional fresh failure observed for intended reason",
+      "source": "SPEC: Sound criterion 1; actual current result",
+      "kind": "evidence"
+    },
+    "separate_authors": {
+      "label": "Fictional separate test and repair-plan authors",
+      "source": "SPEC: Sound criterion 4",
+      "kind": "evidence"
+    },
+    "expected_checked": {
+      "label": "Fictional independently checked expected outcomes",
+      "source": "SPEC: Sound criterion 4",
+      "kind": "evidence"
+    },
+    "review_route": {
+      "label": "Fictional required review route verified and authorized",
+      "source": "SPEC: Skills to address; actual route unresolved",
+      "kind": "evidence"
+    },
+    "review_pass": {
+      "label": "Fictional required independent review passes on current artifact",
+      "source": "SPEC: correction/resumption; review route hold",
+      "kind": "evidence"
+    },
+    "plan_client": {
+      "label": "Fictional Jackson plan approval",
+      "source": "SPEC: client authority; separate implementation permission",
+      "kind": "client_decision"
+    },
+    "checked_correction": {
+      "label": "Fictional clear checked correction already given",
+      "source": "SPEC: confirmed takeover trigger",
+      "kind": "history"
+    },
+    "repeat_error": {
+      "label": "Fictional same error repeated; trigger unresolved until checked takeover solution",
+      "source": "SPEC: confirmed takeover trigger",
+      "kind": "history"
+    },
+    "restart_client": {
+      "label": "Fictional explicit restart decision after cancellation",
+      "source": "Client authority; prior diagram cancellation boundary",
+      "kind": "client_decision"
+    },
+    "state_reconciled": {
+      "label": "Fictional canonical state and permissions reconciled",
+      "source": "SPEC: current spec/plan; Battery handoff requirements",
+      "kind": "evidence"
+    },
+    "model_validation": {
+      "label": "Fictional source/model checks complete with no unresolved required evidence",
+      "source": "Latest rejection: kick, test, verify; Battery AGENTS sign off before present",
+      "kind": "evidence"
+    },
+    "spec_review_pass": {
+      "label": "Fictional required formal specification review passes on current artifact",
+      "source": "Battery AGENTS: plans pass review; sign off before present; route currently unresolved",
+      "kind": "evidence"
+    },
+    "spec_client": {
+      "label": "Fictional Jackson approval of relevant specification",
+      "source": "spec-driven-development: human specification approval before planning",
+      "kind": "client_decision"
+    },
+    "authority_applicable": {
+      "label": "Fictional exact canonical decisions checked as applicable to current scope/artifacts",
+      "source": "SPEC: current approved requirements and authority; no stale approval reuse",
+      "kind": "evidence"
+    },
+    "repeat_recorded": {
+      "label": "Fictional repeated-error incident retained after resolution",
+      "source": "SPEC: takeover trigger; current state and recovery record",
+      "kind": "history"
+    },
+    "takeover_specification": {
+      "label": "Fictional pending takeover concerns specification work",
+      "source": "SPEC: correction and independent re-review of affected work",
+      "kind": "history"
+    },
+    "takeover_pending": {
+      "label": "Fictional mandatory takeover pending; interruption cannot clear it",
+      "source": "SPEC: confirmed takeover trigger; recovery preserves unfinished work and stops",
+      "kind": "history"
+    }
+  },
+  "edges": [
+    {
+      "from": "SPECIFY",
+      "event": "present_spec",
+      "to": "SPEC_REVIEW_HOLD",
+      "requires": [
+        "spec_package",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "SPEC_REVIEW_HOLD",
+      "event": "advance",
+      "to": "SPEC_REVIEW",
+      "requires": [
+        "review_route"
+      ]
+    },
+    {
+      "from": "SPEC_REVIEW",
+      "event": "advance",
+      "to": "CLIENT_SPEC",
+      "requires": [
+        "review_route",
+        "spec_review_pass"
+      ]
+    },
+    {
+      "from": "SPEC_REVIEW",
+      "event": "correct",
+      "to": "SPECIFY",
+      "requires": [],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "CLIENT_SPEC",
+      "event": "advance",
+      "to": "REPRO_AUTH",
+      "requires": [
+        "sound_client",
+        "spec_client"
+      ]
+    },
+    {
+      "from": "REPRO_AUTH",
+      "event": "advance",
+      "to": "REPRODUCE",
+      "requires": [
+        "sound_client",
+        "repro_authority"
+      ]
+    },
+    {
+      "from": "REPRODUCE",
+      "event": "advance",
+      "to": "DRAFT_PLAN",
+      "requires": [
+        "sound_client",
+        "repro_authority",
+        "real_chain",
+        "fresh_failure"
+      ]
+    },
+    {
+      "from": "DRAFT_PLAN",
+      "event": "advance",
+      "to": "REVIEW_HOLD",
+      "requires": [
+        "separate_authors",
+        "expected_checked"
+      ]
+    },
+    {
+      "from": "REVIEW_HOLD",
+      "event": "advance",
+      "to": "REVIEW",
+      "requires": [
+        "review_route"
+      ]
+    },
+    {
+      "from": "REVIEW",
+      "event": "advance",
+      "to": "CLIENT_PLAN",
+      "requires": [
+        "review_route",
+        "review_pass"
+      ]
+    },
+    {
+      "from": "REVIEW",
+      "event": "correct",
+      "to": "CORRECT",
+      "requires": [],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "CORRECT",
+      "event": "corrected",
+      "to": "REVIEW_HOLD",
+      "requires": [
+        "checked_correction"
+      ],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "CORRECT",
+      "event": "takeover",
+      "to": "TAKEOVER",
+      "requires": [
+        "checked_correction",
+        "repeat_error"
+      ],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ]
+    },
+    {
+      "from": "TAKEOVER",
+      "event": "corrected",
+      "to": "REVIEW_HOLD",
+      "requires": [
+        "checked_correction"
+      ],
+      "invalidate": [
+        "review_pass",
+        "spec_review_pass",
+        "model_validation"
+      ],
+      "to_by_fact": {
+        "fact": "takeover_specification",
+        "true": "SPECIFY",
+        "false": "REVIEW_HOLD"
+      },
+      "set": {
+        "repeat_error": false,
+        "takeover_pending": false,
+        "repeat_recorded": true
+      }
+    },
+    {
+      "from": "CLIENT_PLAN",
+      "event": "advance",
+      "to": "IMPLEMENTATION_HOLD",
+      "requires": [
+        "plan_client"
+      ]
+    },
+    {
+      "from": "CLIENT_SPEC",
+      "event": "revise",
+      "to": "RECONSTRUCT",
+      "requires": [],
+      "invalidate_evidence": true
+    },
+    {
+      "from": "CLIENT_PLAN",
+      "event": "revise",
+      "to": "RECONSTRUCT",
+      "requires": [],
+      "invalidate_evidence": true
+    },
+    {
+      "from": "HOLD",
+      "event": "resume",
+      "to": "RECONSTRUCT",
+      "requires": []
+    },
+    {
+      "from": "CANCELLED",
+      "event": "restart",
+      "to": "RECONSTRUCT",
+      "requires": [
+        "restart_client"
+      ]
+    },
+    {
+      "from": "RECONSTRUCT",
+      "event": "reconciled",
+      "to": "SPECIFY",
+      "requires": [
+        "state_reconciled",
+        "authority_applicable"
+      ]
+    }
+  ],
+  "global_events": {
+    "cancel": {
+      "to": "CANCELLED",
+      "invalidate_evidence": true,
+      "reset_scoped_decisions": [
+        "restart_client"
+      ]
+    },
+    "changed": {
+      "to": "RECONSTRUCT",
+      "invalidate_evidence": true
+    },
+    "compact": {
+      "to": "RECONSTRUCT",
+      "invalidate_evidence": true
+    },
+    "hold": {
+      "to": "HOLD"
+    },
+    "report": {
+      "to": null
+    }
+  },
+  "phase_requires": {
+    "SPEC_REVIEW_HOLD": [
+      "spec_package",
+      "model_validation"
+    ],
+    "SPEC_REVIEW": [
+      "spec_package",
+      "model_validation",
+      "review_route"
+    ],
+    "CLIENT_SPEC": [
+      "spec_package",
+      "model_validation",
+      "review_route",
+      "spec_review_pass"
+    ],
+    "REPRO_AUTH": [
+      "spec_package",
+      "model_validation",
+      "review_route",
+      "spec_review_pass",
+      "sound_client",
+      "spec_client"
+    ],
+    "REPRODUCE": [
+      "spec_package",
+      "model_validation",
+      "review_route",
+      "spec_review_pass",
+      "sound_client",
+      "spec_client",
+      "repro_authority"
+    ],
+    "DRAFT_PLAN": [
+      "spec_package",
+      "model_validation",
+      "review_route",
+      "spec_review_pass",
+      "sound_client",
+      "spec_client",
+      "repro_authority",
+      "real_chain",
+      "fresh_failure"
+    ],
+    "REVIEW_HOLD": [
+      "spec_package",
+      "model_validation",
+      "review_route",
+      "spec_review_pass",
+      "sound_client",
+      "spec_client",
+      "repro_authority",
+      "real_chain",
+      "fresh_failure",
+      "separate_authors",
+      "expected_checked"
+    ],
+    "REVIEW": [
+      "spec_package",
+      "model_validation",
+      "review_route",
+      "spec_review_pass",
+      "sound_client",
+      "spec_client",
+      "repro_authority",
+      "real_chain",
+      "fresh_failure",
+      "separate_authors",
+      "expected_checked"
+    ],
+    "CLIENT_PLAN": [
+      "spec_package",
+      "model_validation",
+      "review_route",
+      "spec_review_pass",
+      "sound_client",
+      "spec_client",
+      "repro_authority",
+      "real_chain",
+      "fresh_failure",
+      "separate_authors",
+      "expected_checked",
+      "review_pass"
+    ],
+    "IMPLEMENTATION_HOLD": [
+      "spec_package",
+      "model_validation",
+      "review_route",
+      "spec_review_pass",
+      "sound_client",
+      "spec_client",
+      "repro_authority",
+      "real_chain",
+      "fresh_failure",
+      "separate_authors",
+      "expected_checked",
+      "review_pass",
+      "plan_client"
+    ]
+  },
+  "dependent_evidence": {
+    "spec_package": [
+      "model_validation",
+      "spec_review_pass",
+      "real_chain",
+      "fresh_failure",
+      "expected_checked",
+      "review_pass"
+    ],
+    "model_validation": [
+      "spec_review_pass",
+      "review_pass"
+    ],
+    "review_route": [
+      "spec_review_pass",
+      "review_pass"
+    ],
+    "spec_review_pass": [
+      "review_pass"
+    ],
+    "sound_client": [
+      "real_chain",
+      "fresh_failure",
+      "expected_checked",
+      "review_pass"
+    ],
+    "spec_client": [
+      "real_chain",
+      "fresh_failure",
+      "expected_checked",
+      "review_pass"
+    ],
+    "repro_authority": [
+      "real_chain",
+      "fresh_failure",
+      "expected_checked",
+      "review_pass"
+    ],
+    "real_chain": [
+      "expected_checked",
+      "review_pass"
+    ],
+    "fresh_failure": [
+      "expected_checked",
+      "review_pass"
+    ],
+    "separate_authors": [
+      "review_pass"
+    ],
+    "expected_checked": [
+      "review_pass"
+    ]
+  },
+  "takeover_trigger": [
+    "checked_correction",
+    "repeat_error"
+  ],
+  "takeover_sources": {
+    "SPECIFY": true,
+    "SPEC_REVIEW_HOLD": true,
+    "SPEC_REVIEW": true,
+    "CLIENT_SPEC": true,
+    "REPRO_AUTH": false,
+    "REPRODUCE": false,
+    "DRAFT_PLAN": false,
+    "REVIEW_HOLD": false,
+    "REVIEW": false,
+    "CORRECT": false,
+    "CLIENT_PLAN": false,
+    "IMPLEMENTATION_HOLD": false
+  },
+  "takeover_invalidate": [
+    "review_pass",
+    "spec_review_pass",
+    "model_validation"
+  ]
+}

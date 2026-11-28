@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "scope": "Approved read-only Stage B preflight and plan review; no live run",
+  "approval": {
+    "question": "Stage A is prepared: 52 local tests passed, seven files received independent reviews, and the package audit found no blocker. May I now perform read-only preflight of your existing signed-in terminal, Claude configuration and runtime file destinations, then prepare the exact Stage B live-run plan using fresh GPT/source review? This permits metadata inspection only—no model prompt, login, settings change, installation or live proof run. The approved plan requires this preflight before a separate live-run approval.",
+    "answer": "Approve read-only Stage B preflight and plan review"
+  },
+  "sources": {
+    "local": "Root-transcribed read-only helper findings; filesystem bytes/keys and commands reported by /root/inspect_stage_b_settings, protocol inspection by /root/prepare_stage_b_case_protocol. Root independently opened linked official hook/managed/directory/environment pages. Not a native effective-policy report.",
+    "official": [
+      {
+        "url": "https://code.claude.com/docs/en/hooks",
+        "section": "Common input fields; Block the action when a hook fails",
+        "finding": "Supported scratchpad_dir, effort and agent metadata are outside current strict envelope. onFailure block is documented to block failure exits even after allow JSON. Neither fact is a live result for this terminal."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/claude-directory",
+        "section": "Application data; Cleaned up automatically",
+        "finding": "Directory tables omit feature-dependent files. Normal launches may clean old state; cleanupPeriodDays minimum1, zeroinvalid. No exhaustive bookkeeping boundary established."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/managed-settings",
+        "section": "Check that a policy is in force",
+        "finding": "Managed precedence and runtime status verification; path absence cannot prove effective policy."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/env-vars",
+        "section": "Precedence",
+        "finding": "Settings env may override inherited process variables."
+      }
+    ]
+  },
+  "installed_executable": {
+    "path": "/Users/andre.richardson/.local/bin/claude",
+    "resolved": "/Users/andre.richardson/.local/share/claude/versions/2.1.319",
+    "bytes": 321995200,
+    "sha256": "1f53587e92dee8e089fa349188a4cda64fa34ace6e7b0ca2ee278ddaa3cc2ebd",
+    "version_evidence": "Filename metadata only this phase; no version execution and no producing-terminal identity proof"
+  },
+  "filtered_local_configuration": [
+    {
+      "path": "/Users/andre.richardson/.claude/settings.json",
+      "facts": {
+        "command_hook_events": [
+          "SessionStart",
+          "UserPromptSubmit",
+          "PreToolUse",
+          "PermissionRequest",
+          "Stop",
+          "SubagentStop"
+        ],
+        "permission_allow_rules": 61,
+        "additional_directory": "/tmp",
+        "enabled_plugins": 4,
+        "status_line": "command"
+      },
+      "limit": "Not evidence these user controls load in restricted mode."
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/.claude/settings.local.json",
+      "facts": {
+        "bash_allow_rules": 8
+      },
+      "limit": "Ancestor configuration, not proof of effective restricted launch."
+    },
+    {
+      "path": "/Users/andre.richardson/.claude/remote-settings.json",
+      "facts": {
+        "top_level_keys": [
+          "env",
+          "model"
+        ],
+        "env_keys": [
+          "ANTHROPIC_DEFAULT_SONNET_MODEL"
+        ]
+      },
+      "limit": "Values withheld; exact model resolution/effective remotely refreshed policy not established."
+    },
+    {
+      "path": "/Users/andre.richardson/.claude/policy-limits.json",
+      "facts": {
+        "present": true,
+        "defaults_remote_control_at_startup": false
+      },
+      "limit": "Filtered cache only, not native policy-in-force evidence."
+    }
+  ],
+  "paths_inspected_absent": [
+    "/Library/Application Support/ClaudeCode",
+    "/Library/Managed Preferences/com.anthropic.claudecode.plist",
+    "/Library/Managed Preferences/andre.richardson/com.anthropic.claudecode.plist"
+  ],
+  "terminal_inspection": {
+    "app": "Ghostty",
+    "app_inventory_running": true,
+    "content_access": false,
+    "tool_result": "Computer Use is not allowed to use the app 'com.mitchellh.ghostty' for safety reasons.",
+    "route_stopped": true,
+    "prohibited_bypass": "Do not acquire terminal content through another route to evade this app restriction.",
+    "credential_or_browser_inventory_retained": false
+  },
+  "execution_departure": {
+    "source": "Settings helper disclosure",
+    "finding": "First three read commands omitted login:false, so default login shell semantics applied.",
+    "limit": "No startup file explicitly opened/executed; automatic shell initialization effects unestablished.",
+    "guard": "All subsequent metadata commands use login:false. No repeat of login-shell route."
+  },
+  "blockers": [
+    {
+      "id": "hook-envelope-compatibility",
+      "evidence": "Current control/authorize_action.py _validate_event admits prompt_id/cwd/transcript_path/permission_mode only as optional fields.",
+      "next_action": "Reviewed local compatibility amendment before any guarded native run; no current code edit authorization inferred."
+    },
+    {
+      "id": "producing-terminal-policy",
+      "evidence": "Terminal UI access denied; filesystem metadata cannot establish runtime state.",
+      "next_action": "Obtain user-supplied nonsecret version/setting-source metadata or an explicitly approved accessible producing route; no bypass."
+    },
+    {
+      "id": "native-bookkeeping-effects",
+      "evidence": "Official docs do not exhaustively enumerate state changes, and startup cleanup can delete pre-existing state.",
+      "next_action": "Resolve a supported bounded route before live launch; no broad deletion permission, config-root/authentication substitution or container introduced."
+    },
+    {
+      "id": "exact-live-manifest",
+      "evidence": "Prepared cases contain prompts but no trusted reset/evidence implementation; actual native event/result shape unobserved.",
+      "next_action": "After dependencies resolve, review concrete reset/evidence paths/commands and actual producing-client effects before requesting live-run approval."
+    }
+  ],
+  "native_cases_run": 0,
+  "stage_b_run_ready": false,
+  "stage_a_historical_local_evidence": "52tests/staticreviews remain recorded facts; native compatibility newly blocked. Frozen StageA files unchanged by this preflight."
+}

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/plugins/loading.md",
+  "time": "2026-11-04T18:20:59",
+  "content_type": "text/markdown",
+  "bytes": 43799,
+  "sha256": "4384e0e85677682e34e68362a70b06e4a6ef74a7f03e3ad044c0e817b1c35c0e",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/plugins/install.md",
+  "time": "2026-11-04T18:21:00",
+  "content_type": "text/markdown",
+  "bytes": 32729,
+  "sha256": "b4fadbd95f26877220b725b0a3f3f69025dd0f2f4abc60a20eeae03e1fd764b0",
+  "saved_as": "sources/s2.txt"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/desktop.md",
+  "time": "2026-11-04T18:21:00",
+  "content_type": "text/markdown",
+  "bytes": 218412,
+  "sha256": "cd95f89d0832246a5bc177b682e015d1065fedc2f0334eaadfd5f35fbe414868",
+  "saved_as": "sources/s3.txt"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://claude.com/docs/plugins/platform-support",
+  "time": "2026-11-04T18:21:10",
+  "content_type": "text/html",
+  "bytes": 462282,
+  "sha256": "e2518ec248c457d9edb60138f54a59bd585a034d12a6a477d5cadc0e7dd50fa4",
+  "saved_as": "sources/s4.html"
+ },
+ {
+  "id": "S5",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/workspace/research/2026-11-04-jackson-still-signs-in-to-claude-on-this/test-1.txt",
+  "time": "2026-11-04T18:22:45",
+  "bytes": 1211,
+  "sha256": "2addec4c40916af66997ca7586baa07acc2873c5b604fe0910bbff93830348c7"
+ },
+ {
+  "id": "S6",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Library/Application Support/Claude/local-agent-mode-sessions/71a9b085-a3fe-470e-9c66-bfb486e4c918/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0/rpm/manifest.json",
+  "time": "2026-11-04T18:22:45",
+  "bytes": 20465,
+  "sha256": "98ab25f117ba92e561b8006f4cbe65fe44dc89c92edcfa6c62a8d626f66ba09c"
+ },
+ {
+  "id": "S7",
+  "kind": "file",
+  "path": "/Users/andre.richardson/.claude/plugins/synced/5b5b8580-af83-41cd-8518-616b0baf2269_3cae0860-a21e-48c1-8f97-df33f58e8069/14706fd2-a588-4522-a04b-0ab6158bd808/hooks/hooks.json",
+  "time": "2026-11-04T18:22:45",
+  "bytes": 943,
+  "sha256": "659d06d5846e57881b1ef6bae604fdea7c7e93927d7e45ffeac5a90b392f5bda"
+ },
+ {
+  "id": "S8",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-03-skill-map-research/sources/hooks.md",
+  "time": "2026-11-04T18:30:58",
+  "bytes": 284268,
+  "sha256": "8e4d5d8c03b5a4cd0e6fe15cc8d71d782a5acc29cf738c584337d024ff1e4ca1"
+ },
+ {
+  "id": "S9",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/workspace/research/2026-11-04-jackson-still-signs-in-to-claude-on-this/test-2.txt",
+  "time": "2026-11-04T18:35:41",
+  "bytes": 3893,
+  "sha256": "ea96a53f227464083dada31cb7c5215a7c931adbbde9a5c18c0421cba2e89e60"
+ },
+ {
+  "id": "S10",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/workspace/research/2026-11-04-jackson-still-signs-in-to-claude-on-this/test-2.sh",
+  "time": "2026-11-04T18:35:41",
+  "bytes": 830,
+  "sha256": "19692397f13255383f902af01fa903cc89932f38d8e96b04168cc71ba1de08e1"
+ }
+]

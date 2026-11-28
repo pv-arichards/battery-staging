@@ -1,0 +1,30 @@
+{
+ "runId": "wf_1cb102e5-66d",
+ "findings": [
+  {
+   "where": {
+    "path": "slugify.js",
+    "line": 7
+   },
+   "problem": "Missing rule: leading and trailing dashes are not trimmed. README.md line 7 says 'Trims leading and trailing dashes', and criteria.txt line 3 requires it. For input like '  Hello World!  ', the result is '-hello-world-' instead of 'hello-world'. The fix is to strip ^-+ and -+$ after the replace, for example .replace(/^-+|-+$/g, '') on line 7."
+  }
+ ],
+ "knocked": [
+  {
+   "where": {
+    "path": "slugify.test.js",
+    "line": 10
+   },
+   "problem": "Missing test case for the README rule 'Trims leading and trailing dashes' (README.md line 7). No case in the cases array has non-alphanumeric characters at the start or end of the input, so a slugify that leaves leading or trailing dashes would still pass. Add a case such as ['  Hello!  ', 'hello'] before line 11.",
+   "reason": "quote does not match the real line"
+  }
+ ],
+ "notRun": [],
+ "failed": [],
+ "complete": true,
+ "usage": {
+  "agent_count": 4,
+  "subagent_tokens": 307220,
+  "duration_ms": 19682
+ }
+}

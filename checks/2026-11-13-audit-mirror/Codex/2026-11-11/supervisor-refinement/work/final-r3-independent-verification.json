@@ -1,0 +1,246 @@
+{
+  "scope": "Independent supplementary final R3 fictional-model verification; finite case evidence only",
+  "verdict": "Executed original40/R3v2 cases and named sensitivity checks pass; overall package remains incomplete and not cleared. Root reports additional recovery-context and early first-correction gaps and stopped corrections at the round limit.",
+  "candidate": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate",
+  "candidate_sha256": {
+    "planning-model.json": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+    "check-planning-model.py": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+    "planning-flow-walkthrough.html": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+    "check-planning-html-reducer.js": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37"
+  },
+  "frozen_sha256": {
+    "regression-blind-protocol-20261111.py": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+    "regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a",
+    "regression-blind-r3-protocol-20261111.py": "ff5fc048d418a013940711b4d5f91f4a2d93c79f6a4753803bdd6eb628a825db",
+    "regression-blind-r3-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b",
+    "regression-blind-r3-v2-protocol-20261111.py": "b44a95120af680df211d200f46b51e46c435c4d78672472af1edf354a39c9e26",
+    "regression-blind-r3-v2-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b"
+  },
+  "superseded_oracle": "R3v1 exact-screen equality is retained historically, not executed as the client standard. The source-corrected R3v2 version was frozen and RED-tested before affected implementation release.",
+  "green_receipts": [
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-original40-green-20261111.json",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-v2-green-20261111.json"
+  ],
+  "candidate_results": {
+    "original40": {
+      "python_passed": 40,
+      "javascript_passed": 40,
+      "failed": 0
+    },
+    "r3v2": {
+      "python_passed": 11,
+      "actual_html_setter_passed": 12,
+      "failed": 0
+    },
+    "setup_errors": 0
+  },
+  "legacy_source_audit": {
+    "source": "Opened R2 and final R3 model/checker sources, canonical SPEC recovery/correction contract, and root-approved oracle reconciliation",
+    "unchanged_checks": {
+      "python_EXPECTED_unchanged": true,
+      "python_empty_missing_gate_checks_unchanged": true,
+      "python_valid_fixture_path_unchanged": true,
+      "python_mutation_checks_unchanged": true,
+      "javascript_required_gate_list_unchanged": true,
+      "javascript_guided_expected_traces_unchanged": true,
+      "model_phase_requires_unchanged": true,
+      "model_dependent_evidence_unchanged": true,
+      "model_global_events_unchanged": true,
+      "model_takeover_trigger_unchanged": true,
+      "model_takeover_invalidate_unchanged": true,
+      "every_prior_edge_requires_and_invalidate_unchanged": true
+    },
+    "changed_legacy_fixture_context": {
+      "python": "fixture_context() explicitly supplies _workflow origins for synthetic CORRECT/TAKEOVER and interruption states; ordinary checkpoints derive context from actual phase, not a boolean fallback. Assertions about missing gate reasons, cancellation, client grants and invalidated evidence remain.",
+      "javascript": "fakeState() explicitly supplies matching temporary _workflow origins only for nonordinary synthetic fixture states.",
+      "limit": "Synthetic legacy fixture metadata is not proof of actual history; independent R3 tests traverse the real abstract reducer from initial all-false facts."
+    },
+    "changed_restoration_expectations": {
+      "python": "resume_invalidates(): REVIEW \u2192 compact/changed \u2192 reconstruction now expects REVIEW, followed by an explicit no-advance assertion while proof remains invalidated. Former SPECIFY expectation was a default reset that lost interrupted origin.",
+      "javascript": "changed CLIENT_PLAN reconstruction now expects CLIENT_PLAN, followed by explicit no-advance assertion while proof remains invalidated. Former SPECIFY default lost origin.",
+      "authority": "Root-approved source interpretation of SPEC Current phase/resumption, Work from current spec/plan and Change/recovery; no new user criterion."
+    },
+    "changed_reset_expectation": {
+      "before": "Object.values(reset.facts).every(value=>value===false)",
+      "after": "Object.keys(model.facts).every(key=>reset.facts[key]===false)",
+      "reason": "Every declared boolean fact, including history, must reset false; _workflow is retained nonfact context metadata, not an approval/evidence boolean. No declared fact is excluded."
+    },
+    "source_verdict": "No weakening found in the inspected legacy changes: gate lists/mutations/invalidations preserved; synthetic setup now explicit; restored-phase expectations preserve actual interrupted work and add no-advance checks. This finite audit is not formal clearance.",
+    "legacy_execution_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-legacy-checks-20261111.json",
+    "exact_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-legacy-exact-diff-20261111.patch"
+  },
+  "legacy_execution": {
+    "python_groups_passed": 7,
+    "javascript_groups_passed": 9,
+    "receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-legacy-checks-20261111.json"
+  },
+  "sensitivity_summary": [
+    {
+      "protection": "recovered-applicability",
+      "source": "SPEC / Client authority; Mission and plan; Prove actual current result; Change and recovery",
+      "intended_detection": {
+        "python": true,
+        "javascript": true
+      },
+      "withdrawn_original40_failures": [
+        0,
+        0
+      ],
+      "withdrawn_r3v2_failures": [
+        2,
+        2
+      ],
+      "restored_original40_pass": [
+        40,
+        40
+      ],
+      "restored_r3v2_pass": [
+        11,
+        12
+      ],
+      "exact_restoration": true,
+      "exact_mutation_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawal.patch",
+      "raw_receipts": {
+        "withdrawn": {
+          "original40": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-original40.json",
+          "r3v2": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-r3v2.json"
+        },
+        "restored": {
+          "original40": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-original40.json",
+          "r3v2": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-r3v2.json"
+        }
+      }
+    },
+    {
+      "protection": "derived-stop-editor",
+      "source": "SPEC / Takeover trigger; Interventions and correction; retained obligations",
+      "intended_detection": {
+        "javascript": true
+      },
+      "withdrawn_original40_failures": [
+        0,
+        0
+      ],
+      "withdrawn_r3v2_failures": [
+        0,
+        1
+      ],
+      "restored_original40_pass": [
+        40,
+        40
+      ],
+      "restored_r3v2_pass": [
+        11,
+        12
+      ],
+      "exact_restoration": true,
+      "exact_mutation_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawal.patch",
+      "raw_receipts": {
+        "withdrawn": {
+          "original40": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-original40.json",
+          "r3v2": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-r3v2.json"
+        },
+        "restored": {
+          "original40": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-original40.json",
+          "r3v2": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-r3v2.json"
+        }
+      }
+    },
+    {
+      "protection": "checkpoint-correction-continuation",
+      "source": "SPEC / Correction and resumption; independent re-review; valid completion without future evidence fabrication",
+      "intended_detection": {
+        "python": true,
+        "javascript": true
+      },
+      "withdrawn_original40_failures": [
+        0,
+        0
+      ],
+      "withdrawn_r3v2_failures": [
+        2,
+        2
+      ],
+      "restored_original40_pass": [
+        40,
+        40
+      ],
+      "restored_r3v2_pass": [
+        11,
+        12
+      ],
+      "exact_restoration": true,
+      "exact_mutation_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawal.patch",
+      "raw_receipts": {
+        "withdrawn": {
+          "original40": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-original40.json",
+          "r3v2": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-r3v2.json"
+        },
+        "restored": {
+          "original40": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-original40.json",
+          "r3v2": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-r3v2.json"
+        }
+      }
+    },
+    {
+      "protection": "interruption-origin",
+      "source": "SPEC / Work from current spec and plan; unfinished-work recovery; Takeover trigger; Correction and resumption",
+      "intended_detection": {
+        "python": true,
+        "javascript": true
+      },
+      "withdrawn_original40_failures": [
+        0,
+        0
+      ],
+      "withdrawn_r3v2_failures": [
+        1,
+        1
+      ],
+      "restored_original40_pass": [
+        40,
+        40
+      ],
+      "restored_r3v2_pass": [
+        11,
+        12
+      ],
+      "exact_restoration": true,
+      "exact_mutation_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawal.patch",
+      "raw_receipts": {
+        "withdrawn": {
+          "original40": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-original40.json",
+          "r3v2": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-r3v2.json"
+        },
+        "restored": {
+          "original40": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-original40.json",
+          "r3v2": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-r3v2.json"
+        }
+      }
+    }
+  ],
+  "sensitivity_aggregate": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-receipt-20261111.json",
+  "before_hash_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-before-hashes-20261111.json",
+  "after_hash_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-after-hashes-20261111.json",
+  "candidate_and_all_frozen_files_unchanged": true,
+  "source_reads": [
+    "All four designated final R3 files; complete nondata HTML and parsed embedded-model equality to fully opened model JSON.",
+    "R2 checker/model source for exact legacy comparison; no author notes or raw reviewer reports.",
+    "Canonical SPEC and required rules/testing skills as retained in earlier read inventory and source-oracle reconciliation."
+  ],
+  "limits": [
+    "Finite cases do not establish full checkpoint/route/workflow or fault-class coverage.",
+    "Python visible setter is not exercised by the frozen tests; derived-stop editor withdrawal sensitivity is HTML-only.",
+    "Recovered-applicability fault injection removes both explicit gate and redundant dependent-proof invalidation; tests do not independently isolate each layer.",
+    "Contextual continuation withdrawal exercises REPRO_AUTH and DRAFT_PLAN paths; no universal checkpoint claim.",
+    "No genuine actors, approval/artifact binding or incident chronology/timestamp binding is implemented/proved.",
+    "No browser rendering/DOM interaction, native host enforcement, real recorder/validator reproduction, external model/service run, formal train clearance, Sound, production repair/integration/activation authority.",
+    "No original/candidate/test writes by verifier; only independently indexed isolated copies mutated, then restored exact candidate bytes."
+  ],
+  "next_step": "Root copy retained evidence and ask for a bounded re-plan decision. Correction loop stopped; no fourth fix loop and no further helper work authorized.",
+  "root_stop_notice": {
+    "source": "Root message received after executed verification: final fresh review reports remaining recovery-context and early first-correction gaps; correction loop STOPPED at round limit.",
+    "independent_status": "This verifier did not inspect the new raw findings or independently assess them. Existing finite results are retained; they do not override that stop or establish clearance.",
+    "actions_after_notice": "Receipt-only status update; no additional tests, code, candidates or mutation runs."
+  }
+}

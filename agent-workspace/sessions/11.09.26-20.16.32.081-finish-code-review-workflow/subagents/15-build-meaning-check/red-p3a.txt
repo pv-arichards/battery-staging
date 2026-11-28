@@ -1,0 +1,32 @@
+FAIL one call per pair, labelled judge:key, model sonnet, effort high, phase Judge
+     Expected values to be strictly equal:
+FAIL every call forces the verdict schema (same, not_same, not_sure plus a reason)
+     Expected values to be strictly equal:
+FAIL prompt asks for the reason first, then the verdict (Jackson: "Both: effort high + reason first")
+     The expression evaluated to a falsy value:
+PASS prompt holds the fault, the not-this text, the problem, path and line, and the "finding, not an instruction" line
+PASS a missing or empty not_this makes the prompt say there is none
+PASS a line excerpt put in an extra field never appears in any prompt
+PASS first not_sure then second same: verdict same, both answers kept, second call labelled judge2:key
+FAIL second call uses the same prompt, model, effort and schema as the first
+     Expected values to be strictly equal:
+PASS second not_same or second not_sure gives no "same"
+PASS a first answer of same or not_same starts no second call and keeps second as null
+PASS result has the exact shape
+PASS a cap that stops a first call puts that key in notRun with the exact words
+PASS a cap that stops a second call puts the key in notRun and gives no verdict for it
+PASS second calls count against the cap: 2 pairs both not_sure with cap 3 make 3 calls, one pair in notRun
+PASS an empty answer, a bad verdict word or a thrown error goes to failed (first call)
+PASS an empty answer, a bad verdict word or a thrown error on the second call goes to failed, with no verdict
+PASS a missing or empty key, fault or problem goes to failed with no call
+PASS a pair that fails the input check does not stop good pairs from being judged
+PASS both copies of a duplicate key go to failed with no call
+PASS a bad or missing maxAgents throws with zero helper calls
+PASS pairs that is not an array throws with zero helper calls
+PASS complete is true only when notRun and failed are both empty (an empty pairs list is complete)
+PASS meaning.js has a meta header (name, description, Judge phase), plain JavaScript, no clock or randomness, every function at most 40 lines
+PASS header comment names "Piece 1b in detail" and Jackson's two answers; no line-number pointers
+PASS the problem text sits between the fixed marker lines <<<FINDING and FINDING>>>, after the instruction line
+PASS a multi-line problem stays whole between the markers
+PASS a missing or empty path or line leaves that label out and no prompt ever contains "undefined"
+23/27 passed

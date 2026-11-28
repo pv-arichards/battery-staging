@@ -1,0 +1,10 @@
+{
+  "e4432e1e0406ad416d3a790e224c136e1d1f5bfca5173fa34c4d2446e7aa5f4e": {
+    "first": {
+      "reason": "The finding identifies the same missing behavior at slugify.js:7: leading and trailing dashes remain despite the documented requirement to trim them. It identifies a code defect beyond test coverage.",
+      "verdict": "same"
+    },
+    "second": null,
+    "verdict": "same"
+  }
+}

@@ -1,0 +1,5 @@
+Stage B field-order measurement (2026-11-10), from the helper transcripts in ~/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/7d33f5ad-a930-48d8-9df5-fa97477ed1c6/subagents/workflows/<run id>/agent-*.jsonl (the tool_use input keys, in the order stored):
+- run wf_f46dd5be-eda: 4 of 4 answers ['verdict', 'reason']; thinking block recorded in 2 of 4.
+- run wf_2560b7f4-3cb: 4 of 4 answers ['verdict', 'reason']; thinking block recorded in 1 of 4.
+meaning.js SCHEMA lists reason first (required ['reason','verdict']) and the prompt says "First write your reason". So the reason-first answer shape did not change the order the answers were written in; effort high is in force. Not a stop rule in the plan; reported to Jackson at stage D.
+Tokens: 299,137 and 299,158 for 4 calls each, about 74,790 per call (below the 76,000 planning rate).

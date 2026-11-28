@@ -1,0 +1,4 @@
+Tool names seen in the tool list of the drafting session that wrote draft 3 (2026-11-06). This session is a helper started by the main agent, so its list is a helper's list and is not the main chat's list (D/sub-agents.md:1095, D/sub-agents.md:436).
+Callable directly: Agent, Artifact, Bash, Edit, Read, SearchPlugins, Skill, ToolSearch, Write, advisor, SubagentHandback, and many mcp__ tools.
+Named as deferred (loaded through ToolSearch): ArtifactComments, ArtifactData, EnterWorktree, ExitWorktree, ListPlugins, ListSkills, Monitor, NotebookEdit, SearchSkills, SendMessage, TaskStop, WebFetch, WebSearch.
+Not in this session's list: AskUserQuestion, ExitPlanMode, SendUserFile, PushNotification.

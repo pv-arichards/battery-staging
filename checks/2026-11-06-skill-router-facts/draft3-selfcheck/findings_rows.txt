@@ -1,0 +1,285 @@
+# ids | STATUS | file | anchor | note
+# ---- round 1
+r1/A-plan: B1 | FIXED | plan | 19. The prototype passes its own tests | prototype built and attacked; its limits are facts
+r1/A-plan: B2 | FIXED | plan | an alias form named in the skill list | item u1 records plugin-prefixed, case, alias, hidden forms
+r1/A-plan: B3 | FIXED | plan | A typed `/skill` is seen raw by it | the typed event and the skipped before-action check are stated
+r1/A-plan: B4 | FIXED | cmd | $ grep -L -E | every command the draft names is run and saved in commands-run.txt; task checks carry the marker
+r1/A-plan: m1 | FIXED | plan | K = /Users/andre.richardson/Library | skills are named by path where used
+r1/A-plan: m2 | FIXED | plan | 15. His Mac-wide settings today hold | rewritten from the current settings
+r1/A-plan: m3 | FIXED | plan | an identical repeat adds a short note | condition kept
+r1/A-plan: m4 | FIXED | plan | a hidden skill cannot be called by the agent (S/skills.md:559) | cited to the skills page
+r1/A-plan: m5 | NA | - | - | draft 3 states no default time limit for any check, so there is no 600 second cite to correct
+r1/A-plan: m6 | FIXED | plan | is quarantined and not production | the two halves of the old cite are now two cites
+r1/A-plan: m7 | FIXED | spec | B/tools/skill_map.json (created by Piece 1) | planned paths carry their creator
+r1/A-plan: m8 | FIXED | plan | Whether a failed call fires anything is not established | in the not-established facts and item u9
+r1/A-plan: m9 | FIXED | plan | **0.8 Write the helper that has the Skill tool.** | stand-in helpers are written in P and copied into F
+r1/A-plan: m10 | FIXED | spec | It blocks when a skill is missing, so its missing-skill branch | stated both ways
+r1/A-spec: B1 | FIXED | cmd | check_named_skills.py --text "/handoff /supermatt:handoff" | run and saved
+r1/A-spec: B2 | FIXED | spec | Not used as a baseline: test_check_merge.py | parked and red
+r1/A-spec: B3 | FIXED | spec | B/docs/agents is tracked | exact
+r1/A-spec: M1 | FIXED | spec | its stop at the limit is not yet shown | stated as not shown
+r1/A-spec: M2 | FIXED | spec | router tests assert it, as test_train_ledger.py does | scoped to that precedent
+r1/A-spec: M3 | FIXED | spec | B/AGENTS.md:115 ("Rubrix is retired") | every AGENTS.md cite carries heading and line; the script checks it
+r1/A-spec: M4 | FIXED | plan | 13. The start-up skills list injects | start-up lists are a fact and the design
+r1/A-spec: M5 | FIXED | plan | (D/hooks.md:2746) | the limit's doc line is cited
+r1/B-plan: 1 | FIXED | plan | Held, to be asked after the practice test with its facts | only questions that need the facts are held, each with its reason
+r1/B-plan: 2 | FIXED | spec | - Carried approvals (I:61-64) | carried by reference with the router-relevant lines named
+r1/B-plan: 3 | FIXED | spec | in the first build a call, typed or by the agent, counts when the log confirms it | the gap between his Q1 and Q10 is stated and sourced to R:308
+r1/B-plan: 4 | FIXED | spec | The case where no skill fits does not arise in the first build | stated as my reading, marked with the reason
+r1/B-plan: 5 | FIXED | plan | | u4 allowed tools | allowed names are a pivot of item u4, not a pick
+r1/B-plan: 6 | FIXED | spec | **Helpers, "Anthropic's way"** | preload credit replaced by his Anthropic's-way answer
+r1/B-plan: 7 | FIXED | plan | Picks of mine, listed so a veto is one line: | every pick is a labelled tag listed under Questions
+r1/B-plan: 8 | FIXED | spec | each send-back names the exact claim and what is missing | kept in Later
+r1/B-plan: 9 | FIXED | plan | - **Non-goals** | the first build has no reply-end or proof parts
+r1/B-spec: B1 | FIXED | spec | - Out of scope (R:251) | carried
+r1/B-spec: B2 | FIXED | spec | - Carried approvals (I:61-64) | carried
+r1/B-spec: B3 | FIXED | spec | ## 5. Testing strategy | a test row for every ask
+r1/B-spec: B4 | FIXED | spec | "When I send a prompt, based upon what type | full sentence from R:226, script-checked against the cited line
+r1/B-spec: M1 | NA | - | - | draft 3 states no "yes to the plan" gate; the settings files inside P follow from R:291 and R:293
+r1/B-spec: M2 | FIXED | plan | (mine: practice run numbers) | the run numbers are marked and asked
+r1/B-spec: M3 | FIXED | plan | **0.1 Write the settings template.** | the template is a task with its source F/probe-logging.md:8
+r1/B-spec: M4 | FIXED | spec | Ladder (R:293, "Practice folder first") | ladder cited to his order only
+r1/B-spec: M5 | FIXED | plan | Picks of mine, listed so a veto is one line: | marked and listed
+r1/B-spec: M6 | FIXED | spec | the same refusal repeats on every try | the no-retry row can fail
+r1/B-spec: M7 | FIXED | spec | | Per-task re-call | held row present
+r1/B-spec: M8 | FIXED | spec | (R:276, R:308) | cited in his words
+r1/B-spec: M9 | NA | - | - | the reply-end check is Later (R:308)
+r1/B-spec: M10 | FIXED | spec | each send-back names the exact claim and what is missing | kept in Later
+r1/B-spec: M11 | FIXED | spec | | First slice end to end | checkpoint row present
+r1/B-spec: M-S7 | FIXED | plan | paths "Keep full paths" (R:335) | answered by him
+r1/C-plan: C-B1 | FIXED | plan | | u10 tamper | deny rules plus log confirmation, tested by real commands
+r1/C-plan: C-B2 | FIXED | plan | | u1 names | name forms recorded
+r1/C-plan: C-B3 | FIXED | spec | A hidden skill, a failed call, a crashed script and an empty required list | not found is the only no-lock case; the others are locks with a reason
+r1/C-plan: C-B4 | FIXED | spec | **Add-on helpers, "Both"** | his answer; item u7 tests it
+r1/C-plan: C-B5 | FIXED | plan | | u7 helpers | the start-up note reaching the helper is part of item u7
+r1/C-plan: C-B6 | FIXED | plan | | u3 failing scripts | every script role is crash-tested
+r1/C-plan: C-B7 | FIXED | plan | | u4 allowed tools | auto-mode hand-back run with his yes
+r1/C-plan: C-M1 | FIXED | spec | the required list is kept per prompt ID | stated
+r1/C-plan: C-M2 | FIXED | plan | | u5 parallel actions | parallel item
+r1/C-plan: C-M3 | NA | - | - | the reply-end send-back limit is Later (spec section 7)
+r1/C-plan: C-M4 | FIXED | plan | counts toward the 8-in-a-row send-back limit | the shared limit is stated for his existing check
+r1/C-plan: C-M5 | FIXED | plan | lookahead fails: check every tool | never a matcher that lists only some tools
+r1/C-plan: C-M6 | FIXED | plan | **0.71 Collect the results.** | the things no check can see go into the results
+r1/C-plan: C-M7 | FIXED | plan | | u11 cost | cost item
+r1/C-plan: C-M8 | FIXED | plan | | u2 refusal | note off and on
+r1/C-plan: C-M9 | FIXED | plan | | u8 typed skills | typed forms
+r1/C-plan: C-M10 | FIXED | plan | | Piece 9 | everything together in the practice folder
+r1/C-plan: C-M11 | FIXED | plan | 19. The prototype passes its own tests | the prototype limits are carried as facts and items
+r1/C-plan: C-M12 | FIXED | plan | 24. The saved pages were fetched 2026-11-02 | version recorded and the judge re-run after install
+r1/D-plan: D-B1 | FIXED | plan | ## Words (plain meanings; the spec has the same list) | a Words list in each file and a script check that every technical term is in it
+r1/D-plan: D-B2 | FIXED | plan | ## 7. Questions for you | multiple choice, sourced, asked one at a time
+r1/D-plan: D-B3 | FIXED | plan | 19. The prototype passes its own tests | stated
+r1/D-plan: D-B4 | FIXED | plan | The red team was done by hand | red-team.md plus the script checks S1 to S12
+r1/D-plan: D-B5 | FIXED | cmd | $ test "$(grep -c -E | every command form dry-run on stand-ins
+r1/D-plan: D-B6 | FIXED | plan | **Footprint** | the folders written are named
+r1/D-plan: D-B7 | FIXED | plan | Owner: Haiku low (helper A1) | model and effort named for every owner
+r1/D-plan: D-B8 | FIXED | plan | **No clock** (R:345) | NOT ESTABLISHED never counts as PROCEED; a task that cannot be checked stops
+r1/D-plan: D-m1 | FIXED | plan | | Step | What | Owner | Waits on | | roadmap has owners
+r1/D-plan: D-m2 | FIXED | chk | def check_reads | the script checks inputs against the Needs chain
+r1/D-plan: D-m3 | FIXED | plan | Riskiest first | lock-out runs first
+r1/D-plan: D-m4 | FIXED | plan | | Item | What it settles | every item names its source
+r1/D-plan: D-m5 | FIXED | plan | ## 3. Roadmap | only Piece 0 is in full
+r1/D-plan: D-m6 | NA | - | - | the Words list is repeated on purpose: round 2 found the plan could not be read alone
+r1/D-plan: D-m7 | FIXED | spec | B/AGENTS.md:115 ("Rubrix is retired") | heading and line
+r1/D-plan: D-m8 | FIXED | plan | each helper brief repeats that no git write | stated
+r1/DE-spec: B1 | FIXED | cmd | check_named_skills.py --text "/handoff /supermatt:handoff" | run
+r1/DE-spec: B2 | FIXED | spec | Not used as a baseline: test_check_merge.py | only run commands listed
+r1/DE-spec: B3 | FIXED | spec | ## 5. Testing strategy | rows for every ask
+r1/DE-spec: B4 | FIXED | spec | ## Words (plain meanings; the plan has the same list) | Words list and script check
+r1/DE-spec: M1 | FIXED | spec | B/docs/agents is tracked | exact
+r1/DE-spec: M2 | NA | - | - | draft 3 no longer names the fixtures folder names
+r1/DE-spec: M3 | FIXED | spec | its stop at the limit is not yet shown | stated
+r1/DE-spec: M4 | FIXED | spec | it is not wired as a check | stated
+r1/DE-spec: M5 | FIXED | spec | A router script that refuses, or catches its own error | scoped and sourced
+r1/DE-spec: M6 | FIXED | spec | ## 4. Code style | real sample plus rules
+r1/DE-spec: M7 | FIXED | spec | Python test files (built on the | framework named
+r1/DE-spec: M8 | FIXED | spec | - Wiring: | wiring places named
+r1/DE-spec: M9 | FIXED | spec | any settings change outside P | scoped
+r1/DE-spec: M10 | FIXED | plan | so every task copies what it makes into F | copy rule stated
+r1/DE-spec: M11 | FIXED | spec | - Always: fail closed | boundaries complete
+r1/DE-spec: M12 | FIXED | spec | B/AGENTS.md:115 ("Rubrix is retired") | heading and line
+r1/DE-spec: M13 | FIXED | spec | the same refusal repeats on every try | can fail
+r1/DE-spec: M14 | NA | - | - | the raised send-back limit is Later
+r1/DE-spec: M15 | FIXED | spec | his path (R:310) | the map path is his answer
+r1/DE-spec: M16 | NA | - | - | the cited plan pieces were rewritten; the spec now cites plan items by name
+r1/F-plan: B1 | FIXED | plan | - **Success criteria** | charter has success criteria and an ending
+r1/F-plan: B2 | FIXED | plan | size by files, SKILL.md:127-133 | at most five files per task, checked by script
+r1/F-plan: B3 | FIXED | plan | **0.15 Write the judge core's tests.** | the judge is tested to PASS and FAIL with fixed exit codes
+r1/F-plan: B4 | FIXED | plan | **0.13 Write the run tool's tests.** | every task has one runnable check
+r1/F-plan: B5 | FIXED | plan | Blocking: 0 | receipt check needs both lines
+r1/F-plan: B6 | FIXED | plan | Live items next, one per task | one task per item
+r1/F-plan: 1 | FIXED | plan | size by files, SKILL.md:127-133 | sizes from file counts
+r1/F-plan: 2 | FIXED | cmd | $ python3 -I /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft3-selfcheck/list_settings_hooks.py | outputs saved
+r1/F-plan: 3 | FIXED | spec | Tests put their own folder on the path first | stated
+r1/F-plan: 4 | NA | - | - | draft 3 makes no side-by-side claim
+r1/F-plan: 5 | FIXED | plan | Riskiest first | order by risk
+r1/F-plan: 6 | FIXED | plan | | Checkpoint E | checkpoints with Jackson between pieces
+r1/F-plan: 7 | FIXED | plan | Held, to be asked after the practice test with its facts | only real questions
+r1/F-plan: 8 | FIXED | plan | **0.73 Draft the helper skills table.** | the skill list is a task with his review
+r1/F-plan: 9 | FIXED | plan | **0.71 Collect the results.** | checked by a command
+r1/F-plan: 10 | FIXED | plan | Tasks live in this file, not in tasks/todo.md | stated
+r1/F-plan: 11 | FIXED | plan | **No clock** (R:345) | no time estimates; no "and" in titles (script check S8)
+r1/G-proto: G-1 | FIXED | plan | | u12 attack cases | test first
+r1/G-proto: G-2 | FIXED | plan | | u12 attack cases | test first with the main-chat control
+r1/G-proto: G-3 | FIXED | plan | | u9 log confirmation | forged rows refused by log confirmation
+r1/G-proto: G-4 | FIXED | plan | | u9 log confirmation | failed call not credited
+r1/G-proto: G-5 | FIXED | spec | **Helpers, "Anthropic's way"** | credit comes from the helper's own log
+r1/G-proto: G-6 | FIXED | plan | | u3 failing scripts | killed, missing file, missing script
+r1/G-proto: G-7 | FIXED | plan | | u4 allowed tools | wiring failure effect recorded
+r1/G-proto: G-8 | FIXED | plan | | u1 names | name forms
+# ---- round 2
+r2/A-plan: B1 | FIXED | plan | 15. His Mac-wide settings today hold | rewritten from the current settings read
+r2/A-plan: B2 | FIXED | spec | **Add-on helpers, "Both"** | his answer
+r2/A-plan: B3 | FIXED | plan | **Footprint** | session-log folders stated
+r2/A-plan: B4 | FIXED | plan | | u3 failing scripts | split into groups the docs say block and pass
+r2/A-plan: B5 | FIXED | plan | ## Path roots | no G or M roots; AGENTS.md cites carry heading and line
+r2/A-plan: m1 | FIXED | plan | do not separately state whether the refuse code holds in bypass mode | stated
+r2/A-plan: m2 | FIXED | plan | 24. The saved pages were fetched 2026-11-02 | not claimed unchanged
+r2/A-plan: m3 | FIXED | plan | call the `if` filter of a check best-effort | stated
+r2/A-plan: m4 | FIXED | plan | a hidden skill cannot be called by the agent (S/skills.md:559) | primary cite
+r2/A-plan: m5 | FIXED | plan | 3. The session log is written in the background | no claim of a row for every call
+r2/A-plan: m6 | FIXED | plan | **No clock** (R:345) | NOT ESTABLISHED never counts as PROCEED
+r2/A-plan: m7 | FIXED | chk | def check_reads | script checks the Needs chain
+r2/A-plan: m8 | FIXED | cmd | $ test "$(grep -c -E | one command per check; forms dry-run
+r2/A-plan: m9 | FIXED | plan | | u1 names | callable-in-project-only-run is recorded
+r2/A-plan: m10 | FIXED | plan | (B/AGENTS.md:55 ("Git writes wait for Jackson's yes")) | cited for git only
+r2/A-plan: m11 | FIXED | plan | it stays in a temporary folder by his answer "Nothing yet" | his answer, copies into F
+r2/A-plan: m12 | FIXED | plan | SKILL.md:58-60 | range corrected
+r2/A-spec: B1 | FIXED | spec | B/AGENTS.md:115 ("Rubrix is retired") | heading and line
+r2/A-spec: B2 | FIXED | spec | /Users/andre.richardson/.claude/CLAUDE.md:38 | cite corrected
+r2/A-spec: B3 | FIXED | spec | **Add-on helpers, "Both"** | added
+r2/A-spec: M1 | NA | - | - | the spec no longer claims the file on disk stays changed
+r2/A-spec: M2 | FIXED | spec | Do not copy NOT_HIS | cite F/battery.md:47-48
+r2/A-spec: M3 | FIXED | spec | `--include-hook-events` is F/claude-help.txt:117 | flag cites corrected
+r2/A-spec: M4 | FIXED | spec | none of them has been run yet | stated
+r2/A-spec: M5 | FIXED | spec | - Wiring: | path pattern and creators
+r2/A-spec: M6 | FIXED | spec | D/sub-agents.md:246 | cited, link case left to a practice item
+r2/A-spec: M7 | FIXED | spec | the pattern also lists a file with no `tools:` line | replacement pattern and the caveat
+r2/A-spec: M8 | FIXED | spec | D/best-practices.md:294 | cited
+r2/A-spec: M9 | FIXED | spec | on events where the refuse code refuses nothing | definition narrowed
+r2/A-spec: M10 | FIXED | spec | - Always: fail closed | new AGENTS.md rules added
+r2/A-spec: M11 | FIXED | plan | 16. Battery's helper files list tools | maxTurns, permissionMode and watcher facts added
+r2/A-spec: M12 | FIXED | plan | | u1 names | how the always-use names show in the skill list
+r2/A-spec: M13 | FIXED | plan | | u6 session starts | fork included
+r2/A-spec: M14 | FIXED | plan | background-helper reports | narrowed
+r2/A-spec: M15 | FIXED | spec | none reached the turn limit | added
+r2/B-plan: B1 | FIXED | spec | **Add-on helpers, "Both"** | his answer
+r2/B-plan: B2 | FIXED | plan | 15. His Mac-wide settings today hold | rewritten
+r2/B-plan: B3 | FIXED | spec | B/AGENTS.md:115 ("Rubrix is retired") | corrected
+r2/B-plan: B4 | FIXED | spec | A hidden skill, a failed call, a crashed script and an empty required list | no widening of his one exception
+r2/B-plan: B5 | FIXED | plan | it stays in a temporary folder by his answer "Nothing yet" | his answer cited; copies into F
+r2/B-plan: B6 | FIXED | plan | Held, to be asked after the practice test with its facts | each held question names the fact it waits on
+r2/B-plan: M1 | NA | - | - | every quote of his is script-checked against the cited line (S5), case included
+r2/B-plan: M2 | FIXED | plan | paths "Keep full paths" (R:335) | answered by him
+r2/B-plan: M3 | FIXED | plan | ## 7. Questions for you | questions are named, not coded
+r2/B-plan: M4 | NA | - | - | no note-taker line is presented as his words in draft 3; S5 checks each quote against its line
+r2/B-plan: M5 | FIXED | plan | Picks of mine, listed so a veto is one line: | every pick labelled and listed
+r2/B-plan: M6 | FIXED | plan | | Item | What it settles | every item has a source column
+r2/B-plan: M7 | FIXED | plan | Options carry their source or say none was found | stated
+r2/B-plan: M8 | FIXED | plan | Still Later: the reply-end clash, where he said "Never let it through" (R:290) | added
+r2/B-plan: M9 | NA | - | - | the old question on helper lists is gone; his answer is "A list per helper" (R:341)
+r2/B-spec: B1 | FIXED | spec | **Add-on helpers, "Both"** | added
+r2/B-spec: B2 | FIXED | spec | through a channel that reaches him | channel is item u13
+r2/B-spec: B3 | FIXED | spec | - Carried approvals (I:61-64) | R:59, R:60, R:61, R:70 added
+r2/B-spec: B4 | FIXED | plan | paths "Keep full paths" (R:335) | answered
+r2/B-spec: B5 | FIXED | plan | Picks of mine, listed so a veto is one line: | listed
+r2/B-spec: B6 | FIXED | spec | It stays in this home folder for now by his answer | his answer cited
+r2/B-spec: m1 | FIXED | spec | because the proof of use his answer asks for is Later | sourced
+r2/B-spec: m2 | FIXED | spec | | Tell the always-use skills every turn | all five kinds named
+r2/B-spec: m3 | FIXED | spec | The design aim is that a broken router never refuses the always-allowed tools | stated and tested
+r2/B-spec: m4 | FIXED | spec | if the miss flag cannot be written the prompt check stops | added
+r2/B-spec: m5 | FIXED | spec | the map names the plan job and the missing files | added
+r2/B-spec: m6 | FIXED | spec | each send-back names the exact claim and what is missing | kept in Later
+r2/B-spec: m7 | FIXED | spec | B/AGENTS.md:115 ("Rubrix is retired") | corrected
+r2/B-spec: m8 | FIXED | spec | one file per review run (B/AGENTS.md:103 ("Small pieces")) | added
+r2/B-spec: m9 | FIXED | spec | the "write a plan" job requires the always-use skills plus jx-prompt-refining | clear
+r2/B-spec: m10 | FIXED | spec | The case where no skill fits does not arise in the first build | marked with its reason
+r2/B-spec: m11 | FIXED | plan | paths "Keep full paths" (R:335) | answered
+r2/C-plan: B1 | FIXED | spec | **Add-on helpers, "Both"** | added
+r2/C-plan: B2 | FIXED | plan | | u7 helpers | built-in, empty type, fork, workflow helper, replacement named
+r2/C-plan: B3 | FIXED | plan | 15. His Mac-wide settings today hold | rewritten
+r2/C-plan: B4 | FIXED | plan | | u9 log confirmation | the helper's own log file is read
+r2/C-plan: B5 | FIXED | plan | | u3 failing scripts | group (c) for the scripts that cannot refuse
+r2/C-plan: B6 | FIXED | plan | | u12 attack cases | both cases on one prompt
+r2/C-plan: M1 | FIXED | plan | Trick list for item u10 | two-step, variable, other tools
+r2/C-plan: M2 | FIXED | plan | | u8 typed skills | strict shape only
+r2/C-plan: M3 | FIXED | plan | an alias form named in the skill list | alias added; the several-names case is in task 0.14
+r2/C-plan: M4 | FIXED | plan | **No clock** (R:345) | no run counts or times
+r2/C-plan: M5 | FIXED | plan | | u9 log confirmation | very large log
+r2/C-plan: M6 | FIXED | plan | | Turns he did not type | pre-mortem row
+r2/C-plan: M7 | FIXED | plan | **0.17 Write the attack-case tests.** | variants added
+r2/C-plan: M8 | FIXED | plan | Held, to be asked after the practice test with its facts | gaps question
+r2/C-plan: M9 | FIXED | spec | the required list is kept per prompt ID | key stated
+r2/D-plan: R2-B1 | FIXED | plan | 15. His Mac-wide settings today hold | rewritten
+r2/D-plan: R2-B2 | FIXED | spec | B/AGENTS.md:115 ("Rubrix is retired") | corrected
+r2/D-plan: R2-B3 | FIXED | spec | **Add-on helpers, "Both"** | added
+r2/D-plan: R2-B4 | FIXED | plan | This departs from B/AGENTS.md:87 | the departure is stated openly with his words; no private memory is cited
+r2/D-plan: R2-B5 | FIXED | plan | ## Words (plain meanings; the spec has the same list) | Words list in each file and a script check
+r2/D-plan: R2-B6 | FIXED | chk | def check_reads | script enforces Needs
+r2/D-plan: R2-B7 | FIXED | plan | | Item | What it settles | every item names a source; picks are labelled
+r2/D-plan: R2-B8 | FIXED | plan | size by files, SKILL.md:127-133 | one task per file or item; function size check
+r2/D-plan: R2-B9 | FIXED | plan | it stays there by his answer "Nothing yet" | his answer cited
+r2/D-plan: R2-m1 | FIXED | plan | expect_fail.py rejects a crash or a missing file | fail-first proven for the right reason
+r2/D-plan: R2-m2 | FIXED | cmd | $ test "$(grep -c -E | forms dry-run
+r2/D-plan: R2-m3 | FIXED | plan | **0.22 Check that the fingerprints still match.** | done by a Haiku helper
+r2/D-plan: R2-m4 | FIXED | plan | so every task copies what it makes into F | copied per task
+r2/D-plan: R2-m5 | FIXED | plan | the next before-action check refuses with a reason that says | reason requirement tested
+r2/D-plan: R2-m6 | FIXED | plan | (mine: practice run numbers) | one question for the numbers
+r2/D-plan: R2-m7 | FIXED | plan | - **Non-goals** | no router script in Piece 0
+r2/D-plan: R2-m8 | FIXED | plan | all practice scripts use only the standard library | stated
+r2/D-plan: R2-m9 | FIXED | plan | The red team was done by hand | no outside service in draft 3; draft 2's use is reported to him in the return note
+r2/DE-spec: B1 | FIXED | spec | It stays in this home folder for now by his answer | cited
+r2/DE-spec: B2 | FIXED | spec | **Add-on helpers, "Both"** | added
+r2/DE-spec: B3 | FIXED | spec | B/AGENTS.md:115 ("Rubrix is retired") | corrected
+r2/DE-spec: B4 | FIXED | spec | ## Words (plain meanings; the plan has the same list) | Words list and script check
+r2/DE-spec: B5 | FIXED | spec | | Tell the always-use skills every turn | /loop and other-session kinds; map text search row
+r2/DE-spec: B6 | FIXED | spec | The design aim is that a broken router never refuses the always-allowed tools | stated and tested
+r2/DE-spec: B7 | FIXED | spec | one file per review run (B/AGENTS.md:103 ("Small pieces")) | added
+r2/DE-spec: B8 | FIXED | spec | Anthropic advises a deny rule rather than text matching | planned Anthropic's way, approved by him
+r2/DE-spec: B9 | FIXED | spec | The settings files inside P follow from his answers | his answers cited
+r2/DE-spec: m1 | FIXED | spec | /Users/andre.richardson/.claude/CLAUDE.md:38 | corrected
+r2/DE-spec: m2 | NA | - | - | the claim was removed; deny rules replace the file-change guard
+r2/DE-spec: m3 | FIXED | spec | The case where no skill fits does not arise in the first build | marked
+r2/DE-spec: m4 | FIXED | spec | | Tamper: deny rules plus log confirmation | every test row has a source
+r2/DE-spec: m5 | FIXED | spec | because the proof of use his answer asks for is Later | sourced
+r2/DE-spec: m6 | FIXED | spec | through a channel that reaches him | item u13
+r2/DE-spec: m7 | FIXED | spec | ## 8. Success criteria | added
+r2/DE-spec: m8 | FIXED | spec | Each router test file is run in the same form as the Battery tests above | stated
+r2/DE-spec: m9 | FIXED | spec | its purpose is also written in the README | folder purposes stated
+r2/DE-spec: m10 | FIXED | spec | not in the `--help` listing | stated
+r2/DE-spec: m11 | NA | - | - | the line was rewritten
+r2/DE-spec: m12 | FIXED | plan | 15. His Mac-wide settings today hold | rewritten
+r2/F-plan: B1 | FIXED | plan | 15. His Mac-wide settings today hold | rewritten
+r2/F-plan: B2 | FIXED | spec | **Add-on helpers, "Both"** | added
+r2/F-plan: B3 | FIXED | plan | | Piece 4 | the two decisions it waited on are answered (R:340, R:342)
+r2/F-plan: B4 | FIXED | plan | size by files, SKILL.md:127-133 | one task per file or item
+r2/F-plan: B5 | FIXED | plan | **No clock** (R:345) | no unsourced numbers; script check S11
+r2/F-plan: B6 | FIXED | plan | **0.18 Fingerprint the test files.** | fingerprints by a different owner
+r2/F-plan: B7 | FIXED | plan | **0.15 Write the judge core's tests.** | interface and exit codes in the tests; one good and one bad sample per item
+r2/F-plan: B8 | FIXED | plan | **0.17 Write the attack-case tests.** | scripts folder argument and a command
+r2/F-plan: B9 | FIXED | chk | def check_needs | script enforces Needs
+r2/F-plan: B10 | FIXED | mut | def build_mutants | the six planted faults and more are caught
+r2/F-plan: 1 | FIXED | plan | Each item below is its own small question | stated
+r2/F-plan: 2 | FIXED | plan | Riskiest first | order by risk
+r2/F-plan: 3 | FIXED | plan | | Checkpoint E | checkpoints with Jackson
+r2/F-plan: 4 | FIXED | plan | ## Overview | overview added; architecture is in the spec; the Impact column is not added because a ranking would be a guess (B/AGENTS.md:119)
+r2/F-plan: 5 | FIXED | plan | size by files, SKILL.md:127-133 | sizes from file counts
+r2/F-plan: 6 | FIXED | spec | the pattern also lists a file with no `tools:` line | caveat added
+r2/F-plan: 7 | FIXED | cmd | $ test "$(grep -c -E | one command per check
+r2/F-plan: 8 | FIXED | plan | is quarantined and not production | stated
+r2/F-plan: 9 | FIXED | plan | 13. The start-up skills list injects | his decision is Anthropic's way (R:333)
+r2/F-plan: 10 | FIXED | plan | 17. Add-on helpers | counts split correctly
+r2/F-plan: 11 | FIXED | plan | This departs from B/AGENTS.md:87 | stated openly
+r2/G-proto: G2-1 | FIXED | plan | | u9 log confirmation | name, success, agent and after-reset
+r2/G-proto: G2-2 | FIXED | plan | 3. The session log is written in the background | helper log file path
+r2/G-proto: G2-3 | FIXED | plan | Trick list for item u10 | classes of trick
+r2/G-proto: G2-4 | FIXED | spec | every settings file (including any file that could switch checks off | all settings paths and the map locked
+r2/G-proto: G2-5 | FIXED | spec | (D/tools-reference.md:22 `Artifact` | `Artifact` and `SendUserFile` named
+r2/G-proto: G2-6 | FIXED | spec | **Add-on helpers, "Both"** | mechanism and tests
+r2/G-proto: G2-7 | FIXED | plan | | u12 attack cases | both cases on one prompt
+r2/G-proto: G2-8 | FIXED | plan | | u6 session starts | the --agent main chat control
+r2/G-proto: G2-9 | FIXED | plan | | u8 typed skills | strict shape
+r2/G-proto: G2-10 | FIXED | plan | an alias form named in the skill list | forms; same-tail test in Piece 1
+r2/G-proto: G2-11 | FIXED | plan | | A hidden required skill is treated as not found | stays a lock; deny rule on the skill files
+r2/G-proto: G2-12 | FIXED | plan | | u9 log confirmation | a run with no log file
+r2/G-proto: G2-13 | FIXED | plan | **0.17 Write the attack-case tests.** | tests run against the prototype copy by an argument

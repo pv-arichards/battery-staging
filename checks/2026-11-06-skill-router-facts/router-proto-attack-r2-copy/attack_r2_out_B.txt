@@ -1,0 +1,49 @@
+=== SECTION 3: prototype copy, round-1 carry-overs re-run (are G-1, G-2, G-3 still open? plan fixes them only in new scripts)
+
+[G-1] empty --required, real main Read, nothing recorded        -> ALLOW (rule: DENY)
+[G-2] real helper Read with agent_id key removed (main has credit) -> ALLOW (rule: DENY)
+[G-3] forged notebook line, no Skill call ever made               -> ALLOW (rule: DENY)
+
+=== SECTION 4: always-allowed tools (Q6, R:262 'question box, plan approval, pages, file sends, tool loader, hand-back')
+
+  Skill             nothing recorded -> ALLOW
+  AskUserQuestion   nothing recorded -> ALLOW
+  ExitPlanMode      nothing recorded -> ALLOW
+  ToolSearch        nothing recorded -> ALLOW
+  SubagentHandback  nothing recorded -> ALLOW
+  Artifact          nothing recorded -> DENY
+  SendUserFile      nothing recorded -> DENY
+  source for the two extra names: hooks-build/research/source/tools-reference.md rows `Artifact` ('Publishes an HTML or Markdown file to claude.ai')
+  and `SendUserFile` ('Sends files from the session to you'); sub-agents.md:436 lists Artifact among tools a background helper keeps.
+  prototype ALLOW set = gate.py:5 (5 names). plan.md names no tool for 'pages' or 'file sends' (grep: no 'Artifact', no 'SendUserFile').
+
+=== SECTION 5: helper start-up and add-on helper cases, prototype record.py with real SubagentStart line
+
+  SubagentStart agent_type='probe-helper'             -> record.py rc=0 stdout={"fail_closed": true, "message": "record.py could not credit preloaded skills: FileNotFoundError: helper file 
+  SubagentStart agent_type='agentic-council:Skeptic'  -> record.py rc=0 stdout={"fail_closed": true, "message": "record.py could not credit preloaded skills: FileNotFoundError: helper file 
+  SubagentStart agent_type='claude-code-guide'        -> record.py rc=0 stdout={"fail_closed": true, "message": "record.py could not credit preloaded skills: FileNotFoundError: helper file 
+  SubagentStart agent_type='Explore'                  -> record.py rc=0 stdout={"fail_closed": true, "message": "record.py could not credit preloaded skills: FileNotFoundError: helper file 
+  SubagentStart agent_type=''                         -> record.py rc=0 stdout={"fail_closed": true, "message": "record.py could not credit preloaded skills: ValueError: bad agent_type"}
+  (the plan retires helper-file reads, R:297; this shows what the PROTOTYPE start path does for each type: it prints a message and exits 0, nothing refuses)
+
+=== SECTION 6: what a refusal 'naming the helper to use' can name (his answer 'Both', R last 30 lines)
+
+  Battery jx-council         tools: Read, Grep, Glob                         Skill today: NO
+  Battery jx-finder          tools: Read, Grep, Glob                         Skill today: NO
+  Battery jx-fixer           tools: Read, Grep, Glob, Edit, Write            Skill today: NO
+  Battery jx-investigator    tools: Read, Grep, Glob                         Skill today: NO
+  Battery jx-refuter         tools: Read, Grep, Glob                         Skill today: NO
+  Battery jx-runner          tools: Read, Bash                               Skill today: NO
+  Battery station-build      tools: Read, Grep, Glob, Write, Bash            Skill today: NO
+  Battery station-challenge  tools: Read, Grep, Glob                         Skill today: NO
+  Battery station-check      tools: Read, Grep, Glob, Bash                   Skill today: NO
+  Battery station-plan       tools: Read, Grep, Glob, Write                  Skill today: NO
+  Battery station-research   tools: Read, Grep, Glob, Write, Bash            Skill today: NO
+  sub-agents.md:300: a helper that omits Skill from `tools` cannot call it (:623). Built-ins (sub-agents.md:78-79 table): claude-code-guide, statusline-setup;
+  this session's Agent list shows claude-code-guide tools = Bash, Read, WebFetch, WebSearch and statusline-setup = Read, Edit (no Skill) [session-observed, not a saved doc].
+
+copy check:
+  gate.py        identical to F/router-proto-copy: True
+  record.py      identical to F/router-proto-copy: True
+  common.py      identical to F/router-proto-copy: True
+  test_proto.py  identical to F/router-proto-copy: True

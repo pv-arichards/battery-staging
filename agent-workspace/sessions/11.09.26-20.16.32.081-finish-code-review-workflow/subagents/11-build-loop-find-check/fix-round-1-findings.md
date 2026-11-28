@@ -1,0 +1,6 @@
+# Task 2, fix round 1 of 5: open findings (verbatim from J/checks/2026-11-10-piece2-loop-review.md)
+B1: "Empty targets, a missing targets key or a typo'd key pass as a clean run. Probe: `targets: []`, no targets, and `target: [...]` each returned `complete:true` with zero helper calls (loop.js:186, 195). Piece 1's scorer treats empty findings on the known-pass set as PASS. Fix: after `requireCap`, throw before any call unless `targets` is a non-empty array of text and `context` is an array."
+B2: "A target or context name missing from `files` hides a failure. `finderPrompt` throws on the undefined file lines inside the `parallel` thunk (loop.js:60, 64, 71, 113), and the harness's `parallel` swallows the throw. Probe: `files: {}` with `targets: ['a.js']` returned `complete:true`, `failed: []`, no calls. Checkers have the same hole at line 82. Fix: before any call, check that every target and context name is in `files` with an array of text lines, and throw otherwise."
+N1 (non-blocking, fix-level, include): "A repeat of a knocked-down finding goes to `failed` (loop.js:167-168), so that run reads `complete:false`. It fails closed. Better fix: knock the repeat down too."
+Deferred (not in this round): the quote match ignores leading and trailing whitespace (loop.js:142).
+Tests review: PASS (J/checks/2026-11-10-piece2-tests-review.md).

@@ -1,0 +1,12 @@
+{
+  "frozen_r2": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-candidate",
+  "candidate": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate",
+  "sha256": {
+    "planning-model.json": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+    "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+    "planning-flow-walkthrough.html": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+    "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9",
+    "planning-flow-model.md": "f440162550e92894facd22aa6c4b1bc6935ef9c40403b909fd4bfff4e0bde333",
+    "planning-flow-model.mmd": "55e11dea0ca9d97b056dbf960923a8aa609393820fa564ce22701cb8cacea98a"
+  }
+}

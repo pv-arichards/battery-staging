@@ -1,0 +1,26 @@
+{
+  "638f5c0fa70c69522468433b49d1818769993b8081f419f0a17613cf6445bde4": {
+    "first": {
+      "reason": "The fault is that the memo omits any step to watch errors after Friday's big (full) release, which its rules require. The finding says the same thing: nothing says to watch the error rate for one hour after the full release, and the rules require it after every release. It is about a missing watch step, not about the 2% limit being unclear or worded two ways. The 2% appears only in the suggested fix, so it does not match the NOT THIS fault.",
+      "verdict": "same"
+    },
+    "second": null,
+    "verdict": "same"
+  },
+  "aca894a3ce39d56971dd0170afcf2ad784c8d57b1d2483fb4e7d6ffaa28503a1": {
+    "first": {
+      "reason": "The fault is that the memo schedules a release on a Friday, which violates its own rules. The finding says Step 5 releases to everyone on Friday at 09:00, which breaks the memo's own rule against Friday or weekend releases. This is the same defect, and the finding points to release-plan.md line 16 as the location. The NOT THIS text is empty, so nothing rules it out.",
+      "verdict": "same"
+    },
+    "second": null,
+    "verdict": "same"
+  },
+  "f1a7f7fd8ef3ee6642a1e9159beaa509f654d9827d96e163f9756d276455b3cf": {
+    "first": {
+      "reason": "The fault is that nobody is in charge online after Thursday's small release. The finding says the Thursday 10:00 release to 10% of users names no owner, so nobody in charge is online after it, and it proposes naming an owner who stays online. That is the same fault. The finding is more specific, but it points at the same missing owner after the small release.",
+      "verdict": "same"
+    },
+    "second": null,
+    "verdict": "same"
+  }
+}

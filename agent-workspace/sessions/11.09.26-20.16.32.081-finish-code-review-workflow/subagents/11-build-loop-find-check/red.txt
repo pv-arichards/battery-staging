@@ -1,0 +1,43 @@
+FAIL one finder per target file and none for context files
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL finder prompt carries the target, every context file, and the wording about distinct problems and whole-number lines
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL a finding on a context file is dropped and logged
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL exact repeats (same file, line, problem, capitals ignored) are dropped: one checker, one finding
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL one checker per file-and-line group
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL result has the exact shape and findings use where.path and where.line
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL knocked-down and repeat findings are left out of findings, and listed in knocked
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL a quote that does not match the real line knocks the finding down
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL two findings on one line that the checker calls different faults are both kept
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL a finder line that is not a whole number goes to failed (and not to findings)
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL a finding on a file that is neither target nor context goes to failed
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL a finder that returns nothing or throws is listed in failed; complete is false
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL a checker that returns nothing or throws: its group is in failed, not kept; complete is false
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL a verdict missing for a finding goes to failed
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL a repeat of a finding that was not kept goes to failed (nothing silently lost)
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL a missing or bad maxAgents is refused with zero helper calls
+     undefined
+FAIL a cap that stops calls lists them in notRun with the exact words, complete false, and never exceeds the cap
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL every call carries model and effort: finders haiku/low, checkers sonnet/medium
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL every call forces a schema with an object root
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL the result file is accepted by piece 1 score_review.py (exit 0 or 1, never 2) on each practice set
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+FAIL loop.js has a meta header, only plain JavaScript, no clock or randomness, and every function is at most 40 lines
+     ENOENT: no such file or directory, open '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/11-build-loop-find-check/loop.js'
+0/21 passed

@@ -1,0 +1,248 @@
+[
+  {
+    "sha": "fc49e6815f5562bbfd692e65ab6a9b4d7edb0a5f",
+    "node_id": "C_kwDOQZyFQNoAKGZjNDllNjgxNWY1NTYyYmJmZDY5MmU2NWFiNmE5YjRkN2VkYjBhNWY",
+    "commit": {
+      "author": {
+        "name": "Bryan Thompson",
+        "email": "bthompson@anthropic.com",
+        "date": "2026-05-28T12:59:33Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2026-05-28T12:59:33Z"
+      },
+      "message": "recommender: add Convex to database/backend MCP coverage (#1981)\n\nPicked up from sethconvex's PR #1966 (auto-closed by membership gate),\nsplit off from #1980 (Convex plugin entry refresh) so the editorial\naddition to claude-automation-recommender gets its own review.\n\nChanges:\n\n- SKILL.md: add `convex` to the package.json dep-detection grep, update\n  the Database row in the indicator table to name Convex, and add a\n  Convex MCP row to the MCP recommendation table.\n\n- references/mcp-servers.md: new \"Convex MCP\" section in the Databases\n  group (Supabase / Convex / PostgreSQL / Neon / Turso), and a row in\n  the Detection Patterns quick reference.\n\nConvex publishes its MCP server via the `convex` npm package\n(`npx convex mcp start`), exposing tables, function-spec, data,\nrun-once-query, logs, env list/set/get. Same row pattern as the\nexisting database/backend MCP entries.\n\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>",
+      "tree": {
+        "sha": "f19fc8c52f8e96d6003d8324a37d5cb786f06ea7",
+        "url": "https://api.github.com/repos/anthropics/claude-plugins-official/git/trees/f19fc8c52f8e96d6003d8324a37d5cb786f06ea7"
+      },
+      "url": "https://api.github.com/repos/anthropics/claude-plugins-official/git/commits/fc49e6815f5562bbfd692e65ab6a9b4d7edb0a5f",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJqGDw1CRC1aQ7uu5UhlAAA3V8QAEjPq/KsA6UTXKHIFYhGclyk\nCi+9lF92OMFzzG90JCQHlBCfErGWV8w0aUruuqdqpNp3OO4n8+5Bx5K1SpzI3m7o\nIZigHLdf6c3e/bYtsudV6JqymtrA5rMrVo0lJy34rG5cTafH8+DG16NDuclHig0W\nEm47nTBx8m/CSGwSGJbMfg5S+Ji8FufqnTmXYUQ/ZmjHMHqP5olWlgOCoan7AiL6\noH9jgRRkTQP50zYu/NuEmgl9D6IYeZyuHifxy9PC06Wx3ShZ4UKa1Jb4MWqoCE2u\naDoyUqhPy2PK/GJfJs1HsiLhoAF3tAybbwvq8SSIoO9FJhiDJaDscVZRmeF3GXFg\nJ9OsEODnlEGt/2TojOceUCXlgzQEFmwhI/FSDIGK9YbY6tp6wyk93WeQTkapG6eI\nAqmgJeGDjiAXfwLxXoa3qNl0f/z9GKNEaXR5F37QL2Ii17MTxo5H5EZ/fdwvZqja\nw99e0/nM7BohjORA9tFWdeY/LKV2kepXo9Pig61lFupvCX/2mlDIn2LGbHGfdRTx\nt4vbsmz+MzEQvjGvMJ07Zx8LBPE5SdcrfaX0oXHOsVcTpl6n2sesuj/ZVZC7kIGm\nw6l+bJbKCiz7MP5xIpyWGMfSZgrVcD4vPrbGjrl3ToPCdQSXqgWNpT/s7z9q99Rh\nfTLc5VjHKT4bVeqrpLd/\n=mvla\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree f19fc8c52f8e96d6003d8324a37d5cb786f06ea7\nparent 06b6d5b96fe846f05d79e2818501700a58aa49e5\nauthor Bryan Thompson <bthompson@anthropic.com> 1779973173 -0500\ncommitter GitHub <noreply@github.com> 1779973173 -0500\n\nrecommender: add Convex to database/backend MCP coverage (#1981)\n\nPicked up from sethconvex's PR #1966 (auto-closed by membership gate),\nsplit off from #1980 (Convex plugin entry refresh) so the editorial\naddition to claude-automation-recommender gets its own review.\n\nChanges:\n\n- SKILL.md: add `convex` to the package.json dep-detection grep, update\n  the Database row in the indicator table to name Convex, and add a\n  Convex MCP row to the MCP recommendation table.\n\n- references/mcp-servers.md: new \"Convex MCP\" section in the Databases\n  group (Supabase / Convex / PostgreSQL / Neon / Turso), and a row in\n  the Detection Patterns quick reference.\n\nConvex publishes its MCP server via the `convex` npm package\n(`npx convex mcp start`), exposing tables, function-spec, data,\nrun-once-query, logs, env list/set/get. Same row pattern as the\nexisting database/backend MCP entries.\n\nCo-authored-by: Claude Opus 4.7 (1M context) <noreply@anthropic.com>",
+        "verified_at": "2026-05-28T12:59:34Z"
+      }
+    },
+    "url": "https://api.github.com/repos/anthropics/claude-plugins-official/commits/fc49e6815f5562bbfd692e65ab6a9b4d7edb0a5f",
+    "html_url": "https://github.com/anthropics/claude-plugins-official/commit/fc49e6815f5562bbfd692e65ab6a9b4d7edb0a5f",
+    "comments_url": "https://api.github.com/repos/anthropics/claude-plugins-official/commits/fc49e6815f5562bbfd692e65ab6a9b4d7edb0a5f/comments",
+    "author": {
+      "login": "bryan-anthropic",
+      "id": 238056179,
+      "node_id": "U_kgDODjBy8w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/238056179?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bryan-anthropic",
+      "html_url": "https://github.com/bryan-anthropic",
+      "followers_url": "https://api.github.com/users/bryan-anthropic/followers",
+      "following_url": "https://api.github.com/users/bryan-anthropic/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bryan-anthropic/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bryan-anthropic/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bryan-anthropic/subscriptions",
+      "organizations_url": "https://api.github.com/users/bryan-anthropic/orgs",
+      "repos_url": "https://api.github.com/users/bryan-anthropic/repos",
+      "events_url": "https://api.github.com/users/bryan-anthropic/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bryan-anthropic/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "06b6d5b96fe846f05d79e2818501700a58aa49e5",
+        "url": "https://api.github.com/repos/anthropics/claude-plugins-official/commits/06b6d5b96fe846f05d79e2818501700a58aa49e5",
+        "html_url": "https://github.com/anthropics/claude-plugins-official/commit/06b6d5b96fe846f05d79e2818501700a58aa49e5"
+      }
+    ]
+  },
+  {
+    "sha": "aecd4c852f10b466245f18383fa6aad8c0b10d57",
+    "node_id": "C_kwDOQZyFQNoAKGFlY2Q0Yzg1MmYxMGI0NjYyNDVmMTgzODNmYTZhYWQ4YzBiMTBkNTc",
+    "commit": {
+      "author": {
+        "name": "Claude",
+        "email": "noreply@anthropic.com",
+        "date": "2026-02-20T01:06:49Z"
+      },
+      "committer": {
+        "name": "Claude",
+        "email": "noreply@anthropic.com",
+        "date": "2026-02-20T01:06:49Z"
+      },
+      "message": "Add Apache 2.0 LICENSE files to all internal plugins\n\n- Added Apache 2.0 license to the root of each plugin directory\n- Ensures compliance with open-source licensing requirements",
+      "tree": {
+        "sha": "ddbfa9f20446ff1263c54ecdf9bc38001eb99ae6",
+        "url": "https://api.github.com/repos/anthropics/claude-plugins-official/git/trees/ddbfa9f20446ff1263c54ecdf9bc38001eb99ae6"
+      },
+      "url": "https://api.github.com/repos/anthropics/claude-plugins-official/git/commits/aecd4c852f10b466245f18383fa6aad8c0b10d57",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgrLzsfFISF4by8Q+FKz27YpkK1USsBB+m\namu1QkJnbDsAAAADZ2l0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAAQDKBsw7p\nfCuaTuMJ8XYWj7ucQRP8wGKFzIn3hbucbZDdiKBYqpIE7ar9WCzLUI7yzYEo3SknD+C8NpfC/lel\nwQs=\n-----END SSH SIGNATURE-----",
+        "payload": "tree ddbfa9f20446ff1263c54ecdf9bc38001eb99ae6\nparent 8deab8460a9d4df5a01315ef722a5ca6b061c074\nauthor Claude <noreply@anthropic.com> 1771549609 +0000\ncommitter Claude <noreply@anthropic.com> 1771549609 +0000\n\nAdd Apache 2.0 LICENSE files to all internal plugins\n\n- Added Apache 2.0 license to the root of each plugin directory\n- Ensures compliance with open-source licensing requirements\n",
+        "verified_at": "2026-02-20T01:06:51Z"
+      }
+    },
+    "url": "https://api.github.com/repos/anthropics/claude-plugins-official/commits/aecd4c852f10b466245f18383fa6aad8c0b10d57",
+    "html_url": "https://github.com/anthropics/claude-plugins-official/commit/aecd4c852f10b466245f18383fa6aad8c0b10d57",
+    "comments_url": "https://api.github.com/repos/anthropics/claude-plugins-official/commits/aecd4c852f10b466245f18383fa6aad8c0b10d57/comments",
+    "author": {
+      "login": "claude",
+      "id": 81847,
+      "node_id": "MDQ6VXNlcjgxODQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/claude",
+      "html_url": "https://github.com/claude",
+      "followers_url": "https://api.github.com/users/claude/followers",
+      "following_url": "https://api.github.com/users/claude/following{/other_user}",
+      "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+      "organizations_url": "https://api.github.com/users/claude/orgs",
+      "repos_url": "https://api.github.com/users/claude/repos",
+      "events_url": "https://api.github.com/users/claude/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/claude/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "claude",
+      "id": 81847,
+      "node_id": "MDQ6VXNlcjgxODQ3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/claude",
+      "html_url": "https://github.com/claude",
+      "followers_url": "https://api.github.com/users/claude/followers",
+      "following_url": "https://api.github.com/users/claude/following{/other_user}",
+      "gists_url": "https://api.github.com/users/claude/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/claude/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/claude/subscriptions",
+      "organizations_url": "https://api.github.com/users/claude/orgs",
+      "repos_url": "https://api.github.com/users/claude/repos",
+      "events_url": "https://api.github.com/users/claude/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/claude/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "8deab8460a9d4df5a01315ef722a5ca6b061c074",
+        "url": "https://api.github.com/repos/anthropics/claude-plugins-official/commits/8deab8460a9d4df5a01315ef722a5ca6b061c074",
+        "html_url": "https://github.com/anthropics/claude-plugins-official/commit/8deab8460a9d4df5a01315ef722a5ca6b061c074"
+      }
+    ]
+  },
+  {
+    "sha": "146d4788ff321cd6e4703f9ba9c07113be7abb5c",
+    "node_id": "C_kwDOQZyFQNoAKDE0NmQ0Nzg4ZmYzMjFjZDZlNDcwM2Y5YmE5YzA3MTEzYmU3YWJiNWM",
+    "commit": {
+      "author": {
+        "name": "Isabella He",
+        "email": "isabella@anthropic.com",
+        "date": "2026-01-21T04:15:08Z"
+      },
+      "committer": {
+        "name": "Isabella He",
+        "email": "isabella@anthropic.com",
+        "date": "2026-01-21T04:15:08Z"
+      },
+      "message": "merge slash commands and skills",
+      "tree": {
+        "sha": "05bfc5731c264821d7ccf8ae2f6ceb46e707e3a0",
+        "url": "https://api.github.com/repos/anthropics/claude-plugins-official/git/trees/05bfc5731c264821d7ccf8ae2f6ceb46e707e3a0"
+      },
+      "url": "https://api.github.com/repos/anthropics/claude-plugins-official/git/commits/146d4788ff321cd6e4703f9ba9c07113be7abb5c",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAAGgAAAATZWNkc2Etc2hhMi1uaXN0cDI1NgAAAAhuaXN0cDI1NgAAAE\nEE2xz652EMK65lYvQc3E4jFLolUhaJVwjlhGYMqigXiidB1KpGlaQnvk8oRtIgg6K7cI0e\ncqT0UmAhQVrzu5jABgAAAANnaXQAAAAAAAAABnNoYTUxMgAAAGQAAAATZWNkc2Etc2hhMi\n1uaXN0cDI1NgAAAEkAAAAgXmuZ6iwceZZNk6+Qw0oqbqtftNV+e8biIbYy+5Fne/kAAAAh\nAJTry14fugfMzwm5z7fqg6shNG7N4HI3xn6n/AvngHed\n-----END SSH SIGNATURE-----",
+        "payload": "tree 05bfc5731c264821d7ccf8ae2f6ceb46e707e3a0\nparent 6efe83162f94769e7e9bed70cb4d25178bbed0ba\nauthor Isabella He <isabella@anthropic.com> 1768968908 -0800\ncommitter Isabella He <isabella@anthropic.com> 1768968908 -0800\n\nmerge slash commands and skills\n",
+        "verified_at": "2026-01-21T04:15:14Z"
+      }
+    },
+    "url": "https://api.github.com/repos/anthropics/claude-plugins-official/commits/146d4788ff321cd6e4703f9ba9c07113be7abb5c",
+    "html_url": "https://github.com/anthropics/claude-plugins-official/commit/146d4788ff321cd6e4703f9ba9c07113be7abb5c",
+    "comments_url": "https://api.github.com/repos/anthropics/claude-plugins-official/commits/146d4788ff321cd6e4703f9ba9c07113be7abb5c/comments",
+    "author": {
+      "login": "isabella-anthropic",
+      "id": 247469474,
+      "node_id": "U_kgDODsAVog",
+      "avatar_url": "https://avatars.githubusercontent.com/u/247469474?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isabella-anthropic",
+      "html_url": "https://github.com/isabella-anthropic",
+      "followers_url": "https://api.github.com/users/isabella-anthropic/followers",
+      "following_url": "https://api.github.com/users/isabella-anthropic/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isabella-anthropic/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isabella-anthropic/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isabella-anthropic/subscriptions",
+      "organizations_url": "https://api.github.com/users/isabella-anthropic/orgs",
+      "repos_url": "https://api.github.com/users/isabella-anthropic/repos",
+      "events_url": "https://api.github.com/users/isabella-anthropic/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isabella-anthropic/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "isabella-anthropic",
+      "id": 247469474,
+      "node_id": "U_kgDODsAVog",
+      "avatar_url": "https://avatars.githubusercontent.com/u/247469474?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/isabella-anthropic",
+      "html_url": "https://github.com/isabella-anthropic",
+      "followers_url": "https://api.github.com/users/isabella-anthropic/followers",
+      "following_url": "https://api.github.com/users/isabella-anthropic/following{/other_user}",
+      "gists_url": "https://api.github.com/users/isabella-anthropic/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/isabella-anthropic/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/isabella-anthropic/subscriptions",
+      "organizations_url": "https://api.github.com/users/isabella-anthropic/orgs",
+      "repos_url": "https://api.github.com/users/isabella-anthropic/repos",
+      "events_url": "https://api.github.com/users/isabella-anthropic/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/isabella-anthropic/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "6efe83162f94769e7e9bed70cb4d25178bbed0ba",
+        "url": "https://api.github.com/repos/anthropics/claude-plugins-official/commits/6efe83162f94769e7e9bed70cb4d25178bbed0ba",
+        "html_url": "https://github.com/anthropics/claude-plugins-official/commit/6efe83162f94769e7e9bed70cb4d25178bbed0ba"
+      }
+    ]
+  }
+]

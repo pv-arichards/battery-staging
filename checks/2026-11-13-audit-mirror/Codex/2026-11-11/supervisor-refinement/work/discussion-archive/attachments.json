@@ -1,0 +1,32 @@
+[
+  {
+    "type": "input_image",
+    "fields": [
+      "type",
+      "image_url",
+      "detail"
+    ],
+    "value_sizes": {
+      "type": 11,
+      "image_url": 96998,
+      "detail": 4
+    }
+  },
+  {
+    "type": "local_image",
+    "fields": [
+      "type",
+      "path"
+    ],
+    "value_sizes": {
+      "type": 11,
+      "path": 105
+    }
+  },
+  {
+    "original": "/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/codex-clipboard-6cfae000-124e-4183-a5b9-b13acc8ab653.png",
+    "copy": "open-chats-screenshot.png",
+    "sha256": "64d9386274ec66d14fea7b2eb9f3de29d3c40c52b51cb24089260eb09937f753",
+    "bytes": 72731
+  }
+]

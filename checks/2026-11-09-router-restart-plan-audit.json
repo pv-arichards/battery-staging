@@ -1,0 +1,830 @@
+{
+ "runId": "2026-11-09-router-restart-plan-draft3",
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md"
+ ],
+ "trainRunId": "2026-11-09-router-restart-plan-draft3-audit",
+ "verdict": "BLOCKED",
+ "rounds": 1,
+ "curve": [
+  28
+ ],
+ "blockingCurve": [
+  {
+   "round": 1,
+   "high": 1,
+   "medium": 17,
+   "blocking": 18
+  }
+ ],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 1
+   },
+   "problem": "The title and line 3 call this draft 3 of 3 and say 'Reviewed by: nobody yet'. The record says otherwise. R:352 says a new smaller plan counts as draft 1 of 3, with his 'Restart small' answer recorded at its top. R:354 says this plan's draft 3 already FAILED round 3 (3 findings) and work was stopped. The plan's top does not record the R:352 ruling.",
+   "failure": "A reader takes this file as an unreviewed last draft. He is told it either passes or work stops, when the record says it already failed. His 'Restart small' ruling on draft counting is not shown where he asked for it, so the request's restart is not honoured visibly.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-21",
+   "copies": []
+  },
+  {
+   "id": "R1-2",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 43
+   },
+   "problem": "He asked that the plan be created 'by using the skills that you have installed so that it is done correctly'. The plan names only code-review-and-quality and security-and-hardening, and only for the review tasks. It never says planning-and-task-breakdown, incremental-implementation or sequential-thinking were used to make the plan (B/AGENTS.md 'Small pieces' rule requires them). No evidence line shows any planning skill was opened.",
+   "failure": "The 'use installed skills to plan it' part of his request cannot be verified. The plan could be accepted though the skills he named were never used.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-3",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 86
+   },
+   "problem": "Question 6 asks whether fix-first needs both words, 'shaky and insecure'. His typed answer at R:353 already says a shaky and insecure foundation 'must be corrected first'. R:353 also records that fix-first follows if the assessment finds it shaky or insecure. The B/AGENTS.md 'never the client' rule says to search the record before asking.",
+   "failure": "He is asked again about something he has answered, which wastes a question. If both words are required, a foundation that is only insecure is left uncorrected.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-4",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 53
+   },
+   "problem": "CUT: Task 8 (recheck every Anthropic page cited in the table against live docs) and Question 1 (which wording rule for questions) are not part of his request. He asked to find the left-behind work, assess how much is built, and correct a shaky foundation first. Task 8 is a docs audit, and Question 1 is about process.",
+   "failure": "Extra tasks and an extra question add work and a decision for him, and the plan grows past 'assess what is built'. They are not marked as additions to confirm, so he may be led to approve scope he did not ask for.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-5",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 43
+   },
+   "problem": "Task 1 Accept lists specific content: the 9 checks by event and script, the 11 helper files with their tools line, a full ls of PROTO and B/tools, and OLD items marked 'not built'. `bash CHK t1` (check-commands.sh lines 23-25) only tests that three files are non-empty and that each path in inventory-paths.txt exists.",
+   "failure": "A helper writes a one-row inventory.md that omits the 9 checks, the helper tools lines and the 'not built' marks, and lists a single real path. t1 exits 0, and Checkpoint A shows Jackson a hollow inventory.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-45"
+   ]
+  },
+  {
+   "id": "R1-6",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 45
+   },
+   "problem": "Task 2 guard: 'only the copy in S2 runs; originals never run'. Some attack scripts call rmtree, os.remove and unlink (fact 4). The fingerprint set used by t9 covers PROTO, B/tools, B/.claude/agents and settings.json only. It does not cover ATTACK, OLD, R or the other saved evidence under J/checks. `bash CHK t2` checks only that output files are non-empty and that 5 row patterns exist.",
+   "failure": "The helper runs a script from the original ATTACK folder, or a script's delete line hits a path outside S2. Evidence is destroyed or changed. t2 and t9 both still exit 0 because neither watches those paths.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-16",
+    "R1-29"
+   ]
+  },
+  {
+   "id": "R1-7",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 45
+   },
+   "problem": "t2 never tests that a replay really ran, or that the 'ran against' column is true. It also never tests that the 'same or different' column or the explanations exist. A row matches if it contains any of the three allowed strings. replay-out-*.txt only has to be non-empty. replay-risk-lines.txt only has to be non-empty. Nothing tests the rule that a script with an out-of-S2 target is not run.",
+   "failure": "A helper copies the saved attack_r2_out files into replay-out-a to e and labels every row 'PROTO code'. t2 passes. Rows that only used the old-design model are then allowed to set High, which breaks the plan's own guard in section 5.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-14",
+    "R1-15"
+   ]
+  },
+  {
+   "id": "R1-8",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 49
+   },
+   "problem": "The review check (check-commands.sh lines 30-38) tests the first line, and tests that the five labels each hold a `file:digits` or 'none found'. It does not test that the cited line is within 1..N, or that the cited line is a real finding. It does not test that every finding carries High/Medium/Low, or that a High finding is not based on a model-only replay. It does not test that Task 6 reads replay.md or that the security skill was used.",
+   "failure": "A review writes 'Security: none found after reading lines 1 to 33' for gate.py, or cites gate.py:999. Both pass `bash CHK review`. gate.py already has known holes (empty required list, helper event with no agent id, forged notebook line, refuses Artifact and SendUserFile), so the foundation could be judged sound by a review that missed them. Plan claims 'every finding carries High, Medium or Low' and the severity rule have no test.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-18",
+    "R1-44"
+   ]
+  },
+  {
+   "id": "R1-9",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 51
+   },
+   "problem": "t7 counts only the T1..T12 and X1..X7 rows, and requires one 'how shown' word at the end of each row. It does not test that the 'what protects it today' column holds a file:line or 'none'. It does not test that the source column is a code line or a D-id with a fetch date. It does not test that T12 is limited to two values. It does not test that 'replayed against PROTO code' rows match a PROTO row in replay.md.",
+   "failure": "The table is filled with 'replayed against PROTO code' for T1 to T11 that were never replayed, or with empty protection and source cells. t7 exits 0. The verdict then rates the foundation 'sound' on unsupported rows.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-10",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 53
+   },
+   "problem": "t8 tests only that the D-ids in the table equal the D-ids in docs-recheck.md. It does not test that a live page was fetched, that old and new text are quoted for 'changed' lines, that the Claude Code version was recorded, or that the D-ids carry fetch dates in the table.",
+   "failure": "A helper writes 'D1 current' for every id without opening code.claude.com, and omits the version. t8 passes, and stale Anthropic facts reach the verdict marked current.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-17"
+   ]
+  },
+  {
+   "id": "R1-11",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 55
+   },
+   "problem": "t9 (check-commands.sh lines 15-22, 48-49) hashes only a fixed list. A file that is missing in both runs, for example a wrong settings.json path, only makes shasum print an error to stderr, and the loop carries on. Project-level settings files, the docs folder, J/checks evidence, OLD and ATTACK are not watched, although X4 is a project settings file that switches checks off. The plan admits uncovered folders are 'not proven', yet Done-when says t9 exits 0 means nothing was changed.",
+   "failure": "A helper edits a project settings file or an OLD file. Or settings.json is absent in both runs. t9 exits 0 and 'Prove nothing was changed' is reported as proven.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-13",
+    "R1-33"
+   ]
+  },
+  {
+   "id": "R1-12",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 47
+   },
+   "problem": "Several asked-for behaviours have no test and no stated alternative way of checking them. The AGENTS rule 'Test what Jackson asked for' requires either a failing test or a description of how it will be checked. These behaviours are: Checkpoint 1 coming before Tasks 3 to 6; the Task dependency order (the t-checks do not test that earlier task files exist); 'reported to Jackson at once' on failure; 'nothing built before Jackson says yes'; helpers named with model and effort; 'one file per review run'.",
+   "failure": "A helper starts Task 3 before Checkpoint 1, or runs Tasks 3 to 6 in one run. Or a failing script is only noted in a file. All the t-checks still exit 0, and Done-when (question 3) is satisfied without these rules being followed.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-13",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-skill-router-assess-facts/check-commands.sh",
+    "line": 21
+   },
+   "problem": "The fingerprint loop runs `shasum -a 256 \"$f\"` on each listed path. If a file is missing or unreadable, shasum prints an error to stderr, nothing goes into the output, and the loop carries on. The function's only exit status is `test -s \"$out\"` (line 22). Line 20 always lists ~/.claude/settings.json, even when it does not exist.",
+   "failure": "settings.json is deleted or unreadable at both the before and after runs, or is removed between them. Its line is missing from both files, `diff -q` finds no difference, and t9 exits 0. Task 9 therefore 'proves nothing was changed' without hashing the file the plan most wants watched.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-11",
+   "copies": []
+  },
+  {
+   "id": "R1-14",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-skill-router-assess-facts/check-commands.sh",
+    "line": 27
+   },
+   "problem": "The t2 check only requires that the five replay-out files are non-empty and that replay.md has five rows with a valid 'ran against' value. It never reads an exit code or a Python traceback. Task 2 (plan.md:45) does not tell the helper to record each script's exit status or to flag crashes.",
+   "failure": "A replay script crashes at import because of `python3 -I` or the copied path. Its traceback is saved as replay-out-X.txt and is non-empty. The helper fills a row with 'outcome now: error' and 'ran against: PROTO code'. t2 exits 0. A crashed replay passes as a completed replay, and the missing attack result is never reported.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-7",
+   "copies": []
+  },
+  {
+   "id": "R1-15",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 45
+   },
+   "problem": "Step 3 says a script that is skipped (it aims outside S2/attack or needs a live Claude run) is 'reported at once'. But the t2 pattern (check-commands.sh:29) needs all five rows to end in PROTO code, model of old design or both. No value exists for 'not run', and replay-out-X.txt must be non-empty for all five.",
+   "failure": "One attack is skipped for safety. To make t2 and the Done-when sentence pass, the helper writes a ran-against value and some output text for it. The row then reads as a real replay. Task 6 and the High rule (plan.md:49) rely on those rows, so a skipped attack silently becomes evidence.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-7",
+   "copies": []
+  },
+  {
+   "id": "R1-16",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 45
+   },
+   "problem": "The guard against a replay script deleting real files rests on a helper's judgment: a grep for /Users, ~, rmtree, os.remove or unlink, plus a note on whether each target is inside S2. CHK t2 never checks those notes. The fingerprint (Task 9) covers only PROTO, B/tools, B/.claude/agents and settings.json. The grep misses a path built from a variable, `__file__`, cwd or tempfile.",
+   "failure": "A script runs `shutil.rmtree(base)` where base is computed at run time and points outside S2. The grep line is annotated 'inside S2' wrongly. The script runs and deletes files outside the watched set, such as ATTACK, F2 or the originals. The t9 fingerprint still matches and t2 still passes, so the damage is never reported.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-6",
+   "copies": []
+  },
+  {
+   "id": "R1-17",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-skill-router-assess-facts/check-commands.sh",
+    "line": 47
+   },
+   "problem": "t8 passes when the ids match, and a line starting `D3 could not check` counts as a match. So a failed fetch of the live Anthropic pages, or a changed page, still exits 0. Task 8 (plan.md:53) allows 'could not check' as an accepted outcome. The Done-when sentence (Q3) needs only exit 0.",
+   "failure": "code.claude.com cannot be fetched. The helper writes 'could not check' for every id. t8 exits 0 and the run counts as passed. Nothing forces a report to Jackson, even though the plan's fail-closed rule (B/AGENTS.md:79) says a check that cannot be done must be surfaced. The stale-docs guard in section 5 is effectively off.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-10",
+   "copies": []
+  },
+  {
+   "id": "R1-18",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-skill-router-assess-facts/check-commands.sh",
+    "line": 37
+   },
+   "problem": "The review check accepts any `<file>:<digits>` as a citation. It does not check that the line number is at most N or that the text there supports the claim. It also does not check that each finding carries High, Medium or Low, although Accept (plan.md:49) requires that. The t7 check (line 43) does not check that T12 is limited to 'saved docs only' or 'not run live' (plan.md:51), nor that rows marked 'replayed against PROTO code' match replay.md.",
+   "failure": "A review writes `Security: gate.py:9999 fine`, or lists findings with no severity. CHK exits 0, and a requirement the plan states as checked goes unchecked.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-8",
+   "copies": []
+  },
+  {
+   "id": "R1-19",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 42
+   },
+   "problem": "The plan says a failed or blocked task is 'reported to Jackson at once'. Each helper is also told to write only its named output file. The plan never says who runs each `bash CHK` command or who relays a non-zero exit or a refusal to Jackson. A helper has no channel to him, and could run its own check.",
+   "failure": "A helper hits a failure, writes the note into its output file as the only permitted write, and ends. The main agent moves on to the next task because 'Needs' is met by the file existing. Or the helper runs CHK itself and reports 'pass'. In both cases the failure stays in a file that nobody is told about.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-39"
+   ]
+  },
+  {
+   "id": "R1-20",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-skill-router-assess-facts/check-commands.sh",
+    "line": 25
+   },
+   "problem": "The t1 loop `while read -r p ... < inventory-paths.txt` silently skips a final line that has no trailing newline. The `! ( ... | grep -q MISSING )` form also hides a read error, since a failure in the loop just yields no MISSING.",
+   "failure": "The helper writes inventory-paths.txt without a final newline, and the last path is a file that does not exist. That path is never tested, and t1 exits 0 with a missing file listed in the inventory.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-21",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 3
+   },
+   "problem": "The header says 'Reviewed by: nobody yet. This is the last draft: if it fails review, work stops'. The record says draft 3 already failed round 3 and work STOPPED (R:354: 'draft 3 FAILED round 3 (3: undefined plain words, command output not saved exactly as named, the replay guard in Task 2 not real). STOPPED under the three-draft rule (B/AGENTS.md:63); telling Jackson what is open').",
+   "failure": "A reader trusts the header, treats the plan as awaiting review, and starts or approves Tasks 1 to 9. The rule at B/AGENTS.md:63 says to stop and tell Jackson what is open. The file carries no failed-review status and does not list the 3 open blocking items. The plan itself is still presented for approval at Question 2.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-1",
+    "R1-27",
+    "R1-28"
+   ]
+  },
+  {
+   "id": "R1-22",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 43
+   },
+   "problem": "B/AGENTS.md:63: 'Plan only up to the next decision Jackson must make; a step that depends on an unanswered decision stays one line until he answers.' The plan details Tasks 3 to 9 in full (lines 49 to 55). Tasks 3 to 6 sit behind Checkpoint 1, where he 'may stop or continue'. Tasks 7 to 9 depend on those. Every task depends on Question 2, which is unanswered ('Start Tasks 1 to 9?'). Question 1, about the wording rule, is also unanswered.",
+   "failure": "The plan commits eight tasks of detail (severity levels, table rows X1 to X7, the checks) before Jackson answers Question 2 or passes Checkpoint 1. If he stops at Checkpoint 1, or changes the scope, Tasks 3 to 9 were planned for nothing and his decision was pre-empted.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-41",
+    "R1-36"
+   ]
+  },
+  {
+   "id": "R1-23",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 87
+   },
+   "problem": "B/AGENTS.md:67 says a decision marked '(mine)' is a placeholder: 'stop, cut it out, and put it to Jackson as a question'. The plan leaves about a dozen '(mine: ...)' picks standing (model and effort, skills, three levels, seven table rows, watched set, order, Done-when text, wording). It asks Jackson about only some of them in section 6. The model picks, the skills, the severity levels, the X1 to X7 rows, the fingerprint set and the task order are never put as questions.",
+   "failure": "The plan runs on the author's own decisions. Question 2 asks Jackson to say yes to the whole plan with the picks inside it. His yes then stands in for approving each pick, which AGENTS.md:67 forbids ('Your own picks are never his decisions and never stand in for his answer').",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 80
+   },
+   "problem": "B/AGENTS.md:91 says every question has 'short answer choices and a suggested default'. Section 6 says questions carry 'no proposed answer inside the question' and will use the jx-query shape 'unless question 1 says otherwise'. The plan applies the opposite rule before Jackson answers Question 1. The plan itself marks Question 1 as unresolved.",
+   "failure": "Every question in section 6 is written against a written rule while the conflict is still open. If he answers 'AGENTS.md:91', all the questions have to be rewritten. The plan also treats an unanswered question as settled, which AGENTS.md:91 forbids ('Do not treat an unanswered question as a yes').",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-25",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 3
+   },
+   "problem": "'Nothing built before Jackson says yes' conflicts with the plan's own text. It says 'Nothing is built or changed by this plan', yet F2/check-commands.sh and F2/commands-run-draft3.txt were already created (lines 9 and 10), and the dry runs wrote stand-in files. Every task also writes files into F2 and S2.",
+   "failure": "The claim that nothing is built is false as written. A script that decides pass or fail for every task already exists before his yes. Jackson has not approved that script, and it is listed only as a '(mine)' pick on line 87.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-42"
+   ]
+  },
+  {
+   "id": "R1-26",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 24
+   },
+   "problem": "The plain-words rule (B/AGENTS.md:35) says every technical word is defined or explained in its own sentence. The Words list defines `wc -l`, `grep -L` and `python3 -I`. It does not define 'fingerprint' (the Task 1 and Task 9 mechanism), `grep -n -E`, 'rmtree', 'os.remove', 'unlink' (Task 2 step 2), 'stand-in files', 'dry run', or the size codes XS and S. `grep -L` is defined but not used anywhere in the plan.",
+   "failure": "Jackson, a non-expert reader, cannot follow Task 9 ('prove nothing was changed' by comparing fingerprints) or Task 2 step 2 without guessing. R:354 records 'undefined plain words' as one of the three round-3 findings on this draft, and the file still has the problem.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-43",
+   "copies": []
+  },
+  {
+   "id": "R1-27",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 31
+   },
+   "problem": "R:352 says a new smaller plan 'counts as draft 1 of 3, with this answer recorded at its top'. The plan's top (lines 1 to 3) does not record the 'Restart small' answer. Section 1 quotes only the two words, not the draft-count ruling, and the header calls the file 'draft 3 of 3' for the restart plan.",
+   "failure": "The record's instruction for the plan's top is not followed. A reader cannot see from the plan itself that his answer set the count, or why this restart plan is already on its third draft.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-21",
+   "copies": []
+  },
+  {
+   "id": "R1-28",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 3
+   },
+   "problem": "Header says 'Reviewed by: nobody yet' and that a failed draft 3 stops work. Round-3 receipts for this same draft already exist and two of the three say FAIL (r3-BD: 'Result: FAIL, Blocking: 2'; r3-CE: 'Result: FAIL, Blocking: 1'; r3-A passes). The plan neither cites them nor says it failed. B/AGENTS.md:63 says that if the third draft does not pass, stop and tell Jackson what is still open.",
+   "failure": "Jackson reads the plan, sees 'nobody yet', and answers Q2 'Start Tasks 1 to 9?' with yes, unaware that draft 3 failed review. Or the author patches it into a draft 4 and breaks the three-draft limit.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-21",
+   "copies": []
+  },
+  {
+   "id": "R1-29",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 45
+   },
+   "problem": "The Task 2 risk-line grep ('/Users|~|rmtree|os\\.remove|unlink') finds only deletions and read paths. It misses the lines that write: run_r2_c.py:50-51 (Bash >> to /tmp alias, Write tool), run_r2_e.py:46 and the /bin/zsh -c runs. Step 3 stops 'any script with a line aimed outside S2/attack', but model_plan.py:10 (FACTS = an absolute path in J/checks) is imported by all five scripts, and run_r2_a.py:48 reads ~/.claude and run_r2_b.py:57 reads B/.claude/agents. Read literally, every script stops. Read loosely, nothing defines which hits are harmless. The same Sonnet helper writes the list, judges it, then runs the scripts, with no second reader in between.",
+   "failure": "Either no replay runs (every row 'not run', so no PROTO-code row exists and High can never be set), or the helper decides case by case that the hits are fine and runs scripts that write outside the copy. The guard in section 5 line 74 gives false comfort.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-6",
+   "copies": []
+  },
+  {
+   "id": "R1-30",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 37
+   },
+   "problem": "'None calls `claude`' is cited to the grep counts in commands-run-draft3.txt line 68, which show 'run_r2_e.py: ... claude=1'. The cited evidence reads the opposite way. The delete list also omits run_r2_b.py:70 and run_r2_e.py:104, which also rmtree (both appear in the saved grep, lines 71 and 75).",
+   "failure": "A reviewer or Jackson checks the cited file, sees claude=1, and cannot tell whether the claim or the evidence is wrong. A helper told only 'c and d delete' may assume b and e are safe.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-31",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 3
+   },
+   "problem": "The plan says 'The commands it names were all run, with a timestamp each' (F2/commands-run-draft3.txt). That file holds prose labels, not command text, at lines 23, 27, 63, 77 and 88 ('$ count of helper files...', '$ hooks in settings.json', '$ record lines R:230...'). The hooks listing is cut off at about 100 characters. It has no entry for the Task 1 `ls`, the `grep -L` named in Words, or the gate_reviews check behind fact 7 (plan line 40, 'unless stated'). Task 2's grep over model_plan.py is not saved either. The `fingerprint` name has no good-and-bad dry run: its only line, 'fingerprint on the real files ... 108 lines', sits under the block marked INVALID (lines 108-109). Line 10 says every name was dry-run.",
+   "failure": "The plan's 'all run' claim is false as written. B/AGENTS.md:63 and :83 require every named command to be run exactly as given. A reader cannot reproduce fact 7 or the hook list from the saved file.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-46"
+   ]
+  },
+  {
+   "id": "R1-32",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-skill-router-assess-facts/check-commands.sh",
+    "line": 29
+   },
+   "problem": "The pass/fail checks the plan relies on (lines 43-55) only test the shape of the output. t2 counts any five matching rows, so five identical 'a' rows pass, and 'PROTO code' on a model-only script passes. It never runs the placeholder comparison the plan requires. The review check (script lines 35-38) accepts any 'name:number' cite, so 'gate.py:9999' passes, 'none found' passes, and severity is never tested. t1 passes a one-line inventory (test -s only). t7 accepts empty cells, and T12 marked 'read in code' passes although plan line 51 forbids it. t8 does not check the version line. gate.py is already known to allow an empty required list (gate.py:16, attack_r2_out_B.txt:3-5), so a review saying 'Security: none found' for it passes the check.",
+   "failure": "A helper writes thin or wrong files that satisfy every `bash CHK` exit 0. The plan's Done-when (Q3) is met on paper, and Jackson is told the foundation was assessed when it was not. This undermines the guards in section 5 lines 69-73.",
+   "status": "unresolved",
+   "evidence": "not judged: 2 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-33",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 55
+   },
+   "problem": "The Task 9 'nothing changed' proof is weak. CHK fingerprint (script lines 17-21) watches PROTO, B/tools, B/.claude/agents and settings.json only. It does not watch the ATTACK originals, check-commands.sh, completed F2 outputs or the project settings.local.json files (X4 names them as a tamper path). The baseline is made by a Task 1 helper, so a change made before that is baked in. t9 passes if both fingerprints are taken after a change. The line 55 text admits the set is narrow but does not say the baseline has no outside anchor. B/tools also holds .harnesskit session logs, which can make t9 fail without any real change.",
+   "failure": "A helper edits the checker or a finished review after it passes, or modifies PROTO before Task 1 runs. t9 exits 0 and the plan reports 'nothing was changed'. Alternatively a plugin writes a log under B/tools and t9 fails with no real change.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-11",
+   "copies": []
+  },
+  {
+   "id": "R1-34",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 73
+   },
+   "problem": "The plan says saved Anthropic page facts are 'rechecked against 2.1.319' (also lines 38, 53 and 77). Task 8 reads live pages at code.claude.com. Those describe the current docs, not the installed 2.1.319. No source ties the two. D1/D2 labels also do not cover the fields gate.py (lines 18, 21, 22) and record.py read from the hook input.",
+   "failure": "The Foundation line tells Jackson Claude Code behaviour was 'rechecked against 2.1.319'. A field renamed between 2.1.316 and 2.1.319 would go unseen, and the sentence overstates what was checked.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-35",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 51
+   },
+   "problem": "The tamper table rows X1-X7 omit a crash path visible in the code. gate.py:3 (`from common import read_recorded`) sits outside the try that begins at gate.py:12, so a missing or edited common.py gives a Python import error and exit 1, not the fail-closed deny at gate.py:28-30. Task 7 reads only review files, not code, so it depends on a Task 3 helper noticing this. No task is told to look. The section 5 guards also omit 'calling code sound because its own tests pass'.",
+   "failure": "X7 ('a crash') is filled in as 'fail closed' from the gate.py comment at line 28. The unguarded import crash is missed, and the foundation is judged sound when a crash lets actions through.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-36",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 49
+   },
+   "problem": "High/Medium/Low are fixed by the author ('mine: three levels') before Jackson answers Q5 (line 85) on what makes the foundation shaky or insecure. Tasks 3-6 are fully detailed although Checkpoint 1, a decision of Jackson's, sits ahead of them (B/AGENTS.md:63: a step that depends on an unanswered decision stays one line). The plan does not say Checkpoint 1 only gates and cannot change them.",
+   "failure": "Jackson picks a different rule at Q5 or stops at Checkpoint 1, and the four reviews that already carry the author's levels must be redone.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-22",
+   "copies": []
+  },
+  {
+   "id": "R1-37",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 10
+   },
+   "problem": "Jargon is used without being said in plain words, against B/AGENTS.md:33 ('say what it means in the same sentence'). Examples: fingerprint, Size XS/S, Haiku/Sonnet 'low/medium', 'model of the old design', rmtree/os.remove/unlink, notifier/tap, review-train, skill map, 'stand-in files', 'dry run', attack scripts, `tools:` line, jx-query, question picker. Words 'defined once, here' (line 19) covers some, not these.",
+   "failure": "Jackson, who needs plain words per his own rule, cannot follow Tasks 1-2 and 9 or the Words list, and approves Q2 without understanding it.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-43",
+   "copies": []
+  },
+  {
+   "id": "R1-38",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 87
+   },
+   "problem": "The picks list does not match the inline marks. Q5 is marked '(mine: this needs a rule)' (line 85), which is not in the picks list. Q3's Done-when text is the author's but is marked only 'unconfirmed'. The task order, the four-file set in Tasks 3-6, Task 2 and Task 8 as wholes, and 'check-commands.sh' as the home of every check are listed in the picks line but not marked inline. The aside quoted from R:293 is called 'a note-taker's words' (line 30) instead of the literal '(note)' that B/AGENTS.md:69 asks for.",
+   "failure": "Jackson tries to veto a pick from the list and cannot find where in the plan it applies. A reader treats an unmarked author choice as Jackson's decision, which breaks the 'never the client' rule.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-39",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 43
+   },
+   "problem": "The plan never says who runs each `bash CHK` or with what environment. CHK honours F2DIR and PROTODIR overrides (check-commands.sh lines 11-12). Task 9 is a single command given to a Haiku helper. Task 1 Reads omits OLD/spec.md though its Accept uses 'Planned (none exists yet)' from it. No helper type is named, though all 11 Battery helpers lack the Skill tool (fact 6, line 39), and Tasks 3-6 must call two skills.",
+   "failure": "A helper reports its own check as passing against stand-in files, or Tasks 3-6 are given to a Battery helper that cannot call code-review-and-quality or security-and-hardening, and so review without the named skills.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-19",
+   "copies": []
+  },
+  {
+   "id": "R1-40",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 45
+   },
+   "problem": "Task 2 is sized S but writes 7 files into F2 plus a copied folder, and bundles four jobs (copy, scan, run, compare) with a decision in the middle. Speed and waste: Replays a and c only exercise the model of the old design (fact 4, line 37) and are the riskiest scripts (rmtree, shell writes), yet they run anyway.",
+   "failure": "The riskiest scripts run for rows that cannot set High. Time is spent on them, and the file-delete exposure is taken for no gain.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-41",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 49
+   },
+   "problem": "Rule 'a step that depends on an unanswered decision stays one line' (B/AGENTS.md:63) is broken. Tasks 3 to 9 are written in full detail, yet they depend on answers not yet given: Checkpoint 1 (he may stop after seeing replay.md), Q4 (which code counts as built, asked only at Checkpoint A, line 84) and Q5 (what makes a foundation shaky or insecure, line 85). Tasks 3 to 6 hard-code the four prototype files as the set (mine: scope) and the High/Medium/Low definition (mine: three levels) before Q4 and Q5 are answered.",
+   "failure": "Jackson answers Q4 'add check_named_skills.py' or Q5 with a different rule at Checkpoint A, after Tasks 3 to 9 have already run on the four files with the author's own severity scale. The detailed work must be redone, and his answer cannot change what was already reviewed.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-22",
+   "copies": []
+  },
+  {
+   "id": "R1-42",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 3
+   },
+   "problem": "The plan says 'Nothing is built or changed by this plan', but a script was already built before any yes from Jackson: /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-09-skill-router-assess-facts/check-commands.sh (51 lines). It was dry-run on fixture folders in the scratch folder, and its test output was written. Q2 ('Start Tasks 1 to 9?') is still open (line 82). The plan also lists 'check-commands.sh as the home of every check' among picks of the author's own (line 87).",
+   "failure": "The rule 'nothing is built before Jackson says yes' is already broken. He is told nothing was built, then finds a built script that every task's pass or fail depends on.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-25",
+   "copies": []
+  },
+  {
+   "id": "R1-43",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 19
+   },
+   "problem": "Plain-words rule (B/AGENTS.md:35): several technical terms are used with no definition in the Words list or in their own sentence. Examples: 'fingerprint' (Tasks 1 and 9, used 8 or more times, never explained), 'stand-in files', 'dry-run', 'ls', 'grep -n -E', 'notifier', 'tap', 'Size: XS/S', 'jx-query shape', and 'model of the old design' (here 'model' means a mock-up, not an AI model). The Words list defines `grep -L` (line 24), but `grep -L` appears nowhere else in the plan, while `grep -n -E` (line 45) and `ls` are used with no definition.",
+   "failure": "Jackson reads the plan, hits 'fingerprint of PROTO' or 'model of old design' and cannot tell what is being checked. His own rule (plain words) was written because of exactly this, and he can neither approve nor veto Task 9 or the 'ran against' column.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-26",
+    "R1-37"
+   ]
+  },
+  {
+   "id": "R1-44",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 49
+   },
+   "problem": "Task 6 has a required job, 'asks whether the tests could pass while the replayed attacks succeed (reads replay.md)'. Its only Check is `bash CHK review test_proto.py review-tests.md`. That check in check-commands.sh (lines 30-38) tests only the 'Read: ... lines 1 to N of N' header, the five labels, and a file:line cite or 'none found'. Nothing looks for an answer about the replay.",
+   "failure": "A helper writes a review with the header and five cited labels, skips the question about attacks, and `bash CHK review` exits 0. The task passes and its main security question was never answered.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-8",
+   "copies": []
+  },
+  {
+   "id": "R1-45",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 43
+   },
+   "problem": "The Checks cover far less than their Accept lines require. t1 (check-commands.sh line 23-25) only tests that three files are non-empty and that listed paths exist. It does not test the 'one row per router-related file', the 9 checks by event, the 11 helper files with `tools:` lines, or the 'not built' marks. The review check only matches the header and label lines, so a helper that never opened the file can still pass by writing a correct 'Read: ... of N' line. t7 does not test that the 'what protects it' and 'source' columns are filled in.",
+   "failure": "A Haiku helper writes a one-row inventory.md plus inventory-paths.txt with one real path, and `bash CHK t1` exits 0. Later tasks and the table then rest on an empty inventory that was recorded as checked.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-5",
+   "copies": []
+  },
+  {
+   "id": "R1-46",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 3
+   },
+   "problem": "The plan states 'The commands it names were all run, with a timestamp each, before it was written' and 'each name was dry-run on good and bad stand-in files'. The run log (commands-run-draft3.txt) does not show that. The review check was dry-run only for gate.py (lines 126-128), not for `review record.py`, `review common.py` or `review test_proto.py`. The log gives only the label 'dangerous lines (grep -n)' (line 63), not the exact `grep -n -E '/Users|~|rmtree|os\\.remove|unlink'` command from Task 2. The plan's `ls` of PROTO and B/tools was never run. Fact 7 (gate_reviews.py not in settings.json, run_train_tests.py:14) is credited to commands-run-draft3.txt ('unless stated') but appears only in commands-run.txt, the draft-2 log, lines 100-102.",
+   "failure": "Task 2 or Task 4 runs a command whose exact text was never run first, and fails at run time. The reader trusts the 'all were run' sentence and a wrong source pointer for fact 7.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-31",
+   "copies": []
+  },
+  {
+   "id": "R1-47",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 37
+   },
+   "problem": "Fact 4 says run_r2_c.py 'is mostly that model' and run_r2_d.py 'mixes both'. The log's grep counts are only counts of lines that mention a name: c has model_plan=2, gate=1, record=0, and d has 1, 1, 1. Counting mentions does not show what a script ran against. The wording 'mostly' is an inference with no \u2071\u207f\u1da0 mark, and no reason is given why it could not be sourced by reading the scripts. The plan then uses these labels to decide which replay rows may set High.",
+   "failure": "A script counted as 'model only' actually runs the real gate.py through subprocess. Its landed attack is then wrongly barred from setting High (or the reverse), and the foundation verdict is wrong.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-48",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-09-skill-router-restart/plan.md",
+    "line": 61
+   },
+   "problem": "Rule: 'Helpers run on Sonnet or Haiku with model and effort named'. The 'Independent check' line in section 4 and the 'fresh reviewer' lines name no model or effort. The plan's own review of itself ('Reviewed by: nobody yet', line 3) also names none. They are left to later, but the rule has no exception for one-line steps.",
+   "failure": "When the checkers are started later, a reviewer is launched without a model or effort named, or on a stronger model without Jackson's yes. This breaks B/AGENTS.md:55.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "agent cap reached: maxAgents 40, 40 helper calls made; 21 calls not made, first ones: refute:R1-32:2, refute:R1-32:3, refute:R1-34:1, refute:R1-35:1, refute:R1-38:1, refute:R1-40:1, refute:R1-43:1, refute:R1-47:1, refute:R1-48:1, join:r1, root:c1-1, root:c1-4, root:c1-5, root:c1-6, root:c1-7, root:c1-9, root:c1-10, root:c1-11, root:c1-2, root:c1-3. Narrow the scope, or ask Jackson for a bigger cap with its cost.",
+ "failures": [],
+ "agentsUsed": 40,
+ "helpersOnFailedFixes": 0
+}

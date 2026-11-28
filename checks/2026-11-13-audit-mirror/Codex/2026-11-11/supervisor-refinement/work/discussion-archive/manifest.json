@@ -1,0 +1,26 @@
+{
+  "thread_id": "01a1cbb0-4d27-7063-a094-8fad5927b354",
+  "scope": "All selected public discussion records in the complete-line prefixes of the two discovered local session logs; not all tools, hidden reasoning or other chats.",
+  "sources": [
+    {
+      "path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "prefix_bytes": 52975297,
+      "prefix_sha256": "2d4613c3996b5dab261d6e991bd9e431541fdd0beb292d83219006be5e734ee5",
+      "lines": 16498,
+      "discussion_records": 953,
+      "partial_tail_bytes": 0
+    },
+    {
+      "path": "/Users/andre.richardson/.codex/sessions/2026/11/13/rollout-2026-11-13T15-52-13-01a1cbb0-4d27-7063-a094-8fad5927b354_01a1d6ae-aabb-76b0-9223-f28bf78526f7.jsonl",
+      "prefix_bytes": 2236321,
+      "prefix_sha256": "a863a9e3a897b8bd95eadbc55f3dde50972ea7ccec9beeca459bd2ad32a9631d",
+      "lines": 472,
+      "discussion_records": 52,
+      "partial_tail_bytes": 0
+    }
+  ],
+  "records": 1005,
+  "archive_sha256": "bf06d77eadc78067c7a1a30cafd58a58b635291d75e0d3d5b74ac9223f20e422",
+  "readable_sha256": "5daf114ecfa5b0c106f12cb1c570926263a30be178205ead5f7c7683ef834226",
+  "last_record_timestamp": "2026-11-13T21:55:57.747Z"
+}

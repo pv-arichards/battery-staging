@@ -1,0 +1,48 @@
+{
+ "runId": "wf_2560b7f4-3cb",
+ "verdicts": [
+  {
+   "key": "c21f587dc67e57e36e8eee4c306e6481485f556b8c2eb6be66f7c63ee4850b58",
+   "verdict": "same",
+   "first": {
+    "verdict": "same",
+    "reason": "The fault is that the memo schedules a release on a Friday, which its own rules forbid. The finding says step 5 puts the full release on Friday at 09:00 and that this breaks the memo's own rule of no release on a Friday or weekend. That is the same fault, and nothing in the finding points to a different one. No NOT THIS text was given."
+   },
+   "second": null
+  },
+  {
+   "key": "a0146f6d05561386908c46d20d6af6b75df090f94c21b3aeddc4d86d8f229165",
+   "verdict": "same",
+   "first": {
+    "verdict": "same",
+    "reason": "The fault is that nobody is assigned as owner online after Thursday's small release. The finding says the owner entry covers only the full release and gives no two-hour window after the 10% release. The small release is the 10% release, so this is the same gap in ownership after it. The finding's extra note about the 11:00 end time depending on the Friday date is a side detail and does not change the core match."
+   },
+   "second": null
+  },
+  {
+   "key": "e8a3c0ae7c4d2f8ca949ce0f35119006d52bbe47e57d876fd390ef2272cd4129",
+   "verdict": "same",
+   "first": {
+    "verdict": "same",
+    "reason": "The fault is that no one is in charge online after Thursday's small release. The finding says the Thursday 10:00 10% release step names no owner, and its fix is to name an owner who stays online for two hours after the release. Both describe the same gap: no named owner on duty after the small Thursday release. \"10% release\" matches \"small release\". No NOT THIS text was given."
+   },
+   "second": null
+  },
+  {
+   "key": "537c78dda71302e7e1d03eb8f5043066dc194db8f840542fe687063dc8047a5c",
+   "verdict": "not_same",
+   "first": {
+    "verdict": "not_same",
+    "reason": "The known fault is a missing step: the memo never tells the team to watch errors after Friday's big release, which its rules require. The finding is about the 2% limit. It says an error rate of exactly 2% is covered by neither Step 5 nor the rule line, so the wording is ambiguous. That is the fault listed under NOT THIS (the 2% limit being unclear or worded two ways). The finding does not say that post-release error monitoring is missing."
+   },
+   "second": null
+  }
+ ],
+ "notRun": [],
+ "failed": [],
+ "complete": true,
+ "usage": {
+  "agent_count": 4,
+  "subagent_tokens": 299158
+ }
+}

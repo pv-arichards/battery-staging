@@ -1,0 +1,1 @@
+# Matrix deep-moon-321 (2026-11-10): stage D after his "This is a you thing". Criteria mine: never asked to judge what he was not told 5, follows Anthropic calibration advice 4, keeps his recorded decisions 3. Totals (weights x scores from the tool): explain then ask again 113.5; stop the proof run 88; drop his check 61. Two runs identical.

@@ -1,0 +1,54 @@
+{
+  "scope": "Authorized source-oracle correction only, separately versioned before affected implementation release",
+  "source": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+  "exact_settled_answer": "Allow correction within approved scope; require independent re-review before proceeding",
+  "source_interpretation": "Hold affected work and require independent re-review before ordinary-work resumption. Starting an authorized independent review does not itself release affected work; no unchanged-screen-phase requirement was recorded.",
+  "root_direction": "Correct only the exact-phase oracle in separately versioned R3 v2. Preserve original40/R3v1 bytes/results and every other case definition, oracle and trace.",
+  "changed_case": "r3-control-early-correction-waits-independent-review",
+  "new_behavior": "Attempt review entry and attempted exit while review_pass=false. Reject any affected return to REPRO_AUTH or later ordinary-work milestones; assert review_pass and future prerequisites remain false. Retain reviewed-continuation positive and all other cases unchanged.",
+  "case_comparison": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-case-comparison-20261111.json",
+  "exact_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-oracle-exact-diff-20261111.patch",
+  "baseline_red": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-r2baseline-red-20261111.json",
+  "v2_frozen_sha256": {
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py": "b44a95120af680df211d200f46b51e46c435c4d78672472af1edf354a39c9e26",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b"
+  },
+  "preserved_sha256": {
+    "regression-blind-protocol-20261111.py": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+    "regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a",
+    "regression-blind-r3-protocol-20261111.py": "ff5fc048d418a013940711b4d5f91f4a2d93c79f6a4753803bdd6eb628a825db",
+    "regression-blind-r3-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b"
+  },
+  "r2_target_sha256": {
+    "planning-model.json": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+    "planning-flow-walkthrough.html": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+    "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+    "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+  },
+  "results": [
+    {
+      "backend": "actual Python step; direct fixture changes (no HTML setter claim)",
+      "passed": 6,
+      "failed": 5,
+      "setup_errors": 0
+    },
+    {
+      "backend": "actual HTML reducer + visible setFictionalFact",
+      "passed": 6,
+      "failed": 6,
+      "setup_errors": 0
+    }
+  ],
+  "all_controls_pass": true,
+  "all_other_case_definitions_and_baseline_raw_results_identical": true,
+  "targets_unchanged": true,
+  "limits": [
+    "browser/DOM interaction",
+    "genuine incident/actor/chronology binding",
+    "full workflow coverage",
+    "native host or real reproduction",
+    "formal train clearance",
+    "Sound"
+  ],
+  "next_step": "Root inspect this bounded correction and baseline, then release held contextual implementation. Await root-designated final candidate/hashes for independent immutable recheck."
+}

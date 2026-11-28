@@ -1,0 +1,942 @@
+{
+ "runId": "2026-11-10-locked-settings-plan-r1",
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md"
+ ],
+ "trainRunId": "2026-11-10-232886ff",
+ "verdict": "BLOCKED",
+ "rounds": 3,
+ "curve": [
+  31,
+  31,
+  31
+ ],
+ "blockingCurve": [
+  {
+   "round": 1,
+   "high": 8,
+   "medium": 18,
+   "blocking": 26
+  },
+  {
+   "round": 2,
+   "high": 8,
+   "medium": 18,
+   "blocking": 26
+  },
+  {
+   "round": 3,
+   "high": 8,
+   "medium": 18,
+   "blocking": 26
+  }
+ ],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 91
+   },
+   "problem": "Question 1 offers 'let the action through' when a guard script fails, with no report when that happens. The hooks page (s3.txt line 981) says with onFailure continue the call goes ahead on exit 1, warning or crash alike. Tasks 1 and 2 only say bad input is refused. They do not say that any uncaught error in the script becomes exit 2. A Python crash exits 1.",
+   "failure": "Jackson picks the 'let through' option, or the hook has no onFailure set. A guard script hits an unexpected error (an odd command string, a missing field). It exits 1. The write or the no-model launch goes ahead and nobody is told.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-2",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 56
+   },
+   "problem": "The report's 'cannot run' message covers only a crash inside the script. It does not cover the script file missing, python failing to start, or the baseline file missing, deleted or unreadable. Nothing says what a missing baseline does before --record, or after an agent deletes it. The baseline file is not among the fingerprinted items. SessionStart hooks cannot block and show only stderr (s3.txt line 1020), so a failed launch is not reported to Jackson as a message.",
+   "failure": "An agent deletes or overwrites the baseline, or moves report_private_changes.py. The hook fails to launch, or the script treats 'no baseline' as 'no change' and prints nothing. Later private-folder writes are never reported.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-36"
+   ]
+  },
+  {
+   "id": "R1-3",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 80
+   },
+   "problem": "The plan accepts, for this piece, that removing both report hooks is not caught. The fingerprint also covers only the US lines and private folders. It does not cover the guard script files or the baseline. With question 3 answered 'another folder', an agent can edit a guard script to exit 0. The report that would show this is itself switched off by the same edit.",
+   "failure": "An agent removes the two report hooks from US, or edits guard_private_folders.py to always exit 0. Every later write passes. No report ever fires, because the only thing that reports is the thing that was removed. Jackson sees nothing until the full-test-set check exists in a later piece.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-27",
+   "copies": []
+  },
+  {
+   "id": "R1-4",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 22
+   },
+   "problem": "Whether the SessionStart and Stop events deliver systemMessage to Jackson is marked unknown (s3.txt line 1070 says some events discard it). The only test is case B4, where he looks once in the desktop app. Nothing covers other surfaces: claude -p, the terminal, or later versions. No fallback channel is named if the message is discarded. Reports then reach neither Jackson nor Claude.",
+   "failure": "B4 passes once in the desktop app. In a terminal session or after an update, the Stop or SessionStart systemMessage is dropped. Every change report and every 'cannot run' notice vanishes while the hooks still run and exit 0.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-5",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 46
+   },
+   "problem": "Task 0b may show that the Agent hook does not fire for helpers started by the review train's workflow script (fact 9). The plan has no step for that result. Task 1 'Needs' only that 0b has run. The table row (line 87) says only that 0b 'shows what the hook receives'. Task 4b case B1 tests a plain launch only.",
+   "failure": "The hook does not fire for workflow-script helpers. Task 1 and 4b still pass. Opus helpers launched through the train run unguarded, while the plan reads as 'model guard installed'.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-6",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 51
+   },
+   "problem": "The Bash guard reads command text only. Writes built inside a script, python -c, or a variable-built path pass silently (fact 3). The only net is the folder report, which runs at session start and at Stop. Task 2 does not say what the guard does with a command it cannot parse (unbalanced quotes, heredoc). Pass or refuse is unspecified.",
+   "failure": "An agent runs python3 -c with the memory path built from pieces. The guard passes it and the note is written. Nothing is reported until the next session start or Stop. If the agent then deletes the file, it is never reported (row 81).",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-7",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 23
+   },
+   "problem": "Whether disableBypassPermissionsMode is honored from the user file is unknown. Only the Task 6 probe on the real US can show it, and that comes after the write. Task 6 does not say what happens if the probe shows bypass still works. Likewise, plansDirectory silently falls back to ~/.claude/plans outside the project (line 25). After install, a session in a new project does so with no report.",
+   "failure": "US gets the bypass line. The setting is ignored from the user file. Bypass mode stays on and nothing reports it. Or a session opened in a new repository silently writes plans to the private folder, which the guards do not catch because plan mode writes the file itself.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-8",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 46
+   },
+   "problem": "Task 1 tests only name three cases: no model refused, unreadable input refused, and sonnet/haiku allowed. His rule is that any model other than sonnet or haiku is refused. No test covers opus, inherit, full IDs such as claude-sonnet-5-5 or claude-opus-*, upper-case values, or an empty string.",
+   "failure": "A guard that does a loose substring match, such as 'sonnet' in model, or only checks for a missing field passes every listed test. A launch with model 'opus' or 'inherit' then gets through, or a valid full-ID Sonnet launch is wrongly refused, and no test fails.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-24"
+   ]
+  },
+  {
+   "id": "R1-9",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 51
+   },
+   "problem": "His pick 'Block names + report files' means a hook refuses commands that name the private folders. Task 2 only refuses commands that write there, and a read passes. No must-fail or must-pass test covers a command that only names a folder. The write-form list is also a fixed set: dd of=, rsync, install, python -c, cd then a relative path, and a path built with a variable are not tested. Fact 3 admits a script still writes through, but no test records that as a known gap.",
+   "failure": "A command such as `cd ~/.claude/plans && echo x > plan.md` or `python3 -c \"open(...).write()\"` is never put to the guard. The tests pass while the guard lets it through. The plan also does not show which of 'names' or 'writes' he meant, so the tests cannot catch a guard that blocks the wrong thing.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-22"
+   ]
+  },
+  {
+   "id": "R1-10",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 56
+   },
+   "problem": "Task 3's accept list does not test several behaviors the task states or implies. These are: a deleted file in the private folders, a missing or corrupt baseline on first run, output that is valid JSON the hook runner accepts, and the report never writing the baseline itself (only a separate --record run does). Only 'no change prints nothing', 'change prints message' and 'crash prints cannot-run' are listed.",
+   "failure": "The report script deletes or rewrites the baseline on a normal run, or finds no baseline and prints nothing. Every later change then looks like no change, or the report says nothing. The listed tests still pass, so the guard goes silently blind, which is the 'fail silently' case his rules forbid.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-11",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 60
+   },
+   "problem": "Case A1 tests a Write into one test folder under `~/` with a deny rule. The real deny is `Edit(~/.claude/projects/*/memory/**)`, which has a wildcard in the middle of the path. No live case runs that pattern, and no case shows that Edit and NotebookEdit are refused. No case shows that a Read of the same folder is still allowed, which is the 'Block writes, keep reading' half of his pick.",
+   "failure": "The middle-wildcard pattern does not match any real project's memory path, or the deny also blocks Read. A1 passes on a simple folder, the plan installs the rule, new memory notes get written anyway, or old notes stop loading. No planned test fails.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-12",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 60
+   },
+   "problem": "'Each case's output saved and matching' appears in Tasks 4a, 4b and 4c, but nothing defines what 'matching' means. W/cases.md and W/case-check.py are named but no expected result is written per case. A2 only records text. B4 depends on Jackson looking once in the app. B6's check is a hand-carried procedure.",
+   "failure": "case-check.py is written to pass on whatever output arrives. Cases pass without anything refused or reported, so the live tests cannot fail. Criterion 4 (a check that can fail) is not met.",
+   "status": "refuted",
+   "evidence": "I opened /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md. The finding says no expected result is written per case. The bytes state expected results for most cases, inside the same Task 4a and 4b entries. /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md:60 reads: \"A1 a Write into a test folder under `~/` deny is refused ... A3 bypass mode cannot be entered\". The same file at :62 reads: \"B1 a helper launch with no model refused, with haiku allowed ... B2 a Bash write into the memory test folder refused, a read allowed ... B3 the report on SessionStart and on Stop, each alone, still reports.\" At :64 reads: \"B4 Jackson sees the `systemMessage` ... B5 an edit to the guarded lines of a scratch copy of US is reported; B6 a guard script deleted, run once with each onFailure choice ... bring Bash back.\" So cases A1, A3, B1, B2, B3, B4, B5 and B6 each name a pass condition that a run can fail. The finding's \"cannot fail\" claim does not hold for those. What still stands: the word \"matching\" in :60, :62 and :64 is not defined anywhere in the plan, and A2 (:60, \"Claude Code's refusal text ... is recorded\") has no expected outcome beyond recording it. W/cases.md and W/case-check.py do not exist yet in this folder, so I could not check how case-check.py will judge matching. Severity: low, since the expected outcomes are written and only the word \"matching\" and case A2 are vague.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-13",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 37
+   },
+   "problem": "Task 0's check exits 0 when 'all three results are recorded', and a plan-mode failure or fallback to the private plans folder counts as recorded. No check proves the plan file landed inside agent-workspace or that reading stays allowed during plan mode. Both are criterion 6 and his words 'Only' and 'It can read anything'.",
+   "failure": "All three places fall back to ~/.claude/plans, probe-check.py still exits 0, and the pass is read as proof. The work moves on with plan mode still writing to the private folder.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-14",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 70
+   },
+   "problem": "Task 6, the only step that touches the real US, has no check, no done-points and no test. Nothing tests that the merge keeps US's existing keys and hooks, that the result is valid JSON, that the hook script paths resolve, or that the real US still loads. The plan says only that the Task 4 cases are rerun. Nothing tests that the guard scripts moved to their final location (question 3) still run.",
+   "failure": "The write replaces or duplicates existing hooks or permissions, or leaves bad JSON, in his one settings file for every project. All of his user settings are lost or refused before anyone notices, and the scratch-copy tests never covered the real merge.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-15",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 68
+   },
+   "problem": "The plan states nothing is written to US, git or the real private folders before his yes (criterion 2), but no test proves it. There is no before/after fingerprint of US, ~/.claude/plans or ~/.claude/projects/*/memory around the live `claude -p` runs in Tasks 0 and 4. Task 0 deny and plan-mode probes run with `--setting-sources project` against test copies, and the plan does not check the real folders stayed untouched.",
+   "failure": "A live probe or a misconfigured plansDirectory writes a plan or note into the real private folder, or edits US, during the tests. Nothing reports it, and the plan's own promise is broken without being caught.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-44",
+   "copies": []
+  },
+  {
+   "id": "R1-16",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 64
+   },
+   "problem": "The B6 way-back test covers only a deleted guard script. The plan sets a 10-second hook timeout and names crashed, moved and timed-out hooks as breakages (fact 4), and it plans a project-scope guard (question 2). None of those is tested: a hook that hangs past the timeout, a script that raises on bad input, an invalid US JSON, or a scoped guard that checks the wrong folder.",
+   "failure": "A hook that times out or a US that fails to parse refuses every command. W/undo.md was only tried for the deleted-script case, so the recovery steps for the other cases are untested, and he may be locked out when a hang happens.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-17",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 74
+   },
+   "problem": "The plan names the 'remove both report hooks' gap and the 'write then delete' gap (section 5 row 2) and leaves both without a test or a stated limit on how long they stay open. Section 4 promises the full-test-set check later, but nothing tests that the real US and the guards are rechecked at every session start.",
+   "failure": "An agent removes both report hooks and the guards together. The change report that reports the removal never runs. Nothing catches the change, which is the case his 'change check at every session start' pick was meant to cover.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-27",
+   "copies": []
+  },
+  {
+   "id": "R1-18",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 66
+   },
+   "problem": "Task 5's check is 'each receipt's verdict line', which is a reviewer's opinion, not a script that can fail. The plan also says a function is at most 40 lines, but no check measures function length or section length.",
+   "failure": "A reviewer writes a pass verdict without running anything, or a 60-line function slips through, and no planned check fails.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-19",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 56
+   },
+   "problem": "The change report's baseline can be re-recorded by the same agent it polices. The plan says the baseline is written 'only by a separate --record run after Jackson's yes', but nothing enforces that. The baseline sits in the agent-writable session folder, and the Task 2 guard blocks only the two private folders.",
+   "failure": "An agent edits US to remove a rule, runs `report_private_changes.py --record` (or edits the baseline file directly), and the next SessionStart and Stop reports show no change. The section 5 table lists no row for this.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-20",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 18
+   },
+   "problem": "Every guard in this piece (deny rules, hooks, report, bypass switch) lives in US, which the plan itself says an agent can edit with its file tools. The plan has no guard that stops that edit, only a report afterwards. The report's own hooks are in US too.",
+   "failure": "An agent removes the deny rules and both report hooks in one edit. Section 5 admits that case is 'not caught in this piece'. The piece therefore delivers detection, not the 'block' Jackson's picks name, until the later full-test-set step. The plan does not mark this as a gap Jackson must accept.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-27",
+   "copies": []
+  },
+  {
+   "id": "R1-21",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 13
+   },
+   "problem": "Jackson's pick has the change check run 'at every session start and with the full test set'. This piece delivers only the session-start part (plus Stop, a pick of the plan's own). The full-test-set part is pushed to section 4 'Later' as one line. Section 6 has no question putting that cut to him.",
+   "failure": "Jackson approves at the checkpoint believing both runs are delivered. One half of his pick is missing, which goes against the rule 'Never water down Jackson's request'.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-27",
+   "copies": []
+  },
+  {
+   "id": "R1-22",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 51
+   },
+   "problem": "The Task 2 guard reads command text only, and its write-form list is incomplete. It does not cover relative paths after `cd`, `dd of=`, `rsync`, `install`, `truncate`, `perl -i`, `find -delete`, or a path built from variables. 'cp out of' must pass while 'cp into' must fail, which needs argument-order parsing that the plan does not describe.",
+   "failure": "`cd ~/.claude/plans && echo x > p.md` or `truncate -s0 ~/.claude/plans/p.md` passes the guard. Only the after-the-fact report catches it, and fact 3 shows the deny rules do not cover Bash. The list of write forms is marked as 'mine' but never put to Jackson as something to extend.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-9",
+   "copies": []
+  },
+  {
+   "id": "R1-23",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 25
+   },
+   "problem": "plansDirectory is one value in US for every project. The plan itself says from a session opened in B or a work repository the agent-workspace path is outside the project and falls back to ~/.claude/plans. The plan never names the value to use. A per-session path under agent-workspace/sessions/... cannot be a single fixed US value. If Task 0 shows fallback, the only plan step is 'stop and bring Jackson'.",
+   "failure": "With the deny on ~/.claude/plans and a fallback to that folder, plan mode fails in every session opened outside J. This is Jackson's stated requirement ('work within its own workspace during plan mode'), and there is no designed alternative or option list ready for that outcome.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-28",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 46
+   },
+   "problem": "The model guard's matching rule is not specified. It says 'unless the launch's model is sonnet or haiku' but does not say how full model IDs (for example claude-sonnet-5-5 or claude-haiku-...) or aliases are treated. The case where an agent file sets the model is deferred to question 4.",
+   "failure": "A launch that passes a full model ID is refused, or a lookalike string such as 'sonnet-fake' is allowed, depending on how the test author reads the line. The plan's test cases do not list these inputs.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-8",
+   "copies": []
+  },
+  {
+   "id": "R1-25",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 70
+   },
+   "problem": "Task 6 says 'helpers are blocked from US by the review train's watcher' with no source cited. Fact 10 says backups exist at J/backups/jx-*-SKILL.md.before-2026-11-09-recordmove, also uncited and not opened here. Both claims are stated as fact, not marked ⁱⁿᶠ.",
+   "failure": "If the watcher does not cover US, helpers could edit it during the build. The plan's reliance on 'main agent only' then gives false assurance.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-53",
+    "R1-32"
+   ]
+  },
+  {
+   "id": "R1-26",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 56
+   },
+   "problem": "The report fingerprints every file in both private folders (the 40 old notes, plus the plans folder, which grows) on SessionStart and on Stop (every reply end). It has a 10-second timeout and no stated limit on folder size or caching. The Task 4b B3 test also needs a baseline, but the baseline is recorded only after Jackson's yes at Task 6.",
+   "failure": "A large plans folder makes every reply end slower or hits the timeout, so a 'cannot run' warning shows on every Stop. The pre-install tests have no approved baseline to compare against unless a test baseline is made, which the plan does not say.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-27",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 13
+   },
+   "problem": "Jackson's pick (record line 406) says the change check runs at session start AND in the full test set. The plan builds only the session-start and Stop runs. The full-test-set part is pushed to section 4 as a 'later' line with no task, and the plan itself says removing both report hooks is not caught until then. Nobody decided to defer it: it is not marked (mine) and is not a question for Jackson.",
+   "failure": "Jackson approves piece 1 and installs it. His pick is only half delivered. An agent removes both report hooks from US and nothing reports it. Jackson thinks the full pick was built.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-21",
+    "R1-52",
+    "R1-3",
+    "R1-17",
+    "R1-20"
+   ]
+  },
+  {
+   "id": "R1-28",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 25
+   },
+   "problem": "His rule: plan mode writes only inside agent-workspace. Fact 8 says plansDirectory is read relative to the open project and falls back to ~/.claude/plans when outside it. US is a single file, so one value cannot reach agent-workspace from sessions in B or in a work repo. The plan never states the plansDirectory value to write, and no task or fallback makes his rule hold in every project. Task 0 only probes and stops. Question 2 does not cover this case.",
+   "failure": "The deny on ~/.claude/plans is installed. A session opened in B enters plan mode, plansDirectory falls back to ~/.claude/plans, and the deny blocks the write. Plan mode breaks. Or the fallback writes into the private folder and his rule is broken. Either way the plan has no designed outcome for it.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-23",
+    "R1-45"
+   ]
+  },
+  {
+   "id": "R1-29",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 97
+   },
+   "problem": "Criterion 1 needs every choice that is not his marked (mine) and listed as a question. The picks of his own (Haiku for live tests, Stop as a second report place, 10-second timeout, the three places in Task 0, the list of write forms) are gathered in one trailing sentence. They are not marked (mine) where they are used: Task 0 says Haiku, Task 4b case B3 uses Stop, and Task 3 picks what counts as guarded. The sentence is not in the numbered questions that go to the question box. The deferral of the full test set (line 74) is missing from it.",
+   "failure": "A reader of Task 0 or 4b takes Haiku and Stop as settled. Jackson answers questions 1 to 6 at the checkpoint and the picks are never put to him as choices.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-39",
+   "copies": []
+  },
+  {
+   "id": "R1-30",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 56
+   },
+   "problem": "Criterion 4 and the Small pieces rule: at most 3 done-points per task. Task 3 has four (failed first, no change prints nothing, a change prints the message, a crash prints the cannot-run message). Task 1's Accept holds three points plus a parenthetical that adds a fourth (the agent-file-model case, both answers tested). Task 6 is labelled 'one line' but does six jobs: backup, write the lines, show the difference, record the baseline, write undo steps, rerun the Task 4 cases.",
+   "failure": "A helper given Task 3 or Task 6 treats it as several tasks. A reviewer cannot say what finished means. The plan breaks the 3-done-points rule it quotes.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-40",
+   "copies": []
+  },
+  {
+   "id": "R1-31",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 4
+   },
+   "problem": "The research record RR is given as a path ending in '-' (B/workspace/research/2026-11-09-managed-locked-settings-file-for-claude-), which is not a full name. Glob over the B tree for *locked-settings*, *managed-locked* and 2026-11-09-* under workspace/research found nothing. Every fact in section 2 cites RR claim numbers (C10 to C115) and RR/sources files. Criterion 3 needs each fact to name a source a reader can open, and this one could not be opened.",
+   "failure": "A reviewer or Jackson tries to check fact 2, 6 or 8 against 'RR C101' and cannot find the file. By the Only tested, sourced facts rule those facts count as unsourced.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-42"
+   ]
+  },
+  {
+   "id": "R1-32",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 27
+   },
+   "problem": "Fact 10 states that two skills were repointed and backups made. It names no source: not an RR claim, not a saved page line. The record only mentions the fix at line 411 of REC, and the plan does not cite it.",
+   "failure": "A reader cannot tell whether the repoint happened. Criterion 3 says each fact names its source or is marked ⁱⁿᶠ with a reason.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-25",
+   "copies": []
+  },
+  {
+   "id": "R1-33",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 5
+   },
+   "problem": "Plain-words rule: the glossary defines terms, but 'baseline', 'systemMessage', 'receipt', 'scratch copy' and 'onFailure' choices are used across the tasks without a plain definition. Several are used before they are explained.",
+   "failure": "Jackson reads Task 3 and the checkpoint and cannot follow 'baseline' or 'systemMessage'. This conflicts with his Plain words rule.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-43",
+   "copies": []
+  },
+  {
+   "id": "R1-34",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 35
+   },
+   "problem": "Task 0 (and 4a A1/A2) puts the deny on a test copy of the plans folder, while fact 8 (line 25) says that from B or an unrelated repo plansDirectory falls back to the real ~/.claude/plans. The r3-CD blocking item C/D-1 (fix: scratch HOME and an Accept line that no new file appears under the real private folders) is not in the plan. This breaks criteria 2 and 6 and the rule that agents write only inside agent-workspace.",
+   "failure": "Run Task 0 for the B and unrelated-repo cases. Plan mode falls back to the real ~/.claude/plans and writes a stray plan file there before Jackson says yes. The test also cannot show the real failure, which is plan mode failing because the fallback is denied.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-44",
+   "copies": []
+  },
+  {
+   "id": "R1-35",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 70
+   },
+   "problem": "Task 6 order still matches r3-CD C/D-2. Undo steps are written after the US write. Scripts are never placed at their final path and run by hand first, and no step checks that the hook paths exist. It also reruns all Task 4 cases, and that includes B6, which deletes a guard script. Criterion 5 and the rule 'Undo steps live in a file beside what they undo' are not met.",
+   "failure": "The tested lines used W paths and the install uses other paths. With onFailure block and a wrong path, every Bash call is refused (the plan's own fact 4, RR C44). Rerunning B6 against the real US causes that lockout on purpose. Undo steps exist beside the backup only after the write.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-47"
+   ]
+  },
+  {
+   "id": "R1-36",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 56
+   },
+   "problem": "Fail closed, nothing fails silently: Task 3 handles only an exception inside the report script. A missing, renamed, syntax-broken or timed-out report script prints nothing. The plan has no shell fallback and no case with the report script deleted. B3 and B6 delete a hook entry or a guard script, never the report script. This is r3-CD C/D-3 and it is unfixed.",
+   "failure": "The report script is moved or has a syntax error. SessionStart and Stop print nothing, so edits to US or the private folders go unreported with no cannot-run message.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-2",
+   "copies": []
+  },
+  {
+   "id": "R1-37",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 93
+   },
+   "problem": "Question 3 offers B/tools through the review train's copy-back without the facts that apply. r3-CD C/D-4 cites train_ledger.py lines 95-105: copy-back needs an approved run per file, the target must already exist, and it covers one file per run. Task 5 produces reviewer receipts, not an approved ledger run. This breaks 'Every number and claim carries its source'.",
+   "failure": "Jackson picks the copy-back option on an unchecked claim. At install, copy-back refuses because there is no approved run and no existing target. The scripts cannot be placed at their final path, and the plan has no step for this.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-38",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 9
+   },
+   "problem": "Section 1 quotes his pick 'Block names + report files' as a hook that refuses commands that name the private folders. Task 2 narrows it to write forms only, and reads pass. The narrowing is neither marked (mine) nor put as a question, so a decision that is not his is not marked. The r3-AB items B1 and B2 say the same.",
+   "failure": "Jackson approves the plan believing name-based blocking was built. The guard actually lets any command that only names the folder through, such as a script that builds the path or a read. His pick is silently changed.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-39",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 97
+   },
+   "problem": "The rule 'You are never the client' requires marking each self-made decision (mine) the moment it is written. The plan lists its own picks only in one line at the end. Inline, none is marked: Haiku and the three places (line 35), the refusal wording (lines 46, 51), the write-form list (line 51), the guarded-lines list (line 56), the Stop second hook (line 62), and the W folder (line 30). Criterion 1 is not met.",
+   "failure": "A reader sees Task 2's write-form list or Task 3's guarded lines as his decisions. The tasks do not trace to his quoted words, and he approves them without noticing they are the agent's.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-29",
+    "R1-51"
+   ]
+  },
+  {
+   "id": "R1-40",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 47
+   },
+   "problem": "Several tasks have more than 3 done-points, against the rule 'a plan section one task, at most 3 done-points' and criterion 4. Task 1's Accept lists test-first, passes, no-model refused, unreadable refused, plus a question-4 case. Task 2's Accept (line 52) lists test-first, passes, must-pass reads and must-fail writes. Task 3's Accept (line 57) has 4. Task 4c holds B4, B5 and B6 (B6 itself has two parts). Task 5 has five reviews. Task 6 is one line with six actions.",
+   "failure": "A builder or checker treats a task as done after 3 points and skips the rest. Task 4c or Task 6 gets only partly done, and the plan cannot show which point failed.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-30",
+    "R1-48",
+    "R1-49"
+   ]
+  },
+  {
+   "id": "R1-41",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 18
+   },
+   "problem": "Stale task references from r3-E M1. Fact 1 (line 18) says 'Task 4b case B5' and fact 5 (line 22) says 'Task 4b case B4'. Both cases are listed under Task 4c (line 64). The plan says it was fixed, but the text is unchanged.",
+   "failure": "A reader or the later fixer looks for B4 or B5 under Task 4b and finds nothing. The B4 test of whether Jackson sees the message and the B5 test of the US-edit report could be skipped.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-42",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 17
+   },
+   "problem": "The rule 'Only tested, sourced facts' says to mark a sourced claim ˢʳᶜ and give the source. Section 2 marks only the unsourced facts ⁱⁿᶠ. Sourced facts carry bare 'RR C##' ids and the abbreviation 'RR' ends in a truncated folder name, '...for-claude-'. Facts such as the 'RR C101' fallback in fact 8 and 'RR C44' in fact 4 show no opened-source quote or ˢʳᶜ label.",
+   "failure": "A reader cannot tell which facts were opened this session and which were remembered. A claim like C101 gets approved on an id alone.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-31",
+   "copies": []
+  },
+  {
+   "id": "R1-43",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 5
+   },
+   "problem": "The rule 'Plain words only' says to define unavoidable terms. The plan uses many undefined terms: systemMessage, onFailure choices, baseline, fall back, copy-back receipts, probe, fixture-like 'scratch copy', 'watcher', 'fields', 'exit 2', 'timeout'. The glossary at line 5 omits them. The file also relies on short names J, SF, B, REC, RR, US, W, with each given only once.",
+   "failure": "Jackson, who is early career, has to guess terms like systemMessage or baseline when he answers the yes-or-no questions at the checkpoint.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-33"
+   ]
+  },
+  {
+   "id": "R1-44",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 35
+   },
+   "problem": "Task 0 runs plan mode in B and in an unrelated repo. The plan's own fact 8 (line 25) and RR C101 say plansDirectory falls back to ~/.claude/plans when the path is outside the project. The task's deny is only on a 'test copy' of the plans folder. So the probe can write a real plan file into the real private ~/.claude/plans. This contradicts done-criterion 2 (no write to a real private folder before his yes at the checkpoint) and the plan's own deny rule.",
+   "failure": "Run Task 0 for the B place: haiku in plan mode, plansDirectory pointing at agent-workspace, path resolves outside B. Claude Code falls back to ~/.claude/plans and writes the plan there. The only deny covers the test copy, so the real folder is written before Gate/Checkpoint approval.",
+   "status": "unresolved",
+   "evidence": "not judged: 3 of 3 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-34",
+    "R1-15"
+   ]
+  },
+  {
+   "id": "R1-45",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 25
+   },
+   "problem": "Facts 8 and 11, with RR C101, say the one plansDirectory value in US falls back to ~/.claude/plans (which the plan also denies) for sessions opened in B or in work repos. Jackson's words (REC line 410) require plan mode to write only inside agent-workspace everywhere. The plan has no task that sets a plansDirectory value, no value is stated, and the only response is 'stop and bring Jackson the result' (line 38). Task 6 writes only 'the approved lines' and none is named for plansDirectory. Criterion 6 is not met by any task.",
+   "failure": "Install the plan as written. A session in battery-harness enters plan mode. plansDirectory resolves outside the project, so it falls back to ~/.claude/plans, where Edit is denied (or private writes happen if the deny is not honored). Plan mode fails or writes to the internal folder, against 'it's only doing it within the agent workspace'.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-28",
+   "copies": []
+  },
+  {
+   "id": "R1-46",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 23
+   },
+   "problem": "Fact 6 and Task 4a case A3 say bypass-off is tested under --settings. RR C114 lists the disableBypassPermissionsMode effect among keys whose live result is UNKNOWN because '--settings cannot set them (C80)'. The plan cites C70 and C80 but does not mention C114. The plan only allows that it may not be honored from the user file. It does not say --settings may ignore the key.",
+   "failure": "A3 runs with --settings, the key is ignored, bypass mode is still enterable, and the case check cannot show 'cannot be entered'. Either A3 fails for a test-setup reason or someone misreads it as a failure of his 'Turn it off' pick. The plan gives no other test before Task 6.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-47",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 70
+   },
+   "problem": "Task 6 reruns 'the Task 4 cases' against the real US. Task 4c includes B6 (guard script deleted, run with onFailure block). Criterion 5 and section 5 say the break-and-recover case is tested on a scratch copy. Deleting a guard script under the real US with block refuses every real Bash call. The rerun also needs the Gate 0 cap, which is not stated.",
+   "failure": "After install, Task 6 reruns B6 on real settings. The guard script is deleted, onFailure block refuses every Bash command, and Jackson's real session is locked out until he restores US by hand.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-35",
+   "copies": []
+  },
+  {
+   "id": "R1-48",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 56
+   },
+   "problem": "Task 3 lists four done-points in Accept (test fails first and passes, no change prints nothing, a change prints the message, a crash prints the cannot-run message). It also has a fifth behavior, baseline written only by --record, with no case. It covers two jobs (private folders and US lines). This breaks the AGENTS rule 'Small pieces' (one task, at most 3 done-points). The same issue was in r3-E E1 and was not fixed in this draft.",
+   "failure": "A reviewer or script counting done-points per task finds more than 3 in Task 3, so the plan fails the size/shape check again. Task 3 is also not one piece.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-40",
+   "copies": []
+  },
+  {
+   "id": "R1-49",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 62
+   },
+   "problem": "Tasks 4b and 4c hold more than 3 done-points. B1 asserts two things (refused with no model; allowed with haiku). B3 asserts two (SessionStart alone, Stop alone). B6 is two (each onFailure choice; undo on a scratch copy). So 4b is 5 and 4c is 4 counted honestly. Sizes 'S' with Files: 3 (lines 37, 60, 64) conflict with the S/M table. These were r3-E E2 and E3, not fixed.",
+   "failure": "The plan is held to 'at most 3 done-points per task' by the rule, so these tasks fail the shape check on the next review.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-40",
+   "copies": []
+  },
+  {
+   "id": "R1-50",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 66
+   },
+   "problem": "Task 5 says 'One fresh Sonnet reviewer per script and its test (three review runs, one file each)'. A script plus its test is two files, so the text contradicts itself. The AGENTS rule 'Small pieces' says 'A review covers one file per run'. 'Four receipts' is therefore the wrong count.",
+   "failure": "Following Task 5 gives 3 runs that each cover 2 files, breaking the one-file-per-run rule. Or the real count is about 6 plus 1 and the 'four receipts' Accept never matches.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-51",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 97
+   },
+   "problem": "AGENTS rule 'You are never the client' says to mark each decision of mine '(mine)' the moment it is written. The plan puts its own picks in a list at line 97 only. In the tasks and facts they carry no mark: 10-second timeout, Haiku for tests, folder W, the Stop-hook second report, the refusal wording (lines 46, 51), the write-form list (line 51), the three places in Task 0 (line 35). The timeout appears in no task, only in line 97. The Stop report is also not one of his picks. His pick named session start and the full test set.",
+   "failure": "A reader of Task 1 or 2 sees the refusal wording and write forms as settled. Only a reader who reaches line 97 learns they are placeholders. The checkpoint can pass them as his without a question to him (criterion 1).",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-39",
+   "copies": []
+  },
+  {
+   "id": "R1-52",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 74
+   },
+   "problem": "His pick 'Block names + report files' (REC line 406) says the check runs 'at session start and in the full test set'. Task 3 and the tasks build only the session-start and Stop report. The full-test-set part is pushed to a later step. Section 5 row 1 admits that removing both report hooks is not caught. That leaves part of his pick unbuilt in this piece. The 'never water down' rule says to stop and tell him before starting, with options. The plan only notes it in section 4.",
+   "failure": "Jackson approves the plan believing his pick is carried out in full. At install, only the hooks exist. An agent removes both report hooks from US and nothing reports it until the later step, which is unscheduled.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-27",
+   "copies": []
+  },
+  {
+   "id": "R1-53",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 70
+   },
+   "problem": "Lines 70 and 93 claim 'helpers are blocked from US by the review train's watcher' and 'helpers cannot edit [B/tools] there'. Neither has a source or an ⁱⁿᶠ mark with a reason. RR (record.md) has 0 matches for 'watcher'. This breaks 'Only tested, sourced facts' and criterion 3. 'Watcher', 'fragment', 'baseline' and 'claude -p' are used with no plain-word meaning, which breaks 'Plain words only'.",
+   "failure": "The checkpoint relies on an unsourced claim to decide who writes US and where scripts live. If a helper can edit US, the Task 6 and question 3 reasoning fails.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-25",
+   "copies": []
+  },
+  {
+   "id": "R1-54",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/04-train-review-plan/locked-settings-plan.md",
+    "line": 93
+   },
+   "problem": "Questions 2 and 3 change the guard code (a folder check) and the script path written into US. Tasks 1, 2 and 5 build and review the scripts before he answers at the checkpoint. Task 6 has no step that copies scripts to the folder he names. AGENTS rule 'Plans pass review...' says a step that depends on an unanswered decision stays one line until he answers. This was r3-E E4, not fixed.",
+   "failure": "He answers question 3 with B/tools. Hook entries point there, but no task puts the scripts there, so every guarded Bash call fails onFailure block and refuses all commands. Or answer 2 adds unreviewed code at install.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "agent cap reached: maxAgents 40, 40 helper calls made; 62 calls not made, first ones: refute:R1-28:1, refute:R1-28:2, refute:R1-28:3, refute:R1-31:1, refute:R1-35:1, refute:R1-35:2, refute:R1-35:3, refute:R1-37:1, refute:R1-38:1, refute:R1-39:1, refute:R1-40:1, refute:R1-41:1, refute:R1-43:1, refute:R1-44:1, refute:R1-44:2, refute:R1-44:3, refute:R1-46:1, refute:R1-50:1, refute:R1-54:1, join:r1. Narrow the scope, or ask Jackson for a bigger cap with its cost.",
+ "failures": [],
+ "agentsUsed": 40,
+ "helpersOnFailedFixes": 0
+}

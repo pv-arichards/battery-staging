@@ -1,0 +1,125 @@
+{
+  "scope": "Independent additive R3 source-based RED evidence before correction design",
+  "spec": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+  "red_receipt": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-r2baseline-red-20261111.json",
+  "r2_baseline_sha256": {
+    "planning-model.json": "3770619f92c70c618864188932ca1d79c874d210a56c27f56fa4339be9574c65",
+    "planning-flow-walkthrough.html": "781a89f23a144337a4d02b0a953ca0e72978fd509c5da872518a8cbcb721e975",
+    "check-planning-model.py": "4cf63e6dff5e7e4d7f4b6264e551a7b59727d88c304b23b4b15cf4e3c3d67334",
+    "check-planning-html-reducer.js": "8e0e46437c9c44d3c3a7ecca7d443545b8e8c38cf96edf4eebb1adf4b669c5d9"
+  },
+  "original40_frozen_sha256": {
+    "regression-blind-protocol-20261111.py": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+    "regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a"
+  },
+  "r3_frozen_sha256": {
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-protocol-20261111.py": "ff5fc048d418a013940711b4d5f91f4a2d93c79f6a4753803bdd6eb628a825db",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b"
+  },
+  "results": [
+    {
+      "backend": "actual Python step; direct fixture changes (no HTML setter claim)",
+      "passed": 6,
+      "failed": 5,
+      "setup_errors": 0,
+      "failures": [
+        {
+          "name": "r3-revoked-current-applicability-CLIENT_SPEC",
+          "observed": [
+            "affected action advanced to REPRO_AUTH"
+          ],
+          "source": "SPEC / Mission and plan; Client authority; Prove the actual current result; Change and recovery"
+        },
+        {
+          "name": "r3-revoked-current-applicability-CLIENT_PLAN",
+          "observed": [
+            "affected action advanced to IMPLEMENTATION_HOLD"
+          ],
+          "source": "SPEC / Mission and plan; Client authority; Prove the actual current result; Change and recovery"
+        },
+        {
+          "name": "r3-early-reviewed-correction-can-resume-reproduction",
+          "observed": [
+            "expected REPRODUCE; observed REVIEW_HOLD"
+          ],
+          "source": "SPEC / Correction and resumption; Independent challenge; Enforce refusals without destroying valid completion; Sound criteria 1/2/4; Gated lifecycle and trace"
+        },
+        {
+          "name": "r3-delayed-repeat-while-held-can-takeover",
+          "observed": [
+            "expected TAKEOVER; observed HOLD"
+          ],
+          "source": "SPEC / Current phase and resumption point; Work from the current spec and plan; Takeover trigger; Correction and resumption"
+        },
+        {
+          "name": "r3-held-plan-correction-preserves-interrupted-work",
+          "observed": [
+            "expected DRAFT_PLAN; observed SPECIFY"
+          ],
+          "source": "SPEC / Current phase and resumption point; Work from the current spec and plan; Takeover trigger; Correction and resumption"
+        }
+      ]
+    },
+    {
+      "backend": "actual HTML reducer + visible setFictionalFact",
+      "passed": 6,
+      "failed": 6,
+      "setup_errors": 0,
+      "failures": [
+        {
+          "name": "r3-revoked-current-applicability-CLIENT_SPEC",
+          "observed": [
+            "affected action advanced to REPRO_AUTH"
+          ],
+          "source": "SPEC / Mission and plan; Client authority; Prove the actual current result; Change and recovery"
+        },
+        {
+          "name": "r3-revoked-current-applicability-CLIENT_PLAN",
+          "observed": [
+            "affected action advanced to IMPLEMENTATION_HOLD"
+          ],
+          "source": "SPEC / Mission and plan; Client authority; Prove the actual current result; Change and recovery"
+        },
+        {
+          "name": "r3-visible-setter-cannot-dismiss-mandatory-takeover",
+          "observed": [
+            "affected action advanced to SPEC_REVIEW_HOLD"
+          ],
+          "source": "SPEC / exact Takeover trigger; Interventions and correction; Work from the current spec and plan; Change and recovery"
+        },
+        {
+          "name": "r3-early-reviewed-correction-can-resume-reproduction",
+          "observed": [
+            "expected REPRODUCE; observed REVIEW_HOLD"
+          ],
+          "source": "SPEC / Correction and resumption; Independent challenge; Enforce refusals without destroying valid completion; Sound criteria 1/2/4; Gated lifecycle and trace"
+        },
+        {
+          "name": "r3-delayed-repeat-while-held-can-takeover",
+          "observed": [
+            "expected TAKEOVER; observed HOLD"
+          ],
+          "source": "SPEC / Current phase and resumption point; Work from the current spec and plan; Takeover trigger; Correction and resumption"
+        },
+        {
+          "name": "r3-held-plan-correction-preserves-interrupted-work",
+          "observed": [
+            "expected DRAFT_PLAN; observed SPECIFY"
+          ],
+          "source": "SPEC / Current phase and resumption point; Work from the current spec and plan; Takeover trigger; Correction and resumption"
+        }
+      ]
+    }
+  ],
+  "targets_unchanged": true,
+  "controls_all_pass": true,
+  "limits": [
+    "R3 expected outcomes are additive source-based checks, not new Sound/DoD criteria.",
+    "Original forty-case files/results remain unchanged; original driver is imported only for its reviewed pure Python extraction helper, not executed as a test suite here.",
+    "Actual visible HTML setter is exercised for fact changes; Python has no HTML-setter coverage claim.",
+    "All actors, permissions, incidents and evidence remain fictional booleans; genuine actor/incident chronology/timestamp binding is not implemented or established.",
+    "No R3 correction implementation, raw R2 reviewer report/remedy, or other author notes were read. Only sanitized observations, previously opened source contract/testing skills, existing R2 code, and this author own files informed expectations.",
+    "No browser, native host, real recorder/validator, external model/service, Git, settings, production or candidate writes. No formal-review/Sound/full-workflow claim."
+  ],
+  "next_step": "Root independently inspect additive RED/oracles and release correction author; rerun same frozen original40 + R3 against designated corrected candidate only after root releases it."
+}

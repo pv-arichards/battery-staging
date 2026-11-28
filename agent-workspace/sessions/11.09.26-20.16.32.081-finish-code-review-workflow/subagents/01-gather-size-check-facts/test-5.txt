@@ -1,0 +1,26 @@
+files searched:       34 (plan, spec, checklist .md files at depth 2)
+## (^|[ *])Accept:
+./2026-11-06-skill-router/plan.md:73
+./2026-11-09-skill-router-restart/plan.md:5
+./2026-11-09-skill-router-restart/plan-draft-2.md:4
+./2026-11-09-skill-router-restart/plan-draft-1.md:4
+## Done when|done when|Done-when|done-when
+./2026-11-03-skill-map-research/pieces.md:36
+./2026-11-03-skill-map-research/walkthrough.md:7
+./2026-11-09-skill-router-restart/plan.md:2
+./2026-11-09-skill-router-restart/plan-draft-2.md:2
+./2026-11-09-skill-router-restart/plan-draft-1.md:1
+./2026-11-05-bat-code-review-workflow/spec.md:1
+./2026-11-03-skill-map-research/train-mvp-spec.md:1
+## Acceptance criteri|Acceptance
+./2026-11-05-bat-code-review-workflow/todo.md:4
+## ^[[:space:]]*[-*] \[[ xX]\]
+./2026-11-09-bat-anti-sycophancy/plan.md:13
+./2026-11-05-bat-code-review-workflow/task_plan.md:9
+## Pass when|Test:|Check:|Proof:|Done:|[Dd]one point|[Dd]one-point|Size:|Needs:
+./2026-11-05-bat-code-review-workflow/task_plan.md:78
+./2026-11-06-skill-router/plan.md:73
+./2026-11-09-skill-router-restart/plan.md:6
+./2026-11-09-skill-router-restart/plan-draft-2.md:5
+./2026-11-09-skill-router-restart/plan-draft-1.md:5
+./2026-11-05-bat-code-review-workflow/todo.md:4

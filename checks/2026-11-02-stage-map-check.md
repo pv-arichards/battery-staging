@@ -1,0 +1,14 @@
+# Check: stage-map.md (draft 1), 2026-11-02. Reviewer: Sonnet, high effort, read-only. Verdict: NOT SOUND (fixable)
+
+Citations opened: 20 of 20 correct (best-practices.md:43-44, 272-288, 307; features-overview.md:231; hooks.md:27, 398, 733, 734, 949, 953-954, 1161, 1603-1610, 2193, 2289, 2734, 2744-2748; goal.md:120, 173). None wrong.
+
+Findings
+1. Map line 18 ("Stages 1-3 catch problems where they are made") is unsupported. Stage 1 checks skill names in the prompt, stage 3 only logs. Only stage 2 checks, and only Write/Edit/Agent text. The chat reply is checked only at Stop (after it has streamed, hooks.md:1605; the map's own G1). Fix: say so, or add a documented mid-turn checkpoint (PostToolBatch, hooks.md:2349-2404, can block and inject context).
+2. Unmarked inventions: stage 2's "same deterministic checks" (never listed; "commands run in order" cannot apply to a Write); which tools are in scope; stage 4's checks "named paths exist / quotes match / every number appears in evidence" (from RULE.md, not the book, and no source for "his words" is named); the evidence file itself is mine (G4 admits only the key). Fix: mark each "(mine)" or cite RULE.md.
+3. Line 20 "the reset makes the cap unreliable": inference, unmarked. What the book says (hooks.md:2744-2746; hooks-guide.md:1015-1030): at 8 consecutive blocks Claude Code ends the turn anyway, and the guide's own pattern is exit 0 on stop_hook_active (allows the stop). That is a fail-open the map does not list as a gap.
+4. Race: PostToolUse fires concurrently for parallel tool calls (hooks.md:2351); several writers on one evidence file. Fix: PostToolBatch writes once per batch, or one file per tool_use_id.
+5. Holes not listed as gaps: Stop does not run on user interrupt (hooks.md:2735) or API error (StopFailure); hooks also run inside subagents (hooks.md:255) and a subagent's report reaches Claude unchecked (SubagentStop can block, hooks.md exit-2 table); typed /skillname bypasses PreToolUse (UserPromptExpansion, hooks.md ~1555).
+6. Bounce risk: the "number appears in evidence" check will flag arithmetic or numbers from loaded context; each false block costs a model turn and the text is already on screen. Fix: say what counts as evidence; test false-positive rate first.
+7. G2 is partly answered: hooks.md:2748 says "final response" (still unclear for text before tool calls). G1, G3, G5 confirmed unanswered/answered as the map says. G4: the book documents additionalContext (UserPromptSubmit, PostToolBatch) as the channel to Claude; map should say so.
+8. Unused but relevant: PostToolBatch (above), asyncRewake (hooks.md:445, background check that wakes Claude on exit 2; optional), SubagentStop. http hooks and async not needed (command suffices); not misused.
+9. Duplication: stage 2 and 4 run the same checks (cheap, but state it as intended).

@@ -1,0 +1,2394 @@
+{
+  "status": "STRUCTURAL INVENTORY ONLY",
+  "claim_marker": "ˢʳᶜ",
+  "read_scope": {
+    "packet_inspection": "STRUCTURAL ONLY: unit headings, metadata, fences/body markers, byte boundaries, hashes, manifest entries, and reviewer self-reported read ledger.",
+    "semantic_read_claim": "No full semantic read or substantive review of every supplied source/unit is claimed.",
+    "original_source_files": "Not opened or freshness-checked for this inventory; source identities are supplied capture metadata, not present live-source verification.",
+    "reviewer_coverage": "Reviewer self-report only; packet boundary/count/hash checks do not verify semantic coverage.",
+    "authority": "This inventory does not send, split or construct review packets, reconcile substantive findings, implement, run product tests, or establish Sound/formal clearance."
+  },
+  "sources": [
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+      "scope": "Structure and supplied metadata/bytes"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+      "scope": "Structure and supplied metadata/bytes"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+      "sha256_measured": "0911d055b4851e1cecc979b6be782d921ede1031985e1c96827a372b50280dad",
+      "scope": "Complete JSON structure/metadata mechanically compared to packet"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/glean-review-response.raw.json",
+      "sha256_measured": "dae7763a4c8b7a2a8fe7075601b65943ff3e762bfdf0f5d767d0d416f45454b0",
+      "scope": "First returned text block read-ledger/coverage wording; remaining response is not a substantive review source for this inventory."
+    }
+  ],
+  "packets": [
+    {
+      "packet": "A",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+      "bytes_measured": 207177,
+      "sha256_measured": "289e1e55755c7251b8cac393014e34c2197feff8fb286774cd90d48a941d38ab",
+      "matches_task_identity": true,
+      "unit_count_measured": 29,
+      "supplied_unit_body_bytes_total": 169213,
+      "identity_rechecked_before_write": true
+    },
+    {
+      "packet": "B",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+      "bytes_measured": 408429,
+      "sha256_measured": "f7d7b3fb64f54f5ecbb7fe80bb34310a5b4d34b68a25cad19a690c7de123b458",
+      "matches_task_identity": true,
+      "unit_count_measured": 42,
+      "supplied_unit_body_bytes_total": 351968,
+      "identity_rechecked_before_write": true
+    }
+  ],
+  "unit_id_integrity": {
+    "A": {
+      "actual_count": 29,
+      "ids_as_stated": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "duplicates": [],
+      "sequence_gaps": []
+    },
+    "B": {
+      "actual_count": 42,
+      "ids_as_stated": [
+        "U000",
+        "U001",
+        "U002",
+        "U003",
+        "U004",
+        "U005",
+        "U006",
+        "U007",
+        "U008",
+        "U009",
+        "U010",
+        "U011",
+        "U012",
+        "U013",
+        "U014",
+        "U015",
+        "U016",
+        "U017",
+        "U018",
+        "U019",
+        "U020",
+        "U021",
+        "U022",
+        "U023",
+        "U024",
+        "U025",
+        "U026",
+        "U027",
+        "U028",
+        "U029",
+        "U030",
+        "U031",
+        "U032",
+        "U033",
+        "U034",
+        "U035",
+        "U036",
+        "U037",
+        "U038",
+        "U039",
+        "U040",
+        "U041"
+      ],
+      "duplicates": [],
+      "sequence_gaps": [],
+      "manifest_entries": 42,
+      "headings_markers_manifest_ids_match": true
+    },
+    "total": 71
+  },
+  "structural_cautions": [
+    {
+      "issue": "Packet A uses plain integer supplied-unit IDs; Packet B uses U000–U041. Returned reviewer also uses U3–U7 in a Packet A matrix cell.",
+      "guard": "Always identify packet membership plus exact source ID; do not equate A 3 with B U003.",
+      "source": {
+        "A": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "B": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "review_response": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/glean-review-response.raw.json"
+      }
+    },
+    {
+      "issue": "A 10 explicitly contains a noncontiguous source join and a packet-authored separator.",
+      "guard": "Preserve its supplied-body identity and stated extraction scope; do not describe it as one contiguous source range.",
+      "source": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 10: REJECTED R3 candidate context preparation/validation and dispatch only; intervening helper bodies excluded"
+      }
+    },
+    {
+      "issue": "Identical supplied hashes occur in separate units, including units with different source paths.",
+      "guard": "Keep each source unit separately identified; equality of supplied bytes does not merge source identity or imply full-source equality.",
+      "source": "identical_included_body_groups"
+    },
+    {
+      "issue": "Packet introductions/prompts/indexes/footers sit outside numbered unit body slices.",
+      "guard": "This unit inventory is not the complete future review instruction packet; preserve governing framing separately when a later approved plan selects it.",
+      "source": [
+        "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md"
+      ]
+    }
+  ],
+  "identical_included_body_groups": [
+    {
+      "included_text_sha256": "2ee699784182e5cae4933f3424093f7d0b4194b983d88b23c7510488041dc61c",
+      "units": [
+        {
+          "packet": "A",
+          "id_as_stated": "6",
+          "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md"
+        },
+        {
+          "packet": "B",
+          "id_as_stated": "U009",
+          "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md"
+        }
+      ]
+    },
+    {
+      "included_text_sha256": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "units": [
+        {
+          "packet": "B",
+          "id_as_stated": "U024",
+          "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/INDEX.md"
+        },
+        {
+          "packet": "B",
+          "id_as_stated": "U029",
+          "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md"
+        },
+        {
+          "packet": "B",
+          "id_as_stated": "U030",
+          "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPPLEMENTARY-REVIEW.md"
+        }
+      ]
+    }
+  ],
+  "prior_review_read_ledger": {
+    "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/glean-review-response.raw.json",
+    "attribution": "Exact returned reviewer self-report, not verified semantic coverage.",
+    "coverage_excerpt_verbatim": "# INPUT COVERAGE — INCOMPLETE\n\nBoth packets are accessible in the saved user message: Packet A contains **29 supplied units**; Packet B contains **42 supplied units (U000–U041)**. The saved text has both packet-end markers and no truncation marker inside either packet. That establishes access to the complete supplied text—not complete semantic review.\n\nI examined Packet A units **1–17** as supplied in the message, and Packet B units **U000–U007**, **U022–U041**, including the current records, the pointer-application receipt, and the author-check reports. Some of those reads were partial. **Packet A units 18–29 and Packet B units U008–U021 were not substantively examined; portions of U001–U004 were also not fully examined.** Therefore this is an incomplete, bounded review, not a clean review of either whole packet. I do not use unexamined sections to support findings or verdicts.",
+    "review_status_as_reported": "INCOMPLETE",
+    "A_reported_examined_ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "A_reported_not_substantively_examined_ids": [
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29"
+    ],
+    "B_reported_examined_ids": [
+      "U000",
+      "U001",
+      "U002",
+      "U003",
+      "U004",
+      "U005",
+      "U006",
+      "U007",
+      "U022",
+      "U023",
+      "U024",
+      "U025",
+      "U026",
+      "U027",
+      "U028",
+      "U029",
+      "U030",
+      "U031",
+      "U032",
+      "U033",
+      "U034",
+      "U035",
+      "U036",
+      "U037",
+      "U038",
+      "U039",
+      "U040",
+      "U041"
+    ],
+    "B_reported_not_substantively_examined_ids": [
+      "U008",
+      "U009",
+      "U010",
+      "U011",
+      "U012",
+      "U013",
+      "U014",
+      "U015",
+      "U016",
+      "U017",
+      "U018",
+      "U019",
+      "U020",
+      "U021"
+    ],
+    "B_explicit_partial_ids": [
+      "U001",
+      "U002",
+      "U003",
+      "U004"
+    ],
+    "additional_partial_reads": "Reviewer says some examined reads were partial without enumerating all partial units. Do not upgrade any examined unit to a verified complete semantic read."
+  },
+  "units": [
+    {
+      "packet": "A",
+      "id_as_stated": "1",
+      "heading_as_stated": "### Supplied unit 1: Complete audit contract",
+      "title_as_stated": "Complete audit contract",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md",
+      "full_source_sha256_as_supplied": "3358043e89012572703f18b432e8a3c37ea37ef5739e0376a0c056e4b5e588fd",
+      "included_text_sha256_as_supplied": "3358043e89012572703f18b432e8a3c37ea37ef5739e0376a0c056e4b5e588fd",
+      "included_text_bytes_measured": 6381,
+      "included_text_sha256_measured": "3358043e89012572703f18b432e8a3c37ea37ef5739e0376a0c056e4b5e588fd",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 24399,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 1: Complete audit contract"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "2",
+      "heading_as_stated": "### Supplied unit 2: Complete original root report",
+      "title_as_stated": "Complete original root report",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/reports/Claude root fault report.md",
+      "full_source_sha256_as_supplied": "dfa7d811a024abb4b65844eb8950c5d5fc112f2f47c2213af149d11116d7ca11",
+      "included_text_sha256_as_supplied": "dfa7d811a024abb4b65844eb8950c5d5fc112f2f47c2213af149d11116d7ca11",
+      "included_text_bytes_measured": 4721,
+      "included_text_sha256_measured": "dfa7d811a024abb4b65844eb8950c5d5fc112f2f47c2213af149d11116d7ca11",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 31124,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 2: Complete original root report"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "3",
+      "heading_as_stated": "### Supplied unit 3: Objective/scope and all Required behavior and acceptance through Boundaries introduction",
+      "title_as_stated": "Objective/scope and all Required behavior and acceptance through Boundaries introduction",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "full_source_sha256_as_supplied": "55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805",
+      "included_text_sha256_as_supplied": "7524a051817786abe9d3910ecb72a5d9812d8be41609cfc6fbb26ac835f05a0a",
+      "included_text_bytes_measured": 11852,
+      "included_text_sha256_measured": "7524a051817786abe9d3910ecb72a5d9812d8be41609cfc6fbb26ac835f05a0a",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 36273,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 3: Objective/scope and all Required behavior and acceptance through Boundaries introduction"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "4",
+      "heading_as_stated": "### Supplied unit 4: Current phase and authority scope; includes historical/explicit supersession labels",
+      "title_as_stated": "Current phase and authority scope; includes historical/explicit supersession labels",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "full_source_sha256_as_supplied": "94e04f0d47dc22f03e6c8d7fad620472a241250ff303b702ada901dd1fd52aa9",
+      "included_text_sha256_as_supplied": "81f9191296ea6183f09858b2921af4ee16c4e96ffe15cd7bade1bce2a1b8189c",
+      "included_text_bytes_measured": 17516,
+      "included_text_sha256_measured": "81f9191296ea6183f09858b2921af4ee16c4e96ffe15cd7bade1bce2a1b8189c",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 48545,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 4: Current phase and authority scope; includes historical/explicit supersession labels"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "5",
+      "heading_as_stated": "### Supplied unit 5: Purpose/boundary, sources and exact maintained client decisions through operating contract",
+      "title_as_stated": "Purpose/boundary, sources and exact maintained client decisions through operating contract",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "full_source_sha256_as_supplied": "94e04f0d47dc22f03e6c8d7fad620472a241250ff303b702ada901dd1fd52aa9",
+      "included_text_sha256_as_supplied": "19fa83a0a282cce55d3c00a70f5487b4473e50e7fc6cafda3bc7874639aada52",
+      "included_text_bytes_measured": 30398,
+      "included_text_sha256_measured": "19fa83a0a282cce55d3c00a70f5487b4473e50e7fc6cafda3bc7874639aada52",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 66488,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 5: Purpose/boundary, sources and exact maintained client decisions through operating contract"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "6",
+      "heading_as_stated": "### Supplied unit 6: Six-area completeness through lifecycle and change/recovery declarations",
+      "title_as_stated": "Six-area completeness through lifecycle and change/recovery declarations",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "full_source_sha256_as_supplied": "94e04f0d47dc22f03e6c8d7fad620472a241250ff303b702ada901dd1fd52aa9",
+      "included_text_sha256_as_supplied": "2ee699784182e5cae4933f3424093f7d0b4194b983d88b23c7510488041dc61c",
+      "included_text_bytes_measured": 8975,
+      "included_text_sha256_measured": "2ee699784182e5cae4933f3424093f7d0b4194b983d88b23c7510488041dc61c",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 97295,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 6: Six-area completeness through lifecycle and change/recovery declarations"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "7",
+      "heading_as_stated": "### Supplied unit 7: COMPLETE CURRENT CANONICAL JSON declaration",
+      "title_as_stated": "COMPLETE CURRENT CANONICAL JSON declaration",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-model.json",
+      "full_source_sha256_as_supplied": "d5f2e92be1f10ab3b60bff3f07a808455b6b273ea64c1b119113839e668eee27",
+      "included_text_sha256_as_supplied": "d5f2e92be1f10ab3b60bff3f07a808455b6b273ea64c1b119113839e668eee27",
+      "included_text_bytes_measured": 8059,
+      "included_text_sha256_measured": "d5f2e92be1f10ab3b60bff3f07a808455b6b273ea64c1b119113839e668eee27",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 106658,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 7: COMPLETE CURRENT CANONICAL JSON declaration"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "8",
+      "heading_as_stated": "### Supplied unit 8: CURRENT canonical step, independent expectations and nominal all-true path (opening through cancellation function start)",
+      "title_as_stated": "CURRENT canonical step, independent expectations and nominal all-true path (opening through cancellation function start)",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/check-planning-model.py",
+      "full_source_sha256_as_supplied": "646f1f6083fb569b08bae754e36c641a41ac9e06d15b13f2da6f40e053d5e90e",
+      "included_text_sha256_as_supplied": "6e7d862f935883dab05ad716d0a7fdc193be713775934cb951f8f3bccb958ac8",
+      "included_text_bytes_measured": 4079,
+      "included_text_sha256_measured": "6e7d862f935883dab05ad716d0a7fdc193be713775934cb951f8f3bccb958ac8",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 115186,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 8: CURRENT canonical step, independent expectations and nominal all-true path (opening through cancellation function start)"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "9",
+      "heading_as_stated": "### Supplied unit 9: CURRENT canonical initial/transition/checkbox handlers; embedded JSON and guided cases not repeated",
+      "title_as_stated": "CURRENT canonical initial/transition/checkbox handlers; embedded JSON and guided cases not repeated",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-flow-walkthrough.html",
+      "full_source_sha256_as_supplied": "e4b6296b73375166a3d8ff61807921535d3cf7de6fa1d774e26a38cb10031292",
+      "included_text_sha256_as_supplied": "1ba8f6c6573b8a3e251282546b72a83fe8ac5908d7b0c1c07015f38a5006dad4",
+      "included_text_bytes_measured": 3325,
+      "included_text_sha256_measured": "1ba8f6c6573b8a3e251282546b72a83fe8ac5908d7b0c1c07015f38a5006dad4",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 119720,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 9: CURRENT canonical initial/transition/checkbox handlers; embedded JSON and guided cases not repeated"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "10",
+      "heading_as_stated": "### Supplied unit 10: REJECTED R3 candidate context preparation/validation and dispatch only; intervening helper bodies excluded",
+      "title_as_stated": "REJECTED R3 candidate context preparation/validation and dispatch only; intervening helper bodies excluded",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/blocked-model-candidate-r3/check-planning-model.py",
+      "full_source_sha256_as_supplied": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+      "included_text_sha256_as_supplied": "36c36bce5b012ca932abd0ffd26c5644b03a8258bb830a8f6919fc6183ca928d",
+      "included_text_bytes_measured": 2094,
+      "included_text_sha256_measured": "36c36bce5b012ca932abd0ffd26c5644b03a8258bb830a8f6919fc6183ca928d",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 124060,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [
+        "Header explicitly labels NONCONTIGUOUS JOIN; supplied body includes packet-authored separator, not a contiguous source slice."
+      ],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 10: REJECTED R3 candidate context preparation/validation and dispatch only; intervening helper bodies excluded"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "11",
+      "heading_as_stated": "### Supplied unit 11: REJECTED R3 actual HTML context preparation/validation only",
+      "title_as_stated": "REJECTED R3 actual HTML context preparation/validation only",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/blocked-model-candidate-r3/planning-flow-walkthrough.html",
+      "full_source_sha256_as_supplied": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+      "included_text_sha256_as_supplied": "670fb425744128f89acdfe9cd1fbd402d5643c80d9f4b81b0cc22b740b706a5d",
+      "included_text_bytes_measured": 814,
+      "included_text_sha256_measured": "670fb425744128f89acdfe9cd1fbd402d5643c80d9f4b81b0cc22b740b706a5d",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 126597,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 11: REJECTED R3 actual HTML context preparation/validation only"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "12",
+      "heading_as_stated": "### Supplied unit 12: Retained historical blocker dispositions and stop boundaries; proposed-next-scope tail excluded",
+      "title_as_stated": "Retained historical blocker dispositions and stop boundaries; proposed-next-scope tail excluded",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/R3-STOP-REPORT.md",
+      "full_source_sha256_as_supplied": "761df549cf745783436e91db35d5bf26f0f542a6fa686b45d1d6e36af0bab7b7",
+      "included_text_sha256_as_supplied": "a0c4bf37da28855cacee73a740c1ca50c8b40fa837c97d3e47738f3958c38195",
+      "included_text_bytes_measured": 3953,
+      "included_text_sha256_measured": "a0c4bf37da28855cacee73a740c1ca50c8b40fa837c97d3e47738f3958c38195",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 127850,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 12: Retained historical blocker dispositions and stop boundaries; proposed-next-scope tail excluded"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "13",
+      "heading_as_stated": "### Supplied unit 13: Complete broad protocol decision-flow drawing; declaration not runtime",
+      "title_as_stated": "Complete broad protocol decision-flow drawing; declaration not runtime",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/PROTOCOL-DIAGRAMS.md",
+      "full_source_sha256_as_supplied": "c37587301d251762a896117bd6de1d37e5b956f123a29f856ca1d8caf0cf58a5",
+      "included_text_sha256_as_supplied": "df156375b318add198b964f3f142b14ece3f915ed8bde28fe6b3c903e3952a10",
+      "included_text_bytes_measured": 3919,
+      "included_text_sha256_measured": "df156375b318add198b964f3f142b14ece3f915ed8bde28fe6b3c903e3952a10",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 132220,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 13: Complete broad protocol decision-flow drawing; declaration not runtime"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "14",
+      "heading_as_stated": "### Supplied unit 14: Top current R3 status plus exact mutable current/delegation excerpts",
+      "title_as_stated": "Top current R3 status plus exact mutable current/delegation excerpts",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md",
+      "full_source_sha256_as_supplied": "6d9c0de052b3aeaaa11082f0282a481babbddd4993f48fbe3d0a97fcadab9aba",
+      "included_text_sha256_as_supplied": "457d614a7d0f69f9e9fa705278654dbbc0dc12cc3929cc1e436bcc06d3aa619b",
+      "included_text_bytes_measured": 2252,
+      "included_text_sha256_measured": "457d614a7d0f69f9e9fa705278654dbbc0dc12cc3929cc1e436bcc06d3aa619b",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 136886,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 14: Top current R3 status plus exact mutable current/delegation excerpts"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "15",
+      "heading_as_stated": "### Supplied unit 15: Exact G1–G13 unresolved-path table",
+      "title_as_stated": "Exact G1–G13 unresolved-path table",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/OPEN-PATHS.md",
+      "full_source_sha256_as_supplied": "6a6d6776a276daa7feff4079c1046655670e9a3be76f45d8c2feb0333d3713d1",
+      "included_text_sha256_as_supplied": "0cda8d65239a4a253cc0a1dd4a046fdbcf8a9c7a959a04ed5f56d9a5f273e12d",
+      "included_text_bytes_measured": 4312,
+      "included_text_sha256_measured": "0cda8d65239a4a253cc0a1dd4a046fdbcf8a9c7a959a04ed5f56d9a5f273e12d",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 139514,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 15: Exact G1–G13 unresolved-path table"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "16",
+      "heading_as_stated": "### Supplied unit 16: Current adapted target opening through first named section",
+      "title_as_stated": "Current adapted target opening through first named section",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/CODEX-REVIEW-INSTRUCTIONS.md",
+      "full_source_sha256_as_supplied": "6710687f84a1bd4d1c2985beef29aa1ad1d9833a5ce89578468c3a0857fa15a5",
+      "included_text_sha256_as_supplied": "f73ae012df1745d176ccea518752826a24d1f10bf4e7ec82a41721825533e819",
+      "included_text_bytes_measured": 835,
+      "included_text_sha256_measured": "f73ae012df1745d176ccea518752826a24d1f10bf4e7ec82a41721825533e819",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 144234,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 16: Current adapted target opening through first named section"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "17",
+      "heading_as_stated": "### Supplied unit 17: Current adaptation status/ownership opening through current step",
+      "title_as_stated": "Current adaptation status/ownership opening through current step",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/SPEC.md",
+      "full_source_sha256_as_supplied": "151731a918b34b4e1b3443732aedf3fe56f98992fa839e39bba2a537d4693f48",
+      "included_text_sha256_as_supplied": "7f7a9bb1107a2595f48099231ef8e0695e28fac2affa310383c8d80e209759e6",
+      "included_text_bytes_measured": 3084,
+      "included_text_sha256_measured": "7f7a9bb1107a2595f48099231ef8e0695e28fac2affa310383c8d80e209759e6",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 145462,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 17: Current adaptation status/ownership opening through current step"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "18",
+      "heading_as_stated": "### Supplied unit 18: Current route status, existing mechanism and remaining dependencies",
+      "title_as_stated": "Current route status, existing mechanism and remaining dependencies",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/REVIEW-ROUTE-STATUS.md",
+      "full_source_sha256_as_supplied": "6183f58df31e6a5e0e853061e16c46517a90e2e90c728720c80b07156100470c",
+      "included_text_sha256_as_supplied": "27eeaa68af5d99ea557f54838f5ef8348d2a0daf39914cb99f005af5cec1536e",
+      "included_text_bytes_measured": 4061,
+      "included_text_sha256_measured": "27eeaa68af5d99ea557f54838f5ef8348d2a0daf39914cb99f005af5cec1536e",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 148957,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 18: Current route status, existing mechanism and remaining dependencies"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "19",
+      "heading_as_stated": "### Supplied unit 19: Complete internal writing-review result",
+      "title_as_stated": "Complete internal writing-review result",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/INTERNAL-REVIEW-RESULT.md",
+      "full_source_sha256_as_supplied": "b9d5144fff7a9698da187f55dc7fed9fef916d95aa95d1eeb8c0489f6acd52c8",
+      "included_text_sha256_as_supplied": "b9d5144fff7a9698da187f55dc7fed9fef916d95aa95d1eeb8c0489f6acd52c8",
+      "included_text_bytes_measured": 2665,
+      "included_text_sha256_measured": "b9d5144fff7a9698da187f55dc7fed9fef916d95aa95d1eeb8c0489f6acd52c8",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 153404,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 19: Complete internal writing-review result"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "20",
+      "heading_as_stated": "### Supplied unit 20: Accepted restricted tools/Jury/fixed roles/current Desktop Code plus original blueprint ownership",
+      "title_as_stated": "Accepted restricted tools/Jury/fixed roles/current Desktop Code plus original blueprint ownership",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md",
+      "full_source_sha256_as_supplied": "d0fc009210a86a648d89d2a80d7fd2bafcfefc20d7f06d3a5455ef2aa35795ce",
+      "included_text_sha256_as_supplied": "8ccdacab28aee01d204f2f80a59ac6ec7037b6561a25d0442ec497b49e28c21c",
+      "included_text_bytes_measured": 7626,
+      "included_text_sha256_measured": "8ccdacab28aee01d204f2f80a59ac6ec7037b6561a25d0442ec497b49e28c21c",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 156499,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 20: Accepted restricted tools/Jury/fixed roles/current Desktop Code plus original blueprint ownership"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "21",
+      "heading_as_stated": "### Supplied unit 21: Exact Soundness/DoD clarification only",
+      "title_as_stated": "Exact Soundness/DoD clarification only",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/SPEC.md",
+      "full_source_sha256_as_supplied": "cff37b554ca58aef3ab37c72df95f7c8e92733ac13dce08650a97a8800058b93",
+      "included_text_sha256_as_supplied": "3927a7a3e98307d0d8bb79a77363ef70b660b356a9278b1c9d1b937fde0a45c1",
+      "included_text_bytes_measured": 2097,
+      "included_text_sha256_measured": "3927a7a3e98307d0d8bb79a77363ef70b660b356a9278b1c9d1b937fde0a45c1",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 164485,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 21: Exact Soundness/DoD clarification only"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "22",
+      "heading_as_stated": "### Supplied unit 22: Actual-readiness opening and actor/permission bindings",
+      "title_as_stated": "Actual-readiness opening and actor/permission bindings",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/SUPERVISION-PROBE-CONTRACT.md",
+      "full_source_sha256_as_supplied": "dc444940d0e7096b64842cf8bb21c6e08113e90db93316521e3fd9a43113f300",
+      "included_text_sha256_as_supplied": "f59acad67df47fd7227f8ce35df30538a1e8bf53782bef156c7cd5ae07c28db4",
+      "included_text_bytes_measured": 3427,
+      "included_text_sha256_measured": "f59acad67df47fd7227f8ce35df30538a1e8bf53782bef156c7cd5ae07c28db4",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 166980,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 22: Actual-readiness opening and actor/permission bindings"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "23",
+      "heading_as_stated": "### Supplied unit 23: Saved decision-extraction subset for roles/Jury/restricted tools, not native original transport proof",
+      "title_as_stated": "Saved decision-extraction subset for roles/Jury/restricted tools, not native original transport proof",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/work/exhaustive-client-decision-evidence.json",
+      "full_source_sha256_as_supplied": "b3d235565894e12bd8ab64b3ea645437668479ddafc8d8bc0d3ce5dc2e893fff",
+      "included_text_sha256_as_supplied": "d0bd281980f746e185b4b5c039b78539af632bd0c14095a8a745f547e685e8b8",
+      "included_text_bytes_measured": 1092,
+      "included_text_sha256_measured": "d0bd281980f746e185b4b5c039b78539af632bd0c14095a8a745f547e685e8b8",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 171300,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 23: Saved decision-extraction subset for roles/Jury/restricted tools, not native original transport proof"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "24",
+      "heading_as_stated": "### Supplied unit 24: Complete retained raw audit output; historical execution data, do not execute",
+      "title_as_stated": "Complete retained raw audit output; historical execution data, do not execute",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-python-results.json",
+      "full_source_sha256_as_supplied": "965c218e08b8e2637dc51d2f5031524af75e071d19eb536979c4e01888f42149",
+      "included_text_sha256_as_supplied": "965c218e08b8e2637dc51d2f5031524af75e071d19eb536979c4e01888f42149",
+      "included_text_bytes_measured": 1259,
+      "included_text_sha256_measured": "965c218e08b8e2637dc51d2f5031524af75e071d19eb536979c4e01888f42149",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 172813,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 24: Complete retained raw audit output; historical execution data, do not execute"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "25",
+      "heading_as_stated": "### Supplied unit 25: Complete retained raw audit output; historical execution data, do not execute",
+      "title_as_stated": "Complete retained raw audit output; historical execution data, do not execute",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-node-results.json",
+      "full_source_sha256_as_supplied": "81cb22087b8ce63cdba6700564f75f53616b0f155dbbe4bbccaf48540ae23fe9",
+      "included_text_sha256_as_supplied": "81cb22087b8ce63cdba6700564f75f53616b0f155dbbe4bbccaf48540ae23fe9",
+      "included_text_bytes_measured": 3176,
+      "included_text_sha256_measured": "81cb22087b8ce63cdba6700564f75f53616b0f155dbbe4bbccaf48540ae23fe9",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 174491,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 25: Complete retained raw audit output; historical execution data, do not execute"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "26",
+      "heading_as_stated": "### Supplied unit 26: Complete retained raw audit output; historical execution data, do not execute",
+      "title_as_stated": "Complete retained raw audit output; historical execution data, do not execute",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-freshness.json",
+      "full_source_sha256_as_supplied": "63478786a48ec0a99d202903392828f1ef8b196288aa4fec744c80f78ddb5015",
+      "included_text_sha256_as_supplied": "63478786a48ec0a99d202903392828f1ef8b196288aa4fec744c80f78ddb5015",
+      "included_text_bytes_measured": 506,
+      "included_text_sha256_measured": "63478786a48ec0a99d202903392828f1ef8b196288aa4fec744c80f78ddb5015",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 178083,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 26: Complete retained raw audit output; historical execution data, do not execute"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "27",
+      "heading_as_stated": "### Supplied unit 27: AUTHOR ASSERTIONS: initial Findings only plus F3 and added trace; read ledger elsewhere remains excluded",
+      "title_as_stated": "AUTHOR ASSERTIONS: initial Findings only plus F3 and added trace; read ledger elsewhere remains excluded",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-requirements.md",
+      "full_source_sha256_as_supplied": "a48c1d7926ea493be293f002f148fd66b8f629dd520b4e7639ad4a890d337bd0",
+      "included_text_sha256_as_supplied": "bd9807de1dd94e3533cbdecd1d164ca2e81deac41f606333f2f5773b96b0cda0",
+      "included_text_bytes_measured": 10850,
+      "included_text_sha256_measured": "bd9807de1dd94e3533cbdecd1d164ca2e81deac41f606333f2f5773b96b0cda0",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 179392,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 27: AUTHOR ASSERTIONS: initial Findings only plus F3 and added trace; read ledger elsewhere remains excluded"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "28",
+      "heading_as_stated": "### Supplied unit 28: AUTHOR ASSERTIONS: five findings and static traces, not fresh executions",
+      "title_as_stated": "AUTHOR ASSERTIONS: five findings and static traces, not fresh executions",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-flow.md",
+      "full_source_sha256_as_supplied": "4026c83ea1722d725ebf1d6e434991620932d92c9eeaa16b80edeb10121543c1",
+      "included_text_sha256_as_supplied": "fba2301ee088991924f8a0a00e98483a939821bfd1ff2fb704d75d91c3330689",
+      "included_text_bytes_measured": 10453,
+      "included_text_sha256_measured": "fba2301ee088991924f8a0a00e98483a939821bfd1ff2fb704d75d91c3330689",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 190646,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 28: AUTHOR ASSERTIONS: five findings and static traces, not fresh executions"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "A",
+      "id_as_stated": "29",
+      "heading_as_stated": "### Supplied unit 29: AUTHOR ASSERTIONS: dependency-status finding and retained readiness/source-risk observations",
+      "title_as_stated": "AUTHOR ASSERTIONS: dependency-status finding and retained readiness/source-risk observations",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-capabilities.md",
+      "full_source_sha256_as_supplied": "bc311454b02fc27e87b5f3b3c28ea530fea3259f76e21f324c9336734aaa931a",
+      "included_text_sha256_as_supplied": "ab354d960a72418b0fbb79a3c3662af9353673cfb5a2e9f193cc15f986f704b8",
+      "included_text_bytes_measured": 5432,
+      "included_text_sha256_measured": "ab354d960a72418b0fbb79a3c3662af9353673cfb5a2e9f193cc15f986f704b8",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_measured": 201531,
+      "body_boundary_method": "Bytes after the unit metadata opening ````text LF through the bytes before the closing ```` LF; includes terminal LF present in the supplied included-text hash.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+        "heading": "### Supplied unit 29: AUTHOR ASSERTIONS: dependency-status finding and retained readiness/source-risk observations"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U000",
+      "heading_as_stated": "## U000 — Verbatim adversarial reviewer prompt",
+      "title_as_stated": "Verbatim adversarial reviewer prompt",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/doubt-driven-development/SKILL.md",
+      "full_source_sha256_as_supplied": "c4adc200ea34e8a2ad5b09867eb4c3bc239129611278d8ca8dcfb69cb8630bd0",
+      "included_text_sha256_as_supplied": "54df53802bd59578115a7bb8d414451b502b3a83e0ad51d3a8118d68b6945c4c",
+      "included_text_bytes_as_supplied": 480,
+      "included_text_bytes_measured": 480,
+      "included_text_sha256_measured": "54df53802bd59578115a7bb8d414451b502b3a83e0ad51d3a8118d68b6945c4c",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 13015,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "prompt",
+      "extraction_as_stated": {
+        "fence_index": 1,
+        "kind": "exact_code_fence_body",
+        "terminal_newline_before_closing_fence": "excluded",
+        "under_heading": "### Step 3: DOUBT — Invoke the fresh-context reviewer"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U000 — Verbatim adversarial reviewer prompt",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U000"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U001",
+      "heading_as_stated": "## U001 — CURRENT RECORD — SESSION-STATE.md",
+      "title_as_stated": "CURRENT RECORD — SESSION-STATE.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md",
+      "full_source_sha256_as_supplied": "495b04e3eb3d4e4f0690965e26f3d977d9a80c582ddb0b2efc3de885a82db53b",
+      "included_text_sha256_as_supplied": "495b04e3eb3d4e4f0690965e26f3d977d9a80c582ddb0b2efc3de885a82db53b",
+      "included_text_bytes_as_supplied": 22631,
+      "included_text_bytes_measured": 22631,
+      "included_text_sha256_measured": "495b04e3eb3d4e4f0690965e26f3d977d9a80c582ddb0b2efc3de885a82db53b",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 14380,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "required_live_source",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U001 — CURRENT RECORD — SESSION-STATE.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U001"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_partially_explicit"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U002",
+      "heading_as_stated": "## U002 — CURRENT RECORD — DECISIONS.md",
+      "title_as_stated": "CURRENT RECORD — DECISIONS.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/DECISIONS.md",
+      "full_source_sha256_as_supplied": "2245f861c93c119dd651a24d243dc4bea558490393b969a13828968e8a35c0d4",
+      "included_text_sha256_as_supplied": "2245f861c93c119dd651a24d243dc4bea558490393b969a13828968e8a35c0d4",
+      "included_text_bytes_as_supplied": 26119,
+      "included_text_bytes_measured": 26119,
+      "included_text_sha256_measured": "2245f861c93c119dd651a24d243dc4bea558490393b969a13828968e8a35c0d4",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 37883,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "required_live_source",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U002 — CURRENT RECORD — DECISIONS.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U002"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_partially_explicit"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U003",
+      "heading_as_stated": "## U003 — CURRENT RECORD — TODO.md",
+      "title_as_stated": "CURRENT RECORD — TODO.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/TODO.md",
+      "full_source_sha256_as_supplied": "9bcca7d02e1f4a0c66bc8db3430b015f0cdf887ed3adb6a54744b561935e73b2",
+      "included_text_sha256_as_supplied": "9bcca7d02e1f4a0c66bc8db3430b015f0cdf887ed3adb6a54744b561935e73b2",
+      "included_text_bytes_as_supplied": 37957,
+      "included_text_bytes_measured": 37957,
+      "included_text_sha256_measured": "9bcca7d02e1f4a0c66bc8db3430b015f0cdf887ed3adb6a54744b561935e73b2",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 64859,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "required_live_source",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U003 — CURRENT RECORD — TODO.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U003"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_partially_explicit"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U004",
+      "heading_as_stated": "## U004 — NATIVE CONTRACT — serialized extraction of 55 human messages/selected answers",
+      "title_as_stated": "NATIVE CONTRACT — serialized extraction of 55 human messages/selected answers",
+      "source_path_as_stated": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "full_source_sha256_as_supplied": "2c9d6da9a0b232d964e4a1c9932373933f538dfc7b5016323c850c21e4a8e0b4",
+      "included_text_sha256_as_supplied": "f2cb6014c1082be907f98ce31bce3cd68e464e1871e015de9831854243f3f171",
+      "included_text_bytes_as_supplied": 56274,
+      "included_text_bytes_measured": 56274,
+      "included_text_sha256_measured": "f2cb6014c1082be907f98ce31bce3cd68e464e1871e015de9831854243f3f171",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 104513,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "cutoff_record_inclusive": 10708,
+        "fields": [
+          "record",
+          "timestamp",
+          "native_message_id",
+          "role",
+          "content_item_kinds",
+          "provenance_metadata",
+          "content"
+        ],
+        "json": "UTF-8 ensure_ascii=false sort_keys=true indent=2; trailing LF",
+        "kind": "deterministic_serialized_native_message_projection",
+        "prefix_sha256": "a84ae8691b9df9ce0af933e021419fd817ab45b80e585efa458217c483baaf66",
+        "warning": "Serialized extraction, not raw transport; original input_text strings including question-reply wrappers preserved. User-selected option wording is selection, not independent authorship of the option. Excludes AGENTS/environment/skill/internal goal injections."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U004 — NATIVE CONTRACT — serialized extraction of 55 human messages/selected answers",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U004"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_partially_explicit"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U005",
+      "heading_as_stated": "## U005 — NATIVE CONTRACT — serialized extraction of two goal events",
+      "title_as_stated": "NATIVE CONTRACT — serialized extraction of two goal events",
+      "source_path_as_stated": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "full_source_sha256_as_supplied": "2c9d6da9a0b232d964e4a1c9932373933f538dfc7b5016323c850c21e4a8e0b4",
+      "included_text_sha256_as_supplied": "97ad6ef242fa1bab5c0ee16871753bc25fdb0604849c1f8d1375d9d2bedcd670",
+      "included_text_bytes_as_supplied": 1134,
+      "included_text_bytes_measured": 1134,
+      "included_text_sha256_measured": "97ad6ef242fa1bab5c0ee16871753bc25fdb0604849c1f8d1375d9d2bedcd670",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 162095,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "fields": [
+          "record",
+          "timestamp",
+          "event_type",
+          "thread_id",
+          "objective",
+          "status_at_event"
+        ],
+        "json": "UTF-8 ensure_ascii=false sort_keys=true indent=2; trailing LF",
+        "kind": "deterministic_serialized_goal_projection",
+        "warning": "Native system events reporting user edits; not fabricated typed human messages."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U005 — NATIVE CONTRACT — serialized extraction of two goal events",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U005"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U006",
+      "heading_as_stated": "## U006 — CANONICAL CONTRACT — Purpose and boundary",
+      "title_as_stated": "CANONICAL CONTRACT — Purpose and boundary",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "full_source_sha256_as_supplied": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "included_text_sha256_as_supplied": "ac04ad1e6125d3b613734fbeceea6b8ebac1f59df19e26f0654c2886ec441b9c",
+      "included_text_bytes_as_supplied": 2071,
+      "included_text_bytes_measured": 2071,
+      "included_text_sha256_measured": "ac04ad1e6125d3b613734fbeceea6b8ebac1f59df19e26f0654c2886ec441b9c",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 164247,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Purpose and boundary",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U006 — CANONICAL CONTRACT — Purpose and boundary",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U006"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U007",
+      "heading_as_stated": "## U007 — CANONICAL CONTRACT — Required operating contract",
+      "title_as_stated": "CANONICAL CONTRACT — Required operating contract",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "full_source_sha256_as_supplied": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "included_text_sha256_as_supplied": "8d7aacaa29f9cb20245f665d83b42604139917e6d769cb60c243cfbeac63f366",
+      "included_text_bytes_as_supplied": 5353,
+      "included_text_bytes_measured": 5353,
+      "included_text_sha256_measured": "8d7aacaa29f9cb20245f665d83b42604139917e6d769cb60c243cfbeac63f366",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 167357,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Required operating contract",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U007 — CANONICAL CONTRACT — Required operating contract",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U007"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U008",
+      "heading_as_stated": "## U008 — CANONICAL CONTRACT — Monitoring coverage inherited from the main specification",
+      "title_as_stated": "CANONICAL CONTRACT — Monitoring coverage inherited from the main specification",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "full_source_sha256_as_supplied": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "included_text_sha256_as_supplied": "eaf1e99fc3be7db4e316d0a7f13ae837910e5c4c5dfe131ff0341da91f272510",
+      "included_text_bytes_as_supplied": 3948,
+      "included_text_bytes_measured": 3948,
+      "included_text_sha256_measured": "eaf1e99fc3be7db4e316d0a7f13ae837910e5c4c5dfe131ff0341da91f272510",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 173839,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Monitoring coverage inherited from the main specification",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U008 — CANONICAL CONTRACT — Monitoring coverage inherited from the main specification",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U008"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U009",
+      "heading_as_stated": "## U009 — CANONICAL CONTRACT — Specification completeness and SDLC gates",
+      "title_as_stated": "CANONICAL CONTRACT — Specification completeness and SDLC gates",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "full_source_sha256_as_supplied": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "included_text_sha256_as_supplied": "2ee699784182e5cae4933f3424093f7d0b4194b983d88b23c7510488041dc61c",
+      "included_text_bytes_as_supplied": 8975,
+      "included_text_bytes_measured": 8975,
+      "included_text_sha256_measured": "2ee699784182e5cae4933f3424093f7d0b4194b983d88b23c7510488041dc61c",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 178868,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Specification completeness and SDLC gates",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U009 — CANONICAL CONTRACT — Specification completeness and SDLC gates",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U009"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U010",
+      "heading_as_stated": "## U010 — CANONICAL CONTRACT — Open work; no default decisions",
+      "title_as_stated": "CANONICAL CONTRACT — Open work; no default decisions",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "full_source_sha256_as_supplied": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "included_text_sha256_as_supplied": "c20ff30ed3e1a5edd829ab0e623628b63a285693fba38b8c347569c66e626a0d",
+      "included_text_bytes_as_supplied": 1475,
+      "included_text_bytes_measured": 1475,
+      "included_text_sha256_measured": "c20ff30ed3e1a5edd829ab0e623628b63a285693fba38b8c347569c66e626a0d",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 188894,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Open work; no default decisions",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U010 — CANONICAL CONTRACT — Open work; no default decisions",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U010"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U011",
+      "heading_as_stated": "## U011 — CANONICAL CONTRACT — inherited outside-session settled choices",
+      "title_as_stated": "CANONICAL CONTRACT — inherited outside-session settled choices",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "full_source_sha256_as_supplied": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "included_text_sha256_as_supplied": "4b424a63d930c38e30ed6f95f72054c5323962135140a48ad43e890980d591cb",
+      "included_text_bytes_as_supplied": 1149,
+      "included_text_bytes_measured": 1149,
+      "included_text_sha256_measured": "4b424a63d930c38e30ed6f95f72054c5323962135140a48ad43e890980d591cb",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 191548,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "attribution": "Maintained outside-session quotes, not authenticated as native messages in this finite session extraction.",
+        "end_exclusive": "Takeover trigger —",
+        "kind": "exact_bounded_text",
+        "start": "## Settled client answers"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U011 — CANONICAL CONTRACT — inherited outside-session settled choices",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U011"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U012",
+      "heading_as_stated": "## U012 — INHERITED CONTRACT — Verify before presenting",
+      "title_as_stated": "INHERITED CONTRACT — Verify before presenting",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "full_source_sha256_as_supplied": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "included_text_sha256_as_supplied": "d8a16d47ed41712a115bd972358191c6d50648cb9f6c4e40eab5e657a89694de",
+      "included_text_bytes_as_supplied": 621,
+      "included_text_bytes_measured": 621,
+      "included_text_sha256_measured": "d8a16d47ed41712a115bd972358191c6d50648cb9f6c4e40eab5e657a89694de",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 193707,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Verify before presenting",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U012 — INHERITED CONTRACT — Verify before presenting",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U012"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U013",
+      "heading_as_stated": "## U013 — INHERITED CONTRACT — Sign off before you present",
+      "title_as_stated": "INHERITED CONTRACT — Sign off before you present",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "full_source_sha256_as_supplied": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "included_text_sha256_as_supplied": "5ef8c538cabaeb4953f8856334916da4ac001c6654f640e7a4c00925d79666b4",
+      "included_text_bytes_as_supplied": 1034,
+      "included_text_bytes_measured": 1034,
+      "included_text_sha256_measured": "5ef8c538cabaeb4953f8856334916da4ac001c6654f640e7a4c00925d79666b4",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 195349,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Sign off before you present",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U013 — INHERITED CONTRACT — Sign off before you present",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U013"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U014",
+      "heading_as_stated": "## U014 — INHERITED CONTRACT — Test what Jackson asked for",
+      "title_as_stated": "INHERITED CONTRACT — Test what Jackson asked for",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "full_source_sha256_as_supplied": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "included_text_sha256_as_supplied": "fd0bf69096f227eb9d98e8eb4b070d7ea31550f321da7c37789b8e6146fa4731",
+      "included_text_bytes_as_supplied": 1075,
+      "included_text_bytes_measured": 1075,
+      "included_text_sha256_measured": "fd0bf69096f227eb9d98e8eb4b070d7ea31550f321da7c37789b8e6146fa4731",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 197404,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Test what Jackson asked for",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U014 — INHERITED CONTRACT — Test what Jackson asked for",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U014"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U015",
+      "heading_as_stated": "## U015 — INHERITED CONTRACT — Plans pass review in three rounds at most",
+      "title_as_stated": "INHERITED CONTRACT — Plans pass review in three rounds at most",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "full_source_sha256_as_supplied": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "included_text_sha256_as_supplied": "3abe86b71d371842a8f662a56dd8d2a220290f59338f9986f8ef5a43b230faaf",
+      "included_text_bytes_as_supplied": 3526,
+      "included_text_bytes_measured": 3526,
+      "included_text_sha256_measured": "3abe86b71d371842a8f662a56dd8d2a220290f59338f9986f8ef5a43b230faaf",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 199542,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Plans pass review in three rounds at most",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U015 — INHERITED CONTRACT — Plans pass review in three rounds at most",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U015"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U016",
+      "heading_as_stated": "## U016 — INHERITED CONTRACT — Work from the record, not from memory",
+      "title_as_stated": "INHERITED CONTRACT — Work from the record, not from memory",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "full_source_sha256_as_supplied": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "included_text_sha256_as_supplied": "8437eeb0f305f31c75881cc2ea1e05f2cc82ce035fe03cbb58dcddac488ebc11",
+      "included_text_bytes_as_supplied": 1768,
+      "included_text_bytes_measured": 1768,
+      "included_text_sha256_measured": "8437eeb0f305f31c75881cc2ea1e05f2cc82ce035fe03cbb58dcddac488ebc11",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 204119,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Work from the record, not from memory",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U016 — INHERITED CONTRACT — Work from the record, not from memory",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U016"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U017",
+      "heading_as_stated": "## U017 — INHERITED CONTRACT — Ready to hand off or compact",
+      "title_as_stated": "INHERITED CONTRACT — Ready to hand off or compact",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "full_source_sha256_as_supplied": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "included_text_sha256_as_supplied": "af3a9eaafc1dc28465f3d9c45ab1c4ba7bc5287e9e38764ccf573b7f351a6066",
+      "included_text_bytes_as_supplied": 3484,
+      "included_text_bytes_measured": 3484,
+      "included_text_sha256_measured": "af3a9eaafc1dc28465f3d9c45ab1c4ba7bc5287e9e38764ccf573b7f351a6066",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 206911,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Ready to hand off or compact",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U017 — INHERITED CONTRACT — Ready to hand off or compact",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U017"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U018",
+      "heading_as_stated": "## U018 — INHERITED CONTRACT — Everything lives in the workspace",
+      "title_as_stated": "INHERITED CONTRACT — Everything lives in the workspace",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "full_source_sha256_as_supplied": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "included_text_sha256_as_supplied": "611a219bde65fd424d23cc75465b1a53a851d29f1a6fc3ca93619154be9c42eb",
+      "included_text_bytes_as_supplied": 508,
+      "included_text_bytes_measured": 508,
+      "included_text_sha256_measured": "611a219bde65fd424d23cc75465b1a53a851d29f1a6fc3ca93619154be9c42eb",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 211432,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "primary_contract",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Everything lives in the workspace",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U018 — INHERITED CONTRACT — Everything lives in the workspace",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U018"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U019",
+      "heading_as_stated": "## U019 — CURRENT DEPENDENCY SNAPSHOT — adaptation owner route status",
+      "title_as_stated": "CURRENT DEPENDENCY SNAPSHOT — adaptation owner route status",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/REVIEW-ROUTE-STATUS.md",
+      "full_source_sha256_as_supplied": "2df88fec6eaa7168e80f4855a2d69007a1475d65aff3725e6391cc8afcb13094",
+      "included_text_sha256_as_supplied": "2df88fec6eaa7168e80f4855a2d69007a1475d65aff3725e6391cc8afcb13094",
+      "included_text_bytes_as_supplied": 3562,
+      "included_text_bytes_measured": 3562,
+      "included_text_sha256_measured": "2df88fec6eaa7168e80f4855a2d69007a1475d65aff3725e6391cc8afcb13094",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 212906,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U019 — CURRENT DEPENDENCY SNAPSHOT — adaptation owner route status",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U019"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U020",
+      "heading_as_stated": "## U020 — ATTRIBUTED OUTSIDE-SESSION ACTOR/MVP SOURCE — dependency closure",
+      "title_as_stated": "ATTRIBUTED OUTSIDE-SESSION ACTOR/MVP SOURCE — dependency closure",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-requirements.md",
+      "full_source_sha256_as_supplied": "a48c1d7926ea493be293f002f148fd66b8f629dd520b4e7639ad4a890d337bd0",
+      "included_text_sha256_as_supplied": "7b6ec95a8b50fc50cbc93e4e55cc329e3994a5a23645fa67bef05a2044cb0e6a",
+      "included_text_bytes_as_supplied": 9461,
+      "included_text_bytes_measured": 9461,
+      "included_text_sha256_measured": "7b6ec95a8b50fc50cbc93e4e55cc329e3994a5a23645fa67bef05a2044cb0e6a",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 217605,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Dependency-closure follow-up: blueprint roles, MVP coverage and agreed completion standard",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U020 — ATTRIBUTED OUTSIDE-SESSION ACTOR/MVP SOURCE — dependency closure",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U020"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U021",
+      "heading_as_stated": "## U021 — MAINTAINED BLUEPRINT CONTRACT — purpose/actual readiness",
+      "title_as_stated": "MAINTAINED BLUEPRINT CONTRACT — purpose/actual readiness",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/SUPERVISION-PROBE-CONTRACT.md",
+      "full_source_sha256_as_supplied": "dc444940d0e7096b64842cf8bb21c6e08113e90db93316521e3fd9a43113f300",
+      "included_text_sha256_as_supplied": "1a321ff57138fb575fb6edc684ecc741f466b6379b91de80f66ea528bd68f428",
+      "included_text_bytes_as_supplied": 2995,
+      "included_text_bytes_measured": 2995,
+      "included_text_sha256_measured": "1a321ff57138fb575fb6edc684ecc741f466b6379b91de80f66ea528bd68f428",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 228129,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Purpose and actual readiness",
+        "kind": "exact_heading_section"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U021 — MAINTAINED BLUEPRINT CONTRACT — purpose/actual readiness",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U021"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "not_substantively_examined"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U022",
+      "heading_as_stated": "## U022 — HISTORICAL EXACT POINTER PATCH — retained proposal; application receipt controls applied status",
+      "title_as_stated": "HISTORICAL EXACT POINTER PATCH — retained proposal; application receipt controls applied status",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-record-pointer-repairs.patch",
+      "full_source_sha256_as_supplied": "5d96afcf2ffef6eb5050f1a7279df34076334cfc7dc29addb53b5306faf1a2ee",
+      "included_text_sha256_as_supplied": "5d96afcf2ffef6eb5050f1a7279df34076334cfc7dc29addb53b5306faf1a2ee",
+      "included_text_bytes_as_supplied": 44738,
+      "included_text_bytes_measured": 44738,
+      "included_text_sha256_measured": "5d96afcf2ffef6eb5050f1a7279df34076334cfc7dc29addb53b5306faf1a2ee",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 232165,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U022 — HISTORICAL EXACT POINTER PATCH — retained proposal; application receipt controls applied status",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U022"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U023",
+      "heading_as_stated": "## U023 — POINTER APPLICATION RECEIPT — exact ten postimages",
+      "title_as_stated": "POINTER APPLICATION RECEIPT — exact ten postimages",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-record-pointer-application.json",
+      "full_source_sha256_as_supplied": "a91746df29c55bab72916a371fb17e4cf29499848559ce117e31ca4458a4a968",
+      "included_text_sha256_as_supplied": "a91746df29c55bab72916a371fb17e4cf29499848559ce117e31ca4458a4a968",
+      "included_text_bytes_as_supplied": 3397,
+      "included_text_bytes_measured": 3397,
+      "included_text_sha256_measured": "a91746df29c55bab72916a371fb17e4cf29499848559ce117e31ca4458a4a968",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 277854,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U023 — POINTER APPLICATION RECEIPT — exact ten postimages",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U023"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U024",
+      "heading_as_stated": "## U024 — CURRENT ENTRY EXCERPT — INDEX.md",
+      "title_as_stated": "CURRENT ENTRY EXCERPT — INDEX.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/INDEX.md",
+      "full_source_sha256_as_supplied": "11b0499c108c935c165be749efffc68fd064f6e3f444de4b8a434e9f396c9fd9",
+      "included_text_sha256_as_supplied": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "included_text_bytes_as_supplied": 1154,
+      "included_text_bytes_measured": 1154,
+      "included_text_sha256_measured": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 282273,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U024 — CURRENT ENTRY EXCERPT — INDEX.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U024"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U025",
+      "heading_as_stated": "## U025 — CURRENT ENTRY EXCERPT — exhaustive-audit-contract.md",
+      "title_as_stated": "CURRENT ENTRY EXCERPT — exhaustive-audit-contract.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md",
+      "full_source_sha256_as_supplied": "e286dfc5a03ccc4e0018169b5eb75520368f763c6c38d1b7b9b5d38370466668",
+      "included_text_sha256_as_supplied": "9af99a9ca4be8c3e3751103cb858cafaa0a0a8824b01f795f26fcb7b780867b1",
+      "included_text_bytes_as_supplied": 761,
+      "included_text_bytes_measured": 761,
+      "included_text_sha256_measured": "9af99a9ca4be8c3e3751103cb858cafaa0a0a8824b01f795f26fcb7b780867b1",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 284504,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U025 — CURRENT ENTRY EXCERPT — exhaustive-audit-contract.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U025"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U026",
+      "heading_as_stated": "## U026 — CURRENT ENTRY EXCERPT — exhaustive-audit-checkpoint.md",
+      "title_as_stated": "CURRENT ENTRY EXCERPT — exhaustive-audit-checkpoint.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-checkpoint.md",
+      "full_source_sha256_as_supplied": "9930c55039f454f37423da8ece4dac697346684d6e435e0c9bd273fd7ade04a0",
+      "included_text_sha256_as_supplied": "3c01c87334225e8fdc5acbb3579ce9b784827f4d9f2dca23f460e21fa2718d5d",
+      "included_text_bytes_as_supplied": 1006,
+      "included_text_bytes_measured": 1006,
+      "included_text_sha256_measured": "3c01c87334225e8fdc5acbb3579ce9b784827f4d9f2dca23f460e21fa2718d5d",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 286350,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U026 — CURRENT ENTRY EXCERPT — exhaustive-audit-checkpoint.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U026"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U027",
+      "heading_as_stated": "## U027 — CURRENT ENTRY EXCERPT — SPEC.md",
+      "title_as_stated": "CURRENT ENTRY EXCERPT — SPEC.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "full_source_sha256_as_supplied": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "included_text_sha256_as_supplied": "831907c780914044f0e74e7256f01ee5c78e4e618b7ee961bb5ef02678397349",
+      "included_text_bytes_as_supplied": 1030,
+      "included_text_bytes_measured": 1030,
+      "included_text_sha256_measured": "831907c780914044f0e74e7256f01ee5c78e4e618b7ee961bb5ef02678397349",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 288396,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U027 — CURRENT ENTRY EXCERPT — SPEC.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U027"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U028",
+      "heading_as_stated": "## U028 — CURRENT ENTRY EXCERPT — INDEX.md",
+      "title_as_stated": "CURRENT ENTRY EXCERPT — INDEX.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/INDEX.md",
+      "full_source_sha256_as_supplied": "9dba611fe2b225aa7a00e709bd6ff6bed30bd501185f817b8f610795d620d03e",
+      "included_text_sha256_as_supplied": "32fbb0416f47382ae28b65fb432d3cbc3f4433765ed490887bd18c6aab6f8c92",
+      "included_text_bytes_as_supplied": 973,
+      "included_text_bytes_measured": 973,
+      "included_text_sha256_measured": "32fbb0416f47382ae28b65fb432d3cbc3f4433765ed490887bd18c6aab6f8c92",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 290466,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U028 — CURRENT ENTRY EXCERPT — INDEX.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U028"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U029",
+      "heading_as_stated": "## U029 — CURRENT ENTRY EXCERPT — INDEX.md",
+      "title_as_stated": "CURRENT ENTRY EXCERPT — INDEX.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md",
+      "full_source_sha256_as_supplied": "9ec4d3d0da0bc8d3b0ca2731fc66c8d6e046804c79a0e5b2e1fbf96e6e27978c",
+      "included_text_sha256_as_supplied": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "included_text_bytes_as_supplied": 1154,
+      "included_text_bytes_measured": 1154,
+      "included_text_sha256_measured": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 292477,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U029 — CURRENT ENTRY EXCERPT — INDEX.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U029"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U030",
+      "heading_as_stated": "## U030 — CURRENT ENTRY EXCERPT — SUPPLEMENTARY-REVIEW.md",
+      "title_as_stated": "CURRENT ENTRY EXCERPT — SUPPLEMENTARY-REVIEW.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPPLEMENTARY-REVIEW.md",
+      "full_source_sha256_as_supplied": "eb8ff447eed56f9e12688e6bf55b349f4be970a04fb56230732fdf3c7ceac622",
+      "included_text_sha256_as_supplied": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "included_text_bytes_as_supplied": 1154,
+      "included_text_bytes_measured": 1154,
+      "included_text_sha256_measured": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 294715,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U030 — CURRENT ENTRY EXCERPT — SUPPLEMENTARY-REVIEW.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U030"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U031",
+      "heading_as_stated": "## U031 — CURRENT ENTRY EXCERPT — OPEN-PATHS.md",
+      "title_as_stated": "CURRENT ENTRY EXCERPT — OPEN-PATHS.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/OPEN-PATHS.md",
+      "full_source_sha256_as_supplied": "b772d8ab6e1cc64eff1122aea6c7b4d792220918853a203c65e9f7d78aad33df",
+      "included_text_sha256_as_supplied": "46672da37ed144cfe941b253f75de9420fe0760be34bccc9f9ed4b46d200e1fa",
+      "included_text_bytes_as_supplied": 903,
+      "included_text_bytes_measured": 903,
+      "included_text_sha256_measured": "46672da37ed144cfe941b253f75de9420fe0760be34bccc9f9ed4b46d200e1fa",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 296921,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U031 — CURRENT ENTRY EXCERPT — OPEN-PATHS.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U031"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U032",
+      "heading_as_stated": "## U032 — CURRENT ENTRY EXCERPT — SUPERVISION-PROBE-INTERFACE-RESPONSE.md",
+      "title_as_stated": "CURRENT ENTRY EXCERPT — SUPERVISION-PROBE-INTERFACE-RESPONSE.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPERVISION-PROBE-INTERFACE-RESPONSE.md",
+      "full_source_sha256_as_supplied": "6c2ffa960c96948b4f55bca07c994cab51942ff9011ec5931da3ce68481d8ad8",
+      "included_text_sha256_as_supplied": "b94fbe094fdad6d2b04bf614f789738f7d24a5dc28816ed14536868861084306",
+      "included_text_bytes_as_supplied": 1374,
+      "included_text_bytes_measured": 1374,
+      "included_text_sha256_measured": "b94fbe094fdad6d2b04bf614f789738f7d24a5dc28816ed14536868861084306",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 298956,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U032 — CURRENT ENTRY EXCERPT — SUPERVISION-PROBE-INTERFACE-RESPONSE.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U032"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U033",
+      "heading_as_stated": "## U033 — CURRENT ENTRY EXCERPT — Claude reliability specification.md",
+      "title_as_stated": "CURRENT ENTRY EXCERPT — Claude reliability specification.md",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "full_source_sha256_as_supplied": "89d37e2f3331d2023b6daf42e74622502bc082fd93c4be235b63acd776f1a6cc",
+      "included_text_sha256_as_supplied": "29c8edf2c7cbe9de16bdb844aa015a134261cf9016186c98087a9e3e9e85ae83",
+      "included_text_bytes_as_supplied": 919,
+      "included_text_bytes_measured": 919,
+      "included_text_sha256_measured": "29c8edf2c7cbe9de16bdb844aa015a134261cf9016186c98087a9e3e9e85ae83",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 301427,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U033 — CURRENT ENTRY EXCERPT — Claude reliability specification.md",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U033"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U034",
+      "heading_as_stated": "## U034 — AUTHORCHECKS — canonical local base/delta receipt",
+      "title_as_stated": "AUTHORCHECKS — canonical local base/delta receipt",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-12-0742-supervisor-session-records-check.md",
+      "full_source_sha256_as_supplied": "f9c624f9652797b0c5f33b1776aa54be500b49d117add21869e5d71f13e733ea",
+      "included_text_sha256_as_supplied": "f9c624f9652797b0c5f33b1776aa54be500b49d117add21869e5d71f13e733ea",
+      "included_text_bytes_as_supplied": 38282,
+      "included_text_bytes_measured": 38282,
+      "included_text_sha256_measured": "f9c624f9652797b0c5f33b1776aa54be500b49d117add21869e5d71f13e733ea",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 303317,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "authorchecks_under_challenge",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U034 — AUTHORCHECKS — canonical local base/delta receipt",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U034"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U035",
+      "heading_as_stated": "## U035 — AUTHORCHECKS — corrected state base recheck",
+      "title_as_stated": "AUTHORCHECKS — corrected state base recheck",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-state-recheck.md",
+      "full_source_sha256_as_supplied": "27c10b8cf010b90b8157797d5136e7535945324be0cd63bb478a115bdd5ad9f7",
+      "included_text_sha256_as_supplied": "27c10b8cf010b90b8157797d5136e7535945324be0cd63bb478a115bdd5ad9f7",
+      "included_text_bytes_as_supplied": 11418,
+      "included_text_bytes_measured": 11418,
+      "included_text_sha256_measured": "27c10b8cf010b90b8157797d5136e7535945324be0cd63bb478a115bdd5ad9f7",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 342551,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "authorchecks_under_challenge",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U035 — AUTHORCHECKS — corrected state base recheck",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U035"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U036",
+      "heading_as_stated": "## U036 — AUTHORCHECKS — final state delta",
+      "title_as_stated": "AUTHORCHECKS — final state delta",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-final-state-delta-check.md",
+      "full_source_sha256_as_supplied": "27833d5790ffab2d2fc8b9de8455b096b2fbb7bc6c6eee42bfeb56e90143c1d8",
+      "included_text_sha256_as_supplied": "27833d5790ffab2d2fc8b9de8455b096b2fbb7bc6c6eee42bfeb56e90143c1d8",
+      "included_text_bytes_as_supplied": 6668,
+      "included_text_bytes_measured": 6668,
+      "included_text_sha256_measured": "27833d5790ffab2d2fc8b9de8455b096b2fbb7bc6c6eee42bfeb56e90143c1d8",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 354906,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "authorchecks_under_challenge",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U036 — AUTHORCHECKS — final state delta",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U036"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U037",
+      "heading_as_stated": "## U037 — AUTHORCHECKS — final TODO delta including TD-1 correction",
+      "title_as_stated": "AUTHORCHECKS — final TODO delta including TD-1 correction",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-final-todo-delta-check.md",
+      "full_source_sha256_as_supplied": "f4c226636e597da3cd6364f93ffd7b335b7436eb64d14a5fd75d4eecc5786434",
+      "included_text_sha256_as_supplied": "f4c226636e597da3cd6364f93ffd7b335b7436eb64d14a5fd75d4eecc5786434",
+      "included_text_bytes_as_supplied": 12545,
+      "included_text_bytes_measured": 12545,
+      "included_text_sha256_measured": "f4c226636e597da3cd6364f93ffd7b335b7436eb64d14a5fd75d4eecc5786434",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 362563,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "authorchecks_under_challenge",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U037 — AUTHORCHECKS — final TODO delta including TD-1 correction",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U037"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U038",
+      "heading_as_stated": "## U038 — AUTHORCHECKS — earlier unfinished-task inventory",
+      "title_as_stated": "AUTHORCHECKS — earlier unfinished-task inventory",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-todo-audit.md",
+      "full_source_sha256_as_supplied": "28506afd01872941da7060184d666ae4f66986829af0975ca1857e60baf2de78",
+      "included_text_sha256_as_supplied": "28506afd01872941da7060184d666ae4f66986829af0975ca1857e60baf2de78",
+      "included_text_bytes_as_supplied": 26950,
+      "included_text_bytes_measured": 26950,
+      "included_text_sha256_measured": "28506afd01872941da7060184d666ae4f66986829af0975ca1857e60baf2de78",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 376067,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "authorchecks_under_challenge",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U038 — AUTHORCHECKS — earlier unfinished-task inventory",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U038"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U039",
+      "heading_as_stated": "## U039 — AUTHORCHECKS — base link-existence receipt",
+      "title_as_stated": "AUTHORCHECKS — base link-existence receipt",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-record-link-check.json",
+      "full_source_sha256_as_supplied": "907f772048e16152178de593ceed0bf23b37f3dfd669766ae1b3b2521eac6dba",
+      "included_text_sha256_as_supplied": "907f772048e16152178de593ceed0bf23b37f3dfd669766ae1b3b2521eac6dba",
+      "included_text_bytes_as_supplied": 550,
+      "included_text_bytes_measured": 550,
+      "included_text_sha256_measured": "907f772048e16152178de593ceed0bf23b37f3dfd669766ae1b3b2521eac6dba",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 403967,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "authorchecks_under_challenge",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U039 — AUTHORCHECKS — base link-existence receipt",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U039"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U040",
+      "heading_as_stated": "## U040 — AUTHORCHECKS — earlier native quote/provenance receipt",
+      "title_as_stated": "AUTHORCHECKS — earlier native quote/provenance receipt",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-native-decision-integrity.json",
+      "full_source_sha256_as_supplied": "ed0ad4db1d0c78bb05557e2ec34702a5f3084e00f9dc24ce804d8a2f53431beb",
+      "included_text_sha256_as_supplied": "ed0ad4db1d0c78bb05557e2ec34702a5f3084e00f9dc24ce804d8a2f53431beb",
+      "included_text_bytes_as_supplied": 1123,
+      "included_text_bytes_measured": 1123,
+      "included_text_sha256_measured": "ed0ad4db1d0c78bb05557e2ec34702a5f3084e00f9dc24ce804d8a2f53431beb",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 405502,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "authorchecks_under_challenge",
+      "extraction_as_stated": {
+        "kind": "full_source_utf8_text"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U040 — AUTHORCHECKS — earlier native quote/provenance receipt",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U040"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    },
+    {
+      "packet": "B",
+      "id_as_stated": "U041",
+      "heading_as_stated": "## U041 — REPORTED EARLIER OWNER SNAPSHOT — exact quoted opening only",
+      "title_as_stated": "REPORTED EARLIER OWNER SNAPSHOT — exact quoted opening only",
+      "source_path_as_stated": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-state-recheck.md",
+      "full_source_sha256_as_supplied": "27c10b8cf010b90b8157797d5136e7535945324be0cd63bb478a115bdd5ad9f7",
+      "included_text_sha256_as_supplied": "482a7ea8e239ec57b6c172b1e39b7f4cb4e999170b77392211820c3154dce71b",
+      "included_text_bytes_as_supplied": 269,
+      "included_text_bytes_measured": 269,
+      "included_text_sha256_measured": "482a7ea8e239ec57b6c172b1e39b7f4cb4e999170b77392211820c3154dce71b",
+      "included_text_hash_matches": true,
+      "packet_body_utf8_offset_as_supplied": 408122,
+      "manifest_metadata_matches_packet_metadata": true,
+      "source_role_as_stated": "captured_support",
+      "extraction_as_stated": {
+        "attribution": "This is an exact excerpt from the checker report, not a fabricated full old owner body or newly authenticated original owner bytes.",
+        "end": "before_next_blank_line",
+        "kind": "exact_report_quote_excerpt",
+        "reported_original_source_full_sha256": "14cff102c2a2af9c943afcaf02f994a3f30fd7ecc3bf3c2ac595fe65ad017034",
+        "reported_original_source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/REVIEW-ROUTE-STATUS.md",
+        "start": "> **NOT READY FOR OTHER REVIEWS; current adaptation not Sound.**"
+      },
+      "body_boundary_method": "Exact manifest UTF-8 offset/length slice, independently matched to unique UNIT BEGIN/END markers and supplied hash; excluded formatting LF when absent from supplied body.",
+      "boundary_or_id_notes": [],
+      "source_locator": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+        "heading": "## U041 — REPORTED EARLIER OWNER SNAPSHOT — exact quoted opening only",
+        "manifest_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-records-manual-manifest.json",
+        "manifest_id": "U041"
+      },
+      "prior_reviewer_self_report": {
+        "attribution": "Glean returned reviewer self-report; semantic completeness not independently verified.",
+        "status": "examined_as_supplied_some_reads_partial_unspecified"
+      }
+    }
+  ],
+  "checks": {
+    "A_supplied_hashes_match_all_29": true,
+    "B_supplied_hashes_match_all_42": true,
+    "B_manifest_offsets_lengths_match_unique_body_markers": true,
+    "B_embedded_metadata_matches_manifest": true,
+    "frozen_packet_bytes_unchanged_at_readback": true
+  },
+  "blockers": [],
+  "skill_read_receipt": {
+    "rules_opened": [
+      "Battery AGENTS.md",
+      "docs/agents/2026-11-11-client-directions.md",
+      "docs/agents/agent-help-work-contract.md"
+    ],
+    "using_superpowers": "Opened; SUBAGENT-STOP says dispatched specific-task workers skip this skill.",
+    "baseline_bodies_inspected": [
+      "spec-driven-development",
+      "context-engineering",
+      "constraint-driven-development",
+      "doubt-driven-development",
+      "wayfinder",
+      "planning-and-task-breakdown",
+      "incremental-implementation",
+      "sequential-thinking",
+      "performance-optimization",
+      "karpathy-guidelines",
+      "code-simplification",
+      "interview-me",
+      "grilling"
+    ],
+    "read_output_issue": "First combined skill output was capped; disclosed to parent immediately and reread missing middle bodies in bounded calls.",
+    "application": "Applied focused context, exact scope, one-file output and deterministic structure/hash checks. Mechanical inventory creates no new design/DoDs.",
+    "pending_or_inapplicable": "No interview, independent review, reasoning-service call, optimization, implementation, tests, Git write, or model invocation performed; those workflows are not claimed complete."
+  },
+  "next_step": "Return factual source inventory to parent for its approved smaller-unit review-plan preparation; no further helper work authorized."
+}

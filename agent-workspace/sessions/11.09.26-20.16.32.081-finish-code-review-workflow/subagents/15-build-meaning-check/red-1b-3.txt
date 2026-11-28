@@ -1,0 +1,241 @@
+FFFFFFFFFFFFFFFF.EEFE
+======================================================================
+ERROR: test_rule2_different_entry_conflicts_and_changes_nothing (__main__.TestNeverOverwrite.test_rule2_different_entry_conflicts_and_changes_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 92, in test_rule2_different_entry_conflicts_and_changes_nothing
+    before = self.read_bytes()
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 49, in read_bytes
+    with open(self.receipts, "rb") as fh:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpqdpg_8h5/receipts.json'
+
+======================================================================
+ERROR: test_rule2_identical_readd_is_byte_identical (__main__.TestNeverOverwrite.test_rule2_identical_readd_is_byte_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 83, in test_rule2_identical_readd_is_byte_identical
+    before = self.read_bytes()
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 49, in read_bytes
+    with open(self.receipts, "rb") as fh:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp_31zz3bm/receipts.json'
+
+======================================================================
+ERROR: test_rule5_reruns_give_identical_bytes (__main__.TestNeverOverwrite.test_rule5_reruns_give_identical_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 103, in test_rule5_reruns_give_identical_bytes
+    subprocess.run([sys.executable, "-I", SCRIPT, self.result, path], check=True, capture_output=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/opt/homebrew/opt/python@3.14/bin/python3.14', '-I', '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py', '/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpks0r59hq/result.json', '/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpks0r59hq/one.json']' returned non-zero exit status 2.
+
+======================================================================
+FAIL: test_rule3_bad_verdict_word (__main__.TestCannotRead.test_rule3_bad_verdict_word)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 141, in test_rule3_bad_verdict_word
+    self.assert_refused(meaning([verdict("a", "maybe")]))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 122, in assert_refused
+    self.assertIn("CANNOT READ:", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ:' not found in "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rule3_deciding_verdict_disagrees_with_first (__main__.TestCannotRead.test_rule3_deciding_verdict_disagrees_with_first)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 157, in test_rule3_deciding_verdict_disagrees_with_first
+    self.assert_refused(meaning([v]))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 122, in assert_refused
+    self.assertIn("CANNOT READ:", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ:' not found in "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rule3_deciding_verdict_disagrees_with_second (__main__.TestCannotRead.test_rule3_deciding_verdict_disagrees_with_second)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 161, in test_rule3_deciding_verdict_disagrees_with_second
+    self.assert_refused(meaning([v]))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 122, in assert_refused
+    self.assertIn("CANNOT READ:", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ:' not found in "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rule3_entry_lacks_key_or_first (__main__.TestCannotRead.test_rule3_entry_lacks_key_or_first)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 149, in test_rule3_entry_lacks_key_or_first
+    self.assert_refused(meaning([v]))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 122, in assert_refused
+    self.assertIn("CANNOT READ:", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ:' not found in "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rule3_one_bad_entry_saves_nothing (__main__.TestCannotRead.test_rule3_one_bad_entry_saves_nothing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 173, in test_rule3_one_bad_entry_saves_nothing
+    self.assert_refused(meaning([verdict("a"), bad]))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 122, in assert_refused
+    self.assertIn("CANNOT READ:", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ:' not found in "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rule3_receipts_not_json (__main__.TestCannotRead.test_rule3_receipts_not_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 135, in test_rule3_receipts_not_json
+    self.assert_refused(meaning([verdict("a")]), "oops {")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 122, in assert_refused
+    self.assertIn("CANNOT READ:", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ:' not found in "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rule3_receipts_wrong_shape (__main__.TestCannotRead.test_rule3_receipts_wrong_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 138, in test_rule3_receipts_wrong_shape
+    self.assert_refused(meaning([verdict("a")]), [1])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 122, in assert_refused
+    self.assertIn("CANNOT READ:", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ:' not found in "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rule3_result_not_json (__main__.TestCannotRead.test_rule3_result_not_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 127, in test_rule3_result_not_json
+    self.assert_refused("not json {")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 122, in assert_refused
+    self.assertIn("CANNOT READ:", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ:' not found in "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rule3_result_wrong_shape (__main__.TestCannotRead.test_rule3_result_wrong_shape)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 130, in test_rule3_result_wrong_shape
+    self.assert_refused([1, 2])
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 122, in assert_refused
+    self.assertIn("CANNOT READ:", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ:' not found in "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rule3_second_missing_after_not_sure (__main__.TestCannotRead.test_rule3_second_missing_after_not_sure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 165, in test_rule3_second_missing_after_not_sure
+    self.assert_refused(meaning([v]))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 122, in assert_refused
+    self.assertIn("CANNOT READ:", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ:' not found in "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rule3_second_present_without_not_sure (__main__.TestCannotRead.test_rule3_second_present_without_not_sure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 169, in test_rule3_second_present_without_not_sure
+    self.assert_refused(meaning([v]))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 122, in assert_refused
+    self.assertIn("CANNOT READ:", r.stderr)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CANNOT READ:' not found in "/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory\n"
+
+======================================================================
+FAIL: test_rule1_creates_file_with_entries (__main__.TestCreateAndMerge.test_rule1_creates_file_with_entries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 59, in test_rule1_creates_file_with_entries
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_rule1_merges_into_existing (__main__.TestCreateAndMerge.test_rule1_merges_into_existing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 68, in test_rule1_merges_into_existing
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_rule1_second_answer_saved (__main__.TestCreateAndMerge.test_rule1_second_answer_saved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 76, in test_rule1_second_answer_saved
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_keys_from_candidates_then_score (__main__.TestEndToEnd.test_keys_from_candidates_then_score)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 205, in test_keys_from_candidates_then_score
+    self.assertEqual(r.returncode, 0, r.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0 : /opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python: can't open file '/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/receipts.py': [Errno 2] No such file or directory
+
+
+======================================================================
+FAIL: test_rule4_incomplete_saves_and_exits_1 (__main__.TestIncomplete.test_rule4_incomplete_saves_and_exits_1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 181, in test_rule4_incomplete_saves_and_exits_1
+    self.assertEqual(r.returncode, 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_rule5_no_temporary_files_left (__main__.TestNeverOverwrite.test_rule5_no_temporary_files_left)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/test_receipts.py", line 112, in test_rule5_no_temporary_files_left
+    self.assertEqual(sorted(os.listdir(self.tmp.name)), ["receipts.json", "result.json"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['result.json'] != ['receipts.json', 'result.json']
+
+First differing element 0:
+'result.json'
+'receipts.json'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'result.json'
+
+- ['result.json']
++ ['receipts.json', 'result.json']
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.778s
+
+FAILED (failures=17, errors=3)
+exit=1

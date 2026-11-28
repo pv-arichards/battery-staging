@@ -1,0 +1,78 @@
+Folder listing (names only):
+0fe67846
+3375543c
+849a58f8
+86650c40
+c0ef14fc
+cowork-clientdata-cache.json
+cowork-gb-cache.json
+cowork-policy-limits-cache.json
+local_0fe67846-080d-4ba3-ab2e-398a06f68590.json
+local_200145ea-0cba-4892-aa36-c13829839ac1
+local_200145ea-0cba-4892-aa36-c13829839ac1.json
+local_3375543c-9048-4acd-ac31-9d3c2fb01a94.json
+local_849a58f8-fcf3-49ae-94fd-e597b9638ac9.json
+local_86650c40-3aed-4117-84b5-b0be8b8c382d.json
+local_c0ef14fc-a9e2-400b-a555-538690f1df61.json
+local_d642f3f6-41e1-46e7-accb-d6b501f341f1
+local_d642f3f6-41e1-46e7-accb-d6b501f341f1.json
+local_f20350f1-d995-4d23-973d-af2e93ef5b00
+local_f20350f1-d995-4d23-973d-af2e93ef5b00.json
+rpm
+scheduled-tasks.json
+spaces
+spaces.json
+Broken copy hooks.json mtime: 2026-10-07 21:28:46
+log c0ef14fc date 2026-10-07 SessionStart-records 7
+log local_f20350f1-d995-4d23-973d-af2e93ef5b00 date 2026-03-30 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 3375543c date 2026-09-24 SessionStart-records 0
+log 849a58f8 date 2026-10-08 SessionStart-records 0
+log 849a58f8 date 2026-10-08 SessionStart-records 0
+log 849a58f8 date 2026-10-08 SessionStart-records 0
+log 849a58f8 date 2026-10-08 SessionStart-records 0
+log 849a58f8 date 2026-10-11 SessionStart-records 7
+log 86650c40 date 2026-10-08 SessionStart-records 6
+log 86650c40 date 2026-10-08 SessionStart-records 0
+log 86650c40 date 2026-10-08 SessionStart-records 0
+log 86650c40 date 2026-10-08 SessionStart-records 0
+log 86650c40 date 2026-10-08 SessionStart-records 0
+log 86650c40 date 2026-10-08 SessionStart-records 0
+log local_200145ea-0cba-4892-aa36-c13829839ac1 date 2026-03-31 SessionStart-records 0
+log local_200145ea-0cba-4892-aa36-c13829839ac1 date 2026-03-30 SessionStart-records 0
+log local_200145ea-0cba-4892-aa36-c13829839ac1 date 2026-03-31 SessionStart-records 0
+log local_200145ea-0cba-4892-aa36-c13829839ac1 date 2026-03-30 SessionStart-records 0
+log local_200145ea-0cba-4892-aa36-c13829839ac1 date 2026-03-31 SessionStart-records 0
+log local_d642f3f6-41e1-46e7-accb-d6b501f341f1 date 2026-03-27 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+log 0fe67846 date 2026-10-05 SessionStart-records 0
+  path in 849a58f8: …/T/claude-hostloop-plugins/1fe6cbe0cca62a05/plugin_01EeW65bKBVrTxXeePEi5xbA
+  path in 86650c40: …/T/claude-hostloop-plugins/1fe6cbe0cca62a05/plugin_01EeW65bKBVrTxXeePEi5xbA
+  path in c0ef14fc: …/T/claude-hostloop-plugins/1fe6cbe0cca62a05/plugin_01EeW65bKBVrTxXeePEi5xbA
+  path in rpm: plugin_01EeW65bKBVrTxXeePEi5xbA

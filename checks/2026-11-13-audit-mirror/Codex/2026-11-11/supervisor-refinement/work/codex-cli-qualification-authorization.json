@@ -1,0 +1,50 @@
+{
+  "recorded_utc": "2026-11-12T20:28:45.366836+00:00",
+  "recorded_utc_meaning": "Administrative recording time, not user-answer time.",
+  "state": "CLI_QUALIFICATION_PREPARATION_AUTHORIZED_ONLY",
+  "question_call": "call_cc61eed09d69494785ea5ecfa44bb607",
+  "question_exact": "Which route should I prepare for a future SESSION-STATE review? This selects the next proposal—not a review run. Your existing instruction requires approval before any send or run. Sources: preparation authorization; CLI-help evidence; exposed helper-tool controls. ˢʳᶜ",
+  "selected_answer_exact": "Qualify the installed Codex CLI (Recommended). How it works: prepare its exact proposed controls, model/effort choices and remaining proof needs. Pros: its help exposes a read-only shell setting and recorded-event output. Cons: startup warning, access, effective restrictions and reading capacity remain unresolved. Fixes: investigate those limits; request separate approval for any necessary trial. Source: work/input-quality-cli-help-evidence.json. Recommendation is my judgment. ⁱⁿᶠ Fix: verify the controls before recommending execution.",
+  "provenance": "Parent /root supplied actual current picker reply and exact answer; question copied from opened prior pending-choice record. No native message identity or answer timestamp independently authenticated or invented.",
+  "authorized_scope": "Prepare factual installed Codex CLI qualification: proposed controls, model/effort choices and remaining proof needs. This selects preparation only, not an exact model/effort/control combination or execution.",
+  "not_authorized": [
+    "Target/reviewer/model/service/trial run or external send",
+    "Tests, Git/config/permission changes, authentication actions, product/R3 work or activation",
+    "New proposal-flow adoption, readiness endorsement, Sound or formal clearance"
+  ],
+  "sources": {
+    "previous_pending_snapshot": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-current-disposition.json",
+      "sha256": "28085de6974512fc203c25041aee4a0b4aba5ecba79bfa94cb65605153dab632",
+      "version": "Historical pre-answer snapshot; pending state retained in current disposition history."
+    },
+    "cli_help": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/input-quality-cli-help-evidence.json",
+      "sha256": "5f923877805ae084c7e86a30843204b1b72e32d4665e43baf4b98fef1512c793",
+      "utf8_bytes": 18459
+    },
+    "original_preparation": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/review-unit-preparation-authorization.json",
+      "sha256": "5a12783b70a69d82bb30426a1fb993195d7d251875a61344adbc3815acea20ff",
+      "utf8_bytes": 11883
+    }
+  },
+  "delegated_source_qualification": [
+    {
+      "owner": "/root/check_input_evidence",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-control-qualification.md",
+      "status": "INTENDED_NOT_VERIFIED_RETURNED"
+    },
+    {
+      "owner": "/root/recheck_input_quality_v3",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-model-qualification.md",
+      "status": "INTENDED_NOT_VERIFIED_RETURNED"
+    }
+  ],
+  "output_limit": "Parent-assigned intended paths only; not verified returned files or completion.",
+  "remaining_holds": "Startup alias warning, access/authentication, effective controls/noninheritance, receipt/reading capacity and execution approval unresolved; no target review/send/run authorized.",
+  "next_action": "Main session reconciles returned factual qualification sources, then independently challenges any actual proposal within existing authority; necessary trials need separate approval.",
+  "recommendation_limit": "User selected the option; its recommendation is parent judgment, not proven effectiveness. No exact model/effort/controls selected.",
+  "diagnostic": "Initial administrative assembly parse caught an unclosed protected-path list before any write; corrected and syntax-checked before execution.",
+  "source_annotation": "ˢʳᶜ"
+}

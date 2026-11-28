@@ -1,0 +1,162 @@
+{
+  "hash": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+  "finding": "A first correction at REPRODUCE has no pending correction/review state; after holding and supplying checked correction, drafting advances with independent correction review absent.",
+  "trace": [
+    {
+      "event": "present_spec",
+      "phase": "SPEC_REVIEW_HOLD",
+      "message": "Fictional transition only. No real permission or proof was created.",
+      "review_pass": false,
+      "checked_correction": false,
+      "repeat_error": false,
+      "context": {
+        "checkpoint": "SPEC_REVIEW_HOLD",
+        "return_phase": "SPEC_REVIEW_HOLD",
+        "review_context": "ordinary",
+        "applicability_required": false
+      }
+    },
+    {
+      "event": "advance",
+      "phase": "SPEC_REVIEW",
+      "message": "Fictional transition only. No real permission or proof was created.",
+      "review_pass": false,
+      "checked_correction": false,
+      "repeat_error": false,
+      "context": {
+        "checkpoint": "SPEC_REVIEW",
+        "return_phase": "SPEC_REVIEW",
+        "review_context": "ordinary",
+        "applicability_required": false
+      }
+    },
+    {
+      "event": "advance",
+      "phase": "CLIENT_SPEC",
+      "message": "Fictional transition only. No real permission or proof was created.",
+      "review_pass": false,
+      "checked_correction": false,
+      "repeat_error": false,
+      "context": {
+        "checkpoint": "CLIENT_SPEC",
+        "return_phase": "CLIENT_SPEC",
+        "review_context": "ordinary",
+        "applicability_required": false
+      }
+    },
+    {
+      "event": "advance",
+      "phase": "REPRO_AUTH",
+      "message": "Fictional transition only. No real permission or proof was created.",
+      "review_pass": false,
+      "checked_correction": false,
+      "repeat_error": false,
+      "context": {
+        "checkpoint": "REPRO_AUTH",
+        "return_phase": "REPRO_AUTH",
+        "review_context": "ordinary",
+        "applicability_required": false
+      }
+    },
+    {
+      "event": "advance",
+      "phase": "REPRODUCE",
+      "message": "Fictional transition only. No real permission or proof was created.",
+      "review_pass": false,
+      "checked_correction": false,
+      "repeat_error": false,
+      "context": {
+        "checkpoint": "REPRODUCE",
+        "return_phase": "REPRODUCE",
+        "review_context": "ordinary",
+        "applicability_required": false
+      }
+    },
+    {
+      "event": "correct",
+      "phase": "REPRODUCE",
+      "message": "No permitted transition for this action in this state.",
+      "review_pass": false,
+      "checked_correction": false,
+      "repeat_error": false,
+      "context": {
+        "checkpoint": "REPRODUCE",
+        "return_phase": "REPRODUCE",
+        "review_context": "ordinary",
+        "applicability_required": false
+      }
+    },
+    {
+      "event": "hold",
+      "phase": "HOLD",
+      "message": "hold; retained workflow obligations.",
+      "review_pass": false,
+      "checked_correction": false,
+      "repeat_error": false,
+      "context": {
+        "checkpoint": "REPRODUCE",
+        "return_phase": "REPRODUCE",
+        "review_context": "ordinary",
+        "applicability_required": false
+      }
+    },
+    {
+      "event": "checked_correction=true",
+      "phase": "HOLD",
+      "message": "Fictional input updated; canonical status unchanged.",
+      "review_pass": false,
+      "checked_correction": true,
+      "repeat_error": false,
+      "context": {
+        "checkpoint": "REPRODUCE",
+        "return_phase": "REPRODUCE",
+        "review_context": "ordinary",
+        "applicability_required": false
+      }
+    },
+    {
+      "event": "resume",
+      "phase": "RECONSTRUCT",
+      "message": "Fictional transition only. No real permission or proof was created.",
+      "review_pass": false,
+      "checked_correction": true,
+      "repeat_error": false,
+      "context": {
+        "checkpoint": "REPRODUCE",
+        "return_phase": "REPRODUCE",
+        "review_context": "ordinary",
+        "applicability_required": true
+      }
+    },
+    {
+      "event": "reconciled",
+      "phase": "REPRODUCE",
+      "message": "Reconstructed current work; retained obligations.",
+      "review_pass": false,
+      "checked_correction": true,
+      "repeat_error": false,
+      "context": {
+        "checkpoint": "REPRODUCE",
+        "return_phase": "REPRODUCE",
+        "review_context": "ordinary",
+        "applicability_required": true
+      }
+    },
+    {
+      "event": "advance",
+      "phase": "DRAFT_PLAN",
+      "message": "Fictional transition only. No real permission or proof was created.",
+      "review_pass": false,
+      "checked_correction": true,
+      "repeat_error": false,
+      "context": {
+        "checkpoint": "DRAFT_PLAN",
+        "return_phase": "DRAFT_PLAN",
+        "review_context": "ordinary",
+        "applicability_required": true
+      }
+    }
+  ],
+  "obligation": "SPEC: Settled client answers, Correction and resumption; Required operating contract, Independent challenge and Interventions and correction",
+  "scope": "Actual extracted reducer/setter calls only; no DOM/browser/native activity"
+}

@@ -1,0 +1,1176 @@
+{
+  "scope": "Exact immutable R3 blocked evidence copy inventory; does not itself attest transfer execution or validation. Mutable journal, stop report, indexes and SPEC snapshot are excluded.",
+  "current_exports_scope": "R3 STOPPED/BLOCKED. Six-file candidate is not adopted; original canonical model must remain unchanged.",
+  "historical_canonical_identity_scope": "The twelve earlier canonical manifest identities below identify the original historical package, not a current R3 pass or SPEC certification.",
+  "historical_canonical_manifest_entries": {
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-flow-model.md": "21e84b5aee62d0bd214e115cd65bda9bf43a073d06f3ce98fd9ec5081168c9d5",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-flow-model.mmd": "5c42b5dfebdc40221847320747c1cd40c1f09dcbd9d6267d8dde467cc9a33be2",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-package-map.mmd": "d84b856f416f347c665c047330406951562815395e3289c0f36faae7fd554dbf",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-package-map-sources.md": "f96ed041fa75b94e7f94965b920d54aa65d9c17786f368d0afb2d21583299ac3",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-flow-walkthrough.html": "e4b6296b73375166a3d8ff61807921535d3cf7de6fa1d774e26a38cb10031292",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-model.json": "d5f2e92be1f10ab3b60bff3f07a808455b6b273ea64c1b119113839e668eee27",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/check-planning-model.py": "646f1f6083fb569b08bae754e36c641a41ac9e06d15b13f2da6f40e053d5e90e",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-model-check-results.json": "965c218e08b8e2637dc51d2f5031524af75e071d19eb536979c4e01888f42149",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-model-validation.md": "6443a285455f273b9de174613e8ff5e1a2df1452eefa8e7d775d087ed2205ae6",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supervisor-spec-source-check.json": "800e40bd53f12d241e0bafdd3e994921e464fe3ce4b04cc9899f63f6f0d2d2a2",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/check-planning-html-reducer.js": "3ed77c7b5e17251243729e136c1917b6957622cd3439fc3eef47b5e56497cb2a",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/planning-html-reducer-results.json": "81cb22087b8ce63cdba6700564f75f53616b0f155dbbe4bbccaf48540ae23fe9"
+  },
+  "copies": [
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-model-review-r3.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/final-model-review-r3.md",
+      "sha256": "ae334cf84d49b88bc2ccf97a3ff0d3b6dd24f97931af2b474602b903c52162d2",
+      "bytes": 13625,
+      "scope": "final-receipt-exact"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-walkthrough-review-r3.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/final-walkthrough-review-r3.md",
+      "sha256": "1c8e272cf49ad25b3f696a1f37fdb5ff9fe0f9a254ff307257b0dc11544b1581",
+      "bytes": 11556,
+      "scope": "final-receipt-exact"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-r3-independent-verification.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/final-r3-independent-verification.md",
+      "sha256": "5dba2613855336eff757d2e0f81d25c3205fed7b443c0929199e6f01ec72a528",
+      "bytes": 5783,
+      "scope": "final-receipt-exact"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-r3-independent-verification.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/final-r3-independent-verification.json",
+      "sha256": "7cc4cb6b43cde0092c121edc68beb723b52312780cb2eaa3a5f53bd771d25e6a",
+      "bytes": 15050,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-walkthrough-review-r3-probe.js",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/final-walkthrough-review-r3-probe.js",
+      "sha256": "522d08f2d502194790709875028df4a5e7935fd2235bbfd1d2671aa5b0f8b25e",
+      "bytes": 9171,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-walkthrough-review-r3-probe-results.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/final-walkthrough-review-r3-probe-results.json",
+      "sha256": "12716098b2083a1310071d2bfc5c48e852ade8d5e6365d24aedb2a2a69c5eeb5",
+      "bytes": 11658,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-walkthrough-review-r3-first-correction-probe.js",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/final-walkthrough-review-r3-first-correction-probe.js",
+      "sha256": "a1909ba9902bf78c0c93f6e82753815dccc9015372d1806fa9a76ed6a6fccbca",
+      "bytes": 2782,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-walkthrough-review-r3-first-correction-results.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/final-walkthrough-review-r3-first-correction-results.json",
+      "sha256": "754033da81b7040e8aa31f25785afa0e1e6b6e950f7a40ed00be6e153fc029f4",
+      "bytes": 5175,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-original40-green-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-original40-green-20261111.json",
+      "sha256": "b2a67a18d0b435a5a363cfeace16a31991cb5a218f5ae4a04ac0940a192fbf73",
+      "bytes": 1598473,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-v2-green-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-v2-green-20261111.json",
+      "sha256": "19465c0d487f01e0ce6b7a4b9c6fd276de82d4a46f22ab9cee8aa2bdefbe4ec4",
+      "bytes": 477038,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-before-hashes-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-before-hashes-20261111.json",
+      "sha256": "0d9bda09de150a68e6b21a679ad9f9a33755df668686c3831dd8355787cb8962",
+      "bytes": 1312,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-after-hashes-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-after-hashes-20261111.json",
+      "sha256": "402332dea4b34424ef19e1266e5e4662f85527b978569e9c36bfecd591c64637",
+      "bytes": 1165,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-legacy-checks-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-legacy-checks-20261111.json",
+      "sha256": "f165f91b2f24df203940cae56a80f87afbe67f6cd6d1a54e3c36397a89a9b90e",
+      "bytes": 5166,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-legacy-source-audit-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-legacy-source-audit-20261111.json",
+      "sha256": "33f06f7462fbff93d00bd775e1af974b83d797c0f0f3035e7762a6931505ae8c",
+      "bytes": 3075,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-legacy-exact-diff-20261111.patch",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-legacy-exact-diff-20261111.patch",
+      "sha256": "eb6ece311fc73d3a047f9cf5636e8e4ae01fb6ebb39e98209d42462519384a89",
+      "bytes": 14684,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-receipt-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-receipt-20261111.json",
+      "sha256": "afb0e199326522001d2f0dc1d9e42e778b4f36b579132a0f9776f7b471493dc2",
+      "bytes": 39029,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111.py",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111.py",
+      "sha256": "29df1064ad2a0a0eb1986f8b5196bf3204fca9219e931f82f73c3c33f12c9782",
+      "bytes": 10183,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-INDEX.md",
+      "sha256": "4f97d48527314da1c6c324e685f03ced112b55fb3e6553ff9f6cc63c7e69540a",
+      "bytes": 552,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-protocol-20261111.py",
+      "sha256": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+      "bytes": 13738,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-reducer-js-20261111.cjs",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-reducer-js-20261111.cjs",
+      "sha256": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a",
+      "bytes": 2045,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-protocol-20261111.py",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-r3-protocol-20261111.py",
+      "sha256": "ff5fc048d418a013940711b4d5f91f4a2d93c79f6a4753803bdd6eb628a825db",
+      "bytes": 11291,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-setter-js-20261111.cjs",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-r3-setter-js-20261111.cjs",
+      "sha256": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b",
+      "bytes": 2276,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-r3-v2-protocol-20261111.py",
+      "sha256": "b44a95120af680df211d200f46b51e46c435c4d78672472af1edf354a39c9e26",
+      "bytes": 11581,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-setter-js-20261111.cjs",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-r3-v2-setter-js-20261111.cjs",
+      "sha256": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b",
+      "bytes": 2276,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-r2baseline-red-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-r3-r2baseline-red-20261111.json",
+      "sha256": "5def3111da7990bc77675769f559f809bce1d9fa1d4ab87defaa7a3c775d0edf",
+      "bytes": 402757,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-r2baseline-red-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-r3-v2-r2baseline-red-20261111.json",
+      "sha256": "ace468143f6d945ec063a655c3afa93cea54134420f650d38e00d47232554804",
+      "bytes": 405821,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-author-receipt-20261111.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-r3-v2-author-receipt-20261111.md",
+      "sha256": "8d8dd54732c349bf6377fdf3955098ea8a302685571066e75642789729e6074e",
+      "bytes": 3760,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-author-receipt-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-r3-v2-author-receipt-20261111.json",
+      "sha256": "ebba1f403ae004b231872e56ebb60817178f244f40f4dae0002b1180e4b0c387",
+      "bytes": 3818,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-case-comparison-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-r3-v2-case-comparison-20261111.json",
+      "sha256": "37d6246a8381ee9f0a77a6606e4e1ecdb5f47d5a22673f6e28a390ebda020624",
+      "bytes": 5636,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-oracle-exact-diff-20261111.patch",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-r3-v2-oracle-exact-diff-20261111.patch",
+      "sha256": "09cdd6510247f25abd36bbc04ee967cfe42f913aeb06b1c417093ca0f5eaaf06",
+      "bytes": 3703,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-original-red-explicit-fixtures-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-original-red-explicit-fixtures-20261111.json",
+      "sha256": "4fc3ce25251caf8d09d638ed4f467f0fe35619a78996b8001acb71a6c2e66581",
+      "bytes": 1198747,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/INDEX.md",
+      "sha256": "604c7ed759fa5efe1e8ecf8129d8071350fd96b2dacbe55c67c1eb459d10d58e",
+      "bytes": 1009,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/INDEX.md",
+      "sha256": "945d026321cbf2ad1895020cd722e709db67067f9efc5e3f37de2030a0805849",
+      "bytes": 345,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/check-planning-html-reducer.js",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/check-planning-html-reducer.js",
+      "sha256": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37",
+      "bytes": 7331,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/check-planning-model.py",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/check-planning-model.py",
+      "sha256": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+      "bytes": 16407,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/planning-flow-walkthrough.html",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/planning-flow-walkthrough.html",
+      "sha256": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+      "bytes": 30346,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/planning-model.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/planning-model.json",
+      "sha256": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+      "bytes": 14053,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-original40.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-original40.json",
+      "sha256": "76a4e3283f41104705023eb73324f6c841e00cc6316d5bcf0ca81d489f750f89",
+      "bytes": 1598679,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-r3v2.json",
+      "sha256": "af22e954e15a9fea7d01128dec7f09308d5bbbd4d38d074f244de424c8158eac",
+      "bytes": 477246,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawal.patch",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawal.patch",
+      "sha256": "c5d46f30cab376999354ac5fac5570287be3fbcaa0689c638d95228fd39701d4",
+      "bytes": 776,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-original40.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-original40.json",
+      "sha256": "b442a0b007e5550386279d772eb2108a292a3adcf4da9ef043d48696f9f262cb",
+      "bytes": 1598680,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-r3v2.json",
+      "sha256": "e6d2dfaafb6c63ebc40c437cb7c903658f06da82c6802a89e83d3769af965293",
+      "bytes": 478949,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/INDEX.md",
+      "sha256": "b6a06c897bfd841fb27ae552d1ab209f83dd51ef686e02c211ceac5401198466",
+      "bytes": 393,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/check-planning-html-reducer.js",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/check-planning-html-reducer.js",
+      "sha256": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37",
+      "bytes": 7331,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/check-planning-model.py",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/check-planning-model.py",
+      "sha256": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+      "bytes": 16407,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/planning-flow-walkthrough.html",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/planning-flow-walkthrough.html",
+      "sha256": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+      "bytes": 30346,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/planning-model.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/planning-model.json",
+      "sha256": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+      "bytes": 14053,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-original40.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-original40.json",
+      "sha256": "cd5f78cc25624fb0c0e598a59805bb928879c7d627d1152c7327b6617bc4ae03",
+      "bytes": 1598619,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-r3v2.json",
+      "sha256": "c3ecf05c8c0607ce37f68fcf68dfe0c3919cf57f0d51d690c098e25f7cc258ce",
+      "bytes": 477186,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawal.patch",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawal.patch",
+      "sha256": "ac00866a0c24c95c19f079737a30e23f4c91ae294193ecf7a4cb40b02fd2c348",
+      "bytes": 790,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-original40.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-original40.json",
+      "sha256": "8d20a5b1d4d134ab5247a835ba3ae7a6acaa82dd4b4ce19228b27a59f20258f2",
+      "bytes": 1598620,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-r3v2.json",
+      "sha256": "92d0f38fe5a7b52f377df819e568d989cafcec084d414a7a711f0969b46e62a1",
+      "bytes": 477310,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin/INDEX.md",
+      "sha256": "45b05f61a22f8e1af56edd98c34d8e809bce87c8a4807c74f92e7a34b2289ee8",
+      "bytes": 337,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin/check-planning-html-reducer.js",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin/check-planning-html-reducer.js",
+      "sha256": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37",
+      "bytes": 7331,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin/check-planning-model.py",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin/check-planning-model.py",
+      "sha256": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+      "bytes": 16407,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin/planning-flow-walkthrough.html",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin/planning-flow-walkthrough.html",
+      "sha256": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+      "bytes": 30346,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin/planning-model.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin/planning-model.json",
+      "sha256": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+      "bytes": 14053,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-original40.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-original40.json",
+      "sha256": "4206ebda03fad269ac92c4e2fe01561ea6557526257ddfb1977cf71fd9beb516",
+      "bytes": 1598619,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-r3v2.json",
+      "sha256": "25fa6b4a5cef4ddbee12b82033a3213bb89d2afa7ee89a46ead09525fc391cc3",
+      "bytes": 477186,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawal.patch",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawal.patch",
+      "sha256": "70add3fdfa49b17dcaf29b3d5f9f48dedfcf65944daefa25f9d440db88ebcc3c",
+      "bytes": 845,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-original40.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-original40.json",
+      "sha256": "40204ee4054fb5bc814a8ddf7ce9aa9038ecd5bad75db8d3ceae08cd29aa2962",
+      "bytes": 1597738,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-r3v2.json",
+      "sha256": "7e01c5ece57bb49c448fce6719f3eb8af0cd6132cbe5f06c0e77176fd79f433d",
+      "bytes": 476896,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/INDEX.md",
+      "sha256": "98835c939bae58b2b8bcf565d1ca46831d652b019075673a3f7f09faba44d44f",
+      "bytes": 373,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/check-planning-html-reducer.js",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/check-planning-html-reducer.js",
+      "sha256": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37",
+      "bytes": 7331,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/check-planning-model.py",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/check-planning-model.py",
+      "sha256": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+      "bytes": 16407,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/planning-flow-walkthrough.html",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/planning-flow-walkthrough.html",
+      "sha256": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+      "bytes": 30346,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/planning-model.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/planning-model.json",
+      "sha256": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+      "bytes": 14053,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-original40.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-original40.json",
+      "sha256": "598b00f808227fbb66c12752e233649db446da59ac119d2ef75eb99cc3930a54",
+      "bytes": 1598635,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-r3v2.json",
+      "sha256": "4923fc32002e853fcc22bca8368b285889f5787014d9f75af6d05bfefa8738ce",
+      "bytes": 477202,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawal.patch",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawal.patch",
+      "sha256": "be4c049330153a5f1544d91305e9c152dc63bc41356467e7cf546fe2aa6d21c8",
+      "bytes": 1567,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-original40.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-original40.json",
+      "sha256": "636fba9d6b89a44f13013c164bf8572d7e7c49f922ed1b9dd92bf7c8861fb709",
+      "bytes": 1598636,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-r3v2.json",
+      "sha256": "a29f4123ef3000d7899f0ad144212568a2b5395ffd9b2a7a4213d60b8749ca16",
+      "bytes": 477003,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/preserve-r3-evidence-index.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/supplementary-r3-evidence/INDEX.md",
+      "sha256": "d728a38c1875c4e4f9c851aea6626ead59d2e3ba21dcc0c5e493ac8006ca1131",
+      "bytes": 815,
+      "scope": "evidence-index"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/planning-model.json",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/blocked-model-candidate-r3/planning-model.json",
+      "sha256": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+      "bytes": 14053,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/planning-flow-walkthrough.html",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/blocked-model-candidate-r3/planning-flow-walkthrough.html",
+      "sha256": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+      "bytes": 30346,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/check-planning-model.py",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/blocked-model-candidate-r3/check-planning-model.py",
+      "sha256": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+      "bytes": 16407,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/check-planning-html-reducer.js",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/blocked-model-candidate-r3/check-planning-html-reducer.js",
+      "sha256": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37",
+      "bytes": 7331,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/planning-flow-model.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/blocked-model-candidate-r3/planning-flow-model.md",
+      "sha256": "ec94b26143b31d78e68d9a31d95e57e4466fee4bc710e46de5d8a4a96f60ec93",
+      "bytes": 23590,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/planning-flow-model.mmd",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/blocked-model-candidate-r3/planning-flow-model.mmd",
+      "sha256": "57357f1c042fb46dfa21422c8df177210b338002cba8e678587bd2605f8a5932",
+      "bytes": 4896,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/blocked-model-candidate-r3/SOURCE-INDEX.md",
+      "sha256": "cc40298efebac7ff431d8cf7001cb179d5a275fe2d4379197798baf9a8834843",
+      "bytes": 726,
+      "scope": "unchanged-candidate-source-index"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/preserve-r3-blocked-index.md",
+      "destination": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/blocked-model-candidate-r3/INDEX.md",
+      "sha256": "e193e6c5323de4bcb3d3d3d7a61ff0981f459aad88316200be8b256fe6fb98e8",
+      "bytes": 628,
+      "scope": "blocked-status-index"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-model-review-r3.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/final-model-review-r3.md",
+      "sha256": "ae334cf84d49b88bc2ccf97a3ff0d3b6dd24f97931af2b474602b903c52162d2",
+      "bytes": 13625,
+      "scope": "final-receipt-exact"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-walkthrough-review-r3.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/final-walkthrough-review-r3.md",
+      "sha256": "1c8e272cf49ad25b3f696a1f37fdb5ff9fe0f9a254ff307257b0dc11544b1581",
+      "bytes": 11556,
+      "scope": "final-receipt-exact"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-r3-independent-verification.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/final-r3-independent-verification.md",
+      "sha256": "5dba2613855336eff757d2e0f81d25c3205fed7b443c0929199e6f01ec72a528",
+      "bytes": 5783,
+      "scope": "final-receipt-exact"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-r3-independent-verification.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/final-r3-independent-verification.json",
+      "sha256": "7cc4cb6b43cde0092c121edc68beb723b52312780cb2eaa3a5f53bd771d25e6a",
+      "bytes": 15050,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-walkthrough-review-r3-probe.js",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/final-walkthrough-review-r3-probe.js",
+      "sha256": "522d08f2d502194790709875028df4a5e7935fd2235bbfd1d2671aa5b0f8b25e",
+      "bytes": 9171,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-walkthrough-review-r3-probe-results.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/final-walkthrough-review-r3-probe-results.json",
+      "sha256": "12716098b2083a1310071d2bfc5c48e852ade8d5e6365d24aedb2a2a69c5eeb5",
+      "bytes": 11658,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-walkthrough-review-r3-first-correction-probe.js",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/final-walkthrough-review-r3-first-correction-probe.js",
+      "sha256": "a1909ba9902bf78c0c93f6e82753815dccc9015372d1806fa9a76ed6a6fccbca",
+      "bytes": 2782,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-walkthrough-review-r3-first-correction-results.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/final-walkthrough-review-r3-first-correction-results.json",
+      "sha256": "754033da81b7040e8aa31f25785afa0e1e6b6e950f7a40ed00be6e153fc029f4",
+      "bytes": 5175,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-original40-green-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-original40-green-20261111.json",
+      "sha256": "b2a67a18d0b435a5a363cfeace16a31991cb5a218f5ae4a04ac0940a192fbf73",
+      "bytes": 1598473,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-v2-green-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-v2-green-20261111.json",
+      "sha256": "19465c0d487f01e0ce6b7a4b9c6fd276de82d4a46f22ab9cee8aa2bdefbe4ec4",
+      "bytes": 477038,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-before-hashes-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-before-hashes-20261111.json",
+      "sha256": "0d9bda09de150a68e6b21a679ad9f9a33755df668686c3831dd8355787cb8962",
+      "bytes": 1312,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-after-hashes-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-after-hashes-20261111.json",
+      "sha256": "402332dea4b34424ef19e1266e5e4662f85527b978569e9c36bfecd591c64637",
+      "bytes": 1165,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-legacy-checks-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-legacy-checks-20261111.json",
+      "sha256": "f165f91b2f24df203940cae56a80f87afbe67f6cd6d1a54e3c36397a89a9b90e",
+      "bytes": 5166,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-legacy-source-audit-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-legacy-source-audit-20261111.json",
+      "sha256": "33f06f7462fbff93d00bd775e1af974b83d797c0f0f3035e7762a6931505ae8c",
+      "bytes": 3075,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-legacy-exact-diff-20261111.patch",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-legacy-exact-diff-20261111.patch",
+      "sha256": "eb6ece311fc73d3a047f9cf5636e8e4ae01fb6ebb39e98209d42462519384a89",
+      "bytes": 14684,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-receipt-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-receipt-20261111.json",
+      "sha256": "afb0e199326522001d2f0dc1d9e42e778b4f36b579132a0f9776f7b471493dc2",
+      "bytes": 39029,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111.py",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111.py",
+      "sha256": "29df1064ad2a0a0eb1986f8b5196bf3204fca9219e931f82f73c3c33f12c9782",
+      "bytes": 10183,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-INDEX.md",
+      "sha256": "4f97d48527314da1c6c324e685f03ced112b55fb3e6553ff9f6cc63c7e69540a",
+      "bytes": 552,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-protocol-20261111.py",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-protocol-20261111.py",
+      "sha256": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+      "bytes": 13738,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-reducer-js-20261111.cjs",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-reducer-js-20261111.cjs",
+      "sha256": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a",
+      "bytes": 2045,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-protocol-20261111.py",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-r3-protocol-20261111.py",
+      "sha256": "ff5fc048d418a013940711b4d5f91f4a2d93c79f6a4753803bdd6eb628a825db",
+      "bytes": 11291,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-setter-js-20261111.cjs",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-r3-setter-js-20261111.cjs",
+      "sha256": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b",
+      "bytes": 2276,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-protocol-20261111.py",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-r3-v2-protocol-20261111.py",
+      "sha256": "b44a95120af680df211d200f46b51e46c435c4d78672472af1edf354a39c9e26",
+      "bytes": 11581,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-setter-js-20261111.cjs",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-r3-v2-setter-js-20261111.cjs",
+      "sha256": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b",
+      "bytes": 2276,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-r2baseline-red-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-r3-r2baseline-red-20261111.json",
+      "sha256": "5def3111da7990bc77675769f559f809bce1d9fa1d4ab87defaa7a3c775d0edf",
+      "bytes": 402757,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-r2baseline-red-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-r3-v2-r2baseline-red-20261111.json",
+      "sha256": "ace468143f6d945ec063a655c3afa93cea54134420f650d38e00d47232554804",
+      "bytes": 405821,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-author-receipt-20261111.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-r3-v2-author-receipt-20261111.md",
+      "sha256": "8d8dd54732c349bf6377fdf3955098ea8a302685571066e75642789729e6074e",
+      "bytes": 3760,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-author-receipt-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-r3-v2-author-receipt-20261111.json",
+      "sha256": "ebba1f403ae004b231872e56ebb60817178f244f40f4dae0002b1180e4b0c387",
+      "bytes": 3818,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-case-comparison-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-r3-v2-case-comparison-20261111.json",
+      "sha256": "37d6246a8381ee9f0a77a6606e4e1ecdb5f47d5a22673f6e28a390ebda020624",
+      "bytes": 5636,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-oracle-exact-diff-20261111.patch",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-r3-v2-oracle-exact-diff-20261111.patch",
+      "sha256": "09cdd6510247f25abd36bbc04ee967cfe42f913aeb06b1c417093ca0f5eaaf06",
+      "bytes": 3703,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-original-red-explicit-fixtures-20261111.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-original-red-explicit-fixtures-20261111.json",
+      "sha256": "4fc3ce25251caf8d09d638ed4f467f0fe35619a78996b8001acb71a6c2e66581",
+      "bytes": 1198747,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/INDEX.md",
+      "sha256": "604c7ed759fa5efe1e8ecf8129d8071350fd96b2dacbe55c67c1eb459d10d58e",
+      "bytes": 1009,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/INDEX.md",
+      "sha256": "945d026321cbf2ad1895020cd722e709db67067f9efc5e3f37de2030a0805849",
+      "bytes": 345,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/check-planning-html-reducer.js",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/check-planning-html-reducer.js",
+      "sha256": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37",
+      "bytes": 7331,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/check-planning-model.py",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/check-planning-model.py",
+      "sha256": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+      "bytes": 16407,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/planning-flow-walkthrough.html",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/planning-flow-walkthrough.html",
+      "sha256": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+      "bytes": 30346,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/planning-model.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation/planning-model.json",
+      "sha256": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+      "bytes": 14053,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-original40.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-original40.json",
+      "sha256": "76a4e3283f41104705023eb73324f6c841e00cc6316d5bcf0ca81d489f750f89",
+      "bytes": 1598679,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-restored-r3v2.json",
+      "sha256": "af22e954e15a9fea7d01128dec7f09308d5bbbd4d38d074f244de424c8158eac",
+      "bytes": 477246,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawal.patch",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawal.patch",
+      "sha256": "c5d46f30cab376999354ac5fac5570287be3fbcaa0689c638d95228fd39701d4",
+      "bytes": 776,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-original40.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-original40.json",
+      "sha256": "b442a0b007e5550386279d772eb2108a292a3adcf4da9ef043d48696f9f262cb",
+      "bytes": 1598680,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/checkpoint-correction-continuation-withdrawn-r3v2.json",
+      "sha256": "e6d2dfaafb6c63ebc40c437cb7c903658f06da82c6802a89e83d3769af965293",
+      "bytes": 478949,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/INDEX.md",
+      "sha256": "b6a06c897bfd841fb27ae552d1ab209f83dd51ef686e02c211ceac5401198466",
+      "bytes": 393,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/check-planning-html-reducer.js",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/check-planning-html-reducer.js",
+      "sha256": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37",
+      "bytes": 7331,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/check-planning-model.py",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/check-planning-model.py",
+      "sha256": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+      "bytes": 16407,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/planning-flow-walkthrough.html",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/planning-flow-walkthrough.html",
+      "sha256": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+      "bytes": 30346,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/planning-model.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor/planning-model.json",
+      "sha256": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+      "bytes": 14053,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-original40.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-original40.json",
+      "sha256": "cd5f78cc25624fb0c0e598a59805bb928879c7d627d1152c7327b6617bc4ae03",
+      "bytes": 1598619,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-restored-r3v2.json",
+      "sha256": "c3ecf05c8c0607ce37f68fcf68dfe0c3919cf57f0d51d690c098e25f7cc258ce",
+      "bytes": 477186,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawal.patch",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawal.patch",
+      "sha256": "ac00866a0c24c95c19f079737a30e23f4c91ae294193ecf7a4cb40b02fd2c348",
+      "bytes": 790,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-original40.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-original40.json",
+      "sha256": "8d20a5b1d4d134ab5247a835ba3ae7a6acaa82dd4b4ce19228b27a59f20258f2",
+      "bytes": 1598620,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/derived-stop-editor-withdrawn-r3v2.json",
+      "sha256": "92d0f38fe5a7b52f377df819e568d989cafcec084d414a7a711f0969b46e62a1",
+      "bytes": 477310,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin/INDEX.md",
+      "sha256": "45b05f61a22f8e1af56edd98c34d8e809bce87c8a4807c74f92e7a34b2289ee8",
+      "bytes": 337,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin/check-planning-html-reducer.js",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin/check-planning-html-reducer.js",
+      "sha256": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37",
+      "bytes": 7331,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin/check-planning-model.py",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin/check-planning-model.py",
+      "sha256": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+      "bytes": 16407,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin/planning-flow-walkthrough.html",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin/planning-flow-walkthrough.html",
+      "sha256": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+      "bytes": 30346,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin/planning-model.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin/planning-model.json",
+      "sha256": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+      "bytes": 14053,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-original40.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-original40.json",
+      "sha256": "4206ebda03fad269ac92c4e2fe01561ea6557526257ddfb1977cf71fd9beb516",
+      "bytes": 1598619,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin-restored-r3v2.json",
+      "sha256": "25fa6b4a5cef4ddbee12b82033a3213bb89d2afa7ee89a46ead09525fc391cc3",
+      "bytes": 477186,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawal.patch",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawal.patch",
+      "sha256": "70add3fdfa49b17dcaf29b3d5f9f48dedfcf65944daefa25f9d440db88ebcc3c",
+      "bytes": 845,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-original40.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-original40.json",
+      "sha256": "40204ee4054fb5bc814a8ddf7ce9aa9038ecd5bad75db8d3ceae08cd29aa2962",
+      "bytes": 1597738,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/interruption-origin-withdrawn-r3v2.json",
+      "sha256": "7e01c5ece57bb49c448fce6719f3eb8af0cd6132cbe5f06c0e77176fd79f433d",
+      "bytes": 476896,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/INDEX.md",
+      "sha256": "98835c939bae58b2b8bcf565d1ca46831d652b019075673a3f7f09faba44d44f",
+      "bytes": 373,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/check-planning-html-reducer.js",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/check-planning-html-reducer.js",
+      "sha256": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37",
+      "bytes": 7331,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/check-planning-model.py",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/check-planning-model.py",
+      "sha256": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+      "bytes": 16407,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/planning-flow-walkthrough.html",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/planning-flow-walkthrough.html",
+      "sha256": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+      "bytes": 30346,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/planning-model.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability/planning-model.json",
+      "sha256": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+      "bytes": 14053,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-original40.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-original40.json",
+      "sha256": "598b00f808227fbb66c12752e233649db446da59ac119d2ef75eb99cc3930a54",
+      "bytes": 1598635,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-restored-r3v2.json",
+      "sha256": "4923fc32002e853fcc22bca8368b285889f5787014d9f75af6d05bfefa8738ce",
+      "bytes": 477202,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawal.patch",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawal.patch",
+      "sha256": "be4c049330153a5f1544d91305e9c152dc63bc41356467e7cf546fe2aa6d21c8",
+      "bytes": 1567,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-original40.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-original40.json",
+      "sha256": "636fba9d6b89a44f13013c164bf8572d7e7c49f922ed1b9dd92bf7c8861fb709",
+      "bytes": 1598636,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-r3v2.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/regression-blind-final-r3-sensitivity-20261111/recovered-applicability-withdrawn-r3v2.json",
+      "sha256": "a29f4123ef3000d7899f0ad144212568a2b5395ffd9b2a7a4213d60b8749ca16",
+      "bytes": 477003,
+      "scope": "immutable-raw-or-historical-evidence"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/preserve-r3-evidence-index.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/supplementary-r3-evidence/INDEX.md",
+      "sha256": "d728a38c1875c4e4f9c851aea6626ead59d2e3ba21dcc0c5e493ac8006ca1131",
+      "bytes": 815,
+      "scope": "evidence-index"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/planning-model.json",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/blocked-model-candidate-r3/planning-model.json",
+      "sha256": "831dc66715073af4607d72b0913698bdf5ca9540ac707ac5842e35174b346836",
+      "bytes": 14053,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/planning-flow-walkthrough.html",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/blocked-model-candidate-r3/planning-flow-walkthrough.html",
+      "sha256": "718ab1fb55f2daddc15ab4c3c95c41f949b82f887be36f220a35f85b22a12e59",
+      "bytes": 30346,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/check-planning-model.py",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/blocked-model-candidate-r3/check-planning-model.py",
+      "sha256": "2ff447ce40aa07adc7f72e56f27ec4da00cc71581b2f31e9474322b08a21d49d",
+      "bytes": 16407,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/check-planning-html-reducer.js",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/blocked-model-candidate-r3/check-planning-html-reducer.js",
+      "sha256": "4fe1e8c6694680f019757fbe5cf88f124a6e7eeb4592789794c83bce53a5bf37",
+      "bytes": 7331,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/planning-flow-model.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/blocked-model-candidate-r3/planning-flow-model.md",
+      "sha256": "ec94b26143b31d78e68d9a31d95e57e4466fee4bc710e46de5d8a4a96f60ec93",
+      "bytes": 23590,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/planning-flow-model.mmd",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/blocked-model-candidate-r3/planning-flow-model.mmd",
+      "sha256": "57357f1c042fb46dfa21422c8df177210b338002cba8e678587bd2605f8a5932",
+      "bytes": 4896,
+      "scope": "blocked-not-adopted-candidate"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/model-correction-r3-candidate/INDEX.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/blocked-model-candidate-r3/SOURCE-INDEX.md",
+      "sha256": "cc40298efebac7ff431d8cf7001cb179d5a275fe2d4379197798baf9a8834843",
+      "bytes": 726,
+      "scope": "unchanged-candidate-source-index"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/preserve-r3-blocked-index.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/blocked-model-candidate-r3/INDEX.md",
+      "sha256": "e193e6c5323de4bcb3d3d3d7a61ff0981f459aad88316200be8b256fe6fb98e8",
+      "bytes": 628,
+      "scope": "blocked-status-index"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-model-review-r3.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-11-supervisor-model-supplementary-r3.md",
+      "sha256": "ae334cf84d49b88bc2ccf97a3ff0d3b6dd24f97931af2b474602b903c52162d2",
+      "bytes": 13625,
+      "scope": "final-historical-check-receipt-exact"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-walkthrough-review-r3.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-11-supervisor-walkthrough-supplementary-r3.md",
+      "sha256": "1c8e272cf49ad25b3f696a1f37fdb5ff9fe0f9a254ff307257b0dc11544b1581",
+      "bytes": 11556,
+      "scope": "final-historical-check-receipt-exact"
+    },
+    {
+      "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/final-r3-independent-verification.md",
+      "destination": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-11-supervisor-abstract-regression-r3-verification.md",
+      "sha256": "5dba2613855336eff757d2e0f81d25c3205fed7b443c0929199e6f01ec72a528",
+      "bytes": 5783,
+      "scope": "final-historical-check-receipt-exact"
+    }
+  ]
+}

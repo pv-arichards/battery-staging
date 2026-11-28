@@ -1,0 +1,153 @@
+row,source_id,item_wording,mark,note
+1,A9,Build models that detect fraud.,Dislike,i wouldnt say no but wouldnt be excited
+2,A10,Build models that detect harmful content or behavior on a platform.,Dislike,i wouldnt say no but wouldnt be excited
+3,A15,Build compiler software (a tool that turns code into instructions a chip runs) for an AI chip.,Dislike,
+4,A50,Manage a team of machine learning engineers.,Dislike,
+5,B1.23,"Working on software and AI systems used in law enforcement, corrections and security [EXCLUDES military/aircraft]",Dislike,
+6,C1-04,You work to tight timelines.,Dislike,
+7,C1-23,"At your company, advancing past a certain level means moving into management.",Dislike,
+8,C2-07,You manage a team of engineers.,Dislike,
+9,C2-08,You lead a team technically and also manage its people.,Dislike,
+10,A11,"Build the software that serves a model to users, routing requests across many servers.",Unsure,dk what this is
+11,A14,"Write custom networking collectives (code that moves data between chips during training) in C++ and CUDA, languages for programming GPUs.",Unsure,i wouldnt say no but would be excited only for the cap feather
+12,A21,Keep the routing of requests to models working.,Unsure,i wouldnt say no but wouldnt be excited
+13,A38,Build security detection tools that use a language model.,Unsure,idu how this works
+14,A42,Advise a customer's technical team on how to use AI for their needs.,Unsure,i dont mind demos but are we talking about training people on ai?
+15,A43,Fill in RFPs (requests for proposal) and security questionnaires.,Unsure,how is that a job? and not just a job function?
+16,B1.4,"Working on software and AI systems that move goods by road, rail or ship [EXCLUDES military/aircraft]",Unsure,sure but i wouldnt be excited
+17,B1.5,"Working on software and AI systems used in planning logistics, purchasing and warehousing [EXCLUDES military/aircraft]",Unsure,sure but i wouldnt be excited
+18,B1.14,Working on software and AI systems used in insurance,Unsure,sure but i wouldnt be excited
+19,B1.18,"Working on software and AI systems used in health care, such as patient care and health records",Unsure,sure but i wouldnt be excited
+20,B1.20,"Working on software and AI systems used by local, state and federal government agencies [EXCLUDES military/aircraft]",Unsure,sure but i wouldnt be excited
+21,B1.21,Working on software and AI systems used in courts and the legal system [EXCLUDES military/aircraft],Unsure,sure but i wouldnt be excited
+22,B1.22,Working on software and AI systems used to prepare for and manage emergencies [EXCLUDES military/aircraft],Unsure,sure but i wouldnt be excited
+23,P3,Choosing which data to record so it can be used later,Unsure,idk what this means
+24,P11,"Finding and stopping money fraud, such as stolen payments",Unsure,sure but not excited
+25,P12,Detecting harmful posts and behavior in an online community,Unsure,sure but not excited
+26,P14,"Running a trained model for many users quickly and reliably (serving, also called inference)",Unsure,idk what this is
+27,C1-01,"You are on call: when something you built breaks outside work hours, you are the one called.",Unsure,no one WANTS to be on call but if thats the job then thats the job
+28,C1-06,You depend on many other teams to get your work done.,Unsure,
+29,C1-07,You work directly with customers on their problems.,Unsure,depends. clients or actual customer service with the public?
+30,C1-08,You show demos and proofs of value (small trials showing a product works).,Unsure,if i must
+31,C1-09,You deal with many stakeholders (people with a say in the outcome).,Unsure,if i must
+32,C1-10,You give guidance to other teams.,Unsure,if i must
+33,C1-11,You are the person others escalate to when they cannot solve a problem.,Unsure,if i must
+34,C1-12,"You respond to live incidents, where something is failing now and you work to stop it.",Unsure,if i must
+35,C1-13,You review other people's code for flaws.,Unsure,if i must
+36,A1,Run experiments that change how a large model is designed or trained.,Like,
+37,A2,Build pipelines that remove duplicate text from the data a model learns from.,Like,
+38,A3,"Build training methods that teach a model by reward and trial (reinforcement learning), such as for writing code.",Like,
+39,A4,"Build practice environments, run in containers (isolated sandboxes), where a model's attempts are graded automatically.",Like,
+40,A5,Fine-tune an existing model (train it further on specific examples).,Like,
+41,A6,Train a model so its answers become more logical.,Like,
+42,A7,Build tools that pull internal signals out of a model so researchers can study how it works.,Like,
+43,A8,Build recommendation systems that learn which content to show each user.,Like,
+44,A12,Trace why a model service is slow across its software layers.,Like,
+45,A13,Build tools that show how well the graphics chips (GPUs) are used in large model-training runs.,Like,
+46,A16,Write software that simulates 3D sensor data for machine learning models.,Like,
+47,A17,Build the systems that store and stream large datasets for machine learning teams.,Like,
+48,A18,Build an agent: a program where a model takes steps and calls tools to finish a task.,Like,
+49,A19,Build the platform that AI agents run on.,Like,
+50,A20,Connect a model to company documents so it can look up facts before it answers (retrieval).,Like,
+51,A22,Design the tools and instructions an AI agent is given so it uses them correctly.,Like,
+52,A23,"Build internal chat bots, powered by a language model, for a company's own staff.",Like,
+53,A24,Build AI agents that carry out software-release steps people used to do by hand.,Like,
+54,A25,Direct AI coding tools as they build a program that scans code for flaws.,Like,
+55,A26,Use AI coding tools in your daily work while building ordinary software.,Like,
+56,A27,Migrate a mobile app by having AI agents translate its code.,Like,
+57,A28,"Design tests that score how well an AI system does a task, using datasets and grading rules.",Like,
+58,A29,Diagnose why an AI agent failed a task.,Like,
+59,A30,Build the software that runs a team's model experiments and evaluations again and again.,Like,
+60,A31,"Attack an AI system on purpose to find ways to trick it, such as hidden instructions in its input.",Like,
+61,A32,Write rules and checks (guardrails) that keep an AI system's varying answers inside set limits.,Like,
+62,A33,Build regression tests (tests rerun to catch breakage) for code that AI helps generate.,Like,
+63,A34,Be on call: available to fix failures outside working hours.,Like,
+64,A35,"Own your work end to end, from build to running in production (live for customers).",Like,
+65,A36,Design AI agents that find the root cause of outages.,Like,
+66,A37,Respond to security incidents.,Like,
+67,A39,Test an application by trying to break into it (penetration testing) to find security flaws.,Like,
+68,A40,"Build tools that speed up other engineers' daily work, whatever that work is.",Like,
+69,A41,Build a demo that shows a customer an AI approach works on their problem (a proof of value).,Like,
+70,A44,Handle hard customer problems with AI/ML products that front-line support passed up.,Like,
+71,A45,Teach outside developers how to use an AI product.,Like,
+72,A46,Design AI and machine learning solutions for customers as their specialist architect.,Like,
+73,A47,Do research-style engineering to apply AI inside a company's products.,Like,
+74,A48,Build the screens users see for a product that handles identity and access for AI agents.,Like,
+75,A49,Manage the planning and delivery of an internal AI agent platform (program management).,Like,if im knowledgeable enough
+76,A51,"Design ""structures and file systems for better maintenance.""",Like,
+77,A52,"Automate repeated manual work, whether or not AI is involved.",Like,
+78,A53,Collect the right data into a database that shows patterns a team can learn from.,Like,
+79,B1.1,Working on software and AI systems used in designing and producing manufactured goods [EXCLUDES military/aircraft],Like,
+80,B1.2,Working on software only: AI systems that run automated production lines and robots [EXCLUDES military/aircraft] [HW-ADJ-unconfirmed],Like,
+81,B1.3,"Working on software and AI systems used in planning, designing and building structures and infrastructure [EXCLUDES military/aircraft] [HW-ADJ-unconfirmed]",Like,
+82,B1.6,"Working on software and AI systems used in film, news and broadcasting",Like,
+83,B1.7,"Working on software and AI systems used in design, fashion and the visual arts",Like,
+84,B1.8,"Working on software and AI systems used in live performance, lighting and sound",Like,
+85,B1.9,"Working on software and AI systems used in hotels, travel and leisure",Like,
+86,B1.10,Working on software and AI systems used in restaurants and food service,Like,
+87,B1.11,Working on software and AI systems used in planning conferences and events,Like,
+88,B1.12,Working on software and AI systems used in banking and lending,Like,
+89,B1.13,Working on software and AI systems used in accounting,Like,
+90,B1.15,"Working on software and AI systems used in buying, selling and managing property",Like,
+91,B1.16,Working on software and AI systems used in investing and financial planning,Like,
+92,B1.17,"Working on software and AI systems used in teaching and learning, from early childhood through adulthood",Like,
+93,B1.19,Working on software and AI systems used in social and community services that support people,Like,
+94,B1.24,"Working on software and AI systems used in farming, growing food and processing it [HW-ADJ-unconfirmed]",Like,
+95,B1.25,Working on software and AI systems used in making energy from fuels or clean sources [EXCLUDES military/aircraft],Like,
+96,B1.26,"Working on software and AI systems used to run power, water and other utilities [EXCLUDES military/aircraft]",Like,
+97,B1.27,Working on software and AI systems used to protect the environment and manage land and natural resources [EXCLUDES military/aircraft],Like,
+98,B1.28,"Working on software and AI systems that run computers, networks and online storage [EXCLUDES military/aircraft]",Like,
+99,B1.29,Working on software and AI systems that protect computers and networks from attack [EXCLUDES military/aircraft],Like,
+100,B1.30,Working on software and AI systems that analyze data and build AI [EXCLUDES military/aircraft],Like,
+101,B1.31,"Working on software that is the product itself: apps, websites and web services [EXCLUDES military/aircraft]",Like,
+102,B1.32,"Working on software and AI systems used in marketing, advertising and market research",Like,
+103,B1.33,Working on software and AI systems used in selling and in retail customer service,Like,
+104,B1.34,Working on software and AI systems used in leading and running a business day to day,Like,
+105,B1.35,Working on software and AI systems used in managing projects,Like,
+106,B1.36,Working on software and AI systems used in starting new companies and running small businesses,Like,
+107,P1,Building checks into a system so a model (the trained AI program) follows fixed rules even though its answers vary,Like,
+108,P2,"Making an AI's output easy to check, so a person does not have to review every small step",Like,
+109,P4,"Using what past results show to change how a system works, so it gets better over time",Like,
+110,P5,Designing folder and file structures that are easy to maintain over time,Like,
+111,P6,Testing that code still works as intended and has not quietly broken,Like,
+112,P7,Automating repeated work,Like,
+113,P8,Making processes more efficient,Like,
+114,P9,Making an AI helper so reliable that it is not a bottleneck,Like,
+115,P10,"Measuring how good a model is: designing tests, datasets and scoring for its answers (evals)",Like,
+116,P13,Predicting what a person will want next so items can be ranked for them,Like,
+117,P15,Building agents: programs where a model uses tools to carry out multi-step tasks,Like,
+118,P16,"Deciding what information an agent sees at each step, so it has what it needs and nothing else (context engineering)",Like,
+119,P17,Helping a customer's team get an AI product working in their own setting,Like,
+120,P18,Testing whether text planted in a task can hijack an agent (prompt injection),Like,
+121,P19,Building tools that make other engineers or researchers faster,Like,
+122,P20,Helping an agent find the right documents or facts to read when it needs them (retrieval),Like,
+123,P21,Adjusting an already-trained model with extra examples so it does a task better (fine-tuning),Like,
+124,P22,Keeping the system that sends each request to the right model working,Like,
+125,P23,Defending the software and data around AI systems from attackers,Like,"security is fun but as part of the job scope - not the main function. i want to create, tinker, innovate, optimize, and push the boundaries. security is maint and small incremental changes that only stay within the realm of security. fun but limiting"
+126,P24,Keeping systems reliable,Like,
+127,P25,Responding quickly when a system fails (incident response),Like,
+128,P26,Building the data pipelines (the steps that move and clean data) that supply data to AI features,Like,
+129,P27,"Testing software that AI helped write, so its mistakes are caught",Like,
+130,P28,"Running the plan, schedule and coordination for an internal AI platform",Like,
+131,P29,"Building the surrounding setup (the harness: code, tools and checks) that lets an agent do reliable work",Like,
+132,P30,Designing the tools an agent calls so the agent uses them correctly,Like,
+133,C1-02,You own a system from design through running it in production (live and in use by customers).,Like,
+134,C1-03,"You work on problems that start unclear, where part of the job is deciding what the problem is.",Like,
+135,C1-05,You work with people from other disciplines on the same project.,Like,
+136,C1-14,You attack your own company's systems on purpose to find weaknesses.,Like,
+137,C1-15,You build tools that other engineers or researchers use.,Like,
+138,C1-16,You diagnose why an AI system failed.,Like,
+139,C1-17,You check output that AI wrote.,Like,
+140,C1-18,You build data pipelines (programs that collect and prepare data) that feed AI model training.,Like,
+141,C1-19,"Your job is split: AI is one part, and the rest is ordinary engineering work.",Like,
+142,C1-20,You work on a product where an adversary is trying to beat you.,Like,
+143,C1-21,You run large experiments.,Like,
+144,C1-22,You work on making AI models run faster.,Like,
+145,C2-01,"You move up through senior levels as an individual contributor, not as a manager.",Like,
+146,C2-02,You stay deep in the codebase.,Like,
+147,C2-03,You guide the approach and execution of one particular team.,Like,
+148,C2-04,"You are responsible for the direction, quality and approach within one critical area.",Like,
+149,C2-05,You go deep into knotty problems and keep working on them until they are resolved.,Like,
+150,C2-06,"You work like a senior organizational leader, without direct managerial responsibilities.",Like,
+151,C2-09,"Your senior title depends on your organization's recognition, not only on your own work.",Like,
+152,C2-10,You act with the behaviors of a senior archetype without holding the senior title.,Like,

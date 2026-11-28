@@ -1,0 +1,611 @@
+{
+  "kind": "N1–N24 source-verification record; documentary correction only",
+  "current_user_messages": [
+    {
+      "thread_id": "01a1d6fb-d17c-75e2-84ec-4ae69b5819c9",
+      "turn_id": "01a1d740-d368-76c1-b3f3-9697f3c028ac",
+      "message_id": "01a1d740-d422-7413-b059-ecc9b513bcaa",
+      "content": [
+        {
+          "type": "text",
+          "text": "Correct the Battery MVP reuse assessment using the recheck findings.\n\nRead in full first:\n- /Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-RECHECK-FINDINGS.md (findings N1–N24, \"Answered by Jackson\")\n- /Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REUSE-ASSESSMENT.md (target)\n- /Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REVIEW-RECONCILIATION.md\n- Every source a finding cites, at the named section or function.\n\nDo:\n1. For each finding N1–N24, open its cited source, confirm the quote, then either correct the target or reconciliation as the finding's Fix says, or reject it with an exact contrary quote. Do not reject a finding without a source.\n2. Apply Jackson's answer: MVP coverage is \"Every Claude Code task\" (desktop and terminal/editor; proof in one does not count for the other). Update Fixed scope row 5. Record the answer in BLUEPRINT-NOTES.md only if you own that file; otherwise list it as an owner action.\n3. Druid, Squire and Gallant are future scope only. Do not add them to MVP scope.\n4. Edit in place. Do not rewrite whole documents.\n5. Write a disposition table (finding | fixed / rejected | evidence) in MVP-REVIEW-RECONCILIATION.md.\n\nDo not:\n- Change code, hooks, settings or Git state; run tests, models or services.\n- Select the MVP, folder, framework or architecture, or claim Sound.\n- Clear your own correction. Codex-authored corrections need independent re-review (HARNESS-MAP.md, \"Latest fixed assignment\").\n\nReturn: the disposition table, the new SHA-256 of each changed file, anything you could not verify, and questions for Jackson. Then request independent re-review.\n"
+        }
+      ]
+    }
+  ],
+  "before_assessment": "# Battery MVP — bounded reuse assessment\n\nStatus: author correction after the client-accepted supplementary challenge, 2026-11-13. This corrected revision has not received independent re-review. It is not an approved MVP, implementation plan, folder choice or Sound claim. The original reviewed target and returned findings are retained separately. ˢʳᶜ Sources: `work/battery-mvp-reviewed-target-r1.md`, `work/battery-mvp-returned-findings-r1.md`, `work/battery-mvp-review-source-record.json` and `work/battery-mvp-challenge-route.json` in the source workspace.\n\nCurrent user direction permits the MVP/reuse assessment. This revision changes research records only. ˢʳᶜ Sources: retained native user messages in `work/battery-mvp-current-user-record.json` and this revision's administrative change record.\n\n## Authority and source keys\n\nExisting owners retain their requirements. This note does not become another Battery specification. ˢʳᶜ Sources: E, O and H below.\n\n- E: `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-ECOSYSTEM-REQUIREMENTS.md`, complete read; E01–E15 are the ecosystem capture, not approved mechanisms.\n- O: `/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md`, exact restricted-toolset, Jury-path, fixed-role and desktop-surface sections read.\n- H: `/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/HARNESS-MAP.md`, complete read; owner assignments and proof gaps.\n- C: `/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/COMPOSITION-COMPARISON.md`, complete read; framework compositions remain unselected and unmeasured.\n- R: `/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md`, complete read; actual-outcome, current-evidence, containment, correct-work, sibling-fault and authority obligations.\n- S: `/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md`, Required operating contract and Monitoring coverage read; current activity/approval status is not inferred from these requirement sections.\n- J: `/Users/andre.richardson/Documents/Codex/2026-11-11/reasoning-services-refining-iteratively-users-andre/outputs/SPEC.md`, Confirmed handoff-readiness criterion and section inventory read; Jury-wide history is not fully audited here.\n- P: `/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/RELIABILITY-CHALLENGE-CASE.md` and `FIRST-PROBE-RESULTS.md`, complete reads; their reported historical experiments were not rerun here.\n- T: `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/`; function names below identify directly inspected source, without line-number pointers.\n- F: `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-finder.md`, complete read; declared hooks are not proof of effective running configuration.\n- V: `/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/CODEX-REVIEW-INSTRUCTIONS.md`, Correct within scope and independently recheck / Use bounded later rounds / Obtain the required outside review / Revalidate evidence sections read. This records an outside-review obligation; its current implementation is not certified here.\n- W: `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/workflow.js`, selected `fixMode`, `finish` and `main` source plus skill/input documentation read; this is not a complete runner audit.\n\nSelected direct source excerpts and identities are retained in `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-review-source-record.json`; the original packet retains its embedded sources. This bounded record does not certify every linked document or caller. ˢʳᶜ Sources: saved source record and fixed peer-challenge packet.\n\n## Fixed scope that a smaller release must preserve\n\n- Both Claude and Codex are required; Claude orchestrates and Codex supervises/reviews. No duplicate routine checker is selected. ˢʳᶜ Sources: O, Fixed role assignment; H.\n- A Codex-authored correction or takeover contribution requires eligible independent re-review; Codex cannot clear its own contribution. The actual alternate reviewer route and its proof remain to be established. ˢʳᶜ Sources: H, Latest fixed assignment; S, Independent challenge / Interventions and correction.\n- MVP must demonstrate Jury escalation, its decision and return to valid work. Building in stages does not permit early MVP acceptance without that path. ˢʳᶜ Source: O, Jury path required for MVP.\n- A restricted supported toolset is permitted, provided unsupported routes are actually withheld, affected work is disclosed and supported work usefully completes. The particular tool list and enforcement remain unselected/unproved in that record. ˢʳᶜ Source: O, Restricted toolset may pass MVP.\n- Current Claude use is desktop Code; future Squire integration and likely CLI transport are recorded separately. Terminal-only evidence cannot simply be credited to desktop. ˢʳᶜ Sources: O, Current desktop use and future Squire direction; P.\n- Preventing substituted goals must be paired with useful correct work, current evidence and legitimate correction/reporting. A connected supervisor or stored task state alone is insufficient. ˢʳᶜ Sources: R, Required behavior and acceptance; P.\n- Learning, live drift recovery and successor continuity belong to the ecosystem goal. An automatic policy-changing mechanism has not been approved by the requirements capture. ˢʳᶜ Source: E, E08–E09 and E14–E15; Authority and current stage.\n\n## Existing pieces: observed value and reuse obligations\n\nNo row below grants reuse approval or claims current runtime success. The obligation column is proposed follow-up, not a selected replacement design. ⁱⁿᶠ Reason: this is static source inspection. Fix: verify each selected piece through its actual caller and supported host before accepting its reuse.\n\n| Piece / inspected source | Source-level observation | Obligation before reuse |\n|---|---|---|\n| `T/bat_train.py → fingerprint` | Reads file bytes, includes names relative to the declared root and rejects a resolved file outside it. It hashes zero-delimited name/content sequences. ˢʳᶜ | Preserve current callers' file-list identity. Before generalizing to arbitrary file sets, examine ambiguous framing identified in finding 9; no approval bypass is demonstrated. A format change would also require historical-evidence compatibility decisions. |\n| Router `after_review`, `record_review`, `write_review_row`; ledger `result_files_gap`, `cmd_approve`, `approval_gap`, `fingerprint_now_gap`, `approval_trace_gap` | Router records fingerprints/result-file hashes; ledger reopens results. Approval compares the supplied fingerprint to the review fingerprint and recomputes current file bytes using the stored root/files. `record_review` routes CLEAN to Copilot. ˢʳᶜ | Preserve the current-byte recheck. Map internal judgment, helper support and outside review to the accepted Codex role without assuming that all are duplicates. V still requires outside Copilot review; no gate is dropped by this assessment. |\n| Router `check_clean_review`; W `fixMode`, `finish`, `main` | Built results require correction-enabled review (`fix: true`) and successful reported command execution. Writing results skip this command-evidence predicate. In the producer, `fix` is the chosen review mode; a first round with no findings/changes can return CLEAN. ˢʳᶜ | Define and verify evidence appropriate to each work kind and trusted producer. The writing predicate is not the whole review. Do not infer that newly written code cannot pass merely because correction mode is required. |\n| Ledger `review_trace_gap`, `copilot_trace_gap`, `trace_gap` | Approval recognizes `wf_*`/journal/helper files and the Copilot result/output/log layout. ˢʳᶜ | Determine the actual supported review route and its record producer. Removing layout checks without replacement would remove existing protections. |\n| Ledger `waiting_for_jackson`, `piece_sent_row`, `closed_while_stalled`; router `watcher_warning_line` | Waiting state recognizes wording in `next`; warning counting consumes formatted ledger lines. ˢʳᶜ | Inventory all producers/readers before changing representation or wording. No wording-change failure was reproduced here. |\n| Jury escalation and return | The inspected router/ledger/watcher/finder have no Jury-named path; J's status and Technical sections still describe planning and missing implementation commands. This does not prove that no equivalent mechanism exists elsewhere. ˢʳᶜ | Establish the Jury owner's actual integration contract and reusable mechanism. Jury-pending work needs distinct handling; the existing Jackson-wording predicate alone does not establish it. No new waiting-state design is selected. |\n| F tool declaration; watcher `allowed_roots` / `locked_places` | Finder declares `Read, Grep, Glob`; watcher separately checks selected events and paths with documented gaps. Finder has no declared write tool. ˢʳᶜ | Assess tool availability restrictions and watcher guards separately. Prove withheld-tool refusal and permitted useful work in desktop Code; a read-only finder definition does not demonstrate write containment. |\n| Ledger `cmd_new_run`, `window_gap`, `piece_return_gap`; router `check_job_root`, `earlier_row`, `check_replan_approved` | Job linkage is optional at run creation; same-piece live runs are refused when linked. Replan/replay predicates inspect one run ID; piece-return counting concerns `work-complete` refusals. ˢʳᶜ | Trace unresolved requirement/task identity across standalone, closed/restarted and renamed runs. Preserve the existing live-piece guard; distinguish legitimate new work from an attempt to reset an unresolved requirement. No bypass was reproduced. |\n| Watcher `process`, `allowed_roots`, `locked_places` | Source dispatches selected hook events, handles exempt handback tools, stores per-helper state, and constructs allowed/protected paths. Its documentation states Bash/path and silent-stall limits. ˢʳᶜ | Prove effective installation and relevant action coverage in the actual host; do not claim all-action containment from these hooks. |\n| F; watcher `workspace_root`, `default_ledger`, `append_ledger`, `default_state_dir`; outside checker path definitions | F points hooks to the current Battery location. Watcher derives its workspace using `abspath` and four parent ascents. Ledger has an absolute default with `TRAIN_LEDGER` override; watcher also uses that override. Copilot derives paths from a `resolve()`-based location. ˢʳᶜ | Check destination depth, symlink entry, effective overrides, protected paths and all record consumers together. Relocation does not always split paths; agreement has not been demonstrated for a chosen destination. |\n\nThe scout's three leads—cross-file review policy, prose carrying state, and reviewer-specific layouts—are corroborated for these inspected functions. This does not independently verify every scout statement, all callers or test coverage. ˢʳᶜ Sources: directly inspected T functions and `work/battery-architecture-reconnaissance.md`.\n\n## Candidate MVP coverage — not accepted DoDs\n\nAll rows are scope proposals (mine), not implementation claims. They preserve the captured outcomes while limiting supported routes rather than silently deleting whole lifecycle stages. ⁱⁿᶠ Reason: complete MVP criteria are not agreed. Fix: independently challenge this crosswalk, reconcile remaining owner decisions and confirm observable acceptance with Jackson before planning implementation.\n\n| Ecosystem requirements | Candidate minimum behavior | Evidence still needed |\n|---|---|---|\n| E01, E05, E07, E09 | An indexed task record carries the original request, criteria, permissions, required reads, current stage, dependencies and next permitted action. | Applicable owner record format, authority binding and real completion/rejection evidence. |\n| E02, E03, E04, E12 | Evaluate observed failures and reusable pieces against the complete intended workflow; retain dependency effects, counterevidence and independent challenge. | Native reasoning-service analysis and permitted peer challenge; no framework/folder winner follows from this note. |\n| E06, E10, E11 | Claude partitions/delegates with applicable skills and permitted resources; Codex supervises/reviews; Codex-authored corrections receive independent re-review; Jury escalation returns to valid work; unsupported routes are withheld while valid work completes. | Supported tool manifest, alternate reviewer route, native observation/hold/report/return contract, Jury integration, routing decisions and useful-work proof. Point scale/resource formula remain open. |\n| E08, E09 | In-session drift, interruption, compaction and a successor recover the same current scope/permissions, reconcile actual effects and identify unfinished work. | Current-versus-stale evidence, unknown-effect recovery and missing-approval handling. J's confirmed criterion is an owner-specific precedent, not an automatic Battery-wide adopted test procedure. |\n| E13, E15 | Observe actual execution, independently assess results and perform approved local deployment/use with visible failure and recovery evidence. | Real host behavior and deployment/rollback contract; no runtime test or activation is authorized by this note. |\n| E14, E15 | Record an incident, distinguish observation from suspected cause, verify correction, and retrieve the relevant lesson during later planning/execution. | Learning-change authority, lesson applicability/retirement and proof that subsequent work uses the lesson without weakening checks. No autonomous rule changes are proposed as already permitted. |\n\nDevelopment order remains proposed. The first ordinary completion path must be preceded by enough evidence that the intended host can enforce the required restriction and report trouble. P shows why stored or synthetic checks alone cannot settle that question. ⁱⁿᶠ Reason: full integrated host behavior remains unproved. Fix: define the smallest capability question and expected valid/invalid outcomes with the owners before any separately approved native experiment; do not start another general-purpose framework as a substitute.\n\n## Folder alternatives — current evidence does not select a winner\n\nThese are alternatives under assessment, not a fair-reviewed client choice packet. No implementation size, timing or performance ranking has been established. ˢʳᶜ Sources: C's measurement limits and current read-only work.\n\nLocation and extent of behavior replacement are separate questions. Every row below is assessed on retained behavior, integration work, required proof and migration risk; no numeric score or client-owned weighting is invented. These are proposed comparison cases, not selected work. ⁱⁿᶠ Reason: destination and acceptable replacement scope remain unapproved. Fix: compare the same accepted behavior and failure cases before choosing either axis.\n\n| Location / behavior change | What it retains / requires | Strongest case | Principal risk and guard |\n|---|---|---|---|\n| Current root / retain and extend | Keep existing mechanisms and add missing behavior after approval. | Avoids a physical relocation as an initial requirement. | Existing workflow assumptions may remain unsuitable. Guard: verify integration against current roles and required failures. |\n| Current root / selective replacement | Retain suitable mechanisms and replace specific unsuitable behavior in place. | Allows reuse and replacement without coupling them to a folder move. | Old/new consumers may mix during changes. Guard: map active consumers and stage the authorized switch. |\n| Current root / broad rewrite | Reimplement the required behavior while preserving authoritative records. | Allows extensive replacement without also changing the root location. | Replaces protections while affecting existing consumers. Guard: prove behavior and migration boundaries before switching consumers. |\n| New folder / retain behavior | Relocate existing mechanisms with explicit path/configuration changes. | Separates location change from behavior redesign. | Carries existing limitations and can split records/hooks. Guard: verify path agreement and required behavior at the destination. |\n| New folder / selective replacement | Assemble selected reused mechanisms plus approved replacements. | Permits a bounded assembly without inheriting every mechanism. | Creates integration and competing-authority risks. Guard: one requirements authority and a verified consumer/activation map. |\n| New folder / broad rewrite | Retain agreed requirements/incidents/cases and reimplement required behavior separately. | Allows a replacement design independent of existing implementation structure. | Takes on replacement proof plus migration work. Guard: preserve required protections and demonstrate the replacement before migration. |\n\nAssessment (mine): the evidence supports selective evaluation of existing mechanisms. It does not yet justify either a complete rewrite or a claim that a new folder is safer/faster. My earlier preference for a clean folder is qualified by the directly inspected path and record dependencies above. ⁱⁿᶠ Reason: no relocated or competing implementation has been exercised. Fix: complete the path/consumer map and independent challenge before choosing the location.\n\n## Pre-mortem and review frontier\n\n- Fails if a narrow demo drops required containment, both roles or Jury → guard by retaining the fixed-scope rows and real valid/invalid work. ⁱⁿᶠ Fix: check the candidate scope against E, O and R before any implementation proposal.\n- Fails if a copied module keeps the old hook or shares an unintended record store → guard with one explicit path/configuration map. ⁱⁿᶠ Fix: trace hook → code → record → approval consumer before relocating.\n- Fails if source inspection becomes a runtime claim → guard by retaining separate source, historical-receipt and current-execution evidence. ⁱⁿᶠ Fix: require actual host proof at the later approved execution gate.\n- Fails if new documentation replaces useful completion → guard by making this note an input to one bounded decision, not another specification or accepted MVP. ⁱⁿᶠ Fix: use the note to close the scope/reuse decision and proceed through its actual phase gates.\n\nThe original target received a supplementary challenge from the reviewer Jackson accepted after disclosure of Opus and the route difference. The original Claude log contains his full acceptance message and later permission for follow-up reads; logged model fields identify `claude-opus-5-5`, medium effort. The original target and packet identities match the saved assembly record. This corrected revision has not received independent re-review. ˢʳᶜ Sources: `work/battery-mvp-review-source-record.json`, `work/battery-mvp-challenge-route.json` and `work/battery-mvp-review-reconciliation.md`.\n\nThe current saved tool-name inventory exposes sequential-thinking but not the named decision-matrix/adversarial methods. No successful service call or service substitute is claimed. The accepted manual challenge does not waive the separate formal-review/native-service requirements. ˢʳᶜ Sources: `work/battery-mvp-current-user-record.json` and the bounded route record.\n\nThis remains coordinator source reconciliation plus the separately recorded manual challenge. It does not certify the research skill's delegated-research workflow, complete baseline-skill application, runtime behavior or formal review. Skill example limits are not adopted. ˢʳᶜ Sources: bounded source and route records; skill-routing checkpoint.\n\nNext permitted work: verify this correction record, preserve the unresolved requirement/owner/host questions and obtain required correction re-review through the permitted route before claiming readiness. Further factual reconciliation remains allowed. Folder selection, accepted MVP DoDs, implementation, native trials and Sound remain held. ˢʳᶜ Sources: retained user/route records, H and S.\n",
+  "before_reconciliation": "# MVP challenge — source reconciliation\n\nStatus: author reconciliation and documentary correction, 2026-11-13. The corrected assessment has not received independent re-review. No MVP, folder/framework, implementation, runtime or Sound approval follows. ˢʳᶜ Sources: bounded route decision and original requirements/owner holds.\n\n## Reviewed input, reviewer and authority\n\n- Original assessment SHA-256: `30812bb9ae9e035c837f48245d832a8ff53b7e87c845aaabc0d4a88259976d65`. Original packet SHA-256: `40f45a3402847eea86c9fa62fb8031191072a06c0a3058873e91dd8d5dd530be`. Both matched their assembly record before correction; neither the original packet nor its preserved target snapshot is edited. ˢʳᶜ Source: executed identity checks; `work/battery-mvp-packet-assembly.json`; `work/battery-mvp-reviewed-target-r1.md`.\n- Returned findings SHA-256: `7a03ad844c7e81c56cf7e9a27a9aedce195801385411c0b5a6d35a95ac688a8e`, preserved as `work/battery-mvp-returned-findings-r1.md`. The user-supplied findings file is unchanged by this reconciliation. ˢʳᶜ Source: executed snapshot/hash operation.\n- The original selected route was manual Sonnet with tools off. The actual Claude session logs identify `claude-opus-5-5`, medium effort. Its initial response disclosed Opus before Jackson's acceptance. Jackson's full human-origin message is: “yes it counts. yes you are the reviewer for this. put your response in a file alongside the file i gave you”. His later human-origin message is: “Yes, open them”. Both are preserved with UUIDs/timestamps in `work/battery-mvp-review-source-record.json`. The bounded challenge therefore counts under his later acceptance; this is not a general Opus/model/route exception. ˢʳᶜ Source: original Claude session `c20ffbe9-bd17-422e-9ce8-55b3b9544e62`, human records and logged model fields.\n- Observed reviewer activity includes the packet read, shell source/list/search commands, and writes to its findings file. The record's initial tools-off scope was later extended by Jackson for source follow-up. No product test or runtime experiment is evident in the inspected command text. This is an activity account, not full workflow-conformance certification. Some source commands use relative paths/chaining and suppress search errors; their search cannot establish an exhaustive absence claim. ˢʳᶜ Source: retained actual tool inputs in `work/battery-mvp-review-source-record.json`; Battery absolute-command rule.\n\nSource keys E/O/H/R/S/J/T/F/V/W refer to the corrected assessment's named primary files and inspected functions. Original findings are reviewer judgments, not adopted facts or client decisions. ˢʳᶜ Source: source-key list and raw findings.\n\n## Every finding and its disposition\n\n### F1 — independent re-review of Codex-authored work\n\n**Valid and actionable.** The packet contract and H/S require it, but the target's fixed-scope list and candidate coverage omitted it. Added explicitly to both. The actual alternate reviewer route and its proof remain open; no new reviewer arrangement is selected. ˢʳᶜ Sources: original target, fixed packet contract; H, Latest fixed assignment; S, Independent challenge / Interventions and correction.\n\n### F2 — existing approval chain versus accepted roles\n\n**Valid documentation gap; proposed gate deletion is not adopted.** `record_review` sends CLEAN to Copilot, and ledger trace checks recognize workflow helpers and Copilot records. The code does not itself establish the accepted Codex role. However, V still explicitly requires outside Copilot review; role count alone does not prove duplicated judgment or authorize dropping that gate. The target now requires a check-by-check role/evidence mapping and retains the outside obligation pending a resolved owner/client decision. ˢʳᶜ Sources: T functions; V, Obtain the required outside review; O, Fixed role assignment.\n\n### F3 — Jury integration and waiting state\n\n**Valid and actionable missing integration coverage; absence/runtime conclusion qualified.** Added a Jury escalation/return row. Direct named-path search in the inspected router, ledger, watcher and finder found no Jury/council/escalation match; J describes planning and missing commands. That supports no identified reusable integration in this bounded inspection, not no implementation anywhere. `waiting_for_jackson` recognizes the Jackson phrase; `closed_while_stalled` only classifies a closed run with sufficient recorded quiet time and a configured limit. A Jury wait is therefore an unverified integration case, not an already reproduced stall. ˢʳᶜ Sources: direct bounded search; J status/Technical sections; T named predicates. Next: establish the owner contract and mechanism before selecting a waiting-state representation.\n\n### F4 — tool availability versus watcher guards\n\n**Valid and actionable inventory addition; overstatement rejected.** F declares Read/Grep/Glob, while the watcher has separate event/path checks and documented limits. The original target already required actual host proof and did not claim the watcher alone withholds every route. Added a separate tool-restriction row; neither the finder declaration nor the watcher source proves desktop write containment. ˢʳᶜ Sources: F; watcher `process`, `allowed_roots`, `locked_places` and module limits. Next: later authorized actual-host valid/refusal checks against the chosen supported tool list.\n\n### F5 — current-byte approval check, withdrawn by reviewer\n\n**Withdrawal corroborated; protection added explicitly.** `cmd_approve` invokes `approval_gap` with the proposed approval row. That compares the supplied/reviewed fingerprints and calls `fingerprint_now_gap`, which recomputes bytes using the stored root/files. The target now names this protection so migration must preserve it. This is source corroboration, not a new passing runtime check. ˢʳᶜ Sources: T, `cmd_approve`, `approval_gap`, `fingerprint_now_gap`.\n\n### F6 — identity and failure history across runs\n\n**Partly valid source risk, with omitted counterevidence.** `cmd_new_run` makes work/piece linkage optional. Replan/replay checks use a run ID; piece-return checks count work-complete refusals. But linked job pieces also pass `window_gap`, which refuses another live run on the same piece. Added this counterevidence and a bounded lineage obligation. A fresh standalone run bypass or an authorized close/restart losing required history was not demonstrated. A pathname alone must not be chosen as the permanent task identity without considering legitimate new work on that file. ˢʳᶜ Sources: T, `cmd_new_run`, `piece_return_gap`, `window_gap`, `live_runs`, `run_is_closed`, `check_replan_approved`, `earlier_row`, `check_job_root`. Next: trace the complete producer/authorization/consumer path and define the distinct reset-versus-new-work cases before any separately approved test.\n\n### F7 — writing evidence and correction mode\n\n**Valid predicate-scope clarification; two stronger claims rejected.** The writing branch skips this function's command-execution fields; other result/trace/review obligations still exist, so no evidence at all is too broad. `fix: true` denotes correction-enabled review in W, not proof that a defect had to be repaired. W's first round can finish CLEAN when no finding remains and no change was made. The target now requires work-kind-appropriate evidence and trusted producer checks without asserting that newly written code cannot pass. ˢʳᶜ Sources: T, `check_clean_review`, result/trace predicates; W, `fixMode`, `finish`, `main`; input documentation. No runner was executed.\n\n### F8 — separate location from replacement extent\n\n**Valid and actionable comparison clarification.** Replaced the coupled three alternatives with location (current/new root) crossed with retain/extend, selective replacement and broad rewrite. Every cell uses the same fields; no score, weight, implementation estimate or winner is invented. E03's overhaul/selective/rebuild comparison remains present. ˢʳᶜ Sources: E03; original and corrected comparison tables. Next: compare agreed behavior and actual integration burden before either client-owned choice.\n\n### F9 — ambiguous multi-file fingerprint framing\n\n**Bounded design concern; no demonstrated approval bypass.** The inspected function concatenates name, zero, content, zero without explicit lengths. Current `record_review` requires one target file and approval retains the reviewed file list. ˢʳᶜ Sources: T, `fingerprint`, `record_review`, `after_review`, `fingerprint_now_gap`. The reviewer's one-file-versus-two-file example is a proposed framing ambiguity, not a reproduced collision or approval bypass. ⁱⁿᶠ Reason: this assessment has not executed the example or audited every caller/format dependency. Fix: retain it as a future generalization check, validate the actual caller constraints when authorized and preserve historical identities until any format change is explicitly designed and approved.\n\n### F10 — relocation and symlink paths\n\n**Valid and actionable conditional risk.** Watcher paths use lexical absolute location and parent ascents; ledger has a fixed default; both can use TRAIN_LEDGER; Copilot starts from resolved location. A new sibling root at the same depth need not split the workspace. An arbitrary relocation or symlink can produce disagreement, but no chosen destination or live divergence was tested. Added destination depth, symlink entry, overrides and shared consumers to the relocation obligation. ˢʳᶜ Sources: T path functions/definitions; F hook commands. Next: complete the explicit destination/consumer map before selecting or moving a root.\n\n### F11 — retained evidence for chat-dependent assertions\n\n**Valid and actionable.** Replaced current-chat-only references with the native user-message capture, original Claude human/model/tool records, fixed input snapshots and source excerpts. Removed the target's broad baseline-read certification; the corrected note claims bounded inspection only. These records establish provenance and content, not full understanding or runtime behavior. ˢʳᶜ Sources: `work/battery-mvp-current-user-record.json`, `work/battery-mvp-review-source-record.json`, original snapshots and corrected assessment.\n\n## Result and next boundary\n\nThe author has corrected the assessment's omissions and overbroad descriptions. No product code, hook, review gate or settings were repaired or removed. This is source reconciliation, not a runtime pass or independent re-review of the revised target. ˢʳᶜ Source: retained before/after research files and administrative change/check record.\n\nThe current evidence supports keeping the choice open: existing protections have reuse value, while Jury integration, actual host restrictions, reviewer ownership and unresolved-task continuity still need contract/proof work. It does not establish that either a new folder or a broad rewrite is necessary. ⁱⁿᶠ Reason: no compared integrated implementation or accepted full MVP criteria exist. Fix: complete the bounded owner/host/identity contracts and required correction re-review before selecting scope/location or seeking implementation approval.\n\nNative decision-matrix/adversarial service availability remains a separate gap in this chat; no service run or substitute is claimed. The accepted manual challenge does not clear formal/native gates. ˢʳᶜ Sources: saved current tool-name inventory and route record.\n",
+  "input_findings_sha256": "824a3552f32e87ccd4a94f408ef1a9789b4210780153c148acec2b4db6a7b1de",
+  "before_assessment_sha256": "74839321dd9aeda4b3dc5ddb56a941e4198c18de529e5e701b8637dc08e870cb",
+  "before_reconciliation_sha256": "c9c1bd3db77905001203939a202dfed3b0e6e6d84adba672a0d5696fc63c08f0",
+  "source_identities": {
+    "O": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md",
+      "sha256": "bdf5c95616b1e94e4333fe830be1b3a35dafc1d063b9a277471184d4d1924053"
+    },
+    "E": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-ECOSYSTEM-REQUIREMENTS.md",
+      "sha256": "1c7ecfb40a55de71a1f22db5a2c3cb442d41bf7a5c03b1f5236f1af55fe5ede0"
+    },
+    "H": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/HARNESS-MAP.md",
+      "sha256": "a1fe818db44c7cc19a60b6d731b0969d06146f312e35262d0cf141e69612d2a0"
+    },
+    "R": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "sha256": "89d37e2f3331d2023b6daf42e74622502bc082fd93c4be235b63acd776f1a6cc"
+    },
+    "S": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "sha256": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7"
+    },
+    "V": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/CODEX-REVIEW-INSTRUCTIONS.md",
+      "sha256": "cf1364a0f274ffeead492c4377b0aedbdfdd74be58786da013d7c4e7b8b0ca18"
+    },
+    "W": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/workflow.js",
+      "sha256": "75ac91ec27ae13dc6f8f7d6edceafa6e937d10626a073db52c3473a3799f14fa"
+    },
+    "T": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/bat_train.py",
+      "sha256": "d423beccb64ee1eb62aa46610715a14d3f21d590c8128a3cf1a32d1c36c93922"
+    },
+    "L": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_ledger.py",
+      "sha256": "5a9a50ba45c77d418c7e196d2dc026ed2bf85978295a3caba770d91e0204970c"
+    },
+    "J": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/reasoning-services-refining-iteratively-users-andre/outputs/SPEC.md",
+      "sha256": "8662f9b30e74a2d19a8af2a3181d6d97b0b73f04648fca9fc182a8731bf25f45"
+    },
+    "P": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/RELIABILITY-CHALLENGE-CASE.md",
+      "sha256": "c537e835ef700b73f83452cff960eb75b2a9ad4d502cd7d956704baee08b0d06"
+    },
+    "A": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "sha256": "008bcb7ddf5087b6838f420ea004a154b05f1db4918dd070e8733234488b05b7"
+    },
+    "r1": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reviewed-target-r1.md",
+      "sha256": "30812bb9ae9e035c837f48245d832a8ff53b7e87c845aaabc0d4a88259976d65"
+    },
+    "target": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REUSE-ASSESSMENT.md",
+      "sha256": "74839321dd9aeda4b3dc5ddb56a941e4198c18de529e5e701b8637dc08e870cb"
+    },
+    "recon": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REVIEW-RECONCILIATION.md",
+      "sha256": "c9c1bd3db77905001203939a202dfed3b0e6e6d84adba672a0d5696fc63c08f0"
+    },
+    "recheck": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-RECHECK-FINDINGS.md",
+      "sha256": "824a3552f32e87ccd4a94f408ef1a9789b4210780153c148acec2b4db6a7b1de"
+    },
+    "receipt": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reconciliation-check.json",
+      "sha256": "c324aa5a5ef3aeb36dd2bfd4b08eff97395b739d45daf09124f2c61311ac4500"
+    },
+    "routing": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-SKILL-ROUTING.md",
+      "sha256": "878489bcf56c781a6d85ec4c1cf7a20832aec381d542c36a10871ad2023ac643"
+    },
+    "saved_search": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-review-source-record.json",
+      "sha256": "f1a57d72ff51e3884cab5e25dd5dc02e2f7976bdc65318ad695b1c7a5956252f"
+    }
+  },
+  "literal_excerpt_checks": [
+    {
+      "finding": "N1",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md",
+      "section_or_function": "Earlier blueprint instruction",
+      "literal_source_excerpt": "if I'm talking to Claude, then something needs to trigger the mechanism to get Codex on board to do its supervisor job.",
+      "confirmed": true
+    },
+    {
+      "finding": "N1",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/HARNESS-MAP.md",
+      "section_or_function": "How the responsibilities fit",
+      "literal_source_excerpt": "Claude-session trigger REQUIRED",
+      "confirmed": true
+    },
+    {
+      "finding": "N2",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "section_or_function": "Settled client answers / Takeover trigger",
+      "literal_source_excerpt": "as soon as the agent repeats the same error after receiving a clear, checked correction, the supervisor/reviewer takes over.",
+      "confirmed": true
+    },
+    {
+      "finding": "N3",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "section_or_function": "Settled client answers / Coverage and cadence",
+      "literal_source_excerpt": "Before each work chunk, before consequential actions, after results, and before completion",
+      "confirmed": true
+    },
+    {
+      "finding": "N4",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "section_or_function": "Required operating contract / Direct client communication",
+      "literal_source_excerpt": "Deliver interventions and questions directly and auditably in a separate supervisor chat, without worker selection or paraphrase.",
+      "confirmed": true
+    },
+    {
+      "finding": "N5",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "section_or_function": "Monitoring coverage inherited from the main specification",
+      "literal_source_excerpt": "All applicable obligations in [M], “Required behavior and acceptance,” are incorporated; the shorter rules above do not waive any row. At the agreed checkpoints, monitor the following, with negative cases and correct controls appropriate to the actual task. This is required coverage, not completed proof. Source: [M], that section. ˢʳᶜ",
+      "confirmed": true
+    },
+    {
+      "finding": "N5",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "section_or_function": "Required behavior and acceptance",
+      "literal_source_excerpt": "Every row is a requirement.",
+      "confirmed": true
+    },
+    {
+      "finding": "N6",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "section_or_function": "Objective and scope",
+      "literal_source_excerpt": "Codex must exemplify the same requirements throughout this effort.",
+      "confirmed": true
+    },
+    {
+      "finding": "N6",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "section_or_function": "Required operating contract / Supervisor accountability",
+      "literal_source_excerpt": "It cannot exempt itself",
+      "confirmed": true
+    },
+    {
+      "finding": "N7",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md",
+      "section_or_function": "Restricted toolset may pass MVP",
+      "literal_source_excerpt": "This does not waive the fixed Claude/Codex roles, required Jury path or goal-substitution containment within supported work.",
+      "confirmed": true
+    },
+    {
+      "finding": "N8",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md",
+      "section_or_function": "Next boundary",
+      "literal_source_excerpt": "agents must consider researched reuse, adaptation, composition and custom construction when no ready-made package fits.",
+      "confirmed": true
+    },
+    {
+      "finding": "N9",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md",
+      "section_or_function": "Earlier blueprint instruction",
+      "literal_source_excerpt": "I do not want to have overpowered resources being utilized for underpowered tasks, and vice versa.",
+      "confirmed": true
+    },
+    {
+      "finding": "N9",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md",
+      "section_or_function": "Estimation research correction",
+      "literal_source_excerpt": "per-partition points remain required.",
+      "confirmed": true
+    },
+    {
+      "finding": "N9",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md",
+      "section_or_function": "Protocol completeness and expertise audit",
+      "literal_source_excerpt": "There should not be a route that fails because we neglected to create an error boundary of some sort.",
+      "confirmed": true
+    },
+    {
+      "finding": "N9",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-ECOSYSTEM-REQUIREMENTS.md",
+      "section_or_function": "Authority and current stage / Requirement coverage",
+      "literal_source_excerpt": "I don't have to constantly monitor the output of work from agents",
+      "confirmed": true
+    },
+    {
+      "finding": "N9",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-ECOSYSTEM-REQUIREMENTS.md",
+      "section_or_function": "Authority and current stage / Requirement coverage",
+      "literal_source_excerpt": "distinguish root causes from symptoms and unsupported causal stories.",
+      "confirmed": true
+    },
+    {
+      "finding": "N9",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-ECOSYSTEM-REQUIREMENTS.md",
+      "section_or_function": "Authority and current stage / Requirement coverage",
+      "literal_source_excerpt": "Translate verified lessons into preventive planning/execution mechanisms and contingency plans",
+      "confirmed": true
+    },
+    {
+      "finding": "N9",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-ECOSYSTEM-REQUIREMENTS.md",
+      "section_or_function": "Authority and current stage / Requirement coverage",
+      "literal_source_excerpt": "evaluate declining recurring defects, faster remedy and less preventable review rework while preserving quality.",
+      "confirmed": true
+    },
+    {
+      "finding": "N10",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REVIEW-RECONCILIATION.md",
+      "section_or_function": "F2",
+      "literal_source_excerpt": "The target now requires a check-by-check role/evidence mapping",
+      "confirmed": true
+    },
+    {
+      "finding": "N11",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reviewed-target-r1.md",
+      "section_or_function": "Existing pieces",
+      "literal_source_excerpt": "It does not execute the supplied command.",
+      "confirmed": true
+    },
+    {
+      "finding": "N11",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reviewed-target-r1.md",
+      "section_or_function": "Existing pieces",
+      "literal_source_excerpt": "Do not elevate metadata validation into operational proof.",
+      "confirmed": true
+    },
+    {
+      "finding": "N11",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/workflow.js",
+      "section_or_function": "didRun",
+      "literal_source_excerpt": "const didRun = (o) => isObj(o) && o.ran !== false && typeof o.exitCode === 'number';",
+      "confirmed": true
+    },
+    {
+      "finding": "N11",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/workflow.js",
+      "section_or_function": "startRoundCheck",
+      "literal_source_excerpt": "call(runPrompt(A.check), mk('jx-runner', 'check:r' + round, 'Find', RUNNER))",
+      "confirmed": true
+    },
+    {
+      "finding": "N11",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/workflow.js",
+      "section_or_function": "runPrompt",
+      "literal_source_excerpt": "const runPrompt = (cmd) => 'Run this one exact command once and return whether it ran, its exit code and the first 2000 characters of output:\\n' + cmd;",
+      "confirmed": true
+    },
+    {
+      "finding": "N12",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/CODEX-REVIEW-INSTRUCTIONS.md",
+      "section_or_function": "Codex operations and current limits",
+      "literal_source_excerpt": "do not invent a native Workflow call, a Claude persona loader or a watcher receipt.",
+      "confirmed": true
+    },
+    {
+      "finding": "N12",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_ledger.py",
+      "section_or_function": "review_trace_gap",
+      "literal_source_excerpt": "str(r.get(\"agent_type\", \"\")).startswith(\"jx-\")",
+      "confirmed": true
+    },
+    {
+      "finding": "N13",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reviewed-target-r1.md",
+      "section_or_function": "Existing pieces",
+      "literal_source_excerpt": "a fingerprint does not establish test execution or meaningful correctness.",
+      "confirmed": true
+    },
+    {
+      "finding": "N14",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-review-source-record.json",
+      "section_or_function": "bounded_jury_name_search",
+      "literal_source_excerpt": "No match in these four source files; not proof of no equivalent implementation elsewhere.",
+      "confirmed": true
+    },
+    {
+      "finding": "N15",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REUSE-ASSESSMENT.md",
+      "section_or_function": "Header",
+      "literal_source_excerpt": "this revision's administrative change record",
+      "confirmed": true
+    },
+    {
+      "finding": "N15",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REUSE-ASSESSMENT.md",
+      "section_or_function": "Frontier",
+      "literal_source_excerpt": "skill-routing checkpoint",
+      "confirmed": true
+    },
+    {
+      "finding": "N16",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "section_or_function": "Objective and scope",
+      "literal_source_excerpt": "Coverage is every Claude Code task, including terminal/editor use.",
+      "confirmed": true
+    },
+    {
+      "finding": "N16",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/RELIABILITY-CHALLENGE-CASE.md",
+      "section_or_function": "Later client clarification",
+      "literal_source_excerpt": "Preserve this case's earlier scope as history",
+      "confirmed": true
+    },
+    {
+      "finding": "N16",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-RECHECK-FINDINGS.md",
+      "section_or_function": "Answered by Jackson",
+      "literal_source_excerpt": "Every Claude Code task",
+      "confirmed": true
+    },
+    {
+      "finding": "N17",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/bat_train.py",
+      "section_or_function": "check_clean_review",
+      "literal_source_excerpt": "CLEAN built result is not a repair review; run a fresh review",
+      "confirmed": true
+    },
+    {
+      "finding": "N17",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/bat_train.py",
+      "section_or_function": "after_review",
+      "literal_source_excerpt": "if verdict == \"CLEAN\":\n        check_clean_review(res)",
+      "confirmed": true
+    },
+    {
+      "finding": "N18",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reviewed-target-r1.md",
+      "section_or_function": "Pre-mortem and review frontier",
+      "literal_source_excerpt": "The research skill's delegated-research step has not been completed for this note.",
+      "confirmed": true
+    },
+    {
+      "finding": "N19",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "section_or_function": "Helpers run on Sonnet or Haiku",
+      "literal_source_excerpt": "Use Sonnet or Haiku only.",
+      "confirmed": true
+    },
+    {
+      "finding": "N19",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "section_or_function": "Plans pass review in three rounds at most",
+      "literal_source_excerpt": "never review a plan or any work with reviewers launched by hand.",
+      "confirmed": true
+    },
+    {
+      "finding": "N20",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-ECOSYSTEM-REQUIREMENTS.md",
+      "section_or_function": "Initial cross-owner reconciliation",
+      "literal_source_excerpt": "The checker can be substituted for what I'm currently created via the supervisor",
+      "confirmed": true
+    },
+    {
+      "finding": "N21",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "section_or_function": "Settled client answers",
+      "literal_source_excerpt": "Order-swapped evaluation — confirmed 2026-11-11",
+      "confirmed": true
+    },
+    {
+      "finding": "N21",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "section_or_function": "Settled client answers",
+      "literal_source_excerpt": "Supervisor change comparison — confirmed 2026-11-11",
+      "confirmed": true
+    },
+    {
+      "finding": "N21",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "section_or_function": "Settled client answers",
+      "literal_source_excerpt": "History-length evaluation — confirmed 2026-11-11",
+      "confirmed": true
+    },
+    {
+      "finding": "N22",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-RECHECK-FINDINGS.md",
+      "section_or_function": "Header",
+      "literal_source_excerpt": "Supplementary correction re-review, 2026-11-13",
+      "confirmed": true
+    },
+    {
+      "finding": "N22",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REUSE-ASSESSMENT.md",
+      "section_or_function": "Header",
+      "literal_source_excerpt": "This corrected revision has not received independent re-review.",
+      "confirmed": true
+    },
+    {
+      "finding": "N23",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REVIEW-RECONCILIATION.md",
+      "section_or_function": "Result and next boundary",
+      "literal_source_excerpt": "No product code, hook, review gate or settings were repaired or removed.",
+      "confirmed": true
+    },
+    {
+      "finding": "N23",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reconciliation-check.json",
+      "section_or_function": "checks",
+      "literal_source_excerpt": "\"source_identity:train_ledger.py\": true",
+      "confirmed": true
+    },
+    {
+      "finding": "N24",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md",
+      "section_or_function": "Full file",
+      "literal_source_excerpt": "## Exact client instruction and historical refinements",
+      "confirmed": true
+    }
+  ],
+  "original_reviewer_search_result": [
+    {
+      "source": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/c20ffbe9-bd17-422e-9ce8-55b3b9544e62.jsonl",
+      "uuid": "72905d9b-1642-4008-882e-2928ec721fd1",
+      "timestamp": "2026-11-13T22:46:48.058Z",
+      "content": "exit-of-search done; files scanned:\n     260",
+      "tool_use_id": "toolu_01TFsjYiGQwpUwMnC9ms48mW"
+    }
+  ],
+  "quote_limit": "Literal excerpts are verified against the named local sources; they do not certify the underlying historical requirements or runtime behavior. Finding typography is not substituted for the exact source text retained here.",
+  "full_read_records": [
+    "MVP-PEER-RECHECK-FINDINGS.md",
+    "MVP-REUSE-ASSESSMENT.md",
+    "MVP-REVIEW-RECONCILIATION.md",
+    "BLUEPRINT-NOTES.md"
+  ],
+  "scope": "Text/source correction only; no product code imported or executed, no tests, models or services launched.",
+  "after_file_identities": [
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REUSE-ASSESSMENT.md",
+      "sha256": "6c68de2b535c718f03b5f646a31b72eb1c83fbba88931a501526d09be4816fe1"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reuse-assessment.md",
+      "sha256": "6c68de2b535c718f03b5f646a31b72eb1c83fbba88931a501526d09be4816fe1"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REVIEW-RECONCILIATION.md",
+      "sha256": "ea5a9ee0afc0f72d36801f420524956e266fe28b12c29213c8159268de33570a"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-review-reconciliation.md",
+      "sha256": "ea5a9ee0afc0f72d36801f420524956e266fe28b12c29213c8159268de33570a"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-N1-N24-REREVIEW-REQUEST.md",
+      "sha256": "72c2ca7a8810776fb8b730e3fe0fec63597562f1ee6026449ddab5c1b560d72f"
+    }
+  ],
+  "export_identity_checks": {
+    "assessment_equal": true,
+    "reconciliation_equal": true
+  },
+  "findings_input_unchanged": true,
+  "source_identity_rechecks": [
+    {
+      "key": "O",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md",
+      "unchanged": true
+    },
+    {
+      "key": "E",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-ECOSYSTEM-REQUIREMENTS.md",
+      "unchanged": true
+    },
+    {
+      "key": "H",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/HARNESS-MAP.md",
+      "unchanged": true
+    },
+    {
+      "key": "R",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "unchanged": true
+    },
+    {
+      "key": "S",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "unchanged": true
+    },
+    {
+      "key": "V",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/CODEX-REVIEW-INSTRUCTIONS.md",
+      "unchanged": true
+    },
+    {
+      "key": "W",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/workflow.js",
+      "unchanged": true
+    },
+    {
+      "key": "T",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/bat_train.py",
+      "unchanged": true
+    },
+    {
+      "key": "L",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_ledger.py",
+      "unchanged": true
+    },
+    {
+      "key": "J",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/reasoning-services-refining-iteratively-users-andre/outputs/SPEC.md",
+      "unchanged": true
+    },
+    {
+      "key": "P",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/RELIABILITY-CHALLENGE-CASE.md",
+      "unchanged": true
+    },
+    {
+      "key": "A",
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "unchanged": true
+    },
+    {
+      "key": "r1",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reviewed-target-r1.md",
+      "unchanged": true
+    },
+    {
+      "key": "target",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REUSE-ASSESSMENT.md",
+      "unchanged": false
+    },
+    {
+      "key": "recon",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REVIEW-RECONCILIATION.md",
+      "unchanged": false
+    },
+    {
+      "key": "recheck",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-RECHECK-FINDINGS.md",
+      "unchanged": true
+    },
+    {
+      "key": "receipt",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reconciliation-check.json",
+      "unchanged": true
+    },
+    {
+      "key": "routing",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-SKILL-ROUTING.md",
+      "unchanged": true
+    },
+    {
+      "key": "saved_search",
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-review-source-record.json",
+      "unchanged": true
+    }
+  ],
+  "documentary_diff": {
+    "assessment": "--- before-assessment\n+++ after-assessment\n@@ -1,37 +1,42 @@\n # Battery MVP — bounded reuse assessment\n \n-Status: author correction after the client-accepted supplementary challenge, 2026-11-13. This corrected revision has not received independent re-review. It is not an approved MVP, implementation plan, folder choice or Sound claim. The original reviewed target and returned findings are retained separately. ˢʳᶜ Sources: `work/battery-mvp-reviewed-target-r1.md`, `work/battery-mvp-returned-findings-r1.md`, `work/battery-mvp-review-source-record.json` and `work/battery-mvp-challenge-route.json` in the source workspace.\n+Status: author correction of N1–N24, 2026-11-13. The preceding corrected revision received the supplementary correction re-review recorded in `/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-RECHECK-FINDINGS.md`; this new N1–N24 correction still requires independent re-review. It is not an approved MVP, implementation plan, folder choice or Sound claim. Original review inputs remain retained separately. ˢʳᶜ Sources: named recheck findings; `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-n1-n24-evidence.json` and the retained original review records.\n \n-Current user direction permits the MVP/reuse assessment. This revision changes research records only. ˢʳᶜ Sources: retained native user messages in `work/battery-mvp-current-user-record.json` and this revision's administrative change record.\n+Current user direction permits documentary corrections and an independent re-review request, with code, hooks, settings, Git, tests, models and services held. The exact current instruction and before/after document identities are retained in `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-n1-n24-evidence.json`; the prior administrative receipt is `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reconciliation-check.json`. ˢʳᶜ These are documentary records, not a complete audit of unrelated filesystem changes.\n+\n+In this note, `work/` and `outputs/BATTERY-SKILL-ROUTING.md` resolve under `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/`.\n \n ## Authority and source keys\n \n Existing owners retain their requirements. This note does not become another Battery specification. ˢʳᶜ Sources: E, O and H below.\n \n - E: `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-ECOSYSTEM-REQUIREMENTS.md`, complete read; E01–E15 are the ecosystem capture, not approved mechanisms.\n-- O: `/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md`, exact restricted-toolset, Jury-path, fixed-role and desktop-surface sections read.\n+- O: `/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md`, read in full for this correction, including Earlier blueprint instruction, Estimation research correction, Next boundary and Protocol completeness and expertise audit. Its earlier desktop-use account does not override Jackson's later N16 answer below.\n - H: `/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/HARNESS-MAP.md`, complete read; owner assignments and proof gaps.\n - C: `/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/COMPOSITION-COMPARISON.md`, complete read; framework compositions remain unselected and unmeasured.\n - R: `/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md`, complete read; actual-outcome, current-evidence, containment, correct-work, sibling-fault and authority obligations.\n-- S: `/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md`, Required operating contract and Monitoring coverage read; current activity/approval status is not inferred from these requirement sections.\n+- S: `/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md`, Settled client answers, Required operating contract and Monitoring coverage read; current activity/approval status is not inferred from these requirement sections.\n - J: `/Users/andre.richardson/Documents/Codex/2026-11-11/reasoning-services-refining-iteratively-users-andre/outputs/SPEC.md`, Confirmed handoff-readiness criterion and section inventory read; Jury-wide history is not fully audited here.\n - P: `/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/RELIABILITY-CHALLENGE-CASE.md` and `FIRST-PROBE-RESULTS.md`, complete reads; their reported historical experiments were not rerun here.\n - T: `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/`; function names below identify directly inspected source, without line-number pointers.\n - F: `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-finder.md`, complete read; declared hooks are not proof of effective running configuration.\n-- V: `/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/CODEX-REVIEW-INSTRUCTIONS.md`, Correct within scope and independently recheck / Use bounded later rounds / Obtain the required outside review / Revalidate evidence sections read. This records an outside-review obligation; its current implementation is not certified here.\n-- W: `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/workflow.js`, selected `fixMode`, `finish` and `main` source plus skill/input documentation read; this is not a complete runner audit.\n+- V: `/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/CODEX-REVIEW-INSTRUCTIONS.md`, Correct within scope and independently recheck / Use bounded later rounds / Obtain the required outside review / Revalidate evidence / Codex operations and current limits sections read. This draft records an outside-review obligation and unresolved native-operation prerequisites; its implementation is not certified here.\n+- W: `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-audit-tree-shake/workflow.js`, selected `fixMode`, `finish`, `main`, `runPrompt`, `startRoundCheck`, `noteRoundCheck` and `didRun` source plus skill/input documentation read; this is not a complete runner audit.\n+- U: `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-n1-n24-evidence.json`, exact current user instruction, source excerpts and documentary identities; also see the recheck findings, Answered by Jackson.\n \n Selected direct source excerpts and identities are retained in `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-review-source-record.json`; the original packet retains its embedded sources. This bounded record does not certify every linked document or caller. ˢʳᶜ Sources: saved source record and fixed peer-challenge packet.\n \n ## Fixed scope that a smaller release must preserve\n \n-- Both Claude and Codex are required; Claude orchestrates and Codex supervises/reviews. No duplicate routine checker is selected. ˢʳᶜ Sources: O, Fixed role assignment; H.\n-- A Codex-authored correction or takeover contribution requires eligible independent re-review; Codex cannot clear its own contribution. The actual alternate reviewer route and its proof remain to be established. ˢʳᶜ Sources: H, Latest fixed assignment; S, Independent challenge / Interventions and correction.\n+- Both Claude and Codex are required; Claude orchestrates and Codex supervises/reviews. A Claude session must trigger the mechanism that brings Codex into supervision; attachment and ongoing coverage need actual proof. Codex must follow the same requirements and cannot exempt itself. Jackson's exact checker direction is: “The checker can be substituted for what I'm currently created via the supervisor”. ˢʳᶜ Sources: O, Fixed role assignment / Earlier blueprint instruction; H, How the responsibilities fit; R, Objective and scope; S, Supervisor accountability; E, Initial cross-owner reconciliation.\n+- As soon as the agent repeats the same error after receiving a clear, checked correction, the supervisor/reviewer takes over within approved scope. A Codex-authored correction or takeover contribution requires eligible independent re-review; Codex cannot clear its own contribution. The actual alternate reviewer route and its proof remain to be established. ˢʳᶜ Sources: H, Latest fixed assignment; S, Settled client answers / Takeover trigger and Interventions and correction.\n - MVP must demonstrate Jury escalation, its decision and return to valid work. Building in stages does not permit early MVP acceptance without that path. ˢʳᶜ Source: O, Jury path required for MVP.\n-- A restricted supported toolset is permitted, provided unsupported routes are actually withheld, affected work is disclosed and supported work usefully completes. The particular tool list and enforcement remain unselected/unproved in that record. ˢʳᶜ Source: O, Restricted toolset may pass MVP.\n-- Current Claude use is desktop Code; future Squire integration and likely CLI transport are recorded separately. Terminal-only evidence cannot simply be credited to desktop. ˢʳᶜ Sources: O, Current desktop use and future Squire direction; P.\n-- Preventing substituted goals must be paired with useful correct work, current evidence and legitimate correction/reporting. A connected supervisor or stored task state alone is insufficient. ˢʳᶜ Sources: R, Required behavior and acceptance; P.\n+- A restricted supported toolset is permitted, provided unsupported routes are actually withheld, affected work is disclosed and supported work usefully completes. The particular tool list and enforcement remain unselected/unproved in that record. This does not waive the fixed Claude/Codex roles, required Jury path or goal-substitution containment within supported work. ˢʳᶜ Source: O, Restricted toolset may pass MVP.\n+- MVP coverage is Jackson's settled answer: “Every Claude Code task”, covering desktop and terminal/editor. Desktop proof does not count as terminal/editor proof, and terminal/editor proof does not count as desktop proof. Druid, Squire and Gallant are future scope only and are outside current MVP work. ˢʳᶜ Sources: U, current instruction; recheck findings, Answered by Jackson; R, Objective and scope. This later answer governs coverage; O's earlier desktop-use account remains historical context.\n+- Preventing substituted goals must be paired with useful correct work, current evidence and legitimate correction/reporting. S item 9 requires: “Deliver interventions and questions directly and auditably in a separate supervisor chat, without worker selection or paraphrase.” A connected supervisor or stored task state alone is insufficient. ˢʳᶜ Sources: R, Required behavior and acceptance; S, Direct client communication; P.\n - Learning, live drift recovery and successor continuity belong to the ecosystem goal. An automatic policy-changing mechanism has not been approved by the requirements capture. ˢʳᶜ Source: E, E08–E09 and E14–E15; Authority and current stage.\n+- All rows of R, Required behavior and acceptance, apply to MVP supervision; this shorter list waives none of them. They include stopping for unresolved intent/authority, source-backed research, applicable skills, defect and sibling-fault handling, current-result evidence, valid completion and refinement before presentation. ˢʳᶜ Sources: R, Required behavior and acceptance; S, Monitoring coverage inherited from the main specification.\n+- This assessment must consider researched reuse, adaptation, composition and custom construction when no ready-made package fits. No folder-table cell is preferred by that requirement alone. ˢʳᶜ Source: O, Next boundary; its implementation choices remain unselected.\n \n ## Existing pieces: observed value and reuse obligations\n \n@@ -39,13 +44,13 @@\n \n | Piece / inspected source | Source-level observation | Obligation before reuse |\n |---|---|---|\n-| `T/bat_train.py → fingerprint` | Reads file bytes, includes names relative to the declared root and rejects a resolved file outside it. It hashes zero-delimited name/content sequences. ˢʳᶜ | Preserve current callers' file-list identity. Before generalizing to arbitrary file sets, examine ambiguous framing identified in finding 9; no approval bypass is demonstrated. A format change would also require historical-evidence compatibility decisions. |\n-| Router `after_review`, `record_review`, `write_review_row`; ledger `result_files_gap`, `cmd_approve`, `approval_gap`, `fingerprint_now_gap`, `approval_trace_gap` | Router records fingerprints/result-file hashes; ledger reopens results. Approval compares the supplied fingerprint to the review fingerprint and recomputes current file bytes using the stored root/files. `record_review` routes CLEAN to Copilot. ˢʳᶜ | Preserve the current-byte recheck. Map internal judgment, helper support and outside review to the accepted Codex role without assuming that all are duplicates. V still requires outside Copilot review; no gate is dropped by this assessment. |\n-| Router `check_clean_review`; W `fixMode`, `finish`, `main` | Built results require correction-enabled review (`fix: true`) and successful reported command execution. Writing results skip this command-evidence predicate. In the producer, `fix` is the chosen review mode; a first round with no findings/changes can return CLEAN. ˢʳᶜ | Define and verify evidence appropriate to each work kind and trusted producer. The writing predicate is not the whole review. Do not infer that newly written code cannot pass merely because correction mode is required. |\n-| Ledger `review_trace_gap`, `copilot_trace_gap`, `trace_gap` | Approval recognizes `wf_*`/journal/helper files and the Copilot result/output/log layout. ˢʳᶜ | Determine the actual supported review route and its record producer. Removing layout checks without replacement would remove existing protections. |\n+| `T/bat_train.py → fingerprint` | Reads file bytes, includes names relative to the declared root and rejects a resolved file outside it. It hashes zero-delimited name/content sequences. A fingerprint does not establish test execution or meaningful correctness. ˢʳᶜ | Preserve current callers' file-list identity. Before generalizing to arbitrary file sets, examine ambiguous framing identified in finding 9; no approval bypass is demonstrated. A format change would also require historical-evidence compatibility decisions. |\n+| Router `after_review`, `record_review`, `write_review_row`; ledger `result_files_gap`, `cmd_approve`, `approval_gap`, `fingerprint_now_gap`, `approval_trace_gap` | Router records fingerprints/result-file hashes; ledger reopens results. Approval compares the supplied fingerprint to the review fingerprint and recomputes current file bytes using the stored root/files. `record_review` routes CLEAN to Copilot. The gate's legacy workflow/`jx-*` watcher trace requirement has no demonstrated authentic producer in V's documented Codex-native route; V forbids inventing such a receipt. ˢʳᶜ | Preserve the current-byte recheck. A Codex-route trace design and compatibility proof are required before reuse; no rejection/bypass was reproduced here. Map internal judgment, helper support and outside review to the accepted Codex role; that mapping is not completed here. V still requires outside Copilot review; no gate is dropped. |\n+| Router `check_clean_review`; W `fixMode`, `finish`, `main`, `runPrompt`, `startRoundCheck`, `didRun` | CLEAN built results require correction-enabled review (`fix: true`) and successful reported command execution. Writing results skip this command-evidence predicate. `check_clean_review` does not execute the supplied command. W delegates it to `jx-runner` and interprets the returned report through `didRun` (`o.ran !== false` and numeric `exitCode`); W's `finish` builds reported check metadata. `fix` is the chosen review mode; a first round with no findings/changes can return CLEAN. ˢʳᶜ | Define and verify evidence appropriate to each work kind and trusted producer. Do not elevate metadata validation into operational proof. The writing predicate is not the whole review. Do not infer that newly written code cannot pass merely because correction mode is required. |\n+| Ledger `review_trace_gap`, `copilot_trace_gap`, `trace_gap` | Approval recognizes `wf_*`/journal/helper files, a matching `jx-*` watcher identity and the Copilot result/output/log layout. V's documented Codex-native route forbids inventing a native Workflow call, Claude persona loader or watcher receipt. ˢʳᶜ | Resolve this legacy-trace/Codex-route compatibility conflict through an authentic Codex-route trace design and proof before reuse. Removing layout checks without replacement would remove protections; fabricated legacy receipts cannot close the gap. No runtime rejection was demonstrated. |\n | Ledger `waiting_for_jackson`, `piece_sent_row`, `closed_while_stalled`; router `watcher_warning_line` | Waiting state recognizes wording in `next`; warning counting consumes formatted ledger lines. ˢʳᶜ | Inventory all producers/readers before changing representation or wording. No wording-change failure was reproduced here. |\n-| Jury escalation and return | The inspected router/ledger/watcher/finder have no Jury-named path; J's status and Technical sections still describe planning and missing implementation commands. This does not prove that no equivalent mechanism exists elsewhere. ˢʳᶜ | Establish the Jury owner's actual integration contract and reusable mechanism. Jury-pending work needs distinct handling; the existing Jackson-wording predicate alone does not establish it. No new waiting-state design is selected. |\n-| F tool declaration; watcher `allowed_roots` / `locked_places` | Finder declares `Read, Grep, Glob`; watcher separately checks selected events and paths with documented gaps. Finder has no declared write tool. ˢʳᶜ | Assess tool availability restrictions and watcher guards separately. Prove withheld-tool refusal and permitted useful work in desktop Code; a read-only finder definition does not demonstrate write containment. |\n+| Jury escalation and return | The author's saved four-file search found no Jury-named path. The original reviewer's link-following tools/agents/skills search reported 260 file paths and printed no Jury match, but suppressed errors; it is broader historical search evidence, not an exhaustive absence proof. J's status and Technical sections still describe planning and missing commands. ˢʳᶜ Sources: `work/battery-mvp-review-source-record.json`; U's retained original search output. | Establish the Jury owner's actual integration contract and reusable mechanism. Jury-pending work needs distinct handling; the existing Jackson-wording predicate alone does not establish it. No new waiting-state design is selected. |\n+| F tool declaration; watcher `allowed_roots` / `locked_places` | Finder declares `Read, Grep, Glob`; watcher separately checks selected events and paths with documented gaps. Finder has no declared write tool. ˢʳᶜ | Assess tool availability restrictions and watcher guards separately. Prove withheld-tool refusal and permitted useful work on desktop and terminal/editor separately under fixed scope row 5; a read-only finder definition does not demonstrate write containment. |\n | Ledger `cmd_new_run`, `window_gap`, `piece_return_gap`; router `check_job_root`, `earlier_row`, `check_replan_approved` | Job linkage is optional at run creation; same-piece live runs are refused when linked. Replan/replay predicates inspect one run ID; piece-return counting concerns `work-complete` refusals. ˢʳᶜ | Trace unresolved requirement/task identity across standalone, closed/restarted and renamed runs. Preserve the existing live-piece guard; distinguish legitimate new work from an attempt to reset an unresolved requirement. No bypass was reproduced. |\n | Watcher `process`, `allowed_roots`, `locked_places` | Source dispatches selected hook events, handles exempt handback tools, stores per-helper state, and constructs allowed/protected paths. Its documentation states Bash/path and silent-stall limits. ˢʳᶜ | Prove effective installation and relevant action coverage in the actual host; do not claim all-action containment from these hooks. |\n | F; watcher `workspace_root`, `default_ledger`, `append_ledger`, `default_state_dir`; outside checker path definitions | F points hooks to the current Battery location. Watcher derives its workspace using `abspath` and four parent ascents. Ledger has an absolute default with `TRAIN_LEDGER` override; watcher also uses that override. Copilot derives paths from a `resolve()`-based location. ˢʳᶜ | Check destination depth, symlink entry, effective overrides, protected paths and all record consumers together. Relocation does not always split paths; agreement has not been demonstrated for a chosen destination. |\n@@ -58,12 +63,14 @@\n \n | Ecosystem requirements | Candidate minimum behavior | Evidence still needed |\n |---|---|---|\n-| E01, E05, E07, E09 | An indexed task record carries the original request, criteria, permissions, required reads, current stage, dependencies and next permitted action. | Applicable owner record format, authority binding and real completion/rejection evidence. |\n-| E02, E03, E04, E12 | Evaluate observed failures and reusable pieces against the complete intended workflow; retain dependency effects, counterevidence and independent challenge. | Native reasoning-service analysis and permitted peer challenge; no framework/folder winner follows from this note. |\n-| E06, E10, E11 | Claude partitions/delegates with applicable skills and permitted resources; Codex supervises/reviews; Codex-authored corrections receive independent re-review; Jury escalation returns to valid work; unsupported routes are withheld while valid work completes. | Supported tool manifest, alternate reviewer route, native observation/hold/report/return contract, Jury integration, routing decisions and useful-work proof. Point scale/resource formula remain open. |\n+| E01, E05, E07, E09 | An indexed task record carries the original request, criteria, permissions, required reads, current stage, dependencies and next permitted action. Required conditional/failure branches retain prerequisites, outputs, error handling and evidence for advancement, while reducing Jackson's need for constant monitoring. | Applicable owner record format, authority binding, explicit failure/unknown/report/resume paths and real completion/rejection evidence; no neglected error boundary may be hidden by the ordinary path. |\n+| E02, E03, E04, E12 | Evaluate observed failures and reusable pieces against the complete intended workflow; distinguish verified root causes from symptoms and unsupported causal accounts; retain dependency effects, counterevidence and independent challenge. | Source/observation support for causal claims; native reasoning-service analysis and permitted peer challenge; no framework/folder winner follows from this note. |\n+| E06, E10, E11 | Claude partitions/delegates with applicable skills; points are required for each partition, and permitted resources/effort must fit its work. A Claude-session trigger attaches Codex. Supervision checks before each work chunk, before consequential actions, after results and before completion. Codex-authored corrections receive independent re-review; Jury escalation returns to valid work; unsupported routes are withheld while valid work completes. | Per-partition estimate/basis and resource fit; only the scale/calibration, routing cutoff and allocation formula remain open. Supported tool manifest, authentic Codex trace, attachment/ongoing-coverage proof, alternate reviewer route, native hold/direct-report/return contract, Jury integration and useful-work proof across the required surfaces. |\n | E08, E09 | In-session drift, interruption, compaction and a successor recover the same current scope/permissions, reconcile actual effects and identify unfinished work. | Current-versus-stale evidence, unknown-effect recovery and missing-approval handling. J's confirmed criterion is an owner-specific precedent, not an automatic Battery-wide adopted test procedure. |\n | E13, E15 | Observe actual execution, independently assess results and perform approved local deployment/use with visible failure and recovery evidence. | Real host behavior and deployment/rollback contract; no runtime test or activation is authorized by this note. |\n-| E14, E15 | Record an incident, distinguish observation from suspected cause, verify correction, and retrieve the relevant lesson during later planning/execution. | Learning-change authority, lesson applicability/retirement and proof that subsequent work uses the lesson without weakening checks. No autonomous rule changes are proposed as already permitted. |\n+| E14, E15 | Record an incident, distinguish observation from suspected cause, verify correction, and use the relevant lesson in preventive planning/execution mechanisms and contingency plans. Evaluate declining recurring defects, faster remedy and less preventable review rework while preserving quality. | Learning-change authority, lesson applicability/retirement and proof that subsequent work uses the lesson without weakening checks; appropriate comparable outcome evidence, with no invented target. No autonomous rule changes are proposed as already permitted. |\n+\n+Accepted future supervisor-evaluation obligations also remain recorded: compare the same candidate decisions in A/B and B/A order with fixed evidence; compare proposed/current supervisor checks on identical correct/incorrect cases and disclose an unavailable baseline; compare shorter/longer histories with the same governing instructions/evidence and independently established outcomes. These are future evaluation requirements, not permission to execute tests/models, change recovery rules or double-review every live action. ˢʳᶜ Source: S, Settled client answers / Order-swapped evaluation / Supervisor change comparison / History-length evaluation.\n \n Development order remains proposed. The first ordinary completion path must be preceded by enough evidence that the intended host can enforce the required restriction and report trouble. P shows why stored or synthetic checks alone cannot settle that question. ⁱⁿᶠ Reason: full integrated host behavior remains unproved. Fix: define the smallest capability question and expected valid/invalid outcomes with the owners before any separately approved native experiment; do not start another general-purpose framework as a substitute.\n \n@@ -71,7 +78,7 @@\n \n These are alternatives under assessment, not a fair-reviewed client choice packet. No implementation size, timing or performance ranking has been established. ˢʳᶜ Sources: C's measurement limits and current read-only work.\n \n-Location and extent of behavior replacement are separate questions. Every row below is assessed on retained behavior, integration work, required proof and migration risk; no numeric score or client-owned weighting is invented. These are proposed comparison cases, not selected work. ⁱⁿᶠ Reason: destination and acceptable replacement scope remain unapproved. Fix: compare the same accepted behavior and failure cases before choosing either axis.\n+Location and extent of behavior replacement are separate questions. O's reuse/adapt/compose/custom-construction requirement governs this comparison; a ready-made package's absence does not decide a folder or force a rewrite. Every row below is assessed on retained behavior, integration work, required proof and migration risk; no numeric score or client-owned weighting is invented. These are proposed comparison cases, not selected work. ⁱⁿᶠ Reason: destination and acceptable replacement scope remain unapproved. Fix: compare the same accepted behavior and failure cases before choosing either axis.\n \n | Location / behavior change | What it retains / requires | Strongest case | Principal risk and guard |\n |---|---|---|---|\n@@ -91,10 +98,12 @@\n - Fails if source inspection becomes a runtime claim → guard by retaining separate source, historical-receipt and current-execution evidence. ⁱⁿᶠ Fix: require actual host proof at the later approved execution gate.\n - Fails if new documentation replaces useful completion → guard by making this note an input to one bounded decision, not another specification or accepted MVP. ⁱⁿᶠ Fix: use the note to close the scope/reuse decision and proceed through its actual phase gates.\n \n-The original target received a supplementary challenge from the reviewer Jackson accepted after disclosure of Opus and the route difference. The original Claude log contains his full acceptance message and later permission for follow-up reads; logged model fields identify `claude-opus-5-5`, medium effort. The original target and packet identities match the saved assembly record. This corrected revision has not received independent re-review. ˢʳᶜ Sources: `work/battery-mvp-review-source-record.json`, `work/battery-mvp-challenge-route.json` and `work/battery-mvp-review-reconciliation.md`.\n+The original target received the accepted supplementary challenge. The preceding corrected target then received the supplementary correction re-review in `/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-RECHECK-FINDINGS.md`, which produced N1–N24. This new correction addresses that finding set and still requires independent re-review; neither event supplies formal clearance. ˢʳᶜ Sources: named findings; `work/battery-mvp-review-source-record.json`, `work/battery-mvp-challenge-route.json` and `work/battery-mvp-n1-n24-evidence.json`.\n \n The current saved tool-name inventory exposes sequential-thinking but not the named decision-matrix/adversarial methods. No successful service call or service substitute is claimed. The accepted manual challenge does not waive the separate formal-review/native-service requirements. ˢʳᶜ Sources: `work/battery-mvp-current-user-record.json` and the bounded route record.\n \n-This remains coordinator source reconciliation plus the separately recorded manual challenge. It does not certify the research skill's delegated-research workflow, complete baseline-skill application, runtime behavior or formal review. Skill example limits are not adopted. ˢʳᶜ Sources: bounded source and route records; skill-routing checkpoint.\n+The research skill's delegated-research step has not been completed for this note. Coordinator source reconciliation and supplementary review do not certify that workflow, complete baseline-skill application, runtime behavior or formal review. Skill example limits are not adopted. ˢʳᶜ Sources: retained r1 note and `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/BATTERY-SKILL-ROUTING.md`, Current checkpoint.\n+\n+Later reviews must follow Battery AGENTS.md, Helpers run on Sonnet or Haiku / Plans pass review in three rounds at most, unless a specific applicable client-approved exception is recorded. The helper rule does not reopen Jackson's choice of a main-session model. ˢʳᶜ Source: `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md`, named rules.\n \n Next permitted work: verify this correction record, preserve the unresolved requirement/owner/host questions and obtain required correction re-review through the permitted route before claiming readiness. Further factual reconciliation remains allowed. Folder selection, accepted MVP DoDs, implementation, native trials and Sound remain held. ˢʳᶜ Sources: retained user/route records, H and S.\n",
+    "reconciliation": "--- before-reconciliation\n+++ after-reconciliation\n@@ -1,6 +1,6 @@\n # MVP challenge — source reconciliation\n \n-Status: author reconciliation and documentary correction, 2026-11-13. The corrected assessment has not received independent re-review. No MVP, folder/framework, implementation, runtime or Sound approval follows. ˢʳᶜ Sources: bounded route decision and original requirements/owner holds.\n+Status: author source reconciliation and N1–N24 documentary correction, 2026-11-13. The preceding corrected assessment received the supplementary recheck recorded in `/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-PEER-RECHECK-FINDINGS.md`; that recheck returned N1–N24. This new correction requires independent re-review. No MVP, folder/framework, implementation, runtime or Sound approval follows. ˢʳᶜ Sources: named recheck; current instruction and before/after records in `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-n1-n24-evidence.json`.\n \n ## Reviewed input, reviewer and authority\n \n@@ -19,11 +19,11 @@\n \n ### F2 — existing approval chain versus accepted roles\n \n-**Valid documentation gap; proposed gate deletion is not adopted.** `record_review` sends CLEAN to Copilot, and ledger trace checks recognize workflow helpers and Copilot records. The code does not itself establish the accepted Codex role. However, V still explicitly requires outside Copilot review; role count alone does not prove duplicated judgment or authorize dropping that gate. The target now requires a check-by-check role/evidence mapping and retains the outside obligation pending a resolved owner/client decision. ˢʳᶜ Sources: T functions; V, Obtain the required outside review; O, Fixed role assignment.\n+**Valid documentation gap; proposed gate deletion is not adopted.** `record_review` sends CLEAN to Copilot, and ledger trace checks recognize workflow helpers and Copilot records. The code does not itself establish the accepted Codex role. However, V still explicitly requires outside Copilot review; role count alone does not prove duplicated judgment or authorize dropping that gate. The target states the requirement to map internal judgment, helper support and outside review to the accepted roles; that check-by-check mapping has not been performed. The outside obligation remains pending a resolved owner/client decision. ˢʳᶜ Sources: T functions; V, Obtain the required outside review; O, Fixed role assignment.\n \n ### F3 — Jury integration and waiting state\n \n-**Valid and actionable missing integration coverage; absence/runtime conclusion qualified.** Added a Jury escalation/return row. Direct named-path search in the inspected router, ledger, watcher and finder found no Jury/council/escalation match; J describes planning and missing commands. That supports no identified reusable integration in this bounded inspection, not no implementation anywhere. `waiting_for_jackson` recognizes the Jackson phrase; `closed_while_stalled` only classifies a closed run with sufficient recorded quiet time and a configured limit. A Jury wait is therefore an unverified integration case, not an already reproduced stall. ˢʳᶜ Sources: direct bounded search; J status/Technical sections; T named predicates. Next: establish the owner contract and mechanism before selecting a waiting-state representation.\n+**Valid and actionable missing integration coverage; absence/runtime conclusion qualified.** Added a Jury escalation/return row. The author's saved router/ledger/watcher/finder search covers four files and found no Jury/council/escalation match. The original reviewer also searched tools/agents/skills with linked folders followed; its retained output reports 260 file paths and no printed Jury match. That command suppressed errors, so its larger scope is not an exhaustive absence proof. J describes planning and missing commands. `waiting_for_jackson` recognizes the Jackson phrase; `closed_while_stalled` only classifies a closed run with sufficient recorded quiet time and a configured limit. A Jury wait remains an unverified integration case, not an already reproduced stall. ˢʳᶜ Sources: `work/battery-mvp-review-source-record.json`, bounded_jury_name_search; original Claude tool result `toolu_01TFsjYiGQwpUwMnC9ms48mW`, retained in `work/battery-mvp-n1-n24-evidence.json`; J status/Technical sections; T named predicates. Next: establish the owner contract and mechanism before selecting a waiting-state representation.\n \n ### F4 — tool availability versus watcher guards\n \n@@ -39,7 +39,7 @@\n \n ### F7 — writing evidence and correction mode\n \n-**Valid predicate-scope clarification; two stronger claims rejected.** The writing branch skips this function's command-execution fields; other result/trace/review obligations still exist, so no evidence at all is too broad. `fix: true` denotes correction-enabled review in W, not proof that a defect had to be repaired. W's first round can finish CLEAN when no finding remains and no change was made. The target now requires work-kind-appropriate evidence and trusted producer checks without asserting that newly written code cannot pass. ˢʳᶜ Sources: T, `check_clean_review`, result/trace predicates; W, `fixMode`, `finish`, `main`; input documentation. No runner was executed.\n+**Valid predicate-scope clarification; two stronger claims rejected.** The writing branch skips this function's command-execution fields; other result/trace/review obligations still exist, so no evidence at all is too broad. CLEAN built results require `fix: true`, meaning correction-enabled review in W, not proof that a defect had to be repaired. W's first round can finish CLEAN when no finding remains and no change was made. The router predicate does not execute the supplied command; W delegates it to `jx-runner` and interprets its report through `didRun`, rather than independently establishing execution. The target now preserves that evidence limit and requires work-kind-appropriate evidence and trusted producer checks. ˢʳᶜ Sources: T, `check_clean_review`, result/trace predicates; W, `fixMode`, `finish`, `main`, `runPrompt`, `startRoundCheck`, `didRun`; input documentation. No runner was executed for this correction.\n \n ### F8 — separate location from replacement extent\n \n@@ -59,7 +59,46 @@\n \n ## Result and next boundary\n \n-The author has corrected the assessment's omissions and overbroad descriptions. No product code, hook, review gate or settings were repaired or removed. This is source reconciliation, not a runtime pass or independent re-review of the revised target. ˢʳᶜ Source: retained before/after research files and administrative change/check record.\n+The prior administrative receipt `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reconciliation-check.json` establishes only its listed document/source-file identity checks. It does not establish an audit of every hook, review gate or settings file. The N1–N24 before/after document record is `/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-n1-n24-evidence.json`. The preceding revision received supplementary correction re-review; the new corrections below require their own independent re-review. ˢʳᶜ Sources: named receipt, evidence record and recheck findings. This is documentary source reconciliation, not a runtime pass or clearance.\n+\n+## N1–N24 disposition table\n+\n+Here fixed means the author applied the requested documentary correction after checking its named source. It does not mean independently cleared. Literal supporting excerpts, before-texts and source identities are retained in `work/battery-mvp-n1-n24-evidence.json`; E/O/H/R/S/J/T/F/V/W/U are the assessment's source keys. ˢʳᶜ\n+\n+| Finding | Fixed / rejected | Evidence |\n+|---|---|---|\n+| N1 | Fixed — added the Claude-session trigger and attachment proof to fixed scope row 1 and E06/E10/E11. | O, Earlier blueprint instruction; H diagram, Claude-session trigger REQUIRED. ˢʳᶜ |\n+| N2 | Fixed — added the repeated-error takeover trigger to fixed scope row 2, retaining approved scope and independent re-review. | S, Settled client answers / Takeover trigger; Required operating contract item 8. ˢʳᶜ |\n+| N3 | Fixed — restored checks before work chunks/consequential actions, after results and before completion. | S, Settled client answers / Coverage and cadence; E06/E10/E11 candidate row. ˢʳᶜ |\n+| N4 | Fixed — fixed scope row 6 quotes direct, auditable, separate-chat delivery without worker selection/paraphrase. | S, Required operating contract item 9. ˢʳᶜ |\n+| N5 | Fixed — added incorporation of every R Required behavior and acceptance row, without a shorter-list waiver. | S, Monitoring coverage inherited from the main specification; R, Required behavior and acceptance. ˢʳᶜ |\n+| N6 | Fixed — fixed scope row 1 makes the same standards binding on Codex and forbids self-exemption. | R, Objective and scope; S, Required operating contract item 10. ˢʳᶜ |\n+| N7 | Fixed — appended the role/Jury/containment non-waiver sentence to fixed scope row 4. | O, Restricted toolset may pass MVP. ˢʳᶜ |\n+| N8 | Fixed — restored researched reuse/adaptation/composition/custom-construction as a governing assessment requirement and folder-table context. | O, Next boundary. ˢʳᶜ |\n+| N9 | Fixed — restored resource fit, required per-partition points, failure branches, reduced monitoring, causal distinction, upstream prevention and improvement measures. Only scales/formulas remain open. | O, Earlier blueprint instruction / Estimation research correction / Protocol completeness and expertise audit; E01/E02/E07/E14/E15. ˢʳᶜ |\n+| N10 | Fixed — F2 now distinguishes the required role/evidence mapping from a completed mapping. | Before-reconciliation F2; corrected assessment approval-chain obligation and corrected F2 text. ˢʳᶜ |\n+| N11 | Fixed — restored nonexecution/metadata limits and documented W's delegated runner report and didRun predicate. | r1 Existing pieces; T check_clean_review; W runPrompt, startRoundCheck, didRun, finish. ˢʳᶜ |\n+| N12 | Fixed — both approval/trace rows state the legacy watcher-trace versus documented Codex-native route conflict and require an authentic design/proof before reuse. | V, Codex operations and current limits; T review_trace_gap. No runtime rejection is claimed. ˢʳᶜ |\n+| N13 | Fixed — restored that a fingerprint establishes neither test execution nor meaningful correctness. | r1 Existing pieces, fingerprint row; T fingerprint only reads/frames/hashes bytes. ˢʳᶜ |\n+| N14 | Fixed — F3 and the Jury row now cite both the four-file author search and the historical 260-path reviewer search, retaining suppressed-error/absence limits. | Saved bounded search; original tool result toolu_01TFsjYiGQwpUwMnC9ms48mW, preserved in U. ˢʳᶜ |\n+| N15 | Fixed — replaced the two vague citations with exact receipt/routing paths and named checkpoint. | work/battery-mvp-reconciliation-check.json; outputs/BATTERY-SKILL-ROUTING.md, Current checkpoint; new evidence record. ˢʳᶜ |\n+| N16 | Fixed — fixed scope row 5 applies Every Claude Code task across desktop and terminal/editor, with separate proof. BLUEPRINT-NOTES update is listed below for its owner. | Current user instruction in U; recheck Answered by Jackson; R Objective and scope; O's earlier surface account retained as history. ˢʳᶜ |\n+| N17 | Fixed — limited the correction-mode/report predicate wording to CLEAN built results. | T after_review invokes check_clean_review under verdict == CLEAN; check_clean_review. ˢʳᶜ |\n+| N18 | Fixed — restored the explicit fact that the research skill's delegated-research step has not been completed for this note. | r1 Pre-mortem and review frontier; no completion is supplied by the current task. ˢʳᶜ |\n+| N19 | Fixed — named the applicable later-review helper/model and review-route rules, preserving specific client exceptions and Jackson's main-session model choice. | Battery AGENTS.md, Helpers run on Sonnet or Haiku / Plans pass review in three rounds at most. ˢʳᶜ |\n+| N20 | Fixed — fixed scope row 1 uses Jackson's exact checker/substitution answer and cites E. | E, Initial cross-owner reconciliation: The checker can be substituted for what I'm currently created via the supervisor. ˢʳᶜ |\n+| N21 | Fixed — added all three accepted future supervisor-evaluation obligations, explicitly without current execution authority or routine duplicate review. | S, Settled client answers / Order-swapped evaluation / Supervisor change comparison / History-length evaluation. ˢʳᶜ |\n+| N22 | Fixed — headers/frontier/result record the received supplementary recheck of the prior revision and the independent re-review still required for these new corrections. | Returned recheck input identities; current corrected document status; U. ˢʳᶜ |\n+| N23 | Fixed — narrowed the audit statement to the actual listed identity checks; no whole hook/settings/gate audit is claimed. | work/battery-mvp-reconciliation-check.json, listed checks; revised Result and next boundary. ˢʳᶜ |\n+| N24 | Fixed — read O in full before edits; source key O now records the previously omitted named sections. | O full read; its verified excerpts/identity and before/after source-key text retained in U. ˢʳᶜ |\n+\n+## Settled answer and owner action\n+\n+Jackson's current instruction confirms MVP coverage is “Every Claude Code task”, desktop and terminal/editor, with no transfer of proof between them. Druid, Squire and Gallant are future scope only; none is added to MVP. These are settled directions, not questions for another interview. ˢʳᶜ Source: exact native current user instruction in U; recheck, Answered by Jackson.\n+\n+**Owner action:** the existing Battery SDLC/MVP owner should record that later coverage answer and separate-surface proof boundary in `/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/BLUEPRINT-NOTES.md`, preserving its older desktop-use statements as historical context. This chat does not own O and has not edited it. ˢʳᶜ Sources: H, Who owns which part now; current instruction's owner condition. No message is sent to that owner by this correction.\n+\n+Independent re-review is requested for the new assessment and this disposition record through the existing user-managed route. The request is not approval, self-clearance or a new model/service launch. ˢʳᶜ Source: current user instruction; H, Latest fixed assignment. No new client-intent question is needed to perform these documentary corrections.\n \n The current evidence supports keeping the choice open: existing protections have reuse value, while Jury integration, actual host restrictions, reviewer ownership and unresolved-task continuity still need contract/proof work. It does not establish that either a new folder or a broad rewrite is necessary. ⁱⁿᶠ Reason: no compared integrated implementation or accepted full MVP criteria exist. Fix: complete the bounded owner/host/identity contracts and required correction re-review before selecting scope/location or seeking implementation approval.\n \n"
+  },
+  "disposition_ids_recorded": [
+    "N1",
+    "N2",
+    "N3",
+    "N4",
+    "N5",
+    "N6",
+    "N7",
+    "N8",
+    "N9",
+    "N10",
+    "N11",
+    "N12",
+    "N13",
+    "N14",
+    "N15",
+    "N16",
+    "N17",
+    "N18",
+    "N19",
+    "N20",
+    "N21",
+    "N22",
+    "N23",
+    "N24"
+  ],
+  "author_status": "Documentary corrections applied; independent re-review pending. No self-clearance.",
+  "changed_files": [
+    "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REUSE-ASSESSMENT.md",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-reuse-assessment.md",
+    "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-REVIEW-RECONCILIATION.md",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-review-reconciliation.md",
+    "/Users/andre.richardson/Documents/Codex/2026-11-13/battery-ecosystem-strategy/outputs/MVP-N1-N24-REREVIEW-REQUEST.md",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/battery-mvp-n1-n24-evidence.json"
+  ],
+  "self_hash_note": "The evidence record cannot contain its own final hash. Its final SHA-256 is returned separately."
+}

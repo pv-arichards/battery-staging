@@ -1,0 +1,638 @@
+[
+  {
+    "live": "/Users/andre.richardson/Documents/Codex/AGENTS.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/03-codex-workspace-AGENTS.md.symlink.original",
+    "before": {
+      "kind": "symlink",
+      "link": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "mode": 493
+    },
+    "installed": {
+      "kind": "symlink",
+      "link": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "mode": 493
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C01.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/19-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "725d6e1b6553f8a015fdc45bc5508ed3661f406f1e870f5b5d409589e01b6b76",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C02.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/20-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "03a55d3c8d2748024d4727c821fc8006b6773944606b52102f041a9f7eb039b2",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C03.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/21-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "23f759395986b534ead2dfc3df1f2ddc640717fa610b6a1d65f3c60e78dc37c4",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C04.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/22-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "38547a0bcef7f10e1ac1bbf13b555a5cc9dea3f74e8aacdbfa903160c9ae8819",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C05.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/23-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "a8fb75a2ebdb1e30a2184c1f2bf50168b10eb4e7b9ae636aebaa537a5ac968c3",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C06.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/24-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "4d55684e0187079addd98f546956ab5e1886afb6b7425cd045e8627c40e943cd",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C07.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/25-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "17e057816067c83c68dd4c8f6f096c24752240a39aa96d77c69cb901548c5fd8",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C08.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/26-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "76f725d85fe6540d3fb9f7be6d68a88ef14d43f823dde27a1515f2542f1bddad",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C09.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/27-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "8980cc51f82aa024a554482ae1b4237cc0152936352074888ad8da21c48908c7",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C10.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/28-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "aafdef14e68186eaeb23809097666b84fd4364b1e87fc0418fda48c8f057bb9a",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C11.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/29-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "2ce8b496a8400e534423745c8fab726c4b56655d889697455ff661e0bbb87f60",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C12.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/30-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "7bc69ad1995cb512aa39a9d2d168ecd234a0ce3e78afb4fa8b6d012f6b74c972",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C13.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/31-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "3ac4edd9c230fee7d18c7d79ff2243ba72e3066021216d91ab0bb6bf172df22f",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C14.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/32-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "d15a9daf9291babe39aef9a3ccc9716be9b02bbe34f585744182e1f18a2eaadb",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/C15.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/33-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "522ca61217db4845c6357abb5da90c30931987e7965af85075816d19c244e19b",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/L01.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/34-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "668f60f260d34e2e052c59f09003a8b07a7cca5b5885cf318e648d011d130839",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/L02.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/35-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "3a9aa6ab72ea102dd81459178655a53f7a894391e7747d9e075ddb93de579ecb",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/L03.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/36-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "350a7b4bcdfdca49db93e044da37d2c4a7569a0f165f0d8edcba7c7457d263b0",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/L04.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/37-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "d7aeb5ce23cf8f13d71abc1442416f25b88742c1d35adf754e553128c92efac7",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/L05.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/38-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "0bfbcc16f654cfb738b41f66cee7d9bb2849092c518cbaf5e9b6c67ed44ccfa1",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/references/L06.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/39-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "810f3d9c8b11de8a114fd029a414b071e40a13aa8e4b80398df2e576d18a4747",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/agents/battery-task-rules.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/18-task-reference.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "3a4ee97ac9d7a79c9ab0db370037f85c71437d583cab97e8cfc7994ff7cf3c01",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/battery-work-procedures/SKILL.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/40-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "2d805bf21fdf1146c639f7d7d515d740d6318b07152033b8ff40f8d0628a4efc",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/rules/battery-squire-scope.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/41-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "3f1108fd927572526c638154d84f478ddfa30b6202ddd0f16d5002ab665135c1",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/rules/battery-squire-backend.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/42-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "d9732358b2a8613b84b5c7ae2853d2a5a4d73b9429260e2a4005e677885771fa",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/rules/battery-squire-frontends.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/43-new.preexisting",
+    "before": {
+      "kind": "absent"
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "1e287ec0272a6942aad3aed7bc3b70066c9e60ca313e2902731eda807d70bb57",
+      "mode": 420
+    },
+    "archived": false,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/06-battery-root-AGENTS.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "dd5fe503cc98f2654dcb91ead7b8f63515fb02d561a5a5217c30d930a91dfb13",
+      "mode": 384
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "5b40b1c975ab9eb2a32ffef2001c6f9fc4ae538a7092bef35a34a14b64d95b9a",
+      "mode": 384
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/.codex/AGENTS.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/01-codex-global-AGENTS.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "a0d9dd3eeddec5d214d60b59a33eee318f1a4e26b51aaa26e2d2d56617ff76cc",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "9df89f0e358596c39e5f96a39071a27f94b376338327ce028ba390b796d3e85a",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/.claude/CLAUDE.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/02-claude-global-CLAUDE.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "d443df31d804d17e2425d288aea261834735f642567189a0e39b7a17c77f9adb",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "0657bb4c7df6cd6328908e9af9a4f8041b40d0e4ed653afc616b6b9d8685bde2",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/AGENTS.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/04-learning-workspace-AGENTS.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "a0bf9b278be07ab82de2a7fabfb74b5e32c71b04db0d3458207e2cda14928be1",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "9bcd068ec3fe802ef46d50f9108508a7d3e7bfffa48b6176f8dd08ab0e60fa9f",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/CLAUDE.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/05-learning-workspace-CLAUDE.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "69a7af79fa5b9bbaf536d667194d1a6e04119b9a283ec684685f4ec6ce1cc71a",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/CLAUDE.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/07-battery-root-CLAUDE.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/pv-engineering/squire-dashboard/AGENTS.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/08-squire-root-AGENTS.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "68706b77c793df888909d30dcb06a52cd508f3079cd29d6d1bea73987b2a4041",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "161ba35e00e794bc9fc98a08da6d20712f8be8f44dc4d1bd9e0adc1c8b92046a",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/pv-engineering/squire-dashboard/CLAUDE.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/09-squire-root-CLAUDE.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/pv-engineering/squire-dashboard/backend/AGENTS.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/10-squire-backend-AGENTS.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "ff091a275954321f44c7fac7db42240a189d80982d393904517d74d68e38d352",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "4df1a2ed47275d83851e7bb8a4cc6c131aa059f3c45296527f73549eef3a6d12",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/pv-engineering/squire-dashboard/backend/CLAUDE.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/11-squire-backend-CLAUDE.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/pv-engineering/squire-dashboard/frontend/AGENTS.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/12-squire-frontend-AGENTS.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "6622cb810f75b75ef3866cfbd798a75e641782f108da109de0c7e8483cafc397",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "b2a8b47c64c23e05b87790d5ab4c51c8e3bd01bb875349b286360cb7f6d4e2c7",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/pv-engineering/squire-dashboard/frontend/CLAUDE.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/13-squire-frontend-CLAUDE.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/pv-engineering/squire-dashboard/workspace/scratch/spike-slice1/frontend/AGENTS.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/14-squire-spike-slice1-frontend-AGENTS.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "6622cb810f75b75ef3866cfbd798a75e641782f108da109de0c7e8483cafc397",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "b2a8b47c64c23e05b87790d5ab4c51c8e3bd01bb875349b286360cb7f6d4e2c7",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/pv-engineering/squire-dashboard/workspace/scratch/spike-slice1/frontend/CLAUDE.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/15-squire-spike-slice1-frontend-CLAUDE.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/pv-engineering/squire-dashboard/workspace/scratch/spike-slice2/frontend/AGENTS.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/16-squire-spike-slice2-frontend-AGENTS.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "6622cb810f75b75ef3866cfbd798a75e641782f108da109de0c7e8483cafc397",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "b2a8b47c64c23e05b87790d5ab4c51c8e3bd01bb875349b286360cb7f6d4e2c7",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  },
+  {
+    "live": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/pv-engineering/squire-dashboard/workspace/scratch/spike-slice2/frontend/CLAUDE.md",
+    "archive": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-root-archive-2026-11-24/17-squire-spike-slice2-frontend-CLAUDE.md.original",
+    "before": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "installed": {
+      "kind": "regular",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "mode": 420
+    },
+    "archived": true,
+    "installed_done": true
+  }
+]

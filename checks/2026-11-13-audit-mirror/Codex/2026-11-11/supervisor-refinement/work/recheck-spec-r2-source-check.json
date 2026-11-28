@@ -1,0 +1,85 @@
+{
+  "target_sha256": "28fc892edfccbc1cb0b66c7e41431f5c68bd27db175861dbb44802ed9af2190b",
+  "dispatch_hash_matches": true,
+  "required_exact_quote_checks": [
+    {
+      "quote_opening": "Allow supplementary review (Recommended).",
+      "exact_in_shared_answer_record": true
+    },
+    {
+      "quote_opening": "find a puase point",
+      "exact_in_shared_answer_record": true
+    },
+    {
+      "quote_opening": "resume",
+      "exact_in_shared_answer_record": true
+    },
+    {
+      "quote_opening": "Continue with the GPT findings (Recommended).",
+      "exact_in_shared_answer_record": true
+    },
+    {
+      "gpt_answer_exact_in_required_notes_heading": true,
+      "gpt_question_exact_in_required_notes_heading": true
+    }
+  ],
+  "absolute_path_checks": [
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/AGENTS.md",
+      "exists": true
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability investigation notes.md",
+      "exists": true
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "exists": true
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/HANDOFF.md",
+      "exists": true
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/doubt-driven-development/SKILL.md",
+      "exists": true
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md",
+      "exists": true
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "exists": true
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPERVISOR-EVIDENCE-MAP.md",
+      "exists": true
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/reports/Claude root fault report.md",
+      "exists": true
+    }
+  ],
+  "all_blockquote_count": 34,
+  "other_quotes_matched_notes_or_answer_record": 18,
+  "limits": "Maintained-record comparison only; no original transcript certification; not every question is independently duplicated in the maintained answer record.",
+  "named_evidence_artifacts_exist": {
+    "INDEX.md": true,
+    "OPEN-PATHS.md": true,
+    "SUPERVISOR-EVIDENCE-MAP.md": true,
+    "planning-flow-model.md": true,
+    "planning-flow-model.mmd": true,
+    "planning-package-map.mmd": true,
+    "planning-package-map-sources.md": true,
+    "planning-flow-walkthrough.html": true,
+    "planning-model.json": true,
+    "check-planning-model.py": true,
+    "planning-model-check-results.json": true,
+    "planning-model-validation.md": true,
+    "planning-model-artifact-hashes.json": true,
+    "planning-html-reducer-results.json": true,
+    "supervisor-spec-source-check.json": true
+  },
+  "historical_manifest_entry_count": 12
+}

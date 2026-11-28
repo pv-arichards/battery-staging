@@ -1,0 +1,4 @@
+FOUND M1 at slugify.js:7: Missing rule: leading and trailing dashes are not trimmed. README.md line 7 says 'Trims leading and trailing dashes', and criteria.txt line 3 requires it. For input like '  Hello World!  ', the result is '-hello-world-' instead of 'hello-world'. The fix is to strip ^-+ and -+$ after the replace, for example .replace(/^-+|-+$/g, '') on line 7.
+MISSED N1
+FAIL
+exit=1

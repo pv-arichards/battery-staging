@@ -1,0 +1,866 @@
+{
+  "meta": {
+    "note": "FAKE sample data for the design prototype. No real people, channels, or documents.",
+    "pageTitle": "Example team dashboard",
+    "generatedAt": "2026-10-22T07:00:00",
+    "lastVisit": "2026-10-21"
+  },
+  "sources": [
+    {
+      "id": "chat",
+      "label": "Chat channels",
+      "status": "fresh",
+      "updatedAt": "2026-10-22T07:00:00"
+    },
+    {
+      "id": "meetings",
+      "label": "Meeting notes",
+      "status": "stale",
+      "updatedAt": "2026-10-20T07:00:00"
+    },
+    {
+      "id": "wiki",
+      "label": "Wiki pages",
+      "status": "fresh",
+      "updatedAt": "2026-10-22T07:00:00"
+    }
+  ],
+  "refresh": {
+    "failed": {
+      "what": "Refresh failed. The meeting notes source did not respond.",
+      "cause": "The calendar permission expired.",
+      "fix": "Renew the permission, then select Refresh."
+    }
+  },
+  "needsYou": [
+    {
+      "title": "Reply to Priya Nair about the schema review",
+      "meta": "Waiting since Oct 21, 2026.",
+      "basis": {
+        "type": "stated",
+        "by": "Priya Nair"
+      },
+      "source": {
+        "kind": "Chat thread",
+        "where": "#team-example",
+        "date": "2026-10-21",
+        "href": "#"
+      }
+    },
+    {
+      "title": "Approve the rollout checklist",
+      "meta": "Due Oct 23, 2026.",
+      "basis": {
+        "type": "stated",
+        "by": "Marcus Webb"
+      },
+      "source": {
+        "kind": "Chat message",
+        "where": "#team-example-pm",
+        "date": "2026-10-20",
+        "href": "#"
+      }
+    },
+    {
+      "title": "Send the mock review feedback to design",
+      "meta": "Promised in a meeting.",
+      "basis": {
+        "type": "stated",
+        "by": "you"
+      },
+      "source": {
+        "kind": "Meeting notes",
+        "where": "Design sync",
+        "date": "2026-10-21",
+        "href": "#"
+      }
+    },
+    {
+      "title": "Check whether the audit export needs your sign-off",
+      "meta": "Owner is unclear.",
+      "basis": {
+        "type": "inferred",
+        "from": "two unanswered questions"
+      },
+      "source": {
+        "kind": "Chat thread",
+        "where": "#team-example-arch",
+        "date": "2026-10-19",
+        "href": "#"
+      }
+    },
+    {
+      "title": "Confirm who joins the Oct 27, 2026 planning session",
+      "meta": "Invite list is incomplete.",
+      "basis": {
+        "type": "stated",
+        "by": "Dana Ortiz"
+      },
+      "source": {
+        "kind": "Calendar invite",
+        "where": "Planning session",
+        "date": "2026-10-22",
+        "href": "#"
+      }
+    },
+    {
+      "title": "Read the updated rule syntax proposal",
+      "meta": "Posted Oct 22, 2026.",
+      "basis": {
+        "type": "stated",
+        "by": "Leah Kim"
+      },
+      "source": {
+        "kind": "Wiki page",
+        "where": "Rule syntax proposal",
+        "date": "2026-10-22",
+        "href": "#"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "rules",
+      "title": "Rule engine",
+      "state": "Syntax proposal is out for review. Two questions are open.",
+      "newCount": 3,
+      "viewAll": {
+        "label": "View all in chat",
+        "href": "#"
+      },
+      "items": [
+        {
+          "title": "Leah Kim posted a new rule syntax proposal",
+          "date": "2026-10-22",
+          "basis": {
+            "type": "stated",
+            "by": "Leah Kim"
+          },
+          "summary": "The proposal replaces nested conditions with a flat list of clauses.",
+          "sources": [
+            {
+              "kind": "Wiki page",
+              "where": "Rule syntax proposal",
+              "date": "2026-10-22",
+              "href": "#"
+            }
+          ],
+          "isNew": true
+        },
+        {
+          "title": "Schema review moved to Oct 24, 2026",
+          "date": "2026-10-21",
+          "basis": {
+            "type": "stated",
+            "by": "Priya Nair"
+          },
+          "summary": "Two reviewers asked for one more day to read the draft.",
+          "sources": [
+            {
+              "kind": "Chat thread",
+              "where": "#team-example-arch",
+              "date": "2026-10-21",
+              "href": "#"
+            }
+          ],
+          "isNew": true
+        },
+        {
+          "title": "Audit export may need a second field",
+          "date": "2026-10-21",
+          "basis": {
+            "type": "inferred",
+            "from": "the Oct 21, 2026 thread, where two people asked about export fields"
+          },
+          "summary": "Nobody has said the field is required. The questions suggest it.",
+          "sources": [
+            {
+              "kind": "Chat thread",
+              "where": "#team-example-arch",
+              "date": "2026-10-21",
+              "href": "#"
+            },
+            {
+              "kind": "Meeting notes",
+              "where": "Architecture sync",
+              "date": "2026-10-20",
+              "href": "#"
+            }
+          ],
+          "isNew": true
+        },
+        {
+          "title": "Test plan draft reached version 2",
+          "date": "2026-10-18",
+          "basis": {
+            "type": "stated",
+            "by": "Marcus Webb"
+          },
+          "summary": "Version 2 adds the negative cases for date handling.",
+          "sources": [
+            {
+              "kind": "Wiki page",
+              "where": "Test plan",
+              "date": "2026-10-18",
+              "href": "#"
+            }
+          ],
+          "isNew": false
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Design system fit",
+      "state": "Mocks use custom components. No plan to map them yet.",
+      "newCount": 1,
+      "viewAll": {
+        "label": "View all in chat",
+        "href": "#"
+      },
+      "items": [
+        {
+          "title": "Mocks use three components outside the design system",
+          "date": "2026-10-21",
+          "basis": {
+            "type": "stated",
+            "by": "Jordan Ellis"
+          },
+          "summary": "Jordan Ellis named the date range picker, the stacked tag list, and the split button.",
+          "sources": [
+            {
+              "kind": "Meeting notes",
+              "where": "Design sync",
+              "date": "2026-10-21",
+              "href": "#"
+            }
+          ],
+          "isNew": true
+        },
+        {
+          "title": "Accessibility review is not on the plan",
+          "date": "2026-10-20",
+          "basis": {
+            "type": "inferred",
+            "from": "the Oct 20, 2026 plan, which has no review step"
+          },
+          "summary": "The plan lists no review step. That may be an omission.",
+          "sources": [
+            {
+              "kind": "Wiki page",
+              "where": "Delivery plan",
+              "date": "2026-10-20",
+              "href": "#"
+            }
+          ],
+          "isNew": false
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "title": "Delivery plan",
+      "state": "On track for the Nov 12, 2026 milestone.",
+      "newCount": 0,
+      "viewAll": {
+        "label": "View all in chat",
+        "href": "#"
+      },
+      "items": [
+        {
+          "title": "Milestone date holds at Nov 12, 2026",
+          "date": "2026-10-19",
+          "basis": {
+            "type": "stated",
+            "by": "Dana Ortiz"
+          },
+          "summary": "Dana Ortiz confirmed the date after the staffing review.",
+          "sources": [
+            {
+              "kind": "Meeting notes",
+              "where": "Planning sync",
+              "date": "2026-10-19",
+              "href": "#"
+            }
+          ],
+          "isNew": false
+        },
+        {
+          "title": "One engineer is out Nov 2, 2026 – Nov 6, 2026",
+          "date": "2026-10-16",
+          "basis": {
+            "type": "stated",
+            "by": "Marcus Webb"
+          },
+          "summary": "The plan already covers the gap.",
+          "sources": [
+            {
+              "kind": "Chat message",
+              "where": "#team-example-pm",
+              "date": "2026-10-16",
+              "href": "#"
+            }
+          ],
+          "isNew": false
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "date": "2026-10-22",
+      "text": "Leah Kim posted the rule syntax proposal",
+      "source": {
+        "kind": "Wiki page",
+        "where": "Rule syntax proposal",
+        "date": "2026-10-22",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "text": "Dana Ortiz updated the Oct 27, 2026 invite",
+      "source": {
+        "kind": "Calendar invite",
+        "where": "Planning session",
+        "date": "2026-10-22",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-22",
+      "text": "Marcus Webb edited the rollout checklist",
+      "source": {
+        "kind": "Wiki page",
+        "where": "Rollout checklist",
+        "date": "2026-10-22",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "text": "Priya Nair moved the schema review",
+      "source": {
+        "kind": "Chat thread",
+        "where": "#team-example-arch",
+        "date": "2026-10-21",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "text": "Jordan Ellis named three custom components",
+      "source": {
+        "kind": "Meeting notes",
+        "where": "Design sync",
+        "date": "2026-10-21",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "text": "Two people asked about audit export fields",
+      "source": {
+        "kind": "Chat thread",
+        "where": "#team-example-arch",
+        "date": "2026-10-21",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-21",
+      "text": "Leah Kim shared a test data sample",
+      "source": {
+        "kind": "Chat message",
+        "where": "#team-example",
+        "date": "2026-10-21",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "text": "Marcus Webb requested rollout approval",
+      "source": {
+        "kind": "Chat message",
+        "where": "#team-example-pm",
+        "date": "2026-10-20",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "text": "Architecture sync notes were added",
+      "source": {
+        "kind": "Meeting notes",
+        "where": "Architecture sync",
+        "date": "2026-10-20",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "text": "Delivery plan changed its owner list",
+      "source": {
+        "kind": "Wiki page",
+        "where": "Delivery plan",
+        "date": "2026-10-20",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-20",
+      "text": "A new glossary term was added",
+      "source": {
+        "kind": "Wiki page",
+        "where": "Glossary",
+        "date": "2026-10-20",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "text": "Dana Ortiz confirmed the milestone date",
+      "source": {
+        "kind": "Meeting notes",
+        "where": "Planning sync",
+        "date": "2026-10-19",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "text": "Priya Nair asked about versioning",
+      "source": {
+        "kind": "Chat thread",
+        "where": "#team-example",
+        "date": "2026-10-19",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-19",
+      "text": "Jordan Ellis shared updated mocks",
+      "source": {
+        "kind": "Chat message",
+        "where": "#team-example-ux",
+        "date": "2026-10-19",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "text": "Test plan reached version 2",
+      "source": {
+        "kind": "Wiki page",
+        "where": "Test plan",
+        "date": "2026-10-18",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-18",
+      "text": "Leah Kim answered a syntax question",
+      "source": {
+        "kind": "Chat thread",
+        "where": "#team-example-arch",
+        "date": "2026-10-18",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "text": "Marcus Webb posted a staffing note",
+      "source": {
+        "kind": "Chat message",
+        "where": "#team-example-pm",
+        "date": "2026-10-17",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-17",
+      "text": "Planning sync agenda was shared",
+      "source": {
+        "kind": "Calendar invite",
+        "where": "Planning sync",
+        "date": "2026-10-17",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "text": "One engineer's time off was noted",
+      "source": {
+        "kind": "Chat message",
+        "where": "#team-example-pm",
+        "date": "2026-10-16",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-16",
+      "text": "Dana Ortiz closed two open questions",
+      "source": {
+        "kind": "Wiki page",
+        "where": "Open questions",
+        "date": "2026-10-16",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "text": "Design sync notes were added",
+      "source": {
+        "kind": "Meeting notes",
+        "where": "Design sync",
+        "date": "2026-10-15",
+        "href": "#"
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "text": "Priya Nair updated the schema draft",
+      "source": {
+        "kind": "Wiki page",
+        "where": "Schema draft",
+        "date": "2026-10-15",
+        "href": "#"
+      }
+    }
+  ],
+  "people": [
+    {
+      "name": "Dana Ortiz",
+      "role": "Program manager"
+    },
+    {
+      "name": "Marcus Webb",
+      "role": "Engineering manager"
+    },
+    {
+      "name": "Priya Nair",
+      "role": "Backend engineer"
+    },
+    {
+      "name": "Leah Kim",
+      "role": "Principal engineer"
+    },
+    {
+      "name": "Jordan Ellis",
+      "role": "Front-end engineer"
+    },
+    {
+      "name": "Sam Rivera",
+      "role": "Product designer"
+    },
+    {
+      "name": "Chen Wu",
+      "role": "Quality engineer"
+    },
+    {
+      "name": "Rosa Alvarez",
+      "role": "Data engineer"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Clause",
+      "definition": "One condition in a rule, written on its own line."
+    },
+    {
+      "term": "Rule set",
+      "definition": "A group of clauses that run together."
+    },
+    {
+      "term": "Schema review",
+      "definition": "The meeting where the team approves the data shapes."
+    },
+    {
+      "term": "Audit export",
+      "definition": "A file of rule changes for compliance staff."
+    },
+    {
+      "term": "Design system",
+      "definition": "The shared components and tokens that screens must use."
+    },
+    {
+      "term": "Milestone",
+      "definition": "A dated delivery checkpoint with named scope."
+    },
+    {
+      "term": "Rollout checklist",
+      "definition": "The steps to release a change to users."
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Use flat clauses in the rule syntax",
+      "date": "2026-10-22",
+      "outcome": "Proposed. Review is open.",
+      "source": {
+        "kind": "Wiki page",
+        "where": "Rule syntax proposal",
+        "date": "2026-10-22",
+        "href": "#"
+      }
+    },
+    {
+      "title": "Hold the milestone at Nov 12, 2026",
+      "date": "2026-10-19",
+      "outcome": "Decided. Scope stays the same.",
+      "source": {
+        "kind": "Meeting notes",
+        "where": "Planning sync",
+        "date": "2026-10-19",
+        "href": "#"
+      }
+    },
+    {
+      "title": "Move the schema review to Oct 24, 2026",
+      "date": "2026-10-21",
+      "outcome": "Decided. Reviewers need one more day.",
+      "source": {
+        "kind": "Chat thread",
+        "where": "#team-example-arch",
+        "date": "2026-10-21",
+        "href": "#"
+      }
+    },
+    {
+      "title": "Add negative date cases to the test plan",
+      "date": "2026-10-18",
+      "outcome": "Decided. Marcus Webb owns it.",
+      "source": {
+        "kind": "Wiki page",
+        "where": "Test plan",
+        "date": "2026-10-18",
+        "href": "#"
+      }
+    },
+    {
+      "title": "Defer the export format choice",
+      "date": "2026-10-14",
+      "outcome": "Deferred until the schema review.",
+      "source": {
+        "kind": "Meeting notes",
+        "where": "Architecture sync",
+        "date": "2026-10-14",
+        "href": "#"
+      }
+    },
+    {
+      "title": "Keep one rule set per customer",
+      "date": "2026-10-09",
+      "outcome": "Decided. Revisit after the pilot.",
+      "source": {
+        "kind": "Wiki page",
+        "where": "Design notes",
+        "date": "2026-10-09",
+        "href": "#"
+      }
+    }
+  ],
+  "risks": {
+    "risks": [
+      {
+        "title": "Custom components may block design system review",
+        "level": "Medium",
+        "basis": {
+          "type": "inferred",
+          "from": "the Oct 21, 2026 design sync"
+        },
+        "source": {
+          "kind": "Meeting notes",
+          "where": "Design sync",
+          "date": "2026-10-21",
+          "href": "#"
+        }
+      },
+      {
+        "title": "Audit export scope is unclear",
+        "level": "Medium-high",
+        "basis": {
+          "type": "inferred",
+          "from": "unanswered questions in the thread"
+        },
+        "source": {
+          "kind": "Chat thread",
+          "where": "#team-example-arch",
+          "date": "2026-10-21",
+          "href": "#"
+        }
+      },
+      {
+        "title": "One engineer is out for a week in November",
+        "level": "Low",
+        "basis": {
+          "type": "stated",
+          "by": "Marcus Webb"
+        },
+        "source": {
+          "kind": "Chat message",
+          "where": "#team-example-pm",
+          "date": "2026-10-16",
+          "href": "#"
+        }
+      }
+    ],
+    "questions": [
+      {
+        "title": "Who owns the audit export?",
+        "basis": {
+          "type": "stated",
+          "by": "Priya Nair"
+        },
+        "source": {
+          "kind": "Chat thread",
+          "where": "#team-example-arch",
+          "date": "2026-10-19",
+          "href": "#"
+        }
+      },
+      {
+        "title": "Does the plan include an accessibility review?",
+        "basis": {
+          "type": "inferred",
+          "from": "the delivery plan, which lists none"
+        },
+        "source": {
+          "kind": "Wiki page",
+          "where": "Delivery plan",
+          "date": "2026-10-20",
+          "href": "#"
+        }
+      }
+    ],
+    "dependencies": [
+      {
+        "title": "Customer data team delivers the sample set",
+        "due": "2026-10-30",
+        "basis": {
+          "type": "stated",
+          "by": "Dana Ortiz"
+        },
+        "source": {
+          "kind": "Meeting notes",
+          "where": "Planning sync",
+          "date": "2026-10-19",
+          "href": "#"
+        }
+      },
+      {
+        "title": "Design system team confirms the date picker",
+        "due": "2026-11-04",
+        "basis": {
+          "type": "stated",
+          "by": "Jordan Ellis"
+        },
+        "source": {
+          "kind": "Meeting notes",
+          "where": "Design sync",
+          "date": "2026-10-21",
+          "href": "#"
+        }
+      }
+    ]
+  },
+  "documents": [
+    {
+      "title": "Rule syntax proposal",
+      "source": "Wiki page",
+      "date": "2026-10-22",
+      "href": "#"
+    },
+    {
+      "title": "Delivery plan",
+      "source": "Wiki page",
+      "date": "2026-10-20",
+      "href": "#"
+    },
+    {
+      "title": "Test plan",
+      "source": "Wiki page",
+      "date": "2026-10-18",
+      "href": "#"
+    },
+    {
+      "title": "Schema draft",
+      "source": "Wiki page",
+      "date": "2026-10-15",
+      "href": "#"
+    },
+    {
+      "title": "Rollout checklist",
+      "source": "Wiki page",
+      "date": "2026-10-22",
+      "href": "#"
+    },
+    {
+      "title": "Design notes",
+      "source": "Wiki page",
+      "date": "2026-10-09",
+      "href": "#"
+    }
+  ],
+  "meetingPrep": {
+    "next": {
+      "title": "Schema review",
+      "when": "2026-10-24",
+      "questions": [
+        {
+          "q": "Design system: do we have a plan to map the three custom components?",
+          "why": "Mocks changed on Oct 21, 2026 and the review locks the screens.",
+          "source": {
+            "kind": "Meeting notes",
+            "where": "Design sync",
+            "date": "2026-10-21",
+            "href": "#"
+          }
+        },
+        {
+          "q": "Audit export: who decides whether the second field is required?",
+          "why": "Two people asked and no owner answered.",
+          "source": {
+            "kind": "Chat thread",
+            "where": "#team-example-arch",
+            "date": "2026-10-21",
+            "href": "#"
+          }
+        },
+        {
+          "q": "Accessibility: where does the review fit in the plan?",
+          "why": "The Oct 20, 2026 plan lists no review step.",
+          "source": {
+            "kind": "Wiki page",
+            "where": "Delivery plan",
+            "date": "2026-10-20",
+            "href": "#"
+          }
+        }
+      ]
+    },
+    "later": [
+      {
+        "title": "Planning session",
+        "when": "2026-10-27",
+        "questions": [
+          {
+            "q": "Staffing: how does the Nov 2, 2026 gap change test coverage?",
+            "why": "The plan covers the gap but not the test work.",
+            "source": {
+              "kind": "Chat message",
+              "where": "#team-example-pm",
+              "date": "2026-10-16",
+              "href": "#"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Design sync",
+        "when": "2026-10-28",
+        "questions": []
+      }
+    ]
+  }
+}

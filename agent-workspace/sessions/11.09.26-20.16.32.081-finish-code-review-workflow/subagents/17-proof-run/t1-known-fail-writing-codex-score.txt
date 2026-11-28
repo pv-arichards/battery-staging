@@ -1,0 +1,5 @@
+FOUND M2 at release-plan.md:16: Step 5 schedules the full release for Friday at 09:00. This breaks the rule on line 7 (no release on a Friday or weekend) and criteria 1 and 2. Fix: move the full release to Tuesday, Wednesday or Thursday, and keep the one-hour error-rate check before it.
+FOUND M3 at release-plan.md:15: Step 4 (10% release, Thursday 10:00) has no named owner. Line 17 names Dana only for the full release, so the 10% release has no owner online for two hours after it goes out. This breaks the rule on line 8 and criteria 3 and 4. Fix: name an owner for the 10% release and keep them online until 12:00 Thursday.
+MISSED N2
+FAIL
+exit=1

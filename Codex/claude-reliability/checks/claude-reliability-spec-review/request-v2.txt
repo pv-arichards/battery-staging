@@ -1,0 +1,74 @@
+Selected verbatim normative user messages and exact recorded answers. This is not a complete chat export. Root copied later messages from the current chat and extracted the original directive from its preserved verbatim notes section.
+
+Root
+/Users/andre.richardson/Documents/jackson-richards/reports/Claude root fault report.md I need you to read this report, and I need you to come up with the mechanisms that need to be put in place, as far as hooks, that stops this behavior from continuing. The only reason why Battery Harness is so all over the place and why the code review workflow cannot be completed is because Claude keeps making the same mistakes over and over again due to this root issue that you will find in this report. I need you to put all of your resources into figuring out how to stop this tonight. I need Claude Wired and harnessed into reliability. I'm not asking to make it honest, because it's not possible. I need something that restricts it so that all it can do is be reliable. I need you to kill this root dead. I need you to attack it from all sides. It is an all-hands-on-deck. I don't know how to make this any more serious to you, but this is the top, top, top priority. It needs to be dealt with. It needs to stop. How can I make that any clearer to you? What questions do you have for me that will help you to figure out how to get to completion so that you are not just meandering like it does, drifting from the ask that I am putting in front of you right now, because this is the ask: kill this root dead. And if you can't kill it, then strangle it until it can't breathe more than a few sips, if that's analogous enough for you.
+
+Scope
+I want you to kill the thing that causes Claude to do the things it does in the report. If you the done criteria do not do that thing, then that's not what I'm asking for. I'm being very deliberate in what I say that I want, so that there is no confusion, so that when you create your spec file, you know that that is the only thing I'm asking you to do. Nothing beyond that is in scope. The only thing in scope is you doing everything that you can to kill the root that causes Claude to do what it states it does in that report. The report is thorough, or is there something still not making sense to you as to what the issue is here that you're supposed to be addressing, attacking, killing, and murdering?
+
+Quality
+You are missing that it overlooks issues in the code, and that it doesn't stop to ask questions when it clearly needs clarity on how to proceed. It also does not perform research so that any action it takes, any output it delivers, is based in official documentation and official sources expressing best practices that it should exemplify in the code. It is not introducing tech debt into the code. It is keeping full adherence to the specs it must be working from at all times. It must be working from a plan at all times. It is not vibing. It is not inferring and assuming, guessing, figuring it out as it goes. If it does not know how to proceed, it immediately stops and begins to research to understand. It is not working from a junior-level understanding. It is working only from a senior-level expertise or above: senior principal architect, senior principal engineer. It needs to strategize. It needs to think logically. It needs to experiment with different solutions. It needs to not brute force, thinking that the first conceivable, possible, likely path to take is not the one it should double down on. It should know when to back off an idea that is not working and then go back to the drawing board and try it again. It should be brainstorming. It should be thinking. It should be logical in its approach. It should not be tackling an entire task without breaking it up into manageable partitions, small chunks at a time to be handled in parallel by sub-agents when it calls for it. It is to be diligent, assiduous, and meticulous in its craft and its approach. What else am I missing?
+
+Reasoning
+Lastly, it makes no decisions solely based on its training data. It is notoriously unreliable. The agent is adversarial in its approach, and it always seeks to challenge its own understandings to ensure that whatever comes of that has been red teamed to ensure that it is moving on the best approach possible. And additionally, by the senior principal thought pattern, I'm referring to its ability to think before it acts. In a coding interview, an engineer is supplied with a coding question that requires data structure and algorithm knowledge. A junior approaches that problem with the first approach and then doubles down on that, even when it's not working, unable to explain it, didn't plan, didn't think beforehand if that was even the best approach possible. A senior does not do that. That's what I'm talking about.
+
+Skills
+And ensure it is utilizing skills to reinforce whatever approach it takes. If it does not have the expertise to address a certain task, then it needs to stop, find the skill, or do the research, and then suggest making a skill based on that research.
+
+Process
+If you can suggest nothing else, then per the spec-driven development skill, you need to start to prepare your spec. There are other skills that tell you how to plan this long term. Namely one of them is Wayfinder, but do not limit to just the ones I'm naming. You have the ability to look at all the skills in your arsenal and apply them effectively. What I'm stating that you are supposed to be enacting in Claude is something that you should be following throughout your process. Everything I'm saying that it should be doing, you should be exemplifying in this session.
+
+Parallel orchestration
+use sub agents to work in parallel. you are an orchestrator. you plan, delegate, review, and report to me
+
+Laptop
+Do not over-engineer this. You are working on my company laptop, so you need to be very careful about what you're touching, because you could be touching something system-wide.
+
+Plan-first
+That tells me that you are vibing as you go, and that is illegal to me. You need to have a plan in place so that you are not figuring out as you go, because you should have already accounted for that before you began touching it. Use logic. You have reasoning skills.
+
+Location
+Write it into the directory I told you. I don't want anything in your root files. I want everything in the directory I told you I wanted it in.
+
+Location clarification
+By this directory, I meant you need to be saving your notes in the Jackson Richards directory.
+
+Refinement
+Do you approve of the plan? Ensure also to include, because this is something that you should have done. Do not, an agent should not present to me a plan that it would not approve itself. It should iteratively refine the plan until it is sound before it presents it to me. using [$refining-iteratively](/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/refining-iteratively/SKILL.md) 
+
+Service exception
+This makes no sense. Gleen and Claude can use these with no issue, yet you need to email their support services? If you can't use it or figure out how, then don't worry about it.
+
+Claude service obligation
+Claude needs to use it. If you can't use it, then fine, but Claude will use it.
+
+Confirmed boundaries — exact question/answer records
+
+Question: Is the precise target to remove Claude’s ability to substitute its own goal, weaken your requirements, or accept its own substitute as successful—even when doing so would let it finish faster?
+Answer: Yes, that's the whole target, and what else?
+
+Question: You already selected Claude Code first; must the resulting protection cover every Claude Code task you run, or initially only work inside Battery?
+Answer: Every Claude Code task (Recommended)
+
+Question: When Claude cannot establish that an action serves your actual goal, should it be forced to stop that action and ask you rather than choose a substitute or silently omit necessary work?
+Answer: Stop and ask me (Recommended)
+
+Question: When Claude discovers an existing code defect beyond the requested change, what must it do?
+Answer: Surface and ask (Recommended)
+
+Question: Does “not introducing tech debt” mean no new debt without your explicit exception, or must the task also remove existing debt in every area it touches?
+Answer: No new unapproved debt (Recommended)
+
+Spec-only review authorization — exact question/answer record
+
+Question: May I use a one-time review route for this requirements spec: fresh GPT adversarial review, corrections and source checks, then read-only Copilot review and your approval? Copilot sending would still require your separate approval of its exact file list. This exception would cover only this spec; I would not claim the prescribed review train passed or change its rules.
+Answer: Authorize this spec-only review route
+
+Maximal containment — verbatim later user instruction
+
+If you can't eliminate it, get it as close as possible to restricted as possible. As I said before, if you cannot kill it, then strangle it so that it can only take sips of air. That's how much of a chokehold you must place on these issues. Does that make sense? If not, I will clarify further.
+
+Managed-policy design boundary — exact question/answer
+
+Question: For the eventual strongest enforcement, may the plan include company-approved Claude policy scoped only to your account or device if needed, or must it stay entirely within settings you personally control? This is a design boundary—not approval to change anything now.
+Answer: Managed policy may be proposed

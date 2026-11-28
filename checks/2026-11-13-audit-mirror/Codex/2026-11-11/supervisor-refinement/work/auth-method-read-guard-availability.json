@@ -1,0 +1,23 @@
+{
+  "recorded_utc": "2026-11-12T21:15:59.646968+00:00",
+  "scope": "Supplementary interpreter constant availability only; not filesystem-guard behavior or credential-read permission.",
+  "interpreter": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "flags": [
+    "-I",
+    "-B",
+    "-S",
+    "-"
+  ],
+  "operation": "hasattr(os, name) for the five listed constants; no path/stat/open/read calls",
+  "result": {
+    "O_RDONLY": true,
+    "O_NOFOLLOW": true,
+    "O_NOFOLLOW_ANY": true,
+    "O_NONBLOCK": true,
+    "O_NOCTTY": true
+  },
+  "actual_tool_chunk": "b4b320",
+  "proposal_sha256": "5caf9b1ce695a14e56af35f5851be8cd863a5bd8b5c74349a3c05e5e9e70f61b",
+  "limits": "No credential path accessed, OS guard exercised, finding reconciled, proposal endorsed or permission granted. Source and review holds remain.",
+  "source_annotation": "\u02e2\u02b3\u1d9c"
+}

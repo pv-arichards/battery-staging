@@ -1,0 +1,228 @@
+$ claude --version
+2.1.316 (Claude Code)
+[exit 0]
+
+$ python3 --version
+Python 3.14.4
+[exit 0]
+
+$ jq --version
+jq-1.7.1-apple
+[exit 0]
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/test_check_commands_run.py
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 0.013s
+
+OK
+[exit 0]
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/test_check_named_skills.py
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 2.527s
+
+OK
+[exit 0]
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/check_named_skills.py --text "/handoff /supermatt:handoff"
+found  /handoff: /Users/andre.richardson/.claude/skills/handoff/SKILL.md
+found  /supermatt:handoff: /Users/andre.richardson/.claude/plugins/synced/3d8c2b82-a5b7-4a17-9d00-64f1ab179ad0_71a9b085-a3fe-470e-9c66-bfb486e4c918/eb9bad6a-bfd3-46ad-b064-8555875016cc/skills/handoff/SKILL.md
+[exit 0]
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/check_named_skills.py --text "/reasoning-services:reasoning-guide /jx-research /agent-protocols:spec-driven-development /anthropic-skills:doubt-driven-development /agent-protocols:source-driven-development /bat-incremental-implementation /sdlc-assist:planning-and-task-breakdown"
+found  /reasoning-services:reasoning-guide: /Users/andre.richardson/.claude/plugins/cache/reasoning-services-marketplace/reasoning-services/2.4.0/skills/reasoning-guide/SKILL.md
+found  /jx-research: /Users/andre.richardson/.claude/skills/jx-research/SKILL.md
+found  /agent-protocols:spec-driven-development: /Users/andre.richardson/Library/Application Support/Claude/local-agent-mode-sessions/3cae0860-a21e-48c1-8f97-df33f58e8069/5b5b8580-af83-41cd-8518-616b0baf2269/rpm/plugin_01DpdPq66Rsq3m5tJQxkez9d/skills/spec-driven-development/SKILL.md
+found  /anthropic-skills:doubt-driven-development: /Users/andre.richardson/Library/Application Support/Claude/local-agent-mode-sessions/skills-plugin/5b5b8580-af83-41cd-8518-616b0baf2269/3cae0860-a21e-48c1-8f97-df33f58e8069/skills/doubt-driven-development/SKILL.md
+found  /agent-protocols:source-driven-development: /Users/andre.richardson/Library/Application Support/Claude/local-agent-mode-sessions/3cae0860-a21e-48c1-8f97-df33f58e8069/5b5b8580-af83-41cd-8518-616b0baf2269/rpm/plugin_01DpdPq66Rsq3m5tJQxkez9d/skills/source-driven-development/SKILL.md
+found  /bat-incremental-implementation: /Users/andre.richardson/.claude/skills/bat-incremental-implementation/SKILL.md
+found  /sdlc-assist:planning-and-task-breakdown: /Users/andre.richardson/Library/Application Support/Claude/local-agent-mode-sessions/3cae0860-a21e-48c1-8f97-df33f58e8069/5b5b8580-af83-41cd-8518-616b0baf2269/rpm/plugin_015Jd5L2zjednqzPtpNHDtGL/skills/planning-and-task-breakdown/SKILL.md
+[exit 0]
+
+$ grep -c '"type": "command"' /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/probe-logs/probe-settings.json
+9
+[exit 0]
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/inspect_transcript.py /Users/andre.richardson/.claude/projects/-private-tmp-claude-501-router-probe-proj/04ec40c1-84ae-4bd9-b600-233e469c2ac0.jsonl
+row 23 type=assistant tool_use Skill id=toolu_018HW4KumEcVy59Vmhe3D1wj input={"skill": "probe-skill"}
+row 32 type=api-request-blob tool_use Skill id=toolu_018HW4KumEcVy59Vmhe3D1wj input={"skill": "probe-skill"}
+[exit 0]
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/inspect_transcript.py /Users/andre.richardson/.claude/projects/-private-tmp-claude-501-router-probe-proj/6352b754-9886-47d3-98bf-fb885da720e3.jsonl
+row 3 type=user isMeta=None typed-command text='<command-message>probe-skill</command-message>\n<command-name>/probe-skill</command-name>'
+[exit 0]
+
+$ grep -c 'toolu_018HW4KumEcVy59Vmhe3D1wj' /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/probe-logs/PreToolUse.jsonl
+1
+[exit 0]
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/count_plugin_agents.py
+code-simplifier@claude-plugins-official                      agents=  1  tools_list_without_Skill=  0  no_tools_line_or_all=  1
+feature-dev@claude-plugins-official                          agents=  3  tools_list_without_Skill=  3  no_tools_line_or_all=  0
+pr-review-toolkit@claude-plugins-official                    agents=  6  tools_list_without_Skill=  0  no_tools_line_or_all=  6
+plugin-dev@claude-plugins-official                           agents=  3  tools_list_without_Skill=  3  no_tools_line_or_all=  0
+claude-obsidian@claude-obsidian-marketplace                  agents=  2  tools_list_without_Skill=  2  no_tools_line_or_all=  0
+nx@nx-claude-plugins                                         agents=  1  tools_list_without_Skill=  0  no_tools_line_or_all=  1
+vercel@claude-plugins-official                               agents=  3  tools_list_without_Skill=  0  no_tools_line_or_all=  3
+rpm:plugin_015Ecz4Hu8CtXC9qxRi9Yv36                          agents= 68  tools_list_without_Skill= 68  no_tools_line_or_all=  0
+rpm:plugin_011rJgRuahgdqgP4fs3zeG5A                          agents= 10  tools_list_without_Skill=  0  no_tools_line_or_all= 10
+rpm:plugin_01ASfW9egbX3kLkGYRgRdpUi                          agents=  1  tools_list_without_Skill=  1  no_tools_line_or_all=  0
+rpm:plugin_016acmMnwMu4UBCJpqAdBUXV                          agents=  1  tools_list_without_Skill=  0  no_tools_line_or_all=  1
+rpm:plugin_013oEGaR2ckRuNhJtiNGkS7n                          agents=  1  tools_list_without_Skill=  1  no_tools_line_or_all=  0
+rpm:plugin_01WimZoKHtXhcDy1sz7o1WvZ                          agents=  1  tools_list_without_Skill=  0  no_tools_line_or_all=  1
+rpm:plugin_01HZZfTtg5p1yrzUeJ2issNn                          agents=  1  tools_list_without_Skill=  1  no_tools_line_or_all=  0
+rpm:plugin_01LHuTjQav22gna6ZsbeeiDL                          agents=  2  tools_list_without_Skill=  0  no_tools_line_or_all=  2
+rpm:plugin_014xHQJjV5VTvjEqnXGXs74V                          agents=  6  tools_list_without_Skill=  6  no_tools_line_or_all=  0
+rpm:plugin_01UZgK9jbTjAQJr1XaCwAJTA                          agents=  3  tools_list_without_Skill=  3  no_tools_line_or_all=  0
+rpm:plugin_01QL5jmDwbaZ66o4so85GptW                          agents= 35  tools_list_without_Skill= 35  no_tools_line_or_all=  0
+rpm:plugin_01SPJU2Cp3sNAuLmY22dZP49                          agents=  2  tools_list_without_Skill=  2  no_tools_line_or_all=  0
+rpm:plugin_017v43MpoMjLKQEMLz7y9f4L                          agents=  1  tools_list_without_Skill=  0  no_tools_line_or_all=  1
+rpm:plugin_01QPBwWE1TdqmfWk27JMNPc8                          agents=  2  tools_list_without_Skill=  0  no_tools_line_or_all=  2
+rpm:plugin_01DpdPq66Rsq3m5tJQxkez9d                          agents=  8  tools_list_without_Skill=  0  no_tools_line_or_all=  8
+rpm:plugin_0117HttQ6dSS1rk8LYjJZcLw                          agents= 38  tools_list_without_Skill=  0  no_tools_line_or_all= 38
+TOTAL agents=199 tools_list_without_Skill=125 no_tools_line_or_all=74
+[exit 0]
+
+$ ls -la /Users/andre.richardson/.claude/agents
+total 0
+drwxr-xr-x  13 andre.richardson  staff   416 Nov  5 05:26 .
+drwxr-xr-x  66 andre.richardson  staff  2112 Nov  6 00:43 ..
+lrwxr-xr-x   1 andre.richardson  staff   108 Nov  5 05:26 jx-council.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-council.md
+lrwxr-xr-x   1 andre.richardson  staff   107 Nov  5 05:26 jx-finder.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-finder.md
+lrwxr-xr-x   1 andre.richardson  staff   106 Nov  5 05:26 jx-fixer.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-fixer.md
+lrwxr-xr-x   1 andre.richardson  staff   113 Nov  5 05:26 jx-investigator.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-investigator.md
+lrwxr-xr-x   1 andre.richardson  staff   108 Nov  5 05:26 jx-refuter.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-refuter.md
+lrwxr-xr-x   1 andre.richardson  staff   107 Nov  5 05:26 jx-runner.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-runner.md
+lrwxr-xr-x   1 andre.richardson  staff   111 Nov  5 04:45 station-build.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/station-build.md
+lrwxr-xr-x   1 andre.richardson  staff   115 Nov  5 04:45 station-challenge.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/station-challenge.md
+lrwxr-xr-x   1 andre.richardson  staff   111 Nov  5 04:45 station-check.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/station-check.md
+lrwxr-xr-x   1 andre.richardson  staff   110 Nov  5 04:45 station-plan.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/station-plan.md
+lrwxr-xr-x   1 andre.richardson  staff   114 Nov  5 04:45 station-research.md -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/station-research.md
+[exit 0]
+
+$ grep -L '^tools:.*Skill' /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/*.md
+/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-council.md
+/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-finder.md
+/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-fixer.md
+/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-investigator.md
+/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-refuter.md
+/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/jx-runner.md
+/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/station-build.md
+/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/station-challenge.md
+/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/station-check.md
+/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/station-plan.md
+/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/agents/station-research.md
+[exit 1]
+
+$ grep -c '^tools:.*Skill' /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/agent-with.md
+1
+[exit 0]
+
+$ grep -c '^tools:.*Skill' /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/agent-without.md
+0
+[exit 1]
+
+$ find /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/standin/template -type f
+/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/standin/template/notes.txt
+/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/standin/template/.claude/settings.json
+/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/standin/template/.claude/skills/spike-skill-a/SKILL.md
+[exit 0]
+
+$ cmp /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/a.py /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/a.py.before
+[exit 0]
+
+$ cmp /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/a.py /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/b.py
+/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/a.py /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/b.py differ: char 5, line 1
+[exit 1]
+
+$ grep -c '^Result: PASS' /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/receipt-good.md
+1
+[exit 0]
+
+$ grep -c '^Result: PASS' /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/receipt-bad.md
+0
+[exit 1]
+
+$ grep -c '^Blocking: 0' /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/receipt-good.md
+1
+[exit 0]
+
+$ grep -c '^Blocking: 0' /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/receipt-bad.md
+0
+[exit 1]
+
+$ grep -c '^U[0-9]' /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/results-good.md
+3
+[exit 0]
+
+$ grep -c '^U[0-9]' /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/results-short.md
+1
+[exit 0]
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/standin_test.py
+ok 7
+[exit 0]
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/standin_test_nopath.py
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/scratch/standin_test_nopath.py", line 1, in <module>
+    import standin_mod
+ModuleNotFoundError: No module named 'standin_mod'
+[exit 1]
+
+$ grep -n 'claude -p' /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/probe-logging.md
+4:Common flags: `claude -p "<prompt>" --setting-sources project --permission-mode acceptEdits --max-turns 6 --output-format stream-json --verbose --debug-file logs/Rn.debug.log < /dev/null`, run from the proj folder.
+[exit 0]
+
+$ ls /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/probe-logs/R1.stream.jsonl /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/probe-logs/R2.stream.jsonl /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/probe-logs/R3.stream.jsonl
+/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/probe-logs/R1.stream.jsonl
+/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/probe-logs/R2.stream.jsonl
+/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/probe-logs/R3.stream.jsonl
+[exit 0]
+
+$ ls -d /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-attack-copy
+/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-attack-copy
+/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy
+[exit 0]
+
+$ cd /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy && python3 -I test_proto.py
+test_allow_list_with_nothing_recorded (__main__.T.test_allow_list_with_nothing_recorded) ... ok
+test_corrupt_record_denied (__main__.T.test_corrupt_record_denied) ... /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/router-proto-copy/test_proto.py:59: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpf4gvlu7n/04ec40c1-84ae-4bd9-b600-233e469c2ac0.jsonl' mode='w' encoding='utf-8'>
+  open(os.path.join(self.d, R1 + ".jsonl"), "w").write("{garbage\n")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_garbage_stdin_denied (__main__.T.test_garbage_stdin_denied) ... ok
+test_helper_allowed_only_after_preload_credit (__main__.T.test_helper_allowed_only_after_preload_credit) ... ok
+test_read_after_skill_recorded_allowed (__main__.T.test_read_after_skill_recorded_allowed) ... ok
+test_read_before_skill_denied (__main__.T.test_read_before_skill_denied) ... ok
+test_record_fail_closed_garbage (__main__.T.test_record_fail_closed_garbage) ... ok
+test_record_fail_closed_missing_helper (__main__.T.test_record_fail_closed_missing_helper) ... ok
+test_session_start_clears (__main__.T.test_session_start_clears) ... ok
+test_skill_call_allowed (__main__.T.test_skill_call_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 1.293s
+
+OK
+[exit 0]
+
+$ python3 -I /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/extract_fixtures.py
+session-log-skill-call.jsonl: 2 rows (agent call: tool_use Skill row and its tool_result row)
+session-log-typed-skill.jsonl: 2 rows (typed /skill: the command row and the skill text row)
+[exit 0]
+
+$ wc -l /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/fixtures/session-log-skill-call.jsonl /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/fixtures/session-log-typed-skill.jsonl
+       2 /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/fixtures/session-log-skill-call.jsonl
+       2 /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-facts/draft2-selfcheck/fixtures/session-log-typed-skill.jsonl
+       4 total
+[exit 0]
+
+$ wc -c /Users/andre.richardson/.claude/skills/jx-research/SKILL.md /Users/andre.richardson/.claude/skills/bat-incremental-implementation/SKILL.md /Users/andre.richardson/.claude/plugins/cache/reasoning-services-marketplace/reasoning-services/2.4.0/skills/reasoning-guide/SKILL.md
+   10127 /Users/andre.richardson/.claude/skills/jx-research/SKILL.md
+    9371 /Users/andre.richardson/.claude/skills/bat-incremental-implementation/SKILL.md
+    5935 /Users/andre.richardson/.claude/plugins/cache/reasoning-services-marketplace/reasoning-services/2.4.0/skills/reasoning-guide/SKILL.md
+   25433 total
+[exit 0]
+

@@ -1,0 +1,11 @@
+{
+  "scope": "Existing Squire resume-note tests only; not Jury succession, active hooks, full Battery readiness or independent review",
+  "command": "python3 -B /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/pv-engineering/squire-dashboard/tools/test_resume_note.py",
+  "exit_code": 0,
+  "tests_run": 17,
+  "result": "OK",
+  "source_hashes_recorded_after_run": {
+    "resume_note.py": "6acbb8840cbddd661e99902e97a24a6f064aef142d7c2f4d32586fbf0e668dbd",
+    "test_resume_note.py": "ce8defe472179cd978041512005ffed4b8578a4913d7278f18b196cd7ca17ed9"
+  }
+}

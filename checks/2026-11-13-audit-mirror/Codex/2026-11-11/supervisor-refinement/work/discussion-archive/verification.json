@@ -1,0 +1,153 @@
+{
+  "scope": "Independent structural verification of selected public user/assistant records and question calls within recorded source prefixes; not semantic requirements reconciliation or universal chat completeness.",
+  "source_checks": [
+    {
+      "source": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "prefix_hash_matches": true,
+      "line_count_matches": true
+    },
+    {
+      "source": "/Users/andre.richardson/.codex/sessions/2026/11/13/rollout-2026-11-13T15-52-13-01a1cbb0-4d27-7063-a094-8fad5927b354_01a1d6ae-aabb-76b0-9223-f28bf78526f7.jsonl",
+      "prefix_hash_matches": true,
+      "line_count_matches": true
+    }
+  ],
+  "record_count": 1005,
+  "manifest_count_matches": true,
+  "archive_hash_matches": true,
+  "readable_hash_matches": true,
+  "record_comparison_errors": [],
+  "question_calls": 34,
+  "all_question_calls_preserved": true,
+  "record_type_counts": {
+    "message": 474,
+    "AgentMessage": 397,
+    "UserMessage": 100,
+    "function_call": 34
+  },
+  "first_user_timestamp": "2026-11-11T17:38:14.086Z",
+  "first_user_opening": "# AGENTS.md instructions\n\n<INSTRUCTIONS>\n# Global Contract\n\n## Scope\n\n- User-wide defaults.\n- Closer repo/file instructions beat this file.\n- Code beats docs when they conflict.\n\n## Verify\n\n- **NEVER GUESS. NEVER ASSUME (canonical \u2014 2026-06",
+  "last_user_timestamp": "2026-11-13T21:55:07.568Z",
+  "last_user_opening": "proceed to be able to honestly claim it then\n",
+  "compacted_replacement_messages_without_exact_top_level_text_match": [
+    {
+      "role": "user",
+      "phase": null,
+      "characters": 8481,
+      "prefix": "# AGENTS.md instructions\n\n<INSTRUCTIONS>\n# Global Contract\n\n## Scope\n\n- User-wide defaults.\n- Closer"
+    },
+    {
+      "role": "user",
+      "phase": null,
+      "characters": 8530,
+      "prefix": "# AGENTS.md instructions\n\n<INSTRUCTIONS>\n# Global Contract\n\n## Scope\n\n- User-wide defaults.\n- Closer"
+    },
+    {
+      "role": "user",
+      "phase": null,
+      "characters": 8629,
+      "prefix": "# AGENTS.md instructions\n\n<INSTRUCTIONS>\n# Global Contract\n\n## Scope\n\n- User-wide defaults.\n- Closer"
+    },
+    {
+      "role": "user",
+      "phase": null,
+      "characters": 8625,
+      "prefix": "# AGENTS.md instructions\n\n<INSTRUCTIONS>\n# Global Contract\n\n## Scope\n\n- User-wide defaults.\n- Closer"
+    },
+    {
+      "role": "user",
+      "phase": null,
+      "characters": 8639,
+      "prefix": "# AGENTS.md instructions\n\n<INSTRUCTIONS>\n# Global Contract\n\n## Scope\n\n- User-wide defaults.\n- Closer"
+    },
+    {
+      "role": "user",
+      "phase": null,
+      "characters": 8635,
+      "prefix": "# AGENTS.md instructions\n\n<INSTRUCTIONS>\n# Global Contract\n\n## Scope\n\n- User-wide defaults.\n- Closer"
+    },
+    {
+      "role": "user",
+      "phase": null,
+      "characters": 8631,
+      "prefix": "# AGENTS.md instructions\n\n<INSTRUCTIONS>\n# Global Contract\n\n## Scope\n\n- User-wide defaults.\n- Closer"
+    },
+    {
+      "role": "user",
+      "phase": null,
+      "characters": 8630,
+      "prefix": "# AGENTS.md instructions\n\n<INSTRUCTIONS>\n# Global Contract\n\n## Scope\n\n- User-wide defaults.\n- Closer"
+    },
+    {
+      "role": "user",
+      "phase": null,
+      "characters": 8651,
+      "prefix": "# AGENTS.md instructions\n\n<INSTRUCTIONS>\n# Global Contract\n\n## Scope\n\n- User-wide defaults.\n- Closer"
+    }
+  ],
+  "embedded_image_count": 1,
+  "screenshot_exists": true,
+  "screenshot_matches_embedded_image": true,
+  "attachments_manifest_exists": true,
+  "limits": [
+    "Source files can append after the captured byte boundary.",
+    "Mirrored records are intentionally preserved; counts are not distinct conversation turns.",
+    "Tool outputs, private reasoning, system/developer instructions and inter-agent messages are outside discussion-only scope.",
+    "No semantic reconciliation of every historical decision was performed."
+  ],
+  "compaction_unmatched_context_analysis": [
+    {
+      "starts_agents": true,
+      "contains_environment": true,
+      "rules_prefix_matches_archived": true
+    },
+    {
+      "starts_agents": true,
+      "contains_environment": true,
+      "rules_prefix_matches_archived": true
+    },
+    {
+      "starts_agents": true,
+      "contains_environment": true,
+      "rules_prefix_matches_archived": true
+    },
+    {
+      "starts_agents": true,
+      "contains_environment": true,
+      "rules_prefix_matches_archived": true
+    },
+    {
+      "starts_agents": true,
+      "contains_environment": true,
+      "rules_prefix_matches_archived": true
+    },
+    {
+      "starts_agents": true,
+      "contains_environment": true,
+      "rules_prefix_matches_archived": true
+    },
+    {
+      "starts_agents": true,
+      "contains_environment": true,
+      "rules_prefix_matches_archived": true
+    },
+    {
+      "starts_agents": true,
+      "contains_environment": true,
+      "rules_prefix_matches_archived": true
+    },
+    {
+      "starts_agents": true,
+      "contains_environment": true,
+      "rules_prefix_matches_archived": true
+    }
+  ],
+  "separate_instruction_context": {
+    "path": "work/discussion-archive/instruction-context.jsonl",
+    "records": 9,
+    "sha256": "16c4ad63add6750187cb499e53f00927e3449f0aa1888606563e1228facc5bc3",
+    "scope": "Only unmatched user-role AGENTS instruction/environment variants from compacted replacement histories. Separate from conversation; no system/developer/private summary records.",
+    "all_records_user_role": true,
+    "unexpected_unmatched_user_discussion": []
+  }
+}

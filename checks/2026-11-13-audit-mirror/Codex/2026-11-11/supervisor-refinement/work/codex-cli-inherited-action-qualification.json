@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "collected_at_utc": "2026-11-12T20:44:58.020641+00:00",
+  "scope": "Read-only inherited-action source qualification; no settings choice, model trial, review, auth, server or command execution.",
+  "annotation": "ˢʳᶜ direct sanitized observations and named tagged-source passages; no effective runtime assertion.",
+  "config_source": "/Users/andre.richardson/.codex/config.toml",
+  "config_checks": {
+    "config_sha256_before": "8990a9e75e5760fb7fd51a8ca8c1bbae2f6d91745a70bc267076ffb08326dc52",
+    "config_sha256_after": "8990a9e75e5760fb7fd51a8ca8c1bbae2f6d91745a70bc267076ffb08326dc52",
+    "prior_receipt_sha256_before": "8225c3572a0800a06f2c7fc6c21fa345349b6ae1a7298ef72945395969c6a706",
+    "prior_receipt_sha256_after": "8225c3572a0800a06f2c7fc6c21fa345349b6ae1a7298ef72945395969c6a706",
+    "config_unchanged": true,
+    "prior_receipt_unchanged": true
+  },
+  "extraction_whitelist": {
+    "mcp": "simple identifier keys; enabled/required booleans; simple enabled_tools/disabled_tools identifier lists only",
+    "notify": "executable basename and verified existing absolute nonsymlink user-code script paths only",
+    "excluded": "raw argv, commands, URLs, headers, environment values, credentials, provider and auth fields; no arbitrary types printed"
+  },
+  "mcp_declarations": [
+    {
+      "identifier": "node_repl",
+      "enabled": {
+        "declared": false
+      },
+      "required": {
+        "declared": false
+      },
+      "enabled_tools": {
+        "declared": false
+      },
+      "disabled_tools": {
+        "declared": false
+      }
+    },
+    {
+      "identifier": "glean_default",
+      "enabled": {
+        "declared": false
+      },
+      "required": {
+        "declared": false
+      },
+      "enabled_tools": {
+        "declared": false
+      },
+      "disabled_tools": {
+        "declared": false
+      }
+    },
+    {
+      "identifier": "infranodus",
+      "enabled": {
+        "declared": false
+      },
+      "required": {
+        "declared": false
+      },
+      "enabled_tools": {
+        "declared": false
+      },
+      "disabled_tools": {
+        "declared": false
+      }
+    },
+    {
+      "identifier": "sequential-thinking",
+      "enabled": {
+        "declared": false
+      },
+      "required": {
+        "declared": false
+      },
+      "enabled_tools": {
+        "declared": false
+      },
+      "disabled_tools": {
+        "declared": false
+      }
+    }
+  ],
+  "notify_declaration": {
+    "present": true,
+    "eligible_absolute_script_paths": [],
+    "script_content_reads": 0,
+    "executable_basename": "SkyComputerUseClient",
+    "argv_values_withheld": true
+  },
+  "official_sources": [
+    {
+      "id": "M",
+      "url": "https://github.com/openai/codex/blob/rust-v0.167.1/codex-rs/config/src/mcp_types.rs",
+      "git_blob": "d80899e2108cf865a04f73e8a19b545ea6d3cd69",
+      "examined": "McpServerConfig fields; raw-to-config conversion; default_enabled. Targeted spans only, not whole-file semantic coverage."
+    },
+    {
+      "id": "K",
+      "url": "https://github.com/openai/codex/blob/rust-v0.167.1/codex-rs/hooks/src/registry.rs",
+      "git_blob": "244ef754313b297515062922c31a68eae6ebca19",
+      "examined": "Hooks::new/from_config; hooks_for_event/dispatch; command_from_argv."
+    },
+    {
+      "id": "N",
+      "url": "https://github.com/openai/codex/blob/rust-v0.167.1/codex-rs/hooks/src/legacy_notify.rs",
+      "git_blob": "5be7d7b32ee13572cd9c0f9af276bb5b083f7159",
+      "examined": "Production UserNotification, legacy_notify_json and notify_hook; test body retrieved but no test execution or full test semantic credit."
+    }
+  ],
+  "source_facts": [
+    {
+      "source": "M",
+      "fact": "default_enabled returns true; missing enabled is converted through that function; missing required is converted to false. This is tagged-source behavior, not effective installed state."
+    },
+    {
+      "source": "M",
+      "fact": "enabled false is documented to skip initialization. enabled_tools limits registration; disabled_tools removes tools after the allow list. None of those four fields is declared for any of the four inspected server tables."
+    },
+    {
+      "source": "K",
+      "fact": "Hooks::from_config creates legacy after-agent notify from a nonempty argv before constructing the separate feature-gated hooks engine. Disabling the engine flag does not gate that legacy registration."
+    },
+    {
+      "source": "K",
+      "fact": "Hooks::new captures process environment; command_from_argv creates the configured process, adds configured arguments, clears environment then reapplies the snapshot and invokes scrub_non_inheritable_env_vars. No full environment-scrub audit was performed."
+    },
+    {
+      "source": "N",
+      "fact": "notify_hook appends serialized agent-turn-complete JSON and calls command.spawn with null stdin/stdout/stderr; spawn failure becomes FailedContinue."
+    },
+    {
+      "source": "N",
+      "fact": "The appended payload includes thread and turn identifiers, working directory, optional client, input_messages and optional last_assistant_message. These fields can carry review content to the recipient if this tagged path is active."
+    }
+  ],
+  "remaining_gaps": [
+    {
+      "gap": "Recipient SkyComputerUseClient downstream actions are unproved; no eligible source-script argument was found. No conclusion that it avoids sends, writes, servers or other model calls.",
+      "next_action": "Parent decide whether exact recipient source/packaged provenance can be safely established, or whether this inherited action remains incompatible with required controls; do not execute it."
+    },
+    {
+      "gap": "Four user MCP declarations are not a runtime server/tool inventory. Other layers, transports, auth and tool catalogs were intentionally not read or contacted.",
+      "next_action": "Parent reconcile tagged per-server controls with complete permitted layer accounting before any trial; do not treat absent enabled flags as disabled servers."
+    },
+    {
+      "gap": "Installed binary provenance, loaded config resolution and actual notify activation remain unproved.",
+      "next_action": "Retain source-versus-runtime distinction and existing run/send holds; qualify any required observation separately."
+    }
+  ],
+  "read_limits": [
+    "Only the same known config and prior sanitized receipt were read locally for this slice. The prior control qualification report was read fully.",
+    "No notify script source was read because no eligible source-script argv path was found; executable contents and descendant commands were not inspected.",
+    "MCP command/URL/environment/auth/headers/args and notify argv values were not emitted or analyzed.",
+    "No CLI, model, helper, auth loader, server, descendant command or network trial was run. Official GitHub source fetch/search only.",
+    "Only this new report was written; before/after hashes cover the known config and earlier receipt, not the whole filesystem."
+  ]
+}

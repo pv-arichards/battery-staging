@@ -1,0 +1,14 @@
+F
+======================================================================
+FAIL: test_legacy_clean_result_cannot_replay_an_old_pass_without_test_evidence (__main__.TrainPath.test_legacy_clean_result_cannot_replay_an_old_pass_without_test_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/battery-acceptance-guard.OBI4Uqed/baseline/tools/test_bat_train.py", line 143, in test_legacy_clean_result_cannot_replay_an_old_pass_without_test_evidence
+    self.assertEqual(code, 1, output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : NEXT: copilot
+
+----------------------------------------------------------------------
+Ran 1 test in 0.171s
+
+FAILED (failures=1)

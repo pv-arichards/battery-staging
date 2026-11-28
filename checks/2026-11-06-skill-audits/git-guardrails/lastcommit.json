@@ -1,0 +1,44 @@
+[
+  {
+    "sha": "321658273cb1d20b76026717d027d505790106d4",
+    "node_id": "C_kwDORHkddtoAKDMyMTY1ODI3M2NiMWQyMGI3NjAyNjcxN2QwMjdkNTA1NzkwMTA2ZDQ",
+    "commit": {
+      "author": {
+        "name": "Remote Box Agent",
+        "email": "agent@wiki-agent-box.local",
+        "date": "2026-08-19T09:56:39Z"
+      },
+      "committer": {
+        "name": "Remote Box Agent",
+        "email": "agent@wiki-agent-box.local",
+        "date": "2026-08-19T10:03:37Z"
+      },
+      "message": "Remove all em-dashes from the repo\n\nEvery em-dash across docs, skill files, scripts, and JSON/YAML metadata\nwas rewritten by hand (commas, colons, periods, parentheses, conjunctions)\nrather than mechanically substituted, so sentences still read naturally.\n\nCo-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>",
+      "tree": {
+        "sha": "f072d8c221198ac8673336ddd058516b82a86e93",
+        "url": "https://api.github.com/repos/mattpocock/skills/git/trees/f072d8c221198ac8673336ddd058516b82a86e93"
+      },
+      "url": "https://api.github.com/repos/mattpocock/skills/git/commits/321658273cb1d20b76026717d027d505790106d4",
+      "comment_count": 1,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/mattpocock/skills/commits/321658273cb1d20b76026717d027d505790106d4",
+    "html_url": "https://github.com/mattpocock/skills/commit/321658273cb1d20b76026717d027d505790106d4",
+    "comments_url": "https://api.github.com/repos/mattpocock/skills/commits/321658273cb1d20b76026717d027d505790106d4/comments",
+    "author": null,
+    "committer": null,
+    "parents": [
+      {
+        "sha": "e38b908fb73e4982eee85b2c6f6928e3b46fa0a6",
+        "url": "https://api.github.com/repos/mattpocock/skills/commits/e38b908fb73e4982eee85b2c6f6928e3b46fa0a6",
+        "html_url": "https://github.com/mattpocock/skills/commit/e38b908fb73e4982eee85b2c6f6928e3b46fa0a6"
+      }
+    ]
+  }
+]

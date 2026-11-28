@@ -1,0 +1,10 @@
+1. The prompt has the agent bring a bulleted list of what Squire was supposed to tell Jackson about his team (his words: "look up the functions of Squire in terms of what I need it to tell me about all the things concerning my team, in a bulleted list").
+2. The prompt requires an exhaustive, repeated search with a stop rule that can be checked (his words: "exhaustively, iteratively looked").
+3. The prompt keeps paperwork for what, how, and how it is checked, in the agent workspace (his words: "using SDLC documentation to keep track of what you're supposed to do, how you're supposed to do it, how you're going to do it, and then how you're going to check"; "You see an Agent Workspace folder.").
+4. Every answer of his recorded in jackson-answers-record.md for this work appears in the prompt without change of meaning (team of seven with Stuart Will out; 30-day digest; three repositories; Confluence rule; stop order list, context run, digest, onboarding; Opus main agent).
+5. The Done when in the prompt is word for word the sentence he confirmed with "Yes, that exact sentence (Recommended)".
+6. The prompt forbids inference and sends every gap to him or leaves it blank (his words: "if you find gaps, you either bring them to my attention so that we can brainstorm what to do, or we leave it as blanks").
+7. The prompt forbids the agent's opinion in what it returns (his words: "There is no need for you to insert your opinion into the information you return").
+8. The prompt combines the skills he named and flags conflicts to him (his words: "combine where possible and weak"; "if you find issues in doing so then flag to me for guidance").
+9. Every choice in the prompt that is not his words is marked (mine) (Battery rule "You are never the client").
+10. No step is skipped or cut short from what his words ask (his words: "shortcuts are not my standard").

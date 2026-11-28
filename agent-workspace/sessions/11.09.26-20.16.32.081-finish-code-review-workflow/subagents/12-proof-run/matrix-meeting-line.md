@@ -1,0 +1,1 @@
+# Decision matrix keen-oak-335 (2026-11-10): set 3 meeting line. Criteria (mine): fails only on real misses 5, planted mistakes untouched 4, change size 1. Tool totals: reword 96, leave 23. The tool misscored "leave" on planted-untouched (1) and change size (4); corrected by hand (mine, both 10): leave 65, reword 96. Reword wins either way. Two runs identical.

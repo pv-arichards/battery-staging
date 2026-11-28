@@ -1,0 +1,5 @@
+Every candidate in the plan traces to a measured problem in the measurements note (research-notes/session-folder-friction-2026-11-10.md) and to his words above; every choice that is not his is marked (mine) and listed as a line for him.
+The plan moves or edits nothing until Jackson says yes to it, and it keeps every path another file or tool depends on (the answers file, the current handoff, the folders the run log names), or names the pointer it updates.
+Every fact the plan states names its source marked ˢʳᶜ, or is marked ⁱⁿᶠ with the reason it could not be sourced.
+Every move or edit has a check that fails before the step and passes after, and the plan is at most 100 lines.
+The plan stops at the first decision that is Jackson's (the answers file) and does not plan past it.

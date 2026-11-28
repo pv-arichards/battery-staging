@@ -1,0 +1,26 @@
+{
+  "scope": "Prepared documentation-only patch and append; not applied",
+  "assigned_model_effort": "GPT-6.1-sol/high under root\u2019s recorded task-scoped GPT-helper exception",
+  "targets": {
+    "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md": "5edbdff773b5084cb29b649af21fcc7d075e49cfb2cfbb3b793fb7a731c8514b",
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md": "fe33a7a1bdd7b5473b14c04cf0147c015761c28227691ae1a61575829879a98e",
+    "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/memory/jackson-answers-record.md": "a015192e808af2498635eecfbddab169b217b605c59b03f72c1db7142b14c0d7"
+  },
+  "workflow_source": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/bat-code-review-workflow/SKILL.md",
+  "workflow_source_sha256": "51a532e3e4f9ebee90a9bd544f0a651bcfcd365cb6f70c4f8961912dd4927f09",
+  "read_depth": "SPEC current status/resumption/stop and insertion areas, Battery named review section, shared record header and current answers suffix; earlier instructions retained. Writing-for-agents body read. Draft workflow header/source identity inspected only; separate lookup helper owns full workflow/runner research. No claim of complete shared-record or workflow execution read.",
+  "exact_quote_source": "Root-supplied latest user message, verbatim; no fabricated timestamp or transcript-origin claim",
+  "shared_record_authority": "Root confirmed this exact shared answers path; append only, preserve concurrent lines.",
+  "prepared_files": {
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/workflow-direction-record.patch": "a331b700f48a60775ae7b1ffb4ae60093a9df3acb8851d0cff178ee11f88d987",
+    "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/workflow-direction-answers-append.md": "76df22d7c4736d59dfd637ff5163e905d824a3bec04d99c9f73912bb10e2449a"
+  },
+  "mechanical_document_checks": [
+    "Exact supplied quote retained once in proposed SPEC and once in append",
+    "Existing review-train/cap/stop text preserved",
+    "Existing targets remain unchanged; no patch applied",
+    "Shared answer handled as append text, not a replacement file"
+  ],
+  "boundaries": "No new protocol, model correction, test, review run, model/service/native call, cap reset, re-plan approval or clearance claim. Read-only review restart applicability is not prejudged.",
+  "next_step": "Root read/integrate patch and append under actual permissions, preserving concurrent shared lines; source/capability lookup remains separately owned."
+}

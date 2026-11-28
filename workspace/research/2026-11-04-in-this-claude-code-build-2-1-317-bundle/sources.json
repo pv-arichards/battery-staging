@@ -1,0 +1,104 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/hooks.md",
+  "time": "2026-11-04T16:48:43",
+  "content_type": "text/markdown",
+  "bytes": 286102,
+  "sha256": "54d66bf143d888ac0c554becf7cb2762d8265f412a3dc7fde4908e8d1499bcfc",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/output-styles.md",
+  "time": "2026-11-04T16:48:43",
+  "content_type": "text/markdown",
+  "bytes": 17182,
+  "sha256": "74bc7dfd0e61dc4a2cd5ffaca349f40702b49c33f9fba7cb4334b1d623a1bda1",
+  "saved_as": "sources/s2.txt"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://code.claude.com/docs/en/best-practices.md",
+  "time": "2026-11-04T16:48:43",
+  "content_type": "text/markdown",
+  "bytes": 52515,
+  "sha256": "fe692b7566e6d74bc4958d445bfdaa40509e190984914a90f1d0c69b1748c43a",
+  "saved_as": "sources/s3.txt"
+ },
+ {
+  "id": "S4",
+  "kind": "file",
+  "path": "/private/tmp/claude-501/bundled-skills/2.1.317/c086c29eb71461efb88e6c9785c31212/plugin-authoring/types/claude-code.d.ts",
+  "time": "2026-11-04T16:48:48",
+  "bytes": 874113,
+  "sha256": "cdd812321cfda4b71e185959b6676b2e08bf08fc7750bbddaa6d7a7821ede4a6"
+ },
+ {
+  "id": "S5",
+  "kind": "file",
+  "path": "/private/tmp/claude-501/bundled-skills/2.1.317/c086c29eb71461efb88e6c9785c31212/plugin-authoring/reference.md",
+  "time": "2026-11-04T16:48:48",
+  "bytes": 80979,
+  "sha256": "ec94bab4b1be31e79ad7c1c1398103793dee82f056969308e9b698647dd98a78"
+ },
+ {
+  "id": "S6",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/drafts/rewrite-after-block-research.md",
+  "time": "2026-11-04T16:48:48",
+  "bytes": 18332,
+  "sha256": "d8cdd833c64bc83c9522a9403300ce3322a2107e8c14c02efe12f78e6b8d621f"
+ },
+ {
+  "id": "S7",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/drafts/test-results-2026-11-04.md",
+  "time": "2026-11-04T16:48:48",
+  "bytes": 2433,
+  "sha256": "f48a868b0847059f4989f587efe01d90e01691717102efdcc98834d19988dbb1"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://dev.to/boucle2026/what-claude-code-hooks-can-and-cannot-enforce-148o",
+  "time": "2026-11-04T16:49:49",
+  "content_type": "text/html",
+  "bytes": 127795,
+  "sha256": "aa43e203ea4c8ac4f5fc8dd4113bd04cd503598fed0eedf754f72c66b6747823",
+  "saved_as": "sources/s8.html"
+ },
+ {
+  "id": "S9",
+  "kind": "web",
+  "address": "https://hexisteme.github.io/notes/stop-hook-gates.html",
+  "time": "2026-11-04T16:49:49",
+  "content_type": "text/html",
+  "bytes": 17212,
+  "sha256": "cf757134a9e6ab58d17362be452c06ed4a137176f496d2812fb56bf5287f1973",
+  "saved_as": "sources/s9.html"
+ },
+ {
+  "id": "S10",
+  "kind": "web",
+  "address": "https://github.com/anthropics/claude-code/issues/40580",
+  "time": "2026-11-04T16:49:50",
+  "content_type": "text/html",
+  "bytes": 362249,
+  "sha256": "db9d39c1caa01bfe72eee2604bf1154e84a514cef3842cdd3a3c1a27277b9e85",
+  "saved_as": "sources/s10.html"
+ },
+ {
+  "id": "S11",
+  "kind": "web",
+  "address": "https://personal-site-baa.pages.dev/writing/claude-code-stop-hook-cap",
+  "time": "2026-11-04T16:49:51",
+  "content_type": "text/html",
+  "bytes": 36463,
+  "sha256": "0fbde652f877e4e63566f50be847da77e96a25233135dd83a2a2207a22141a8a",
+  "saved_as": "sources/s11.html"
+ }
+]

@@ -1,0 +1,18 @@
+# Task 1b-3 brief: receipts.py, saving meaning verdicts (test first)
+Where it fits: piece 1b of plans/minimal-loop-plan.md, approved by Jackson 2026-11-10. The caller runs meaning.js (in this folder), saves its returned result to a JSON file, then runs receipts.py to add the verdicts to the receipts file that score_review.py --receipts reads.
+Folder: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/15-build-meaning-check/ (not in git; run no git command). Files: receipts.py, test_receipts.py, red-1b-3.txt.
+Input shapes:
+- MEANING_RESULT: meaning.js's result {verdicts: [{key, verdict, first: {verdict, reason}, second: {verdict, reason} or null}], notRun: [text], failed: [text], complete: true|false}.
+- RECEIPTS: a JSON object key -> {"verdict", "first", "second"} (the shape score_review.py reads: see ../10-build-answer-key-scorer/score_review.py, how it reads receipts).
+Command: `python3 -I receipts.py MEANING_RESULT RECEIPTS`.
+Rules:
+1. Creates RECEIPTS as {} if it does not exist; then adds every verdict entry under its key as {"verdict", "first", "second"}.
+2. Never overwrites: a key already present with the identical entry is left as is; a key already present with a different entry is reported on standard error ("CONFLICT <key>") and the command exits 1 after writing nothing new (all or nothing).
+3. Exit 2 with "CANNOT READ: ..." on standard error when: either file is not JSON or the wrong shape; a verdict word (verdict, first.verdict, second.verdict) is not exactly same / not_same / not_sure; an entry lacks key or first; the deciding verdict is inconsistent: it must equal second.verdict when second is present, else first.verdict; second must be present when first.verdict is not_sure and absent (null) otherwise. (This closes a minor carried from the 1b-2b review: a receipt whose deciding verdict disagrees with its answers must never be written.)
+4. A MEANING_RESULT with complete false still saves the verdicts it has, and prints one line per notRun and failed entry to standard error, then exits 1 so the caller sees the run was cut short.
+5. Writes the file atomically (write a temporary file in the same folder, then rename) and with sorted keys and an indent, so reruns give identical bytes.
+6. Prints on standard output how many entries were added and how many were already present.
+7. Functions at most 40 lines; plain-word comments; header docstring names the plan section "Piece 1b in detail" and says verdicts are never overwritten; no line-number pointers.
+Tests first (test_receipts.py, unittest; save the failing run to red-1b-3.txt): one per rule, including: creates the file; merge into an existing file; identical re-add leaves the file byte-identical; a different entry for an existing key exits 1 and changes nothing; each bad shape and each inconsistent deciding verdict exits 2 and changes nothing; complete false saves what it has and exits 1; and an end-to-end test: build a receipts file with receipts.py from a stand-in meaning result whose keys come from `python3 -I ../10-build-answer-key-scorer/score_review.py --candidates ../10-build-answer-key-scorer/answer-key.json known-fail-writing ../12-proof-run/smoke-set3-result.json` (verdicts M2 same, M3 line 17 same, M3 line 15 same, N2 not_same), then score_review.py with --receipts on that file gives FOUND M2, FOUND M3, REPEAT M3, MISSED N2, one EXTRA, FAIL, exit 1.
+Done when `python3 -I test_receipts.py; echo "exit=$?"` is all OK and exit 0, and red-1b-3.txt holds the failing run. Never edit files outside this folder.
+Rules: start no helpers; ask no reviewer. Report: full report to task-1b-3-report.md; return only status, one-line test summary, concerns.

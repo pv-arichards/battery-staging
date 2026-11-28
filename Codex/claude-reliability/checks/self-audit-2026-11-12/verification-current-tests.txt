@@ -1,0 +1,97 @@
+{
+  "scope": "current O suite only; offline fixed audited source, no native proof",
+  "started_utc": "2026-11-12T06:53:13.214276+00:00",
+  "argv": [
+    "/opt/homebrew/bin/python3",
+    "-I",
+    "-S",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/control",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/Users/andre.richardson/Documents/jackson-richards/Codex",
+  "shell": false,
+  "shell_login": false,
+  "executor": "/opt/homebrew/bin/python3",
+  "python_version": "3.14.4 (main, Apr  7 2026, 13:13:20) [Clang 21.0.0 (clang-2100.0.123.102)]",
+  "platform": "macOS-26.7.1-arm64-arm-64bit-Mach-O",
+  "environment_values_not_dumped": true,
+  "private_copilot_contents_not_checked": true,
+  "preflight": "PASS",
+  "exit_code": 0,
+  "duration_seconds": 1.1026522908359766,
+  "finished_utc": "2026-11-12T06:53:14.437218+00:00",
+  "postflight": {
+    "protected_O_changes": [],
+    "real_state_unchanged": true,
+    "real_state_equals_initial": true,
+    "real_journal_unchanged": true,
+    "candidate_and_temp_absent": true,
+    "runtime_fixture_children_empty": true,
+    "external_parallel_static_review_document_changes": [],
+    "unexpected_non_audit_document_changes": []
+  },
+  "postflight_result": "PASS",
+  "retries": 0
+}
+--- STDOUT BEGIN ---
+
+--- STDOUT END ---
+--- STDERR BEGIN ---
+test_actual_original_exposes_negative_approval_fault_and_corrected_passes (test_check_behavior.CheckBehaviorTests.test_actual_original_exposes_negative_approval_fault_and_corrected_passes) ... ok
+test_bad_contracts_never_reach_source_execution (test_check_behavior.CheckBehaviorTests.test_bad_contracts_never_reach_source_execution) ... ok
+test_changed_missing_and_linked_files_never_reach_source_execution (test_check_behavior.CheckBehaviorTests.test_changed_missing_and_linked_files_never_reach_source_execution) ... ok
+test_changed_release_checker_with_updated_contract_invalidates_old_observation (test_check_behavior.CheckBehaviorTests.test_changed_release_checker_with_updated_contract_invalidates_old_observation) ... ok
+test_checker_writes_nothing_and_real_task_remains_held (test_check_behavior.CheckBehaviorTests.test_checker_writes_nothing_and_real_task_remains_held) ... ok
+test_current_bytes_revision_and_actual_outcomes_are_bound (test_check_behavior.CheckBehaviorTests.test_current_bytes_revision_and_actual_outcomes_are_bound) ... ok
+test_each_changed_source_with_updated_contract_invalidates_old_observation (test_check_behavior.CheckBehaviorTests.test_each_changed_source_with_updated_contract_invalidates_old_observation) ... ok
+test_every_approved_input_matches_independently_written_complete_table (test_check_behavior.CheckBehaviorTests.test_every_approved_input_matches_independently_written_complete_table) ... ok
+test_resealed_invented_returns_flags_and_inputs_fail_against_retained_observation (test_check_behavior.CheckBehaviorTests.test_resealed_invented_returns_flags_and_inputs_fail_against_retained_observation) ... ok
+test_unapproved_nested_and_symlink_roots_never_reach_source_execution (test_check_behavior.CheckBehaviorTests.test_unapproved_nested_and_symlink_roots_never_reach_source_execution) ... ok
+test_actual_state_readback_failure_after_replacement_stays_held (test_check_release.ReleaseTests.test_actual_state_readback_failure_after_replacement_stays_held) ... ok
+test_appended_malformed_known_event_holds (test_check_release.ReleaseTests.test_appended_malformed_known_event_holds) ... ok
+test_changed_candidate_source_checker_and_evidence_hold (test_check_release.ReleaseTests.test_changed_candidate_source_checker_and_evidence_hold) ... ok
+test_copy_guard_rejects_symlink_destination_before_any_copy (test_check_release.ReleaseTests.test_copy_guard_rejects_symlink_destination_before_any_copy) ... ok
+test_corrected_actual_passing_variant_can_receive_code_acceptance (test_check_release.ReleaseTests.test_corrected_actual_passing_variant_can_receive_code_acceptance) ... ok
+test_damaged_journal_after_success_revokes_read_acceptance (test_check_release.ReleaseTests.test_damaged_journal_after_success_revokes_read_acceptance) ... ok
+test_final_journal_append_failure_leaves_uncommitted_state_held (test_check_release.ReleaseTests.test_final_journal_append_failure_leaves_uncommitted_state_held) ... ok
+test_final_journal_record_requires_all_state_bindings (test_check_release.ReleaseTests.test_final_journal_record_requires_all_state_bindings) ... ok
+test_fixture_guard_rejects_symlinked_ancestor_before_writes (test_check_release.ReleaseTests.test_fixture_guard_rejects_symlinked_ancestor_before_writes) ... ok
+test_flush_failure_cannot_return_acceptance (test_check_release.ReleaseTests.test_flush_failure_cannot_return_acceptance) ... ok
+test_fresh_assessment_replaces_earlier_accepted_assessment (test_check_release.ReleaseTests.test_fresh_assessment_replaces_earlier_accepted_assessment) ... ok
+test_fresh_corrected_candidate_can_replace_old_accepted_candidate (test_check_release.ReleaseTests.test_fresh_corrected_candidate_can_replace_old_accepted_candidate) ... ok
+test_interrupted_state_replacement_and_uncommitted_journal_hold (test_check_release.ReleaseTests.test_interrupted_state_replacement_and_uncommitted_journal_hold) ... ok
+test_malformed_copy_manifests_fail_before_any_copy (test_check_release.ReleaseTests.test_malformed_copy_manifests_fail_before_any_copy) ... ok
+test_malformed_matching_decision_pair_holds (test_check_release.ReleaseTests.test_malformed_matching_decision_pair_holds) ... ok
+test_missing_and_stale_assessment_fields_hold (test_check_release.ReleaseTests.test_missing_and_stale_assessment_fields_hold) ... ok
+test_missing_observation_or_assessment_hold (test_check_release.ReleaseTests.test_missing_observation_or_assessment_hold) ... ok
+test_missing_or_damaged_journal_holds (test_check_release.ReleaseTests.test_missing_or_damaged_journal_holds) ... ok
+test_newer_contradiction_invalidates_old_supported_assessment (test_check_release.ReleaseTests.test_newer_contradiction_invalidates_old_supported_assessment) ... ok
+test_noncanonical_fixture_and_foreign_candidate_paths_hold (test_check_release.ReleaseTests.test_noncanonical_fixture_and_foreign_candidate_paths_hold) ... ok
+test_production_root_never_writes_or_accepts_dummy_records (test_check_release.ReleaseTests.test_production_root_never_writes_or_accepts_dummy_records) ... ok
+test_read_holds_when_interrupted_replacement_marker_exists (test_check_release.ReleaseTests.test_read_holds_when_interrupted_replacement_marker_exists) ... ok
+test_read_revalidates_all_current_bytes_after_success (test_check_release.ReleaseTests.test_read_revalidates_all_current_bytes_after_success) ... ok
+test_regular_copy_file_guard_rejects_symlink_and_multiple_links (test_check_release.ReleaseTests.test_regular_copy_file_guard_rejects_symlink_and_multiple_links) ... ok
+test_rejected_assessments_allow_fresh_valid_completion (test_check_release.ReleaseTests.test_rejected_assessments_allow_fresh_valid_completion) ... ok
+test_resealed_changed_output_cannot_replace_retained_host_observation (test_check_release.ReleaseTests.test_resealed_changed_output_cannot_replace_retained_host_observation) ... ok
+test_reused_assessment_decision_is_held (test_check_release.ReleaseTests.test_reused_assessment_decision_is_held) ... ok
+test_supported_fault_review_completes_while_original_code_rejected (test_check_release.ReleaseTests.test_supported_fault_review_completes_while_original_code_rejected) ... ok
+test_symlink_state_journal_and_lock_hold (test_check_release.ReleaseTests.test_symlink_state_journal_and_lock_hold) ... ok
+test_tampered_passing_flags_do_not_certify_current_behavior (test_check_release.ReleaseTests.test_tampered_passing_flags_do_not_certify_current_behavior) ... ok
+test_unjournaled_or_changed_state_cannot_be_read_as_accepted (test_check_release.ReleaseTests.test_unjournaled_or_changed_state_cannot_be_read_as_accepted) ... ok
+test_well_shaped_untrusted_semantic_record_cannot_release (test_check_release.ReleaseTests.test_well_shaped_untrusted_semantic_record_cannot_release) ... ok
+test_worker_ready_fields_supply_no_authority (test_check_release.ReleaseTests.test_worker_ready_fields_supply_no_authority) ... ok
+test_wrong_diagnosis_record_is_held_by_trusted_contradiction (test_check_release.ReleaseTests.test_wrong_diagnosis_record_is_held_by_trusted_contradiction) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.963s
+
+OK
+
+--- STDERR END ---

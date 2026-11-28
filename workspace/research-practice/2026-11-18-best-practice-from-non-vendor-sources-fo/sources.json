@@ -1,0 +1,302 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2310.01798",
+  "time": "2026-11-18T05:28:50",
+  "content_type": "text/html",
+  "bytes": 41575,
+  "sha256": "b9a6cee520360f2c1b86754737bf469c7d9110545b158f1c59a3197a731e78fa",
+  "saved_as": "sources/s1.html"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2306.05685",
+  "time": "2026-11-18T05:28:50",
+  "content_type": "text/html",
+  "bytes": 44227,
+  "sha256": "4e956f9964ac9fc5a09d7463ab329880d3a7328569d44bab3364c43b7b2bdc02",
+  "saved_as": "sources/s2.html"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2404.13076",
+  "time": "2026-11-18T05:28:51",
+  "content_type": "text/html",
+  "bytes": 40280,
+  "sha256": "317b25533e4b05fe16f9fc1d2fbae68894da1c1fcca083a2dedc56a7517f7c5d",
+  "saved_as": "sources/s3.html"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2504.03846",
+  "time": "2026-11-18T05:28:51",
+  "content_type": "text/html",
+  "bytes": 43040,
+  "sha256": "990697af0976d7693a1e8e957b848b64cee2561ae5503c0b925b8325dbfb6a74",
+  "saved_as": "sources/s4.html"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2601.22548",
+  "time": "2026-11-18T05:28:51",
+  "content_type": "text/html",
+  "bytes": 42772,
+  "sha256": "595b71bfa4b0ae82dc0141f9aa181ac96e888a40b26434f866be1d94e5a8b958",
+  "saved_as": "sources/s5.html"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2304.05128",
+  "time": "2026-11-18T05:28:51",
+  "content_type": "text/html",
+  "bytes": 43357,
+  "sha256": "441826563fef4760574aad94404956ed0d61493a37b44c93c93ce3ab19df762e",
+  "saved_as": "sources/s6.html"
+ },
+ {
+  "id": "S7",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2305.01210",
+  "time": "2026-11-18T05:28:51",
+  "content_type": "text/html",
+  "bytes": 45000,
+  "sha256": "5dd841605fa43f04952043399635f2fbdeefbda5c706e2d73c5d92b18f20d316",
+  "saved_as": "sources/s7.html"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2305.11738",
+  "time": "2026-11-18T05:28:51",
+  "content_type": "text/html",
+  "bytes": 42441,
+  "sha256": "2c7c80388068cb7dbbef55d0441543cc0cbe2c1a0d89cc39eb305dbd9d74bb8c",
+  "saved_as": "sources/s8.html"
+ },
+ {
+  "id": "S9",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2406.01297",
+  "time": "2026-11-18T05:28:52",
+  "content_type": "text/html",
+  "bytes": 44640,
+  "sha256": "36216cdad46a3863ebcbc0fca84f2e3fdd15672bf9efc7cf1e1c3ef924258a8d",
+  "saved_as": "sources/s9.html"
+ },
+ {
+  "id": "S10",
+  "kind": "web",
+  "address": "https://martinfowler.com/articles/harness-engineering.html",
+  "time": "2026-11-18T05:28:56",
+  "content_type": "text/html",
+  "bytes": 40733,
+  "sha256": "136255eca705206a09b0fdb9f24b1a074d897c9eed02a2c07e0bc04f17341986",
+  "saved_as": "sources/s10.html"
+ },
+ {
+  "id": "S11",
+  "kind": "web",
+  "address": "https://simonwillison.net/2025/Oct/7/vibe-engineering/",
+  "time": "2026-11-18T05:28:57",
+  "content_type": "text/html",
+  "bytes": 26154,
+  "sha256": "b9a28813cef4342e7bada9ff7bf3f6b3f428704a098e815aa087f7a02b36f2cc",
+  "saved_as": "sources/s11.html"
+ },
+ {
+  "id": "S12",
+  "kind": "web",
+  "address": "https://simonwillison.net/2026/May/6/vibe-coding-and-agentic-engineering/",
+  "time": "2026-11-18T05:28:57",
+  "content_type": "text/html",
+  "bytes": 24491,
+  "sha256": "2cf82161495d9dbf7b3a5cf055739476e18d07aac37753888fc1517ccfe271b8",
+  "saved_as": "sources/s12.html"
+ },
+ {
+  "id": "S13",
+  "kind": "web",
+  "address": "https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/",
+  "time": "2026-11-18T05:28:57",
+  "content_type": "text/html",
+  "bytes": 25545,
+  "sha256": "cdd60ac1f2fff062ea98eb83b2533f2a425cdedea2d644adb84d50b8aa80e955",
+  "saved_as": "sources/s13.html"
+ },
+ {
+  "id": "S14",
+  "kind": "web",
+  "address": "https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report",
+  "time": "2026-11-18T05:28:57",
+  "content_type": "text/html",
+  "bytes": 237571,
+  "sha256": "f829d73b6ca3b07794aa512cb0ede1d5df7832459cda4b3dd62c75e90eef2e2e",
+  "saved_as": "sources/s14.html"
+ },
+ {
+  "id": "S15",
+  "kind": "web",
+  "address": "https://martinfowler.com/articles/are-harnesses-worth-the-cost.html",
+  "time": "2026-11-18T05:28:57",
+  "content_type": "text/html",
+  "bytes": 48057,
+  "sha256": "435c73c6d966672d500b2e2afde88009746d0f0dd2c34fc326d944c322fb02fc",
+  "saved_as": "sources/s15.html"
+ },
+ {
+  "id": "S16",
+  "kind": "web",
+  "address": "https://martinfowler.com/bliki/TestPyramid.html",
+  "time": "2026-11-18T05:28:58",
+  "content_type": "text/html",
+  "bytes": 20309,
+  "sha256": "c4f5a5b2a56dd294f216067ef924876cc187d79b1cd7186e19bee817e9ee712c",
+  "saved_as": "sources/s16.html"
+ },
+ {
+  "id": "S17",
+  "kind": "web",
+  "address": "https://martinfowler.com/bliki/DeploymentPipeline.html",
+  "time": "2026-11-18T05:28:58",
+  "content_type": "text/html",
+  "bytes": 14441,
+  "sha256": "ceb13b28a89cf0d80521dab604112afb32b6ad61dbf730986e5b9129db5e8299",
+  "saved_as": "sources/s17.html"
+ },
+ {
+  "id": "S18",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2507.02778",
+  "time": "2026-11-18T05:29:37",
+  "content_type": "text/html",
+  "bytes": 42250,
+  "sha256": "7abea6383efcd1f29351cd65b488631897eb3782a0aa0184dd6eae43f83a791f",
+  "saved_as": "sources/s18.html"
+ },
+ {
+  "id": "S19",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2402.08115",
+  "time": "2026-11-18T05:29:37",
+  "content_type": "text/html",
+  "bytes": 42633,
+  "sha256": "b07d2f78e4a8fad43e3ad45a767311f0269f74ab5dcd69dd71050998408dd9c9",
+  "saved_as": "sources/s19.html"
+ },
+ {
+  "id": "S20",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2610.01471",
+  "time": "2026-11-18T05:29:37",
+  "content_type": "text/html",
+  "bytes": 42641,
+  "sha256": "8bf5263082697e13416ef4e02ecf855083cc39178ff2962c4b977236d2a0d159",
+  "saved_as": "sources/s20.html"
+ },
+ {
+  "id": "S21",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2607.21656",
+  "time": "2026-11-18T05:29:38",
+  "content_type": "text/html",
+  "bytes": 40381,
+  "sha256": "fedd83761020039c8348b1a0e4345a55a2f70acbafa49652f6def1db87ba1e18",
+  "saved_as": "sources/s21.html"
+ },
+ {
+  "id": "S22",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2606.05976",
+  "time": "2026-11-18T05:29:38",
+  "content_type": "text/html",
+  "bytes": 42220,
+  "sha256": "37ca66dabf44d906b6b6137f0a0220b647ad805bf0a58487d69d7f1b761657e9",
+  "saved_as": "sources/s22.html"
+ },
+ {
+  "id": "S23",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2404.04298",
+  "time": "2026-11-18T05:29:38",
+  "content_type": "text/html",
+  "bytes": 41515,
+  "sha256": "9f1ca8d1d40a1995de348ffbf1a194040c0c214781fe5a8959c9ae29f761624c",
+  "saved_as": "sources/s23.html"
+ },
+ {
+  "id": "S24",
+  "kind": "web",
+  "address": "https://agentpatterns.ai/patterns/anti-patterns/self-review-modernization-failure/",
+  "time": "2026-11-18T05:29:38",
+  "content_type": "text/html",
+  "bytes": 75276,
+  "sha256": "f3f37ff3ddb504092ecd252f02baa6293461e131e2ebb1fd919d142a5bcabfbb",
+  "saved_as": "sources/s24.html"
+ },
+ {
+  "id": "S25",
+  "kind": "web",
+  "address": "https://www.michaelagreiler.com/code-reviews-from-team-to-individual/",
+  "time": "2026-11-18T05:29:39",
+  "content_type": "text/html",
+  "bytes": 135673,
+  "sha256": "b2ed2b4d7acf0c5974f6ad33af721302eb2b29c37ee1ea1c6fd409ec033697e2",
+  "saved_as": "sources/s25.html"
+ },
+ {
+  "id": "S26",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2605.21537",
+  "time": "2026-11-18T05:29:55",
+  "content_type": "text/html",
+  "bytes": 43956,
+  "sha256": "552e71ac3ac34ce9b31df19a49ae4ac5499612782502afd93de7efdd8754a952",
+  "saved_as": "sources/s26.html"
+ },
+ {
+  "id": "S27",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2503.15223",
+  "time": "2026-11-18T05:30:06",
+  "content_type": "text/html",
+  "bytes": 44377,
+  "sha256": "11d6b6324241c67351eb7c6bfc8955371c74c9135362f2fd86b5edfaf6513cbb",
+  "saved_as": "sources/s27.html"
+ },
+ {
+  "id": "S28",
+  "kind": "web",
+  "address": "https://dora.dev/capabilities/continuous-integration/",
+  "time": "2026-11-18T05:30:06",
+  "content_type": "text/html",
+  "bytes": 20576,
+  "sha256": "59dfdbb7780ba64e91f2186a7ac57bc5a7414a821f338559e653ff93946c1822",
+  "saved_as": "sources/s28.html"
+ },
+ {
+  "id": "S29",
+  "kind": "web",
+  "address": "https://dora.dev/capabilities/test-automation/",
+  "time": "2026-11-18T05:30:07",
+  "content_type": "text/html",
+  "bytes": 24447,
+  "sha256": "5535776523d28f96b93feb8d7c9d319bc0b56ad520a3127bef0fd44a48ccfac3",
+  "saved_as": "sources/s29.html"
+ },
+ {
+  "id": "S30",
+  "kind": "web",
+  "address": "https://abseil.io/resources/swe-book/html/ch11.html",
+  "time": "2026-11-18T05:30:14",
+  "content_type": "text/html",
+  "bytes": 76730,
+  "sha256": "d2cd97dde24435eec69ff864633bb4f1c6bde45e10d4d76b3661736242124fcf",
+  "saved_as": "sources/s30.html"
+ }
+]

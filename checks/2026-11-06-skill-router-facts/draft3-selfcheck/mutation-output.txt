@@ -1,0 +1,28 @@
+M1 wrong Needs entry (a task that does not exist)          expect S2  newly failed=True says 'does not exist'=True -> OK
+M1b Needs drops the task that makes a file it reads        expect S2  newly failed=True says 'Needs chain'=True -> OK
+M2 Needs loop                                              expect S2  newly failed=True says 'Needs loop'=True -> OK
+M3 Check replaced by true plus the marker                  expect S3  newly failed=True says 'cannot fail'=True -> OK
+M4 pick of mine not listed under Questions                 expect S10 newly failed=True says 'not listed'=True -> OK
+M5 garbage Size                                            expect S8  newly failed=True says 'Size'=True -> OK
+M6 number with no source                                   expect S11 newly failed=True says 'number'=True -> OK
+M7 AGENTS.md cite with no heading                          expect S4  newly failed=True says 'no heading'=True -> OK
+M8 AGENTS.md cite under the wrong heading                  expect S4  newly failed=True says 'is under'=True -> OK
+M9 altered Jackson quote                                   expect S5  newly failed=True says 'word for word'=True -> OK
+M10 quote cited to the wrong record line                   expect S5  newly failed=True says 'cited line'=True -> OK
+M11 owner on a larger model                                expect S1  newly failed=True says 'owner'=True -> OK
+M12 task title with and                                    expect S8  newly failed=True says 'title'=True -> OK
+M13 task names six files                                   expect S8  newly failed=True says 'at most'=True -> OK
+M14 private word                                           expect S7  newly failed=True says 'private'=True -> OK
+M15 path that does not exist                               expect S6  newly failed=True says 'does not exist'=True -> OK
+M16 technical term not in Words                            expect S9  newly failed=True says 'technical term'=True -> OK
+M17 command not run and no marker                          expect S3  newly failed=True says 'marker'=True -> OK
+M18 Check names none of the task's own paths               expect S3  newly failed=True says 'names none'=True -> OK
+M19 cite past the end of the file                          expect S4  newly failed=True says 'past the end'=True -> OK
+M20 plan too long                                          expect S12 newly failed=True says 'lines'=True -> OK
+M21 Check that cannot fail (|| true)                       expect S3  newly failed=True says 'cannot fail'=True -> OK
+M22 marker names a task that does not make the path        expect S3  newly failed=True says 'does not make'=True -> OK
+M24 spec marker names the wrong task                       expect S3  newly failed=True says 'does not name a file'=True -> OK
+M25 judge task reads samples its Needs does not reach      expect S2  newly failed=True says 'Needs chain'=True -> OK
+M23 bare (mine) with no label                              expect S10 newly failed=True says 'bare'=True -> OK
+RESULT: baseline passes; all 26 broken copies caught
+exit 0

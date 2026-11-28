@@ -1,0 +1,865 @@
+{
+  "capture_time_support_changes_after_read": [],
+  "captured_supporting_sources": [
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "fence_index": 1,
+        "kind": "exact_code_fence_body",
+        "terminal_newline_before_closing_fence": "excluded",
+        "under_heading": "### Step 3: DOUBT — Invoke the fresh-context reviewer"
+      },
+      "id": "U000",
+      "included_bytes": 480,
+      "included_characters": 480,
+      "included_sha256": "54df53802bd59578115a7bb8d414451b502b3a83e0ad51d3a8118d68b6945c4c",
+      "packet_body_utf8_length": 480,
+      "packet_body_utf8_offset": 13015,
+      "role": "prompt",
+      "source_full_bytes_at_capture": 17651,
+      "source_full_sha256_at_capture": "c4adc200ea34e8a2ad5b09867eb4c3bc239129611278d8ca8dcfb69cb8630bd0",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/doubt-driven-development/SKILL.md",
+      "title": "Verbatim adversarial reviewer prompt"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "cutoff_record_inclusive": 10708,
+        "fields": [
+          "record",
+          "timestamp",
+          "native_message_id",
+          "role",
+          "content_item_kinds",
+          "provenance_metadata",
+          "content"
+        ],
+        "json": "UTF-8 ensure_ascii=false sort_keys=true indent=2; trailing LF",
+        "kind": "deterministic_serialized_native_message_projection",
+        "prefix_sha256": "a84ae8691b9df9ce0af933e021419fd817ab45b80e585efa458217c483baaf66",
+        "warning": "Serialized extraction, not raw transport; original input_text strings including question-reply wrappers preserved. User-selected option wording is selection, not independent authorship of the option. Excludes AGENTS/environment/skill/internal goal injections."
+      },
+      "id": "U004",
+      "included_bytes": 56274,
+      "included_characters": 56019,
+      "included_sha256": "f2cb6014c1082be907f98ce31bce3cd68e464e1871e015de9831854243f3f171",
+      "packet_body_utf8_length": 56274,
+      "packet_body_utf8_offset": 104513,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 35449058,
+      "source_full_sha256_at_capture": "2c9d6da9a0b232d964e4a1c9932373933f538dfc7b5016323c850c21e4a8e0b4",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "title": "NATIVE CONTRACT — serialized extraction of 55 human messages/selected answers"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "fields": [
+          "record",
+          "timestamp",
+          "event_type",
+          "thread_id",
+          "objective",
+          "status_at_event"
+        ],
+        "json": "UTF-8 ensure_ascii=false sort_keys=true indent=2; trailing LF",
+        "kind": "deterministic_serialized_goal_projection",
+        "warning": "Native system events reporting user edits; not fabricated typed human messages."
+      },
+      "id": "U005",
+      "included_bytes": 1134,
+      "included_characters": 1134,
+      "included_sha256": "97ad6ef242fa1bab5c0ee16871753bc25fdb0604849c1f8d1375d9d2bedcd670",
+      "packet_body_utf8_length": 1134,
+      "packet_body_utf8_offset": 162095,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 35449058,
+      "source_full_sha256_at_capture": "2c9d6da9a0b232d964e4a1c9932373933f538dfc7b5016323c850c21e4a8e0b4",
+      "source_path": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl",
+      "title": "NATIVE CONTRACT — serialized extraction of two goal events"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Purpose and boundary",
+        "kind": "exact_heading_section"
+      },
+      "id": "U006",
+      "included_bytes": 2071,
+      "included_characters": 2039,
+      "included_sha256": "ac04ad1e6125d3b613734fbeceea6b8ebac1f59df19e26f0654c2886ec441b9c",
+      "packet_body_utf8_length": 2071,
+      "packet_body_utf8_offset": 164247,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 77068,
+      "source_full_sha256_at_capture": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "title": "CANONICAL CONTRACT — Purpose and boundary"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Required operating contract",
+        "kind": "exact_heading_section"
+      },
+      "id": "U007",
+      "included_bytes": 5353,
+      "included_characters": 5265,
+      "included_sha256": "8d7aacaa29f9cb20245f665d83b42604139917e6d769cb60c243cfbeac63f366",
+      "packet_body_utf8_length": 5353,
+      "packet_body_utf8_offset": 167357,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 77068,
+      "source_full_sha256_at_capture": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "title": "CANONICAL CONTRACT — Required operating contract"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Monitoring coverage inherited from the main specification",
+        "kind": "exact_heading_section"
+      },
+      "id": "U008",
+      "included_bytes": 3948,
+      "included_characters": 3928,
+      "included_sha256": "eaf1e99fc3be7db4e316d0a7f13ae837910e5c4c5dfe131ff0341da91f272510",
+      "packet_body_utf8_length": 3948,
+      "packet_body_utf8_offset": 173839,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 77068,
+      "source_full_sha256_at_capture": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "title": "CANONICAL CONTRACT — Monitoring coverage inherited from the main specification"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Specification completeness and SDLC gates",
+        "kind": "exact_heading_section"
+      },
+      "id": "U009",
+      "included_bytes": 8975,
+      "included_characters": 8833,
+      "included_sha256": "2ee699784182e5cae4933f3424093f7d0b4194b983d88b23c7510488041dc61c",
+      "packet_body_utf8_length": 8975,
+      "packet_body_utf8_offset": 178868,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 77068,
+      "source_full_sha256_at_capture": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "title": "CANONICAL CONTRACT — Specification completeness and SDLC gates"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Open work; no default decisions",
+        "kind": "exact_heading_section"
+      },
+      "id": "U010",
+      "included_bytes": 1475,
+      "included_characters": 1449,
+      "included_sha256": "c20ff30ed3e1a5edd829ab0e623628b63a285693fba38b8c347569c66e626a0d",
+      "packet_body_utf8_length": 1475,
+      "packet_body_utf8_offset": 188894,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 77068,
+      "source_full_sha256_at_capture": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "title": "CANONICAL CONTRACT — Open work; no default decisions"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "attribution": "Maintained outside-session quotes, not authenticated as native messages in this finite session extraction.",
+        "end_exclusive": "Takeover trigger —",
+        "kind": "exact_bounded_text",
+        "start": "## Settled client answers"
+      },
+      "id": "U011",
+      "included_bytes": 1149,
+      "included_characters": 1125,
+      "included_sha256": "4b424a63d930c38e30ed6f95f72054c5323962135140a48ad43e890980d591cb",
+      "packet_body_utf8_length": 1149,
+      "packet_body_utf8_offset": 191548,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 77068,
+      "source_full_sha256_at_capture": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "title": "CANONICAL CONTRACT — inherited outside-session settled choices"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Verify before presenting",
+        "kind": "exact_heading_section"
+      },
+      "id": "U012",
+      "included_bytes": 621,
+      "included_characters": 621,
+      "included_sha256": "d8a16d47ed41712a115bd972358191c6d50648cb9f6c4e40eab5e657a89694de",
+      "packet_body_utf8_length": 621,
+      "packet_body_utf8_offset": 193707,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 38455,
+      "source_full_sha256_at_capture": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "title": "INHERITED CONTRACT — Verify before presenting"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Sign off before you present",
+        "kind": "exact_heading_section"
+      },
+      "id": "U013",
+      "included_bytes": 1034,
+      "included_characters": 1028,
+      "included_sha256": "5ef8c538cabaeb4953f8856334916da4ac001c6654f640e7a4c00925d79666b4",
+      "packet_body_utf8_length": 1034,
+      "packet_body_utf8_offset": 195349,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 38455,
+      "source_full_sha256_at_capture": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "title": "INHERITED CONTRACT — Sign off before you present"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Test what Jackson asked for",
+        "kind": "exact_heading_section"
+      },
+      "id": "U014",
+      "included_bytes": 1075,
+      "included_characters": 1069,
+      "included_sha256": "fd0bf69096f227eb9d98e8eb4b070d7ea31550f321da7c37789b8e6146fa4731",
+      "packet_body_utf8_length": 1075,
+      "packet_body_utf8_offset": 197404,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 38455,
+      "source_full_sha256_at_capture": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "title": "INHERITED CONTRACT — Test what Jackson asked for"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Plans pass review in three rounds at most",
+        "kind": "exact_heading_section"
+      },
+      "id": "U015",
+      "included_bytes": 3526,
+      "included_characters": 3514,
+      "included_sha256": "3abe86b71d371842a8f662a56dd8d2a220290f59338f9986f8ef5a43b230faaf",
+      "packet_body_utf8_length": 3526,
+      "packet_body_utf8_offset": 199542,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 38455,
+      "source_full_sha256_at_capture": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "title": "INHERITED CONTRACT — Plans pass review in three rounds at most"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Work from the record, not from memory",
+        "kind": "exact_heading_section"
+      },
+      "id": "U016",
+      "included_bytes": 1768,
+      "included_characters": 1758,
+      "included_sha256": "8437eeb0f305f31c75881cc2ea1e05f2cc82ce035fe03cbb58dcddac488ebc11",
+      "packet_body_utf8_length": 1768,
+      "packet_body_utf8_offset": 204119,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 38455,
+      "source_full_sha256_at_capture": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "title": "INHERITED CONTRACT — Work from the record, not from memory"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Ready to hand off or compact",
+        "kind": "exact_heading_section"
+      },
+      "id": "U017",
+      "included_bytes": 3484,
+      "included_characters": 3484,
+      "included_sha256": "af3a9eaafc1dc28465f3d9c45ab1c4ba7bc5287e9e38764ccf573b7f351a6066",
+      "packet_body_utf8_length": 3484,
+      "packet_body_utf8_offset": 206911,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 38455,
+      "source_full_sha256_at_capture": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "title": "INHERITED CONTRACT — Ready to hand off or compact"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "### Everything lives in the workspace",
+        "kind": "exact_heading_section"
+      },
+      "id": "U018",
+      "included_bytes": 508,
+      "included_characters": 508,
+      "included_sha256": "611a219bde65fd424d23cc75465b1a53a851d29f1a6fc3ca93619154be9c42eb",
+      "packet_body_utf8_length": 508,
+      "packet_body_utf8_offset": 211432,
+      "role": "primary_contract",
+      "source_full_bytes_at_capture": 38455,
+      "source_full_sha256_at_capture": "1a95d91248bf543ef6c2e65615289535e17af373b8d0ff93caf5ccc51ce4abc3",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "title": "INHERITED CONTRACT — Everything lives in the workspace"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U019",
+      "included_bytes": 3562,
+      "included_characters": 3528,
+      "included_sha256": "2df88fec6eaa7168e80f4855a2d69007a1475d65aff3725e6391cc8afcb13094",
+      "packet_body_utf8_length": 3562,
+      "packet_body_utf8_offset": 212906,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 3562,
+      "source_full_sha256_at_capture": "2df88fec6eaa7168e80f4855a2d69007a1475d65aff3725e6391cc8afcb13094",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/REVIEW-ROUTE-STATUS.md",
+      "title": "CURRENT DEPENDENCY SNAPSHOT — adaptation owner route status"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Dependency-closure follow-up: blueprint roles, MVP coverage and agreed completion standard",
+        "kind": "exact_heading_section"
+      },
+      "id": "U020",
+      "included_bytes": 9461,
+      "included_characters": 9315,
+      "included_sha256": "7b6ec95a8b50fc50cbc93e4e55cc329e3994a5a23645fa67bef05a2044cb0e6a",
+      "packet_body_utf8_length": 9461,
+      "packet_body_utf8_offset": 217605,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 46881,
+      "source_full_sha256_at_capture": "a48c1d7926ea493be293f002f148fd66b8f629dd520b4e7639ad4a890d337bd0",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-requirements.md",
+      "title": "ATTRIBUTED OUTSIDE-SESSION ACTOR/MVP SOURCE — dependency closure"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "end": "before_next_same_level_heading_or_EOF",
+        "heading": "## Purpose and actual readiness",
+        "kind": "exact_heading_section"
+      },
+      "id": "U021",
+      "included_bytes": 2995,
+      "included_characters": 2961,
+      "included_sha256": "1a321ff57138fb575fb6edc684ecc741f466b6379b91de80f66ea528bd68f428",
+      "packet_body_utf8_length": 2995,
+      "packet_body_utf8_offset": 228129,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 21480,
+      "source_full_sha256_at_capture": "dc444940d0e7096b64842cf8bb21c6e08113e90db93316521e3fd9a43113f300",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/battery-sdlc-mvp-criteria/outputs/SUPERVISION-PROBE-CONTRACT.md",
+      "title": "MAINTAINED BLUEPRINT CONTRACT — purpose/actual readiness"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U022",
+      "included_bytes": 44738,
+      "included_characters": 44316,
+      "included_sha256": "5d96afcf2ffef6eb5050f1a7279df34076334cfc7dc29addb53b5306faf1a2ee",
+      "packet_body_utf8_length": 44738,
+      "packet_body_utf8_offset": 232165,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 44738,
+      "source_full_sha256_at_capture": "5d96afcf2ffef6eb5050f1a7279df34076334cfc7dc29addb53b5306faf1a2ee",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-record-pointer-repairs.patch",
+      "title": "HISTORICAL EXACT POINTER PATCH — retained proposal; application receipt controls applied status"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U023",
+      "included_bytes": 3397,
+      "included_characters": 3397,
+      "included_sha256": "a91746df29c55bab72916a371fb17e4cf29499848559ce117e31ca4458a4a968",
+      "packet_body_utf8_length": 3397,
+      "packet_body_utf8_offset": 277854,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 3397,
+      "source_full_sha256_at_capture": "a91746df29c55bab72916a371fb17e4cf29499848559ce117e31ca4458a4a968",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-record-pointer-application.json",
+      "title": "POINTER APPLICATION RECEIPT — exact ten postimages"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "id": "U024",
+      "included_bytes": 1154,
+      "included_characters": 1140,
+      "included_sha256": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "packet_body_utf8_length": 1154,
+      "packet_body_utf8_offset": 282273,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 9047,
+      "source_full_sha256_at_capture": "11b0499c108c935c165be749efffc68fd064f6e3f444de4b8a434e9f396c9fd9",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/INDEX.md",
+      "title": "CURRENT ENTRY EXCERPT — INDEX.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "id": "U025",
+      "included_bytes": 761,
+      "included_characters": 753,
+      "included_sha256": "9af99a9ca4be8c3e3751103cb858cafaa0a0a8824b01f795f26fcb7b780867b1",
+      "packet_body_utf8_length": 761,
+      "packet_body_utf8_offset": 284504,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 7068,
+      "source_full_sha256_at_capture": "e286dfc5a03ccc4e0018169b5eb75520368f763c6c38d1b7b9b5d38370466668",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md",
+      "title": "CURRENT ENTRY EXCERPT — exhaustive-audit-contract.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "id": "U026",
+      "included_bytes": 1006,
+      "included_characters": 994,
+      "included_sha256": "3c01c87334225e8fdc5acbb3579ce9b784827f4d9f2dca23f460e21fa2718d5d",
+      "packet_body_utf8_length": 1006,
+      "packet_body_utf8_offset": 286350,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 15370,
+      "source_full_sha256_at_capture": "9930c55039f454f37423da8ece4dac697346684d6e435e0c9bd273fd7ade04a0",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-checkpoint.md",
+      "title": "CURRENT ENTRY EXCERPT — exhaustive-audit-checkpoint.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "id": "U027",
+      "included_bytes": 1030,
+      "included_characters": 1008,
+      "included_sha256": "831907c780914044f0e74e7256f01ee5c78e4e618b7ee961bb5ef02678397349",
+      "packet_body_utf8_length": 1030,
+      "packet_body_utf8_offset": 288396,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 77068,
+      "source_full_sha256_at_capture": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "title": "CURRENT ENTRY EXCERPT — SPEC.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "id": "U028",
+      "included_bytes": 973,
+      "included_characters": 967,
+      "included_sha256": "32fbb0416f47382ae28b65fb432d3cbc3f4433765ed490887bd18c6aab6f8c92",
+      "packet_body_utf8_length": 973,
+      "packet_body_utf8_offset": 290466,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 3494,
+      "source_full_sha256_at_capture": "9dba611fe2b225aa7a00e709bd6ff6bed30bd501185f817b8f610795d620d03e",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/INDEX.md",
+      "title": "CURRENT ENTRY EXCERPT — INDEX.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "id": "U029",
+      "included_bytes": 1154,
+      "included_characters": 1140,
+      "included_sha256": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "packet_body_utf8_length": 1154,
+      "packet_body_utf8_offset": 292477,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 9208,
+      "source_full_sha256_at_capture": "9ec4d3d0da0bc8d3b0ca2731fc66c8d6e046804c79a0e5b2e1fbf96e6e27978c",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md",
+      "title": "CURRENT ENTRY EXCERPT — INDEX.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "id": "U030",
+      "included_bytes": 1154,
+      "included_characters": 1140,
+      "included_sha256": "4526714f5f771ad3da3ae78e2e483321675d6726d6c5d52a301ec13b16c206e7",
+      "packet_body_utf8_length": 1154,
+      "packet_body_utf8_offset": 294715,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 16609,
+      "source_full_sha256_at_capture": "eb8ff447eed56f9e12688e6bf55b349f4be970a04fb56230732fdf3c7ceac622",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPPLEMENTARY-REVIEW.md",
+      "title": "CURRENT ENTRY EXCERPT — SUPPLEMENTARY-REVIEW.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "id": "U031",
+      "included_bytes": 903,
+      "included_characters": 893,
+      "included_sha256": "46672da37ed144cfe941b253f75de9420fe0760be34bccc9f9ed4b46d200e1fa",
+      "packet_body_utf8_length": 903,
+      "packet_body_utf8_offset": 296921,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 30101,
+      "source_full_sha256_at_capture": "b772d8ab6e1cc64eff1122aea6c7b4d792220918853a203c65e9f7d78aad33df",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/OPEN-PATHS.md",
+      "title": "CURRENT ENTRY EXCERPT — OPEN-PATHS.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "id": "U032",
+      "included_bytes": 1374,
+      "included_characters": 1360,
+      "included_sha256": "b94fbe094fdad6d2b04bf614f789738f7d24a5dc28816ed14536868861084306",
+      "packet_body_utf8_length": 1374,
+      "packet_body_utf8_offset": 298956,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 15212,
+      "source_full_sha256_at_capture": "6c2ffa960c96948b4f55bca07c994cab51942ff9011ec5931da3ce68481d8ad8",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/SUPERVISION-PROBE-INTERFACE-RESPONSE.md",
+      "title": "CURRENT ENTRY EXCERPT — SUPERVISION-PROBE-INTERFACE-RESPONSE.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "first_lines": 8,
+        "kind": "exact_prefix_lines",
+        "scope": "Entry text only; full source bytes are identified, not wholly included or semantically re-reviewed."
+      },
+      "id": "U033",
+      "included_bytes": 919,
+      "included_characters": 897,
+      "included_sha256": "29c8edf2c7cbe9de16bdb844aa015a134261cf9016186c98087a9e3e9e85ae83",
+      "packet_body_utf8_length": 919,
+      "packet_body_utf8_offset": 301427,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 20385,
+      "source_full_sha256_at_capture": "89d37e2f3331d2023b6daf42e74622502bc082fd93c4be235b63acd776f1a6cc",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "title": "CURRENT ENTRY EXCERPT — Claude reliability specification.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U034",
+      "included_bytes": 38282,
+      "included_characters": 37556,
+      "included_sha256": "f9c624f9652797b0c5f33b1776aa54be500b49d117add21869e5d71f13e733ea",
+      "packet_body_utf8_length": 38282,
+      "packet_body_utf8_offset": 303317,
+      "role": "authorchecks_under_challenge",
+      "source_full_bytes_at_capture": 38282,
+      "source_full_sha256_at_capture": "f9c624f9652797b0c5f33b1776aa54be500b49d117add21869e5d71f13e733ea",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-12-0742-supervisor-session-records-check.md",
+      "title": "AUTHORCHECKS — canonical local base/delta receipt"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U035",
+      "included_bytes": 11418,
+      "included_characters": 11254,
+      "included_sha256": "27c10b8cf010b90b8157797d5136e7535945324be0cd63bb478a115bdd5ad9f7",
+      "packet_body_utf8_length": 11418,
+      "packet_body_utf8_offset": 342551,
+      "role": "authorchecks_under_challenge",
+      "source_full_bytes_at_capture": 11418,
+      "source_full_sha256_at_capture": "27c10b8cf010b90b8157797d5136e7535945324be0cd63bb478a115bdd5ad9f7",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-state-recheck.md",
+      "title": "AUTHORCHECKS — corrected state base recheck"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U036",
+      "included_bytes": 6668,
+      "included_characters": 6582,
+      "included_sha256": "27833d5790ffab2d2fc8b9de8455b096b2fbb7bc6c6eee42bfeb56e90143c1d8",
+      "packet_body_utf8_length": 6668,
+      "packet_body_utf8_offset": 354906,
+      "role": "authorchecks_under_challenge",
+      "source_full_bytes_at_capture": 6668,
+      "source_full_sha256_at_capture": "27833d5790ffab2d2fc8b9de8455b096b2fbb7bc6c6eee42bfeb56e90143c1d8",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-final-state-delta-check.md",
+      "title": "AUTHORCHECKS — final state delta"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U037",
+      "included_bytes": 12545,
+      "included_characters": 12417,
+      "included_sha256": "f4c226636e597da3cd6364f93ffd7b335b7436eb64d14a5fd75d4eecc5786434",
+      "packet_body_utf8_length": 12545,
+      "packet_body_utf8_offset": 362563,
+      "role": "authorchecks_under_challenge",
+      "source_full_bytes_at_capture": 12545,
+      "source_full_sha256_at_capture": "f4c226636e597da3cd6364f93ffd7b335b7436eb64d14a5fd75d4eecc5786434",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-final-todo-delta-check.md",
+      "title": "AUTHORCHECKS — final TODO delta including TD-1 correction"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U038",
+      "included_bytes": 26950,
+      "included_characters": 26570,
+      "included_sha256": "28506afd01872941da7060184d666ae4f66986829af0975ca1857e60baf2de78",
+      "packet_body_utf8_length": 26950,
+      "packet_body_utf8_offset": 376067,
+      "role": "authorchecks_under_challenge",
+      "source_full_bytes_at_capture": 26950,
+      "source_full_sha256_at_capture": "28506afd01872941da7060184d666ae4f66986829af0975ca1857e60baf2de78",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-todo-audit.md",
+      "title": "AUTHORCHECKS — earlier unfinished-task inventory"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U039",
+      "included_bytes": 550,
+      "included_characters": 550,
+      "included_sha256": "907f772048e16152178de593ceed0bf23b37f3dfd669766ae1b3b2521eac6dba",
+      "packet_body_utf8_length": 550,
+      "packet_body_utf8_offset": 403967,
+      "role": "authorchecks_under_challenge",
+      "source_full_bytes_at_capture": 550,
+      "source_full_sha256_at_capture": "907f772048e16152178de593ceed0bf23b37f3dfd669766ae1b3b2521eac6dba",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-record-link-check.json",
+      "title": "AUTHORCHECKS — base link-existence receipt"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U040",
+      "included_bytes": 1123,
+      "included_characters": 1123,
+      "included_sha256": "ed0ad4db1d0c78bb05557e2ec34702a5f3084e00f9dc24ce804d8a2f53431beb",
+      "packet_body_utf8_length": 1123,
+      "packet_body_utf8_offset": 405502,
+      "role": "authorchecks_under_challenge",
+      "source_full_bytes_at_capture": 1123,
+      "source_full_sha256_at_capture": "ed0ad4db1d0c78bb05557e2ec34702a5f3084e00f9dc24ce804d8a2f53431beb",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-native-decision-integrity.json",
+      "title": "AUTHORCHECKS — earlier native quote/provenance receipt"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "attribution": "This is an exact excerpt from the checker report, not a fabricated full old owner body or newly authenticated original owner bytes.",
+        "end": "before_next_blank_line",
+        "kind": "exact_report_quote_excerpt",
+        "reported_original_source_full_sha256": "14cff102c2a2af9c943afcaf02f994a3f30fd7ecc3bf3c2ac595fe65ad017034",
+        "reported_original_source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/REVIEW-ROUTE-STATUS.md",
+        "start": "> **NOT READY FOR OTHER REVIEWS; current adaptation not Sound.**"
+      },
+      "id": "U041",
+      "included_bytes": 269,
+      "included_characters": 269,
+      "included_sha256": "482a7ea8e239ec57b6c172b1e39b7f4cb4e999170b77392211820c3154dce71b",
+      "packet_body_utf8_length": 269,
+      "packet_body_utf8_offset": 408122,
+      "role": "captured_support",
+      "source_full_bytes_at_capture": 11418,
+      "source_full_sha256_at_capture": "27c10b8cf010b90b8157797d5136e7535945324be0cd63bb478a115bdd5ad9f7",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/session-state-recheck.md",
+      "title": "REPORTED EARLIER OWNER SNAPSHOT — exact quoted opening only"
+    }
+  ],
+  "created_utc": "2026-11-12T08:28:19.273558+00:00",
+  "dependency_changed_since_local_check": {
+    "captured_current_full_sha256": "2df88fec6eaa7168e80f4855a2d69007a1475d65aff3725e6391cc8afcb13094",
+    "current_unit": "U019",
+    "earlier_report_quote_unit": "U041",
+    "earlier_reported_full_sha256": "14cff102c2a2af9c943afcaf02f994a3f30fd7ecc3bf3c2ac595fe65ad017034",
+    "scope": "Owner-reported Glean send/response/reconciliation only, not independently reconstructed; no claim our own manual results/identity/approval transferred; both our manual waits remain pending",
+    "source": "/Users/andre.richardson/Documents/Codex/2026-11-11/codex-review-workflow-adaptation/outputs/REVIEW-ROUTE-STATUS.md"
+  },
+  "frozen_utc": "2026-11-12T08:28:19.595297+00:00",
+  "manual_handoff": {
+    "automatic_model_cli_api_auth_send_authority": false,
+    "both_session_manual_opinions_pending": true,
+    "freeze_rule": "Do not overwrite/rebuild this FROZEN bundle automatically; mismatched packet/required-owned-record identity holds affected use and must be disclosed. Foreign later drift is a coverage disclosure.",
+    "if_input_rejected": "report the size/interface failure; do not truncate, silently split or substitute evidence",
+    "response": "retain full raw review plus actual model identification and reported coverage/limits",
+    "returned_review_received": false,
+    "reviewer": "fresh Claude conversation; tools off; actual model identification required",
+    "sent_by_agent": false,
+    "submitter": "Jackson manually"
+  },
+  "meaning": "Exact packaging identity only; not sent by agent, not a returned review, product readiness or full-goal clearance",
+  "native_extraction": {
+    "cutoff_record_inclusive": 10708,
+    "future_messages_not_claimed": true,
+    "goal_event_count": 2,
+    "human_message_count": 55,
+    "prefix_sha256": "a84ae8691b9df9ce0af933e021419fd817ab45b80e585efa458217c483baaf66",
+    "serialized_not_raw_transport": true,
+    "source": "/Users/andre.richardson/.codex/sessions/2026/11/11/rollout-2026-11-11T12-38-11-01a1cbb0-4d27-7063-a094-8fad5927b354.jsonl"
+  },
+  "packet": {
+    "bytes": 408429,
+    "characters": 403928,
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-RECORDS-MANUAL-ADDENDUM.md",
+    "sha256": "f7d7b3fb64f54f5ecbb7fe80bb34310a5b4d34b68a25cad19a690c7de123b458",
+    "unit_count": 42
+  },
+  "read_limits": [
+    "Current 3 records read fully before packet output.",
+    "Actual per-file final delta receipts and earlier base check/read-limit bodies opened; author check conclusions are under challenge.",
+    "Pointer patch fully read; current entries included only as exact first-8-line excerpts, not full unrelated histories.",
+    "Canonical/Battery/blueprint/report units include only specified exact sections; full source SHA is identity, not full-body semantic credit.",
+    "Original 55 human bodies/answers were opened in earlier scoped source pass; their finite serialized projection is mechanically bound to the same native prefix here; assistant/tool/private reasoning not included.",
+    "Current owner route body read fully; its Glean execution/approval/response account is owner-attributed, not independently audited here.",
+    "All linked originals/old research/runtime traces not supplied or newly re-reviewed; interface/model identity unproved."
+  ],
+  "required_live_sources": [
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U001",
+      "included_bytes": 22631,
+      "included_characters": 22355,
+      "included_sha256": "495b04e3eb3d4e4f0690965e26f3d977d9a80c582ddb0b2efc3de885a82db53b",
+      "packet_body_utf8_length": 22631,
+      "packet_body_utf8_offset": 14380,
+      "role": "required_live_source",
+      "source_full_bytes_at_capture": 22631,
+      "source_full_sha256_at_capture": "495b04e3eb3d4e4f0690965e26f3d977d9a80c582ddb0b2efc3de885a82db53b",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/SESSION-STATE.md",
+      "title": "CURRENT RECORD — SESSION-STATE.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U002",
+      "included_bytes": 26119,
+      "included_characters": 25705,
+      "included_sha256": "2245f861c93c119dd651a24d243dc4bea558490393b969a13828968e8a35c0d4",
+      "packet_body_utf8_length": 26119,
+      "packet_body_utf8_offset": 37883,
+      "role": "required_live_source",
+      "source_full_bytes_at_capture": 26119,
+      "source_full_sha256_at_capture": "2245f861c93c119dd651a24d243dc4bea558490393b969a13828968e8a35c0d4",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/DECISIONS.md",
+      "title": "CURRENT RECORD — DECISIONS.md"
+    },
+    {
+      "captured_at_utc": "2026-11-12T08:28:19.273558+00:00",
+      "extraction": {
+        "kind": "full_source_utf8_text"
+      },
+      "id": "U003",
+      "included_bytes": 37957,
+      "included_characters": 37565,
+      "included_sha256": "9bcca7d02e1f4a0c66bc8db3430b015f0cdf887ed3adb6a54744b561935e73b2",
+      "packet_body_utf8_length": 37957,
+      "packet_body_utf8_offset": 64859,
+      "role": "required_live_source",
+      "source_full_bytes_at_capture": 37957,
+      "source_full_sha256_at_capture": "9bcca7d02e1f4a0c66bc8db3430b015f0cdf887ed3adb6a54744b561935e73b2",
+      "source_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/TODO.md",
+      "title": "CURRENT RECORD — TODO.md"
+    }
+  ],
+  "state": "FROZEN",
+  "validation": {
+    "included_text_unit_hashes": "all matched exact packet UTF-8 byte slices",
+    "native_prefix": "matches through 10708; serialized fields selected from actual user.text/user provenance or actual goal events",
+    "no_self_hash_recursion": true,
+    "old_packet": {
+      "bytes": 207177,
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-external-packet.md",
+      "sha256": "289e1e55755c7251b8cac393014e34c2197feff8fb286774cd90d48a941d38ab",
+      "unchanged": true
+    },
+    "publication_boundary": "Root independently checks actual frozen packet/manifest before publication; this author integrity check is not independent source-fidelity review",
+    "required_live_sources": "exactly 3 owned records; all match expected final hashes at freeze",
+    "supporting_sources": "captured full/excerpt/projected identities bound separately; not perpetual foreign live-equality requirements"
+  }
+}

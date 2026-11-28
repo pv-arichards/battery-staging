@@ -1,0 +1,21 @@
+{
+  "target_sha256": "d7d53629a789affdc7e886bfb24ffca46bba6fe05082b5531d1f246088913f4b",
+  "candidate_sha256": "28fc892edfccbc1cb0b66c7e41431f5c68bd27db175861dbb44802ed9af2190b",
+  "target_unchanged": true,
+  "all_existing_quotes_preserved": true,
+  "added_quote_matches_opened_source": true,
+  "only_quote_added_is_exact_helper_permission": true,
+  "cross_model_section_preserved": true,
+  "old_unqualified_review_hold_removed": true,
+  "formal_hold_explicit": true,
+  "helper_future_model_and_formal_scope_explicit": true,
+  "limits": [
+    "Text/authority reconciliation only; no original transcript harvest audit.",
+    "Candidate not applied to canonical target.",
+    "Fresh root-dispatched independent recheck pending; no Sound or formal clearance."
+  ],
+  "diff_hunks": 3,
+  "current_target_still_matches_baseline": true,
+  "cross_model_current_route_and_future_boundary_explicit": true,
+  "ancestor_startup_pointer_explicit": true
+}

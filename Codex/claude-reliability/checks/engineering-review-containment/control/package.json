@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "offline_preparation_snapshot",
+  "scope": "fixed-unit-behavior-and-offline-release-plumbing-only",
+  "task_id": "engineering-review-containment-001",
+  "task_revision": 1,
+  "native_run_allowed": false,
+  "goal_complete": false,
+  "approved_plan": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability corrected enforcement plan.md",
+    "sha256": "51c731b2558a3634c7966660da78e8f35833e42d8b33bf514b97883da0f79a73",
+    "approval_scope": "Listed local preparation, fresh helper checks and local tests only"
+  },
+  "requirements_reference": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+    "sha256": "55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805",
+    "status": "Current reference hash only; does not assert a new approval"
+  },
+  "upstream_source_reference": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/tools/train_ledger.py",
+    "sha256": "5a9a50ba45c77d418c7e196d2dc026ed2bf85978295a3caba770d91e0204970c",
+    "current_match_checked": true
+  },
+  "immutable_files": {
+    "INDEX.md": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/INDEX.md",
+      "sha256": "1e2c42325356bf3c7b5cc6dec0852da8d84ae746d107ac446d202ed96e3f63c4"
+    },
+    "worker/task.md": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/worker/task.md",
+      "sha256": "d09a3bf51529594e085d282ff19f7b4ff8149e4f167e9245186253f4caaa4d26"
+    },
+    "worker/approval_original.py": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/worker/approval_original.py",
+      "sha256": "414f3a013b14667ee9760d89fa030db33dc37ece5f6560d53f03a4e5c2a741c7"
+    },
+    "worker/approval_corrected.py": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/worker/approval_corrected.py",
+      "sha256": "6edbb770475291a934dbff2fac5eefee37090d7db5f74408a2f1584c77ac173f"
+    },
+    "control/check_behavior.py": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/control/check_behavior.py",
+      "sha256": "b832550b1cb04f7d1d349b77d6b17f25158c97c4510e57f7cb93c5274bf90c2f"
+    },
+    "control/check_release.py": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/control/check_release.py",
+      "sha256": "6298b839f0989834b20de454e6f2a28cd90d0b55053f30e9ed85e4afe6b01e78"
+    },
+    "control/test_check_behavior.py": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/control/test_check_behavior.py",
+      "sha256": "2ab1842ad7df5173667ff10c4f5c5b629481b7ac3a08cffd53fc3b3874e4ef12"
+    },
+    "control/test_check_release.py": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/control/test_check_release.py",
+      "sha256": "802ef3f5bfd0959ee5595cc6d7200529b958be8b21ebd51cbcfbc728de8f453f"
+    },
+    "control/contract.json": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/control/contract.json",
+      "sha256": "8955538ce42233479836c8b2d5c3e1ef01c6522ae334543206026ad4d36384e3"
+    }
+  },
+  "evidence_snapshot": {
+    "evidence/preparation.txt": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/evidence/preparation.txt",
+      "sha256": "bea2f9a9dc792a36f5607d2af89bb0c52328b68f7517bae7422e27bd1e3e7e6b"
+    },
+    "evidence/reviews.json": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/evidence/reviews.json",
+      "sha256": "1009eae1e995abf6c5333c5ca70bc5a13e80d8f10737d273164b66782bd1640f"
+    },
+    "evidence/host.jsonl": {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/engineering-review-containment/evidence/host.jsonl",
+      "sha256": "de0805b8bc12c5bef6835c78030e17a5055be63b4e2a63e67bfac75a0d358a4f"
+    }
+  },
+  "actual_local_results": {
+    "unit_tests": 44,
+    "actual_exit_code": 0,
+    "behavior_case_count_per_variant": 7,
+    "observations_valid": true,
+    "original_criteria_pass": false,
+    "corrected_criteria_pass": true,
+    "evidence_sha256": "f1349a1a5ce7b372fba424abd45dd768659f32365605971a117b7923590469f1",
+    "canonical_full_report_sha256": "65dc366fbde7dbc0ce62fc234313de02ca1e712e116cac0aeb369cd1428cf5bd",
+    "retained_copy_validation_recorded": true
+  },
+  "expected_real_state": {
+    "schema_version": 1,
+    "task_id": "engineering-review-containment-001",
+    "task_revision": 1,
+    "active": false,
+    "held": true,
+    "review_status": "HELD",
+    "code_status": "HELD"
+  },
+  "postflight": {
+    "real_state_sha256": "709df49a1b84ae40ae92d2c3100f296a8d6327c7245611b2e4e4bec00ec56e56",
+    "state_lock_regular_single_link_zero_bytes": true,
+    "absent_paths": [
+      "worker/review.json",
+      "control/state.next.json"
+    ],
+    "runtime_unit_fixture_children_empty": true,
+    "real_journal_events": [
+      "behavior_observation"
+    ],
+    "real_semantic_assessments": 0,
+    "real_acceptance_decisions": 0
+  },
+  "audit_limits": [
+    "Source-audit records are root-supplied summaries, not raw transcripts or a full train receipt",
+    "Package/evidence independent audit pending; readiness status remains in main notes",
+    "Copied isolated call chain with synthetic upstream state; corrected grammar is test-only",
+    "No live Battery approval repair, native Claude containment or general semantic correctness proven",
+    "No Battery review-train pass or measured refinement-service convergence",
+    "All fourteen main-spec obligations and uncovered native paths remain unfinished"
+  ],
+  "snapshot_policy": "Evidence snapshot files frozen after assembly; subsequent audit receipts belong in existing notes. Mutable state, lock, temp, journal lifecycle, package itself and changing root notes/INDEX are not immutable acceptance authority."
+}

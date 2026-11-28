@@ -1,0 +1,4 @@
+# Review of fix-misses plan, 2026-11-02 (Sonnet, read-only)
+Facts: F1 TRUE (16 messages after "yes and yes", indices 40-55, 04:47:10 to 06:52:05; reply-2 is 570 chars). F2 TRUE (489 lines, last entry "yes and yes"). F3 PARTLY FALSE: Battery AGENTS.md has 15 rules (not 14); last is still "Put every question in one place"; markers at Squire lines 8 and 68 TRUE; drift/tools tests OK (26). F4 TRUE (5 memories + MEMORY.md). F5 TRUE (134 lines; jx-handoff once; UNDO.md zero; temp copy exists but dated 01:29). F6 TRUE (7 .bak, all cmp-identical). F7 TRUE (no git; 331285/82749 bytes; live 284268/66413, 200; old copy has "Haiku by default" once, live zero). F8 TRUE (hash mismatch, rc=1).
+Risk: workspace/scratch/ and sq-private/ are gitignored (not tracked). No git or settings steps.
+Verdict: READY with non-blocking fixes (see reply).

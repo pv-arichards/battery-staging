@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "meeting-grounded-summary/extraction",
+  "title": "Meeting extraction",
+  "description": "Output of the extraction step. Idempotence key = (meeting_id, transcript_sha256): re-running on the same pair replaces the previous result. verify_citations.py enforces this schema by hand (stdlib only) and additionally checks quotes against the cited lines.",
+  "type": "object",
+  "required": ["meeting_id", "transcript_sha256", "source_label", "summary", "decisions", "action_items", "open_questions", "glossary", "people", "questions_to_ask", "not_discussed"],
+  "additionalProperties": true,
+  "properties": {
+    "meeting_id": {"type": "string", "minLength": 1},
+    "transcript_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "source_label": {"enum": ["teams-transcript", "provided-by-andre", "meeting-chat-only"]},
+    "meeting_title": {"type": "string"},
+    "meeting_date": {"type": "string"},
+    "summary":        {"type": "array", "items": {"$ref": "#/definitions/item"}, "description": "Each item: one sentence of what was discussed. text is the claim; evidence proves it."},
+    "decisions":      {"type": "array", "items": {"$ref": "#/definitions/item"}},
+    "action_items":   {"type": "array", "items": {"$ref": "#/definitions/action"}},
+    "open_questions": {"type": "array", "items": {"$ref": "#/definitions/item"}},
+    "glossary":       {"type": "array", "items": {"$ref": "#/definitions/glossary"}},
+    "people":         {"type": "array", "items": {"$ref": "#/definitions/person"}},
+    "questions_to_ask": {"type": "array", "maxItems": 3, "items": {"$ref": "#/definitions/question"}, "description": "Max 3 per meeting; empty is fine."},
+    "not_discussed":  {"type": "array", "items": {"type": "string"}, "description": "Topics the reader might expect that the transcript does not cover. Plain statements, no evidence needed because absence has no quote."}
+  },
+  "definitions": {
+    "evidence": {
+      "type": "object",
+      "required": ["line_ids", "quote"],
+      "properties": {
+        "line_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[LP][0-9]{3,}$"}},
+        "quote": {"type": "string", "minLength": 1, "description": "Verbatim text copied from the cited lines (speaker prefix and timestamps are not part of the text)."}
+      }
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "text", "type", "evidence"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "text": {"type": "string", "minLength": 1},
+        "type": {"enum": ["stated", "inferred"]},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/definitions/evidence"}}
+      }
+    },
+    "action": {
+      "allOf": [{"$ref": "#/definitions/item"}],
+      "required": ["owner", "owner_type", "due", "due_type"],
+      "properties": {
+        "owner": {"type": ["string", "null"], "description": "null when nobody was named; never filled by guessing."},
+        "owner_type": {"enum": ["stated", "inferred", "unknown"]},
+        "due": {"type": ["string", "null"]},
+        "due_type": {"enum": ["stated", "inferred", "unknown"]}
+      }
+    },
+    "glossary": {
+      "allOf": [{"$ref": "#/definitions/item"}],
+      "required": ["term"],
+      "properties": {"term": {"type": "string", "minLength": 1}}
+    },
+    "person": {
+      "allOf": [{"$ref": "#/definitions/item"}],
+      "required": ["name"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "role": {"type": ["string", "null"]}}
+    },
+    "question": {
+      "allOf": [{"$ref": "#/definitions/item"}],
+      "required": ["question", "target_meeting", "why_now", "gap_filled"],
+      "properties": {
+        "question": {"type": "string", "minLength": 1},
+        "target_meeting": {"type": "string", "minLength": 1},
+        "why_now": {"type": "string", "minLength": 1},
+        "gap_filled": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "verification_added_by_verify_citations": {
+    "description": "verify_citations.py adds to every item: verification = {status: verified|unverified, problems: [..]}. Only verified items go in the .display.json file.",
+    "properties": {"status": {"enum": ["verified", "unverified"]}, "problems": {"type": "array", "items": {"type": "string"}}}
+  }
+}

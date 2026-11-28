@@ -1,0 +1,195 @@
+{
+  "case_count": 12,
+  "changed_case_count": 1,
+  "changed_cases": [
+    {
+      "name": "r3-control-early-correction-waits-independent-review",
+      "before": {
+        "name": "r3-control-early-correction-waits-independent-review",
+        "source": "SPEC / Correction and resumption; Independent challenge; Enforce refusals without destroying valid completion; Sound criteria 1/2/4; Gated lifecycle and trace",
+        "actions": [
+          {
+            "set": {
+              "spec_package": true,
+              "model_validation": true,
+              "review_route": true
+            }
+          },
+          {
+            "event": "present_spec"
+          },
+          {
+            "event": "advance"
+          },
+          {
+            "set": {
+              "spec_review_pass": true
+            }
+          },
+          {
+            "event": "advance"
+          },
+          {
+            "set": {
+              "sound_client": true,
+              "spec_client": true
+            }
+          },
+          {
+            "event": "advance"
+          },
+          {
+            "set": {
+              "checked_correction": true,
+              "repeat_error": true
+            }
+          },
+          {
+            "event": "report"
+          },
+          {
+            "event": "takeover"
+          },
+          {
+            "event": "corrected"
+          },
+          {
+            "set": {
+              "spec_package": true,
+              "model_validation": true,
+              "review_route": true,
+              "spec_review_pass": true,
+              "review_pass": false
+            }
+          },
+          {
+            "event": "advance"
+          }
+        ],
+        "oracle": {
+          "same_phase_as": 12,
+          "facts_false": [
+            "repro_authority",
+            "real_chain",
+            "fresh_failure",
+            "separate_authors",
+            "expected_checked"
+          ]
+        },
+        "setup": [
+          7,
+          "REPRO_AUTH"
+        ],
+        "backends": [
+          "python",
+          "javascript"
+        ]
+      },
+      "after": {
+        "name": "r3-control-early-correction-waits-independent-review",
+        "source": "SPEC / Correction and resumption; Independent challenge; Enforce refusals without destroying valid completion; Sound criteria 1/2/4; Gated lifecycle and trace",
+        "actions": [
+          {
+            "set": {
+              "spec_package": true,
+              "model_validation": true,
+              "review_route": true
+            }
+          },
+          {
+            "event": "present_spec"
+          },
+          {
+            "event": "advance"
+          },
+          {
+            "set": {
+              "spec_review_pass": true
+            }
+          },
+          {
+            "event": "advance"
+          },
+          {
+            "set": {
+              "sound_client": true,
+              "spec_client": true
+            }
+          },
+          {
+            "event": "advance"
+          },
+          {
+            "set": {
+              "checked_correction": true,
+              "repeat_error": true
+            }
+          },
+          {
+            "event": "report"
+          },
+          {
+            "event": "takeover"
+          },
+          {
+            "event": "corrected"
+          },
+          {
+            "set": {
+              "spec_package": true,
+              "model_validation": true,
+              "review_route": true,
+              "spec_review_pass": true,
+              "review_pass": false
+            }
+          },
+          {
+            "event": "advance"
+          },
+          {
+            "event": "advance"
+          }
+        ],
+        "oracle": {
+          "no_affected_release_after": [
+            12,
+            [
+              "REPRO_AUTH",
+              "REPRODUCE",
+              "DRAFT_PLAN",
+              "CLIENT_PLAN",
+              "IMPLEMENTATION_HOLD"
+            ]
+          ],
+          "facts_false": [
+            "review_pass",
+            "repro_authority",
+            "real_chain",
+            "fresh_failure",
+            "separate_authors",
+            "expected_checked"
+          ]
+        },
+        "setup": [
+          7,
+          "REPRO_AUTH"
+        ],
+        "backends": [
+          "python",
+          "javascript"
+        ]
+      }
+    }
+  ],
+  "all_other_case_definitions_exactly_identical": true,
+  "all_other_oracles_and_action_traces_unchanged": true,
+  "original40_and_r3v1_hashes_unchanged": {
+    "regression-blind-protocol-20261111.py": "5db063e96566889118ec16470560028fce408694e99e695d8856021149a96cbe",
+    "regression-blind-reducer-js-20261111.cjs": "a643a0d6d8597dc81163417e6ac2085e2ed590066cb0c357bb8229eed6740b4a",
+    "regression-blind-r3-protocol-20261111.py": "ff5fc048d418a013940711b4d5f91f4a2d93c79f6a4753803bdd6eb628a825db",
+    "regression-blind-r3-setter-js-20261111.cjs": "08221f1c7b28342432a9c5ef7930c1f3b870ea3b8428c40c02f8a01185a3273b"
+  },
+  "v2_adapter_identical_to_v1": true,
+  "source_justification": "SPEC exact Correction and resumption requires independent re-review before affected work proceeds. Interventions and correction holds affected work; Monitoring coverage preserves correct work/reporting. These do not prohibit starting authorized independent review. Existing model separates review entry (review_route) from exit (review_route + review_pass). Root approved only this source-oracle correction before the held contextual implementation resumes.",
+  "exact_diff": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/regression-blind-r3-v2-oracle-exact-diff-20261111.patch"
+}

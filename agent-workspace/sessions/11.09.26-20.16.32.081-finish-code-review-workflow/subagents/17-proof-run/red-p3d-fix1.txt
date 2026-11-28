@@ -1,0 +1,133 @@
+............FFFFFFFFFFFF.
+======================================================================
+FAIL: test_changed_heading_fails (__main__.TestFix1.test_changed_heading_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 182, in test_changed_heading_fails
+    self.edit_fails("## 1. ", "## 7. ")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 161, in edit_fails
+    self.assertEqual(code, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ok: 3 entries
+
+
+======================================================================
+FAIL: test_duplicate_pair_key_is_exit_two (__main__.TestFix1.test_duplicate_pair_key_is_exit_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 206, in test_duplicate_pair_key_is_exit_two
+    self.assertEqual(run("build", self.out, self.p1, self.m1)[0], 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_duplicate_verdict_key_is_exit_two (__main__.TestFix1.test_duplicate_verdict_key_is_exit_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 200, in test_duplicate_verdict_key_is_exit_two
+    self.assertEqual(code, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_duplicated_record_id_fails (__main__.TestFix1.test_duplicated_record_id_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 179, in test_duplicated_record_id_fails
+    self.assertEqual(self.check()[0], 1)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_duplicated_verdict_line_fails (__main__.TestFix1.test_duplicated_verdict_line_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 173, in test_duplicated_verdict_line_fails
+    self.edit_fails("- Deciding verdict: same\n", "- Deciding verdict: same\n- Deciding verdict: not_same\n")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 161, in edit_fails
+    self.assertEqual(code, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ok: 3 entries
+
+
+======================================================================
+FAIL: test_fault_with_extra_text_fails (__main__.TestFix1.test_fault_with_extra_text_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 170, in test_fault_with_extra_text_fails
+    self.edit_fails("- Fault: fault one", "- Fault: fault one, NOT")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 161, in edit_fails
+    self.assertEqual(code, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ok: 3 entries
+
+
+======================================================================
+FAIL: test_headings_differ_for_same_item (__main__.TestFix1.test_headings_differ_for_same_item)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 230, in test_headings_differ_for_same_item
+    self.assertIn("finding 1 of 2 for this item", headings[0])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'finding 1 of 2 for this item' not found in '## 1. setA M3'
+
+======================================================================
+FAIL: test_intro_explains_verdict_words (__main__.TestFix1.test_intro_explains_verdict_words)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 212, in test_intro_explains_verdict_words
+    self.assertIn(want, text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 'same = the checker says' not found in '# Calibration page: mark each verdict right or wrong\n\n## 1. setA M1\n\n- Key: k1\n- Set: setA\n- Item: M1\n- File: memo.md line 3\n- Finding: Finding text for k1: step on line 3 is wrong.\n- Fault: fault one\n- Not this: (none)\n- Deciding verdict: same\n- First answer: same: reason alpha beta\n- Jackson marks: right / wrong\n\n## 2. setA M2\n\n- Key: k2\n- Set: setA\n- Item: M2\n- File: memo.md line 5\n- Finding: Finding text for k2: step on line 5 is wrong.\n- Fault: fault two\n- Not this: not this two\n- Deciding verdict: not_same\n- First answer: not_same: reason gamma delta\n- Jackson marks: right / wrong\n\n## 3. setB M1\n\n- Key: k3\n- Set: setB\n- Item: M1\n- File: memo.md line 9\n- Finding: Finding text for k3: step on line 9 is wrong.\n- Fault: fault three\n- Not this: (none)\n- Deciding verdict: not_same\n- First answer: not_same: reason zeta\n- Second answer: same: second answer epsilon\n- Jackson marks: right / wrong\n'
+
+======================================================================
+FAIL: test_long_key_is_not_in_heading_but_in_record_id (__main__.TestFix1.test_long_key_is_not_in_heading_but_in_record_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 223, in test_long_key_is_not_in_heading_but_in_record_id
+    self.assertIn(f"- Record id: {key}", text)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '- Record id: ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12' not found in '# Calibration page: mark each verdict right or wrong\n\n## 1. setA M1\n\n- Key: ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12\n- Set: setA\n- Item: M1\n- File: memo.md line 3\n- Finding: Finding text for ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12ab12: step on line 3 is wrong.\n- Fault: f one\n- Not this: (none)\n- Deciding verdict: same\n- First answer: same: r\n- Jackson marks: right / wrong\n\n## 2. setA M2\n\n- Key: k2\n- Set: setA\n- Item: M2\n- File: memo.md line 3\n- Finding: Finding text for k2: step on line 3 is wrong.\n- Fault: g\n- Not this: (none)\n- Deciding verdict: same\n- First answer: same: r\n- Jackson marks: right / wrong\n'
+
+======================================================================
+FAIL: test_reason_with_appended_word_fails (__main__.TestFix1.test_reason_with_appended_word_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 167, in test_reason_with_appended_word_fails
+    self.edit_fails("reason alpha beta", "reason alpha beta NOT.")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 161, in edit_fails
+    self.assertEqual(code, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ok: 3 entries
+
+
+======================================================================
+FAIL: test_verdict_with_annotation_fails (__main__.TestFix1.test_verdict_with_annotation_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 164, in test_verdict_with_annotation_fails
+    self.edit_fails("- Deciding verdict: same\n", "- Deciding verdict: same (WRONG: really not_same)\n")
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 161, in edit_fails
+    self.assertEqual(code, 1, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 1 : ok: 3 entries
+
+
+======================================================================
+FAIL: test_verdict_without_first_is_exit_two (__main__.TestFix1.test_verdict_without_first_is_exit_two)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/17-proof-run/test_calibration_page.py", line 189, in test_verdict_without_first_is_exit_two
+    self.assertEqual(code, 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.560s
+
+FAILED (failures=12)

@@ -1,0 +1,551 @@
+{
+  "evidence_scope": "Only the files the draft (version 3) cites, opened and read at the cited lines this session; mode: diagnose only",
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "[plan line 5] The 30 problems in the first review and the 21 claims in the second review of version two exist.",
+      "status": "supported",
+      "evidence": "v2-doubt.md headings 1-30; v2-claims.md lists 19 uncertain + 2 unsupported = 21.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C02",
+      "claim": "[plan line 5] Version one and version two copies are saved at the named paths.",
+      "status": "supported",
+      "evidence": "ls: drafts/root-fix-plan-2026-11-04.v1.md (357 lines) and .v2.md (509 lines) exist.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C03",
+      "claim": "[plan line 23] Anthropic says a rule line 'works most of the time, not every time'.",
+      "status": "supported",
+      "evidence": "research:37, research:101.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C04",
+      "claim": "[plan line 24] 131 rule units; only two partly guarded by a blocking check; count is of installed hooks.",
+      "status": "supported",
+      "evidence": "audit:20, audit:104-113 (129 of 131 reminder-only; enforced = a settings.json hook blocks).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C05",
+      "claim": "[plan line 25] Explore and Plan start without rules files; non-copy helpers get neither memory nor voice style; a copy gets the style.",
+      "status": "supported",
+      "evidence": "research:68, research:109; audit:9-15 ('except in a fork'); mods:177.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C06",
+      "claim": "[plan line 25] A copy of the session sees the whole chat so far.",
+      "status": "supported",
+      "evidence": "Agent tool description in this session (fork inherits full conversation context). Not a cited file; B10 cites the same source.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C07",
+      "claim": "[plan line 26] Six direct rule conflicts and four tensions; Anthropic says Claude may pick one arbitrarily.",
+      "status": "supported",
+      "evidence": "audit:89-100 (6 direct, 4 tension); research:51.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C08",
+      "claim": "[plan line 27] The only Claude Code test found two things moved together, not that one causes the other; nothing was tested as a cure; no source gives a cutoff.",
+      "status": "uncertain",
+      "evidence": "research:117 and :129 give the 5.6 percent-per-function odds drop and say only one study tests Claude Code. Association-versus-cause, 'nothing tested to cure' and 'no cutoff' are not stated at those lines (absence claims).",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C09",
+      "claim": "[plan line 28] The two written rules about drafts (run every check, stop at three) are only text; nothing runs them.",
+      "status": "supported",
+      "evidence": "drafts-fail:11.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C10",
+      "claim": "[plan line 29] 313 of 345 later findings repeat a kind; chance alone would give about 272.",
+      "status": "supported",
+      "evidence": "drafts-fail:9.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C11",
+      "claim": "[plan line 30] About one in six findings is a kind a program alone handles (178 of 1,012 first-time); eight need nobody.",
+      "status": "supported",
+      "evidence": "drafts-fail:40, 45, 46, 47, 49: 147+31+0=178; 178/1012=17.6 percent; new fact 4 + one-offs 4.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C12",
+      "claim": "[plan line 43] A launch check cannot see the model of a copy of the session.",
+      "status": "uncertain",
+      "evidence": "Plan's own probe Pr5 (B3) says what the launch input holds for a copy is unknown; hooks:1909-1912 lists model only as optional. Part A marks it source-read.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C13",
+      "claim": "[plan line 43] The built dev mod can see a copy's model, but only in sessions that load it.",
+      "status": "supported",
+      "evidence": "modsrc:35-39 (parentModel for fork); spec1:21.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C14",
+      "claim": "[plan line 44] A file counts as a draft if line one has 'version N' and a Status line sits in lines 1-6.",
+      "status": "supported",
+      "evidence": "script:503 (re version (\\d+)); script:525 (re Status:\\s*(\\w+) over lines 1-6).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C15",
+      "claim": "[plan line 52] Class counts: 0 fully enforced, 5 refused in part, 9 reminders, 16 not covered.",
+      "status": "supported",
+      "evidence": "B6 table rows counted this session: REFUSED IN PART rows 1,4,14,16,27; REMINDER 2,3,5,6,7,12,15,19,26; NOT COVERED the other 16; matches data/count-output.txt.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C16",
+      "claim": "[plan line 55] Most of the sixteen uncovered complaints are about how Jackson is spoken to.",
+      "status": "unsupported",
+      "evidence": "B6 rows: only rows 10,17,18,23,29,30 (6 of 16) say speech rules / own plan; the table contradicts 'most'.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C17",
+      "claim": "[plan line 59] Pop-up via osascript fails silently if Script Editor lacks notification permission.",
+      "status": "supported",
+      "evidence": "guide:114.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C18",
+      "claim": "[plan line 59] The terminal ping is ignored in background runs; the warning line is dropped for some events.",
+      "status": "supported",
+      "evidence": "hooks:1094 (only interactive, only while interface on screen; -p and SDK ignore); hooks:2545, hooks:2981.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C19",
+      "claim": "[plan line 60] When a check crashes, hangs or cannot start, the action goes ahead unless a setting says block.",
+      "status": "supported",
+      "evidence": "hooks:784, hooks:873, hooks:879, hooks:904.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C20",
+      "claim": "[plan line 61] A helper cannot be stopped from starting; a settings-file change cannot be stopped without hiding the message.",
+      "status": "supported",
+      "evidence": "hooks:2568; hooks:2981.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C21",
+      "claim": "[plan line 62] Untrusted folder: no checks run; cloud sessions skip personal settings; a project setting can turn all hooks off.",
+      "status": "supported",
+      "evidence": "hooks:4175, hooks:251, hooks:712 (project value wins by precedence).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C22",
+      "claim": "[plan line 79] No source measures how often these fixes work.",
+      "status": "supported",
+      "evidence": "research:131.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C23",
+      "claim": "[plan line 81] The Bash 'if' filter is best-effort.",
+      "status": "supported",
+      "evidence": "hooks:434.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C24",
+      "claim": "[plan line 205] B1 counts: 30 + 21 + 41 rows (36 ACTED ON, 4 TRADE-OFF, 1 NOISE); 71 of 71 v1 ids present.",
+      "status": "supported",
+      "evidence": "Counted this session: B1a 30, B1b 21, B1c 9 + B1d 32 = 41; classes 36/4/1; data/count-output.txt v1_present 71 (v1 receipts not reopened).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C25",
+      "claim": "[plan line 209] Every quote in B2 is the whole message he sent.",
+      "status": "uncertain",
+      "evidence": "Logs: rows 1,2,3,6 are whole messages; row 5's log message also holds a prior question and row 4 is one reply inside a composite message (data/quotes-whole-output.txt itself says 'whole sentence').",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C26",
+      "claim": "[plan line 214] Quoted words and send times in B2/B2a match the session logs.",
+      "status": "supported",
+      "evidence": "Searched the jsonl logs: 21:04:22Z, 20:15:14Z, 09:46:49Z, 00:09:16Z, 05:24:13Z, 09:05:29Z, 11:20:42Z, 04:59:50Z, 02:01:32Z, 04:09:19Z, 06:12:07Z, 00:13:15Z all found; quoted strings are substrings or whole.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C27",
+      "claim": "[plan line 215] Note-taker copies at speech:190, 196, 203-204, 209-211, 220 and asks:39, asks:45 hold the stated parts.",
+      "status": "supported",
+      "evidence": "Read each line this session; asks:45 holds the first four sentences; speech:190 omits the last sentence.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C28",
+      "claim": "[plan line 237] The fail-closed message of the fourth of November is not a standalone message in the logs; the Cowork passage is quoted from handoff:59.",
+      "status": "supported",
+      "evidence": "Log search: the 'block because you can't find a skill' text appears only inside a subagent hand-back; the Cowork phrase appears only inside a session summary; handoff:59 and agents:75 hold the quotes.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C29",
+      "claim": "[plan line 249] Ten conflicts match audit:89-98.",
+      "status": "supported",
+      "evidence": "audit:89-98 rows C1-C10 in the plan's order.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C30",
+      "claim": "[plan line 270] A settings hook can match Agent and Workflow by name.",
+      "status": "supported",
+      "evidence": "hooks:1735.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C31",
+      "claim": "[plan line 271] Exit 2 blocks; exit 1, a missing program and a timeout do not unless onFailure is block.",
+      "status": "supported",
+      "evidence": "hooks:783-784, 873, 879.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C32",
+      "claim": "[plan line 272] onFailure block exists from v2.1.295, has no effect on Stop and SubagentStop; this build is 2.1.317.",
+      "status": "supported",
+      "evidence": "hooks:447, 951-953; mods:2.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C33",
+      "claim": "[plan line 273] User settings apply in every project but not in cloud sessions, and only after the trust dialog interactively.",
+      "status": "supported",
+      "evidence": "hooks:243, 251, 4175.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C34",
+      "claim": "[plan line 275] Settings hooks run inside helpers with agent_id and agent_type.",
+      "status": "supported",
+      "evidence": "hooks:255.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C35",
+      "claim": "[plan line 277] SubagentStart can add context to any helper type but cannot block; its error shows in the helper's own transcript.",
+      "status": "supported",
+      "evidence": "hooks:298, 2568, 1007, 1025.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C36",
+      "claim": "[plan line 279] SubagentStop gives last_assistant_message; Handback reports via tool_input.message; internal agents have empty agent_type.",
+      "status": "supported",
+      "evidence": "hooks:1928, 2591-2595.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C37",
+      "claim": "[plan line 280] A Handback deny is retried up to three times, then the helper ends without a report.",
+      "status": "supported",
+      "evidence": "hooks:1997.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C38",
+      "claim": "[plan line 281] The eight-continuation cap is stated for Stop hooks, not for SubagentStop.",
+      "status": "supported",
+      "evidence": "hooks:2746, 2618, 2808.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C39",
+      "claim": "[plan line 283] Notification and ConfigChange drop systemMessage; terminalSequence still works on events that discard it.",
+      "status": "supported",
+      "evidence": "hooks:2545, 2981, 1058, 1092.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C40",
+      "claim": "[plan line 284] permissionDecision ask shows the reason in the prompt; auto mode classifier does not decide it; a -p run denies.",
+      "status": "supported",
+      "evidence": "hooks:1962, 1990-1995 (exceptions listed there concern protected paths and sandbox escapes, not Agent launches).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C41",
+      "claim": "[plan line 285] A deny holds in every permission mode.",
+      "status": "supported",
+      "evidence": "guide:972.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C42",
+      "claim": "[plan line 286] A mod can override a blocked call when there are no managed settings and no Team or Enterprise login.",
+      "status": "supported",
+      "evidence": "guide:976-978.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C43",
+      "claim": "[plan line 287] Effort is a common input field; the Agent launch table lists prompt, description, subagent_type, model only.",
+      "status": "supported",
+      "evidence": "hooks:738; hooks:1907-1912.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C44",
+      "claim": "[plan line 289] additionalContext is capped at 10,000 characters and replaced by a path and preview, which Claude is not asked to read.",
+      "status": "supported",
+      "evidence": "hooks:1050-1054.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C45",
+      "claim": "[plan line 290] SessionStart may omit model; PostModelSwitch follows changes including fallback and resume but not a one-turn fallback.",
+      "status": "supported",
+      "evidence": "hooks:748, 1263, 3499-3506.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C46",
+      "claim": "[plan line 291] FileChanged fires whatever wrote the file; SessionStart can name watchPaths; message shows as a brief notification.",
+      "status": "supported",
+      "evidence": "hooks:3066, 1304, 3139.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C47",
+      "claim": "[plan line 292] UserPromptSubmit also fires on scheduled tasks, background helpers and other sessions' messages.",
+      "status": "supported",
+      "evidence": "hooks:1474-1478.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C48",
+      "claim": "[plan line 298] The docs name the Desktop app as a place hooks fire; the notice may need the transcript view.",
+      "status": "supported",
+      "evidence": "hooks:13; guide:1065.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C49",
+      "claim": "[plan line 310] Four installed checks block and are set to block; 129 of 131 units have nothing blocking.",
+      "status": "supported",
+      "evidence": "audit:28-35 (speak-style-gate, stop-verify, check_commands_run, gauntlet-gate); audit:113.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C50",
+      "claim": "[plan line 311] 19 duplicate clusters; the one Claude Code test found no detectable effect of contradictions on one easy rule.",
+      "status": "supported",
+      "evidence": "audit:81; research:117.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C51",
+      "claim": "[plan line 314] 1,101 findings; per-review counts barely fall; rules existed before almost every draft by file date.",
+      "status": "supported",
+      "evidence": "drafts-fail:7-9, :26.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C52",
+      "claim": "[plan line 315] One checker caught 3 of 5 with 2 of 25 false alarms, the other 4 of 5 with 19 of 25; 5 positives is too few.",
+      "status": "supported",
+      "evidence": "mods:99-101.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C53",
+      "claim": "[plan line 327] Mod layer: twelve tests pass; the tool.call catch path is untested.",
+      "status": "supported",
+      "evidence": "check3:57-60, check3:19, check3:24; spec1:35.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C54",
+      "claim": "[plan line 329] Five of forty-two files in the drafts tree carry the draft marker; none of the evidence files does.",
+      "status": "supported",
+      "evidence": "data/gate-marker-survey-output.txt: 'files: 42, marked: 5' (plan versions, a spec and a toy draft).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C55",
+      "claim": "[plan line 342] Standard error on an exit-two refusal goes to the assistant, not to him.",
+      "status": "uncertain",
+      "evidence": "hooks:1968 says Claude sees stderr as the denial reason; nothing opened says he does not also see it.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C56",
+      "claim": "[plan line 347] The Mac has no timeout command.",
+      "status": "supported",
+      "evidence": "Ran which timeout gtimeout this session: not found, exit 1.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C57",
+      "claim": "[plan line 348] When even the shell cannot start his only view is the hook-error notice; no other fix exists in the docs.",
+      "status": "uncertain",
+      "evidence": "hooks:784 says the notice appears on events such as PreToolUse; 'only view' and 'no other fix in the docs' are absence claims not searched across the docs.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C58",
+      "claim": "[plan line 368] Script run on this file prints R1 FAIL at version 3; the same v2 bytes score FAIL under one name and none under another.",
+      "status": "supported",
+      "evidence": "data/predraft-check-output.txt lines 30-31; data/rename-resets-r1.txt; script:503, 509-512, 521.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C59",
+      "claim": "[plan line 369] A settings hook could answer an ask prompt for him.",
+      "status": "unsupported",
+      "evidence": "No source at the cited lines or elsewhere in the cited set; the clause is not marked inferred (only the preceding sentence is).",
+      "remedy": "source"
+    },
+    {
+      "id": "C60",
+      "claim": "[plan line 370] A shell command can rewrite the register or a table file without the Write/Edit hook seeing it (hooks:434).",
+      "status": "uncertain",
+      "evidence": "hooks:434 says only that the Bash 'if' filter is best-effort; it says nothing about shell writes bypassing a Write/Edit hook.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C61",
+      "claim": "[plan line 445] A mod can override a blocked call only with no managed settings and no Team or Enterprise login.",
+      "status": "uncertain",
+      "evidence": "guide:976-978 states a sufficient condition and a plan-mode limit; it does not state the condition is the only one.",
+      "remedy": "qualify"
+    },
+    {
+      "id": "C62",
+      "claim": "[plan line 386] Settings hooks run in helpers; SubagentStart fires on resume and cannot block; forked skills have no hook point.",
+      "status": "supported",
+      "evidence": "hooks:255, 2549, 2568; spec1:25.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C63",
+      "claim": "[plan line 404] The draft script checks that each self-made tag has a question and refuses a status of checked without a newer receipt.",
+      "status": "supported",
+      "evidence": "script:317-337 (M1/M2); script:524-533 (R2).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C64",
+      "claim": "[plan line 411] Compaction can lose details and a SessionStart compact hook can re-inject context.",
+      "status": "supported",
+      "evidence": "research:60; hooks:294.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C65",
+      "claim": "[plan line 416] He asked that the skill check not be a hook.",
+      "status": "supported",
+      "evidence": "audit:115 (quoting AGENTS.md:75).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C66",
+      "claim": "[plan line 486] The script's NOT RUN rows do not fail it; a crash exits 2; P4 shows NOT RUN and P5 looked zero on a draft full of quotes and marks.",
+      "status": "supported",
+      "evidence": "script:585, 602-603, 672-674; data/predraft-check-output.txt lines 8-9, 29.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C67",
+      "claim": "[plan line 486] The toy draft with headings and no citations passes the script today.",
+      "status": "supported",
+      "evidence": "data/c76-hollow-pass-run.txt: 'RESULT: no scriptable FAIL'.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C68",
+      "claim": "[plan line 486] Core checks named by the cause table are P2, P3, P4 and X4.",
+      "status": "supported",
+      "evidence": "drafts-fail:40 (P2, P3, P4), drafts-fail:46 (X4).",
+      "remedy": "keep"
+    },
+    {
+      "id": "C69",
+      "claim": "[plan line 578] Plan's own work files: v2 copy is byte-identical to the file reviewed; reading-depth list of what was read in full (marked inferred by the plan).",
+      "status": "uncertain",
+      "evidence": "hashes.txt holds only the copy's hash, no hash of the file as reviewed (v2.md is 509 lines, matching the review's count, which is not byte identity); reading depth is a process claim no file in the set shows.",
+      "remedy": "verify"
+    },
+    {
+      "id": "C70",
+      "claim": "[plan line 580] Line counts from wc match the 14 listed files.",
+      "status": "supported",
+      "evidence": "wc -l this session: 220, 45, 149, 140, 212, 207, 39, 62, 674, 4244, 1080, 179, 23, 87.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C71",
+      "claim": "[plan line 610] Voice style says give confidence low/medium/high; 4 Nov note says no confidence guess; his 30 Oct and 3 Nov quotes.",
+      "status": "supported",
+      "evidence": "voice file line 17; interview-format.md:18; logs 04:09:19Z 10-30 and 06:12:07Z 11-03.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C72",
+      "claim": "[plan line 617] One note requires his yes before a stronger model; another allows the strongest model for hard checks.",
+      "status": "supported",
+      "evidence": "audit:92.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C73",
+      "claim": "[plan line 624] Main rules file points nine times to Rubrix; two notes say the team is gone and Rubrix replaced.",
+      "status": "supported",
+      "evidence": "audit:93 (global:11-14, 22, 39-42 = nine lines); audit:93 quotes team-is-kitt.md:17 and rubrix-deprecated-for-battery.md:13.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C74",
+      "claim": "[plan line 630] Installed checks: follow-up check, two-old-words check, old-team repo check, reply-length log.",
+      "status": "supported",
+      "evidence": "audit:29, 31, 35, 30.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C75",
+      "claim": "[plan line 661] Project file sends check to the teaching skill and also defines check as an audit with a receipt.",
+      "status": "supported",
+      "evidence": "project:7 and project:23.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C76",
+      "claim": "[plan line 692] The rule says a plan passes review in three drafts at most.",
+      "status": "supported",
+      "evidence": "plans-three-drafts-max.md body; script:521.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C77",
+      "claim": "[plan line 704] Audit found two missing pointers, two dangling memory links, twelve backups, and the middle name in memory.",
+      "status": "supported",
+      "evidence": "audit:124-126, 129; unestablished items audit:128, 130.",
+      "remedy": "keep"
+    },
+    {
+      "id": "C78",
+      "claim": "[plan line 686] Draft check covers five of forty-two files in the drafts folder.",
+      "status": "supported",
+      "evidence": "data/gate-marker-survey-output.txt.",
+      "remedy": "keep"
+    }
+  ]
+}

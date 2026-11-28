@@ -1,0 +1,194 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://www.skills.sh/",
+  "time": "2026-11-11T13:38:04",
+  "content_type": "text/html",
+  "bytes": 915279,
+  "sha256": "a18360fde4aa8a7f9c9ce0e3cc66f93244db197447bda45f59fb69e812cd5667",
+  "saved_as": "sources/s1.html"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://www.skills.sh/muratcankoylan/agent-skills-for-context-engineering/multi-agent-patterns",
+  "time": "2026-11-11T13:38:05",
+  "content_type": "text/html",
+  "bytes": 93090,
+  "sha256": "df854f673dc2fcccecbb0e59b45fd9fcdf1dfeb0b1594bf9865bc72848054ae4",
+  "saved_as": "sources/s2.html"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/muratcankoylan/Agent-Skills-for-Context-Engineering/main/skills/multi-agent-patterns/SKILL.md",
+  "time": "2026-11-11T13:38:05",
+  "content_type": "text/plain",
+  "bytes": 18649,
+  "sha256": "786ff9345eb49f1d8e1bc5183e437a6d882f15b50bdb2ce0055a9d54390a3ce2",
+  "saved_as": "sources/s3.txt"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/muratcankoylan/Agent-Skills-for-Context-Engineering/main/skills/advanced-evaluation/SKILL.md",
+  "time": "2026-11-11T13:38:05",
+  "content_type": "text/plain",
+  "bytes": 16990,
+  "sha256": "8b9e3d9de07a0505ae2b42df2e15dd75bab5f2486e336194481c558e0648ded0",
+  "saved_as": "sources/s4.txt"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/muratcankoylan/Agent-Skills-for-Context-Engineering/main/skills/context-degradation/SKILL.md",
+  "time": "2026-11-11T13:38:05",
+  "content_type": "text/plain",
+  "bytes": 19180,
+  "sha256": "4e1896f641ddc99cc9cb14322606c6133b9fd520c84d3af0541e64f553c7f928",
+  "saved_as": "sources/s5.txt"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/obra/superpowers/main/skills/verification-before-completion/SKILL.md",
+  "time": "2026-11-11T13:38:05",
+  "content_type": "text/plain",
+  "bytes": 3646,
+  "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+  "saved_as": "sources/s6.txt"
+ },
+ {
+  "id": "S7",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/muratcankoylan/Agent-Skills-for-Context-Engineering/main/skills/harness-engineering/SKILL.md",
+  "time": "2026-11-11T13:39:16",
+  "content_type": "text/plain",
+  "bytes": 11413,
+  "sha256": "dde3d8f46d4d09dbab41358baa3e8310d7fdfcd2fbefa127153ac4f6b5ef7b16",
+  "saved_as": "sources/s7.txt"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/muratcankoylan/Agent-Skills-for-Context-Engineering/main/researcher/rubrics/harness-change.md",
+  "time": "2026-11-11T13:39:16",
+  "content_type": "text/plain",
+  "bytes": 3566,
+  "sha256": "3b20d877fd2acaee1d690d744fb0d54956ba12be41fb30d0b9001e60b69d6425",
+  "saved_as": "sources/s8.txt"
+ },
+ {
+  "id": "S9",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/muratcankoylan/Agent-Skills-for-Context-Engineering/main/skills/advanced-evaluation/references/bias-mitigation.md",
+  "time": "2026-11-11T13:39:17",
+  "content_type": "text/plain",
+  "bytes": 9078,
+  "sha256": "bf43f18e5cc20f803546fece9e90fe032a2d54f6d4280dfd5cd2af3b0707fc17",
+  "saved_as": "sources/s9.txt"
+ },
+ {
+  "id": "S10",
+  "kind": "web",
+  "address": "https://raw.githubusercontent.com/muratcankoylan/Agent-Skills-for-Context-Engineering/main/skills/context-degradation/references/patterns.md",
+  "time": "2026-11-11T13:39:17",
+  "content_type": "text/plain",
+  "bytes": 9963,
+  "sha256": "da00f69e62c1f0d9fecc7c890cd9e2bfc736282dc25c60db02bf75b24c349337",
+  "saved_as": "sources/s10.txt"
+ },
+ {
+  "id": "S11",
+  "kind": "web",
+  "address": "https://api.github.com/repos/muratcankoylan/Agent-Skills-for-Context-Engineering",
+  "time": "2026-11-11T13:39:17",
+  "content_type": "application/json",
+  "bytes": 6895,
+  "sha256": "7ce7d65babe0969b95f6afaa3f33935f666a5e7f23e8dc49740359d3bd29e2d2",
+  "saved_as": "sources/s11.json"
+ },
+ {
+  "id": "S12",
+  "kind": "web",
+  "address": "https://api.github.com/repos/obra/superpowers",
+  "time": "2026-11-11T13:39:18",
+  "content_type": "application/json",
+  "bytes": 5193,
+  "sha256": "79faf593abaa07b56f5438115b076004a7086fc6b7daab3f1876f0afa79bb4e9",
+  "saved_as": "sources/s12.json"
+ },
+ {
+  "id": "S13",
+  "kind": "web",
+  "address": "https://api.github.com/repos/obra/superpowers/issues/2286",
+  "time": "2026-11-11T13:39:18",
+  "content_type": "application/json",
+  "bytes": 8339,
+  "sha256": "090e25873f8a6c66e825a7d88c082cc0c22be2b6ab13efcbfaaa785a8ed97f3d",
+  "saved_as": "sources/s13.json"
+ },
+ {
+  "id": "S14",
+  "kind": "web",
+  "address": "https://www.skills.sh/muratcankoylan/agent-skills-for-context-engineering/harness-engineering",
+  "time": "2026-11-11T13:39:18",
+  "content_type": "text/html",
+  "bytes": 77768,
+  "sha256": "9657523b5700189de0d16875a57d6fc853f2eff47f99ce9cb97b40cc949f38ac",
+  "saved_as": "sources/s14.html"
+ },
+ {
+  "id": "S15",
+  "kind": "web",
+  "address": "https://www.skills.sh/muratcankoylan/agent-skills-for-context-engineering/advanced-evaluation",
+  "time": "2026-11-11T13:39:19",
+  "content_type": "text/html",
+  "bytes": 106347,
+  "sha256": "5973efe9361e2a2aa0e50a5382aca844e814b605aaab3a9935163071f6f62b3d",
+  "saved_as": "sources/s15.html"
+ },
+ {
+  "id": "S16",
+  "kind": "web",
+  "address": "https://www.skills.sh/muratcankoylan/agent-skills-for-context-engineering/context-degradation",
+  "time": "2026-11-11T13:39:20",
+  "content_type": "text/html",
+  "bytes": 88436,
+  "sha256": "9d180e38686e198fdb83eecc7cbbed6d094adc88758e2a25afadb226060e97b9",
+  "saved_as": "sources/s16.html"
+ },
+ {
+  "id": "S17",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+  "time": "2026-11-11T13:42:07",
+  "bytes": 26178,
+  "sha256": "f4fb6451b3c4781a948cd7d3fc313aaf7ad63e89c4753a20071d13750b56f4b6"
+ },
+ {
+  "id": "S18",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/context-engineering/SKILL.md",
+  "time": "2026-11-11T13:42:08",
+  "bytes": 15514,
+  "sha256": "5ee2929d3aded01587aa24fc9907693c8820f87f807ea0c52a263af718b62d0b"
+ },
+ {
+  "id": "S19",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/code-review-and-quality/SKILL.md",
+  "time": "2026-11-11T13:42:08",
+  "bytes": 21263,
+  "sha256": "a47551daf26e3cc5670f5286f9e4850c2fc662d5ba08b86eee895254f3851797"
+ },
+ {
+  "id": "S20",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-research/SKILL.md",
+  "time": "2026-11-11T13:42:08",
+  "bytes": 10127,
+  "sha256": "7ce66ff16f0f9b8d035c4a308c55c6f5a52772f8db4eb8918fc8d1a376c9f593"
+ }
+]

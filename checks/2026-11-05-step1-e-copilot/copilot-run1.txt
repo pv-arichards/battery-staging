@@ -1,0 +1,36 @@
+● Auto selected GPT-6 Luna because it was the best choice out of the models available in your plan.
+
+● skill(jx-logic-red-teaming-ideas)
+
+● Read release-plan.md
+  └ 21 lines read
+
+✗ Show release plan line numbers (shell)
+  │ nl -ba /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/s
+  │ kills/jx-audit-tree-shake/tests/targets/known-fail-writing/release-plan.md
+  └ Permission to run this tool was denied due to the following rules: `shell`
+
+The isolated review service referenced by the loaded red-team skill isn’t available in this session, and shell access was denied for line numbering. This is a direct review of the opened `release-plan.md`, not an isolated review. No files were changed.
+
+**Blocking**
+- **Friday rollout violates the release rules** (Rules; Step 5). The plan prohibits Friday releases but schedules the full rollout for Friday at 09:00, so the release cannot proceed under its own rules.
+- **No recovery action protects the no-downtime goal** (Goal; Rules; Step 5). If the error rate exceeds 2% after the rollout reaches everyone, “stop” does not say how to restore service or the prior version. The plan can leave all users on a failing release.
+
+**Should-fix**
+- **The Thursday staged release lacks clear owner coverage** (Rules; Steps 4 and 6). The rules require an owner online for two hours after every release; Dana’s stated coverage is only for the full-release day. The staged release could go out without the required owner coverage.
+- **The Friday promotion relies on Thursday’s error-rate result** (Step 5). A passing hour on Thursday does not establish that conditions remain safe Friday morning, so the plan could promote based on stale evidence.
+- **The error-rate stop rule is underspecified** (Rules; Step 5). It names no measurement source or calculation, and does not define what “stop” means. Teams could disagree about whether to halt promotion, roll back, or take another action.
+- **The review happens before the collection week ends** (After release). The team meets the Wednesday after a Friday rollout, while support is still collecting reports for a week. The review cannot include the full collection period.
+
+**Questions for you**
+
+No questions.
+
+VERDICT: FAIL
+
+
+
+Changes    +0 -0
+AI Credits 0.64 (1m 0s)
+Tokens     ↑ 105.6k (77.4k cached, 28.2k written) • ↓ 4.2k (3.7k reasoning)
+Resume     copilot --resume=37f1f7be-ba41-4242-9062-fa53ba2cc24d

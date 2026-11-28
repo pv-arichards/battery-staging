@@ -1,0 +1,665 @@
+.................................../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpy7jpz3nn/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp4huhe0os/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpceuwd217/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpceuwd217/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp4zfe25s6/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp4zfe25s6/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp4zfe25s6/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/train_ledger.py:965: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpbr55cugh/real/tool.py'>
+  old = open(dst, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpt8kfrq3z/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpt8kfrq3z/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp84ryco2p/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp84ryco2p/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1938: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp84ryco2p/piece2.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece2.txt"), "w").write("changed " + str(n))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1965: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp84ryco2p/piece2.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece2.txt"), "w").write("changed again")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpd12gdl7j/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpd12gdl7j/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1981: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpd12gdl7j/piece2.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece2.txt"), "w").write("changed")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1996: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpd12gdl7j/piece2.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece2.txt"), "w").write("changed 2")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp8s4zh6k2/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp8s4zh6k2/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1938: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp8s4zh6k2/piece2.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece2.txt"), "w").write("changed " + str(n))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpktvcturs/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpktvcturs/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1938: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpktvcturs/piece2.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece2.txt"), "w").write("changed " + str(n))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp2w5knbnc/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp2w5knbnc/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1938: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp2w5knbnc/piece2.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece2.txt"), "w").write("changed " + str(n))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpa5zq5flc/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpa5zq5flc/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1938: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpa5zq5flc/piece2.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece2.txt"), "w").write("changed " + str(n))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpyemfmt74/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpyemfmt74/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1938: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpyemfmt74/piece2.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece2.txt"), "w").write("changed " + str(n))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+....../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1894: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpm5yuru_4/plan.md' mode='w' encoding='UTF-8'>
+  open(self.plan_path, "w").write("p")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp87j8yqvr/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp87j8yqvr/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp87j8yqvr/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp87j8yqvr/piece4.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpxbqt91zr/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpxbqt91zr/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpeyhbcsfu/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpeyhbcsfu/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1695: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpeyhbcsfu/piece2.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece2.txt"), "w").write("changed " + str(n))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1708: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpeyhbcsfu/piece1.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece1.txt"), "w").write("changed once")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpmqycgrk8/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpmqycgrk8/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmphbvgpcfy/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmphbvgpcfy/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpkzan9ybo/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpkzan9ybo/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpwqwcrtku/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpwqwcrtku/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1253: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpwqwcrtku/checks/train-ledger.jsonl'>
+  before = open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1258: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpwqwcrtku/checks/train-ledger.jsonl'>
+  self.assertEqual(open(self.ledger, "rb").read(), before)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpy_qx5e90/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpy_qx5e90/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpafspszmr/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpafspszmr/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp31fnzz1e/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp31fnzz1e/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1276: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp31fnzz1e/checks/train-ledger.jsonl'>
+  return open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpy8pp8b5f/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpy8pp8b5f/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1276: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpy8pp8b5f/checks/train-ledger.jsonl'>
+  return open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1283: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpy8pp8b5f/checks/train-ledger.jsonl'>
+  self.assertEqual(open(self.ledger, "rb").read(), before)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpyfnlpu9x/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpyfnlpu9x/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1276: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpyfnlpu9x/checks/train-ledger.jsonl'>
+  return open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1283: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpyfnlpu9x/checks/train-ledger.jsonl'>
+  self.assertEqual(open(self.ledger, "rb").read(), before)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmppzw3ke50/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmppzw3ke50/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1276: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmppzw3ke50/checks/train-ledger.jsonl'>
+  return open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1283: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmppzw3ke50/checks/train-ledger.jsonl'>
+  self.assertEqual(open(self.ledger, "rb").read(), before)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpopwq59dc/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpopwq59dc/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpqhcurwod/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpqhcurwod/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpqhcurwod/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1023: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpqhcurwod/piece3.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece3.txt"), "w").write("changed after approval")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmprvaiuuqs/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmprvaiuuqs/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1036: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmprvaiuuqs/piece1.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece1.txt"), "w").write("changed")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1037: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmprvaiuuqs/checks/train-ledger.jsonl'>
+  before = open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1039: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmprvaiuuqs/checks/train-ledger.jsonl'>
+  self.assertEqual(open(self.ledger, "rb").read(), before)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpl9ddwhbn/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpl9ddwhbn/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpl9ddwhbn/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpauc3xifi/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpauc3xifi/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpauc3xifi/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1404: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpauc3xifi/piece3.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece3.txt"), "w").write("changed after approval")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpijmpmbua/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpijmpmbua/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1412: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpijmpmbua/cw.json' mode='a' encoding='UTF-8'>
+  open(os.path.join(self.dir, "cw.json"), "a").write(" ")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpmlz5r3gv/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpmlz5r3gv/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpmlz5r3gv/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpalmthdsx/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpalmthdsx/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpalmthdsx/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1617: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpalmthdsx/checks/train-ledger.jsonl'>
+  before = open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1624: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpalmthdsx/checks/train-ledger.jsonl'>
+  self.assertEqual(open(self.ledger, "rb").read(), before, why)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1625: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpalmthdsx/checks/train-ledger.jsonl'>
+  before = open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1627: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpalmthdsx/checks/train-ledger.jsonl'>
+  self.assertEqual((code, open(self.ledger, "rb").read()), (1, before))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpx55kq5it/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpx55kq5it/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpx55kq5it/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1574: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpx55kq5it/piece2.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece2.txt"), "w").write("edited")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpol0k95qd/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpol0k95qd/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpol0k95qd/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpygifvaxu/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpygifvaxu/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1633: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpygifvaxu/checks/train-ledger.jsonl'>
+  before = open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1635: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpygifvaxu/checks/train-ledger.jsonl'>
+  self.assertEqual((code, open(self.ledger, "rb").read()), (1, before))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1639: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpygifvaxu/checks/train-ledger.jsonl'>
+  before = open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1641: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpygifvaxu/checks/train-ledger.jsonl'>
+  self.assertEqual((code, open(self.ledger, "rb").read()), (1, before))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpkgou2wob/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpkgou2wob/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1603: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpkgou2wob/checks/train-ledger.jsonl'>
+  before = open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1609: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpkgou2wob/checks/train-ledger.jsonl'>
+  self.assertEqual(open(self.ledger, "rb").read(), before, why)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmph77em_58/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmph77em_58/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1647: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmph77em_58/cw.json' mode='a' encoding='UTF-8'>
+  open(os.path.join(self.dir, "cw.json"), "a").write(" ")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp25q_llxq/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp25q_llxq/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp25q_llxq/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp25q_llxq/piece4.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1563: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp25q_llxq/amended.json'>
+  self.assertEqual(row["fingerprint"], __import__("hashlib").sha256(open(row["list_path"], "rb").read()).hexdigest())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp9njrh0hw/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp9njrh0hw/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpz4ql7x37/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpz4ql7x37/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpzrzjuyy2/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:713: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp5t7un0il/harvest-args.json' mode='r' encoding='UTF-8'>
+  args = json.load(open(args_file))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp3i8mkhbl/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp3i8mkhbl/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp3i8mkhbl/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpouec5nb9/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpouec5nb9/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpouec5nb9/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpouec5nb9/piece4.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpi5yeipyh/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpi5yeipyh/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpi5yeipyh/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpi5yeipyh/piece4.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp3t4tb9aw/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp3t4tb9aw/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpsas53am7/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpje8z_dhc/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpje8z_dhc/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpeabnz5q1/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1210: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpeabnz5q1/checks/train-ledger.jsonl'>
+  before = open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1212: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpeabnz5q1/checks/train-ledger.jsonl'>
+  self.assertEqual(open(self.ledger, "rb").read(), before)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpytj_ctgj/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+........./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp4lmcspbe/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1434: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpe7cl1ilf/stored/p1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1434: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpe7cl1ilf/stored/p2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1437: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpe7cl1ilf/st.json' mode='w' encoding='UTF-8'>
+  json.dump({"pieces": pieces}, open(lst, "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpgxikzbh2/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpgxikzbh2/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpmll6fubo/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpmll6fubo/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1434: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmptf6hpmpn/rootdir/p1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1434: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmptf6hpmpn/rootdir/p2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1437: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmptf6hpmpn/rootdir/sr.json' mode='w' encoding='UTF-8'>
+  json.dump({"pieces": pieces}, open(lst, "w"))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmprhuwn14h/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmprhuwn14h/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpf8qp34np/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpf8qp34np/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpzsnxi88x/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpzsnxi88x/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpxnu6ge7q/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpxnu6ge7q/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpxnu6ge7q/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpc5ghz5jl/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpc5ghz5jl/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpc5ghz5jl/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1376: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpc5ghz5jl/piece3.txt' mode='w' encoding='UTF-8'>
+  open(os.path.join(self.dir, "piece3.txt"), "w").write("changed after approval")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpzw61cycv/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpzw61cycv/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpzw61cycv/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp06ui3wkm/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp06ui3wkm/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1386: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp06ui3wkm/cw.json' mode='a' encoding='UTF-8'>
+  open(os.path.join(self.dir, "cw.json"), "a").write(" ")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp428q_cyl/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp428q_cyl/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp428q_cyl/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:855: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmp428q_cyl/pieces.json'>
+  self.assertEqual(row["fingerprint"], hashlib.sha256(open(f, "rb").read()).hexdigest())
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpw34iqa64/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpw34iqa64/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpw34iqa64/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpkkqz77e9/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpkkqz77e9/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpis8z7ev5/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpis8z7ev5/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpibnakrs8/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpibnakrs8/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpibnakrs8/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpibnakrs8/piece4.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpev6retnb/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpev6retnb/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpev6retnb/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpev6retnb/piece4.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpku7m4m18/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpku7m4m18/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpku7m4m18/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpku7m4m18/piece4.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpzreiuoud/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpzreiuoud/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpzreiuoud/piece3.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpzreiuoud/piece4.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpd3hbr4nn/piece1.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:839: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpd3hbr4nn/piece2.txt' mode='w' encoding='UTF-8'>
+  open(path, "w").write("x")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1060: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpd3hbr4nn/checks/train-ledger.jsonl'>
+  before = open(self.ledger, "rb").read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1062: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpd3hbr4nn/checks/train-ledger.jsonl'>
+  self.assertEqual(open(self.ledger, "rb").read(), before)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:1066: ResourceWarning: unclosed file <_io.BufferedReader name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpd3hbr4nn/checks/train-ledger.jsonl'>
+  self.assertEqual(open(self.ledger, "rb").read(), before)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......../private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:2227: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmprwza1h97/train_waits.json' mode='r' encoding='UTF-8'>
+  return code, text, (json.load(open(out)) if code == 0 else None)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:2227: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmph6vc0ykw/train_waits.json' mode='r' encoding='UTF-8'>
+  return code, text, (json.load(open(out)) if code == 0 else None)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./private/tmp/battery-acceptance-guard.OBI4Uqed/tools/test_train_ledger.py:2227: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/5n/ljx_sq2j0rz6pk1kjk_5rnnw0000gn/T/tmpdod4c2ef/train_waits.json' mode='r' encoding='UTF-8'>
+  return code, text, (json.load(open(out)) if code == 0 else None)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..
+----------------------------------------------------------------------
+Ran 164 tests in 68.066s
+
+OK

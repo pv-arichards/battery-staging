@@ -1,0 +1,50 @@
+{
+  "target": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+  "target_sha256": "99bf7ed80fb9d73373df729f4df94074825e4ad56287765fbb5c3a2cf8063c65",
+  "quote_basis": "Exact UTF-8 strings supplied directly by root from current conversation; maintained shared rulings record opened. Not independently harvested original transcripts.",
+  "quotes": {
+    "supplementary": {
+      "spec_exact_blockquote": true,
+      "shared_rulings_exact_blockquote": true
+    },
+    "pause": {
+      "spec_exact_blockquote": true,
+      "shared_rulings_exact_blockquote": true
+    },
+    "resume": {
+      "spec_exact_blockquote": true,
+      "shared_rulings_exact_blockquote": true
+    }
+  },
+  "source_heading_checks": {
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md": {
+      "### Helpers run on Sonnet or Haiku": true,
+      "### Work from the record, not from memory": true,
+      "### Plans pass review in three rounds at most": true
+    },
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/agents/2026-11-11-client-directions.md": {
+      "## Current directions": true,
+      "## Exact client answer": true
+    },
+    "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md": {
+      "## Required behavior and acceptance": true,
+      "## Pre-presentation signoff and iterative refinement": true
+    },
+    "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability investigation notes.md": {
+      "## GPT helper exception approved; investigations dispatched": true,
+      "## Supervisor operating decisions recorded": true,
+      "## All agents must vet options for feasibility and what is best for Battery": true
+    },
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/codex-supervisor/INDEX.md": {
+      "## Contents": true
+    },
+    "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/context-engineering/SKILL.md": {
+      "### Restartable Session Boundaries": true
+    }
+  },
+  "limits": [
+    "Read-only source and textual checks only; no native tests, CLI model calls, external services or Git writes.",
+    "Historical supervisor-spec-source-check.json was not used as proof of current target.",
+    "No formal review train or Sound clearance claimed."
+  ]
+}

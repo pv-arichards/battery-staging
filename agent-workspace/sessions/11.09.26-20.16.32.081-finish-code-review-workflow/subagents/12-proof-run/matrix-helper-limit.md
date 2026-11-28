@@ -1,0 +1,1 @@
+# Decision matrix soft-river-861 (2026-11-10): proof-run helper limit per set. Criteria (mine): run not cut short 5, worst-case spend 3, catches a runaway 2. Totals (computed): 10 per set 82; 6 per set 72; 16 per set 63. Two runs identical.

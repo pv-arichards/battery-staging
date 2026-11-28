@@ -1,0 +1,128 @@
+{
+  "status": "PREPARED_NOT_SENT",
+  "proposal": "Second send requires new explicit approval; prior attempt consumed its approval.",
+  "scope": "Approved one-time specification review route; not prescribed train/wrapper approval. Separate explicit send approval still required.",
+  "program": "/Users/andre.richardson/.local/share/fnm/node-versions/v22.23.4/installation/lib/node_modules/@github/copilot/node_modules/@github/copilot-darwin-arm64/copilot",
+  "program_sha256": "8ee3fa6ddd247062b2e04590f150567a40b9159c58838318c1fc184aea2c2bf4",
+  "runtime_version_observed": "1.0.109",
+  "runtime_evidence_limit": "Version/hash verified now; why the earlier attempt ran 1.0.105 is unestablished.",
+  "argv_before_prompt": [
+    "-C",
+    "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2",
+    "--trust-folder",
+    "--model",
+    "gpt-6-luna",
+    "--available-tools=glob,view,skill",
+    "--deny-tool=shell",
+    "--deny-tool=write",
+    "--deny-tool=url",
+    "--disable-builtin-mcps",
+    "--disallow-temp-dir",
+    "--no-custom-instructions",
+    "--no-auto-update",
+    "--no-ask-user",
+    "--sync-session=off",
+    "--disable-client-telemetry",
+    "--output-format=json",
+    "--log-dir",
+    "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-logs-v2",
+    "--usage-output-file",
+    "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-usage-v2.json"
+  ],
+  "prompt_argument": {
+    "flag": "--prompt",
+    "read_exact_utf8_from": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-prompt-v2.txt",
+    "sha256": "e8ba5b4499d1999a8207b10d83ce2c357c44ccf485805e3e3d78fe39338f2838"
+  },
+  "model": "gpt-6-luna",
+  "model_evidence": "Present in user-supplied GitHub Copilot CLI model-menu screenshot; availability in this isolated run remains unproved.",
+  "files": [
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/specification.md",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/Claude reliability specification.md",
+      "sha256": "55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805",
+      "bytes": 20360
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/root-fault-report.md",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/reports/Claude root fault report.md",
+      "sha256": "dfa7d811a024abb4b65844eb8950c5d5fc112f2f47c2213af149d11116d7ca11",
+      "bytes": 4721
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/request.txt",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/request-v2.txt",
+      "sha256": "03133446af6715384bb3b626cb40e803a109a9ccd6afd4efa404608abdc917d6",
+      "bytes": 9615
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/criteria.txt",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/criteria-v2.txt",
+      "sha256": "312cae40ef539adeb1d4169481b13af593f988e21860f0d0181b7abee646be66",
+      "bytes": 4550
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/gpt-review.md",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/gpt-review-round3.md",
+      "sha256": "d95472096b610daff5421421dea0343a51855c0571bfb7cdcf4d16d094112295",
+      "bytes": 1962
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/verification.json",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/verification-v2.json",
+      "sha256": "6d40c5a81457053e39546cd7f8b28fbe9c0126299c87f607377baab20d16ea12",
+      "bytes": 1941
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/battery-rules-source.md",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/AGENTS.md",
+      "sha256": "f4fb6451b3c4781a948cd7d3fc313aaf7ad63e89c4753a20071d13750b56f4b6",
+      "bytes": 26178
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/spec-driven-development-source.md",
+      "source_path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/spec-driven-development/SKILL.md",
+      "sha256": "b9d05b4259c14550bbffbaafd8201492129926d37ede716db352c6e4f91b404d",
+      "bytes": 13099
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/refining-iteratively-source.md",
+      "source_path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/refining-iteratively/SKILL.md",
+      "sha256": "56ca4726e485a02538fd1f34304eac91bb62fab4e951377d9bef806b91f41d80",
+      "bytes": 5927
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/wayfinder-source.md",
+      "source_path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/wayfinder/SKILL.md",
+      "sha256": "0c9fa96791aebf3b7d654cf35c6aadde97d81f57c17b07d13b27c14d9c46561f",
+      "bytes": 12408
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/.github/skills/karpathy-guidelines/SKILL.md",
+      "source_path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/karpathy-guidelines/SKILL.md",
+      "sha256": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7",
+      "bytes": 2518
+    }
+  ],
+  "prompt_file": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-prompt-v2.txt",
+  "environment_overrides": {
+    "COPILOT_HOME": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2",
+    "USE_TGREP": "false"
+  },
+  "relevant_environment_override_names_present": [],
+  "local_effects": [
+    "One review only; state and logs under copilot-state-v2 and copilot-logs-v2; root captures stdout/stderr/attempt/usage under this review folder.",
+    "No install, update, login, credential copy, global setting change or automatic retry.",
+    "On unavailable model/authentication or any other failure, stop and disclose."
+  ],
+  "limitations": [
+    "CLI tool restrictions are not operating-system isolation.",
+    "No successful Copilot model invocation has been demonstrated.",
+    "No model request, provider send or review has occurred during this preparation.",
+    "If inputs change, rebuild/reapprove the manifest before sending."
+  ],
+  "documentation": [
+    "https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/allowing-tools",
+    "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference"
+  ]
+}

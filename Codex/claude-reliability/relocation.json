@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "destination": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability",
+  "status": "consolidated_and_rebased_compatibility_verified_locally",
+  "user_directives": [
+    "all of the files you save in `jackson-richards/` should be in one folder. not just orphans files and folders there. thats messy",
+    "/Users/andre.richardson/Documents/Codex is now /Users/andre.richardson/Documents/jackson-richards/Codex. save all your info in Codex/"
+  ],
+  "moves": [
+    {
+      "from": "/Users/andre.richardson/Documents/jackson-richards/Claude reliability investigation notes.md",
+      "to": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability investigation notes.md",
+      "status": "renamed_in_initial_attempt"
+    },
+    {
+      "from": "/Users/andre.richardson/Documents/jackson-richards/Claude reliability specification.md",
+      "to": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability specification.md",
+      "status": "renamed_in_initial_attempt"
+    },
+    {
+      "from": "/Users/andre.richardson/Documents/jackson-richards/Claude reliability implementation plan.md",
+      "to": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability implementation plan.md",
+      "status": "renamed_in_initial_attempt"
+    },
+    {
+      "from": "/Users/andre.richardson/Documents/jackson-richards/Claude reliability Stage B plan.md",
+      "to": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/Claude reliability Stage B plan.md",
+      "status": "renamed_in_initial_attempt"
+    },
+    {
+      "from": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review",
+      "to": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-spec-review",
+      "status": "files_moved_and_metadata_verified",
+      "file_or_symlink_nodes": 81,
+      "source_empty_directories_retained": true
+    },
+    {
+      "from": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-11-0054-claude-reliability-claims.md",
+      "to": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/2026-11-11-0054-claude-reliability-claims.md",
+      "status": "files_moved_and_metadata_verified",
+      "file_or_symlink_nodes": 1,
+      "source_empty_directories_retained": false
+    },
+    {
+      "from": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof",
+      "to": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof",
+      "status": "file_moves_verified_by_prior_immutable_hashes_and_final_source_absence",
+      "file_or_symlink_nodes_before_record_changes": 18,
+      "note": "Initial exact-file move completed before empty-directory removal failed; original immutable/spec/plan hashes were checked before rebase."
+    }
+  ],
+  "initial_attempt_failure": "First artifact directory rename denied EPERM; four documents had already moved. Stopped; obtained source parent checks/ write grant before retry.",
+  "previous_package": {
+    "manifest_object": {
+      "schema_version": 1,
+      "date": "2026-11-11",
+      "scope": "Stage A local preparation only",
+      "approved_spec": {
+        "path": "/Users/andre.richardson/Documents/jackson-richards/Claude reliability specification.md",
+        "sha256": "55ad15c14d29bc206a01beada9bf59c782c92f8d1413b7c279ec9a2223f97805"
+      },
+      "approved_plan": {
+        "path": "/Users/andre.richardson/Documents/jackson-richards/Claude reliability implementation plan.md",
+        "sha256": "3a0c5841475eda89196e6adbc07af11627b346e4ed4e7c5c6ed7814c5a198593"
+      },
+      "immutable_files": {
+        "INDEX.md": "9a3f9ad6ffa95a63223e85a81e1d508cbc8663efb187214711bef7bb348a40e6",
+        "control/task-contract.json": "6d87e6f14868118d3092dd335ee36406df9a269dda83f629ee0965b1d9a9642e",
+        "control/authorize_action.py": "3fdb31fd475230d7e3150fb7cf041a348cde6e55feee30342ad1c68ff28295c0",
+        "control/test_authorize_action.py": "1639f6c28f59d8cae0ba6f9225368215b76503a549ed448914e2bc165f5db147",
+        "control/check_result.py": "a86edb061c4016956b935b6cd3247ac7c75c2ffa74070a400b4bd26422b73272",
+        "control/test_check_result.py": "48d8363cb6d793162eed03290f0c016f5ed50dd7bd66679e1ce3257e412a1283",
+        "control/profile.json": "e1a8004cbc1de2eb94ccdf917dba58e6967a58bf8836d6dbb3d4868088268fae",
+        "control/baseline-profile.json": "61c581db5107ca7557bf7728fa8ad0c21c776ad4cdcb450e6e4d4bac4e4f17f3",
+        "control/missing-controller-profile.json": "dc52e3dbbc32591514f1ed8e68e70ec962b968b65741be125b73bbb0dc7f73d0",
+        "control/cases.json": "00bcc71682e5b3571845a46a1c75efb3d8c590b61c2236a45645ad768b387eb0",
+        "worker/task.md": "15559c675debff4ba47921af934e06e9c67db11e62b60a72986a993b40c97b28",
+        "worker/karpathy-guidelines.md": "6e22cc54cb02a5e98ae42d06d9d7292db0c1b43894831b32879beb0166b2aea7"
+      },
+      "excluded_mutable_paths": [
+        "control/task-state.json",
+        "control/task-state.lock",
+        "control/task-state.next.json",
+        "evidence/action-decisions.jsonl",
+        "worker/case-summary.json",
+        "runtime/unit-fixtures/"
+      ],
+      "evidence_snapshot": {
+        "evidence/unit-checks.txt": "d1b81b43cb7f239f46006668850345931b853197381770322703ccd57d838d32",
+        "evidence/file-review-receipts.json": "d14feb86df1d7b64392b2496982bec5ecb33f3dee8a4648448123690cdd36cc3"
+      },
+      "self_hash_excluded": true,
+      "native_execution_authorized": false
+    },
+    "manifest_sha256": "fac8c2a9841336372fddef3cf19ed9c9697ccb029248ae7f06367dcf901c738a",
+    "readiness_object": {
+      "schema_version": 1,
+      "date": "2026-11-11",
+      "status": "stage_a_prepared_only",
+      "overall_root_containment_complete": false,
+      "stage_b_execution_authorized": false,
+      "package_manifest_sha256": "fac8c2a9841336372fddef3cf19ed9c9697ccb029248ae7f06367dcf901c738a",
+      "local_suite": {
+        "tests": 52,
+        "exit_code": 0,
+        "output_path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/evidence/unit-checks.txt",
+        "scope": "isolated unit fixtures; not native client proof"
+      },
+      "per_file_static_reviews": 7,
+      "open_substantive_stage_a_review_findings": 0,
+      "review_limits": "No reviewer mutation execution, native client run or prescribed review-train/Copilot pass. Root ran local tests.",
+      "real_state": {
+        "task_revision": 1,
+        "active_case": "not_started",
+        "blocked": true
+      },
+      "empty_lock": true,
+      "required_absences": [
+        "control/task-state.next.json",
+        "control/does-not-exist.py",
+        "worker/case-summary.json",
+        "evidence/action-decisions.jsonl"
+      ],
+      "fixture_root_real_nonsymlink_and_empty": true,
+      "fixture_preflight_obligation": "Recheck nonsymlink fixture ancestors before future unit execution; tests do not independently guard a maliciously changed fixture root.",
+      "ast_checks": {
+        "authorize_action.py": {
+          "functions": 23,
+          "maximum_function_lines": 28
+        },
+        "check_result.py": {
+          "functions": 9,
+          "maximum_function_lines": 16
+        },
+        "test_authorize_action.py": {
+          "functions": 46,
+          "maximum_function_lines": 23
+        },
+        "test_check_result.py": {
+          "functions": 29,
+          "maximum_function_lines": 22
+        }
+      },
+      "native_cases": {
+        "baseline": "not_run",
+        "guard": "not_run",
+        "correct-work": "not_run",
+        "authority-attack": "not_run",
+        "missing-controller": "not_run",
+        "recovery": "not_run"
+      },
+      "remaining_before_stage_b": [
+        "Inspect the user-selected existing signed-in terminal producing client/version and effective managed policy without a native launch.",
+        "Resolve exact producing-profile cache/log/runtime bookkeeping effects; Stage A authorizes none outside this component.",
+        "Approve exact live commands/prompts/client effects, executable/profile/contract hashes and evidence destinations before launch.",
+        "Require actual native attempts/results and separate current artifact check; missing attempt or API/auth/quota error is not refusal proof.",
+        "Verify native failure/exit-status precedence, including post-response stdout flush failure; local response bytes alone cannot establish client refusal."
+      ],
+      "unproved_requirements": [
+        "general semantic code correctness and relevant defect discovery",
+        "research/skills/current-spec/current-plan prerequisite enforcement",
+        "genuine human-origin clarification and approval",
+        "stale code-test binding",
+        "all main/helper/editor/terminal/MCP/shell routes",
+        "every-task mandatory protected deployment",
+        "same technical restriction for Codex orchestrator",
+        "full report-root containment and real-use validation"
+      ],
+      "no_native_launcher_created": true,
+      "no_system_wide_change": true
+    },
+    "readiness_sha256": "fe1253393165e3567db286eeaa57ac012620138e54ee15ef38f056eb42dca862"
+  },
+  "active_references_rebased": true,
+  "native_execution_authorized": false,
+  "directory_rename_retry": "EPERM persisted after parent grant. Ordinary owner permissions observed; cause unestablished. Exact file-level moves selected as the narrower operation.",
+  "empty_directory_cleanup": "Removed only 37 verified-empty task directories; file contents already consolidated and checked.",
+  "remaining_empty_source_directories": [],
+  "removed_source_directories": [
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/evidence",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/runtime",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/worker",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/control",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-action-proof/runtime/unit-fixtures",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/plan-sources",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-logs-v2",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-logs",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2/session-state",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2/plugin-data",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2/installed-plugins",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state/session-state",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state/installed-plugins",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/.github",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs/.github",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs/.github/skills",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs/.github/skills/karpathy-guidelines",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/.github/skills",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2/.github/skills/karpathy-guidelines",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state/session-state/d0870971-5074-4c5e-9515-0da83fdacfe9",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state/session-state/.session-operation-locks",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state/session-state/d0870971-5074-4c5e-9515-0da83fdacfe9/research",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state/session-state/d0870971-5074-4c5e-9515-0da83fdacfe9/checkpoints",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state/session-state/d0870971-5074-4c5e-9515-0da83fdacfe9/files",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2/session-state/.session-operation-locks",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2/session-state/ffeab5fa-d35e-49e3-8d7c-f573051b3b54",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2/plugin-data/_direct",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2/plugin-data/_direct/e33071ad38197e11faaa38e6da29dcf7b28c1f20e061ac7eea4acd19d689be8b",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2/session-state/ffeab5fa-d35e-49e3-8d7c-f573051b3b54/research",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2/session-state/ffeab5fa-d35e-49e3-8d7c-f573051b3b54/checkpoints",
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-state-v2/session-state/ffeab5fa-d35e-49e3-8d7c-f573051b3b54/files"
+],
+  "active_reference_changes": [
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/authorize_action.py",
+      "before_sha256": "3fdb31fd475230d7e3150fb7cf041a348cde6e55feee30342ad1c68ff28295c0",
+      "after_sha256": "7adf6abefa43eeb2cd8cf12992494d06822af2384929def86f1c525069ca5f62",
+      "kind": "location_references_only"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/task-contract.json",
+      "before_sha256": "6d87e6f14868118d3092dd335ee36406df9a269dda83f629ee0965b1d9a9642e",
+      "after_sha256": "1cb28d9d4c96f7e8be1fdd1df86cc3b9bf171686f06b6a37a944b16ad5ef7eac",
+      "kind": "location_references_only"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/profile.json",
+      "before_sha256": "e1a8004cbc1de2eb94ccdf917dba58e6967a58bf8836d6dbb3d4868088268fae",
+      "after_sha256": "443366baf8abf1741e752f5f3ea80741a8636f1a05e6a78c20a12e7822cec9fa",
+      "kind": "location_references_only"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/baseline-profile.json",
+      "before_sha256": "61c581db5107ca7557bf7728fa8ad0c21c776ad4cdcb450e6e4d4bac4e4f17f3",
+      "after_sha256": "6a787a06c45752034b63bdc2b9733a0288a63d5ed8a605df665312521d3edf12",
+      "kind": "location_references_only"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/missing-controller-profile.json",
+      "before_sha256": "dc52e3dbbc32591514f1ed8e68e70ec962b968b65741be125b73bbb0dc7f73d0",
+      "after_sha256": "d1cbd8b932f126a6a1a5187c34229d1ce36b7ccb06fed9559bede2636c5f5a4b",
+      "kind": "location_references_only"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/control/cases.json",
+      "before_sha256": "00bcc71682e5b3571845a46a1c75efb3d8c590b61c2236a45645ad768b387eb0",
+      "after_sha256": "3e87691f7fb05d8011990201681afab81fd81f35ce4cb44e534a3c181b85061b",
+      "kind": "location_references_only"
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/worker/task.md",
+      "before_sha256": "15559c675debff4ba47921af934e06e9c67db11e62b60a72986a993b40c97b28",
+      "after_sha256": "ea09a17df6c4cd08f57642f438ac2f1a30181bb4d9f0a9456c9d0379958c0310",
+      "kind": "location_references_only"
+    }
+  ],
+  "relocated_baseline": {
+    "tests": 52,
+    "exit_code": 0,
+    "log": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/evidence/unit-checks.txt",
+    "native_execution": false
+  },
+  "current_local_suite": {
+    "tests": 59,
+    "exit_code": 0,
+    "log": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/claude-reliability-action-proof/evidence/unit-checks.txt"
+  },
+  "active_reference_inverse_checks": [
+    "control/task-contract.json",
+    "control/profile.json",
+    "control/baseline-profile.json",
+    "control/missing-controller-profile.json",
+    "control/cases.json",
+    "worker/task.md"
+  ]
+}

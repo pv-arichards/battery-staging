@@ -1,0 +1,12 @@
+{
+  "status": "EXITED",
+  "manifest_sha256": "550548e4e6a2eff34d4d38e4cc6bb780a29ac3c048404b2c051711fb89cfd8d6",
+  "approved_answer": "Approve one Copilot review",
+  "attempt": 1,
+  "timeout_seconds": 600,
+  "timeout_source": "Existing Battery copilot_models.json limit verified during preparation.",
+  "automatic_retry": false,
+  "exit_code": 1,
+  "elapsed_seconds": 4.394,
+  "input_hashes_unchanged": true
+}

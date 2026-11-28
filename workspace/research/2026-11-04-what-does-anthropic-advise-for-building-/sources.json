@@ -1,0 +1,134 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+  "time": "2026-11-04T17:21:16",
+  "content_type": "text/markdown",
+  "bytes": 153058,
+  "sha256": "f66a681003fd9df053f0a72f1fd00684d82e55f37509fcbf0f5f5115d746a97f",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://platform.claude.com/docs/en/test-and-evaluate/define-success.md",
+  "time": "2026-11-04T17:21:17",
+  "content_type": "text/markdown",
+  "bytes": 153058,
+  "sha256": "f66a681003fd9df053f0a72f1fd00684d82e55f37509fcbf0f5f5115d746a97f",
+  "saved_as": "sources/s2.txt"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+  "time": "2026-11-04T17:21:17",
+  "content_type": "text/html",
+  "bytes": 313182,
+  "sha256": "0499773a39e85a0571ae90b18a3d88d6dc53b2ac3c46ff0d31e206da7c96f85d",
+  "saved_as": "sources/s3.html"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://www.anthropic.com/engineering/building-effective-agents",
+  "time": "2026-11-04T17:21:18",
+  "content_type": "text/html",
+  "bytes": 220560,
+  "sha256": "f825425d157c3f266437b6c0f8f709c4eb2f3c607ad569f9d0509d8a6f8d3c70",
+  "saved_as": "sources/s4.html"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md",
+  "time": "2026-11-04T17:22:35",
+  "content_type": "text/markdown",
+  "bytes": 27972,
+  "sha256": "0826ae2afb34141ee8abda47c9044ec7ecd5f5c6511c1d2516066b20eb6b8d18",
+  "saved_as": "sources/s5.txt"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+  "time": "2026-11-04T17:22:36",
+  "content_type": "text/markdown",
+  "bytes": 74732,
+  "sha256": "fb1ad4a72da8e53178816660d42e7740bc6c3d351d2523341f4bb672bcbb2996",
+  "saved_as": "sources/s6.txt"
+ },
+ {
+  "id": "S7",
+  "kind": "web",
+  "address": "https://arxiv.org/html/2306.05685v4",
+  "time": "2026-11-04T17:22:36",
+  "content_type": "text/html",
+  "bytes": 248401,
+  "sha256": "a1768d348815995e70fe3c49c1164e220a74fbd2c35211cffea1861b6ed4e30f",
+  "saved_as": "sources/s7.html"
+ },
+ {
+  "id": "S8",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2404.13076",
+  "time": "2026-11-04T17:22:36",
+  "content_type": "text/html",
+  "bytes": 40280,
+  "sha256": "317b25533e4b05fe16f9fc1d2fbae68894da1c1fcca083a2dedc56a7517f7c5d",
+  "saved_as": "sources/s8.html"
+ },
+ {
+  "id": "S9",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/drafts/guard-piece-2-spec.md",
+  "time": "2026-11-04T17:23:14",
+  "bytes": 31131,
+  "sha256": "6b9f177bcda6b3e6aa13ea833ead23ef4e317bbdecca9c761bce18c9ca07b67b"
+ },
+ {
+  "id": "S10",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/drafts/research-enforcement-limits.md",
+  "time": "2026-11-04T17:23:14",
+  "bytes": 13645,
+  "sha256": "bdf96e79ec03aacf60c15cb240c4e48cdbf0f646a5191d23b62e96e4a0e07714"
+ },
+ {
+  "id": "S11",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-logic-red-teaming-ideas/SKILL.md",
+  "time": "2026-11-04T17:23:14",
+  "bytes": 6177,
+  "sha256": "f984b925467b6ffe56daae16530b1cbfceb93ecbcc9f555db1510f004c7fe76d"
+ },
+ {
+  "id": "S12",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2506.13639",
+  "time": "2026-11-04T17:23:55",
+  "content_type": "text/html",
+  "bytes": 39464,
+  "sha256": "58d4a39e9ae4514a71696b9aac29ee0b397974b782ef3b3abb9db2e91ade472b",
+  "saved_as": "sources/s12.html"
+ },
+ {
+  "id": "S13",
+  "kind": "web",
+  "address": "https://arxiv.org/abs/2503.03064",
+  "time": "2026-11-04T17:23:55",
+  "content_type": "text/html",
+  "bytes": 40419,
+  "sha256": "09a8f36af232cec20e76e0a45341cdaced3bc7eee8986666aba5ffe6b8403662",
+  "saved_as": "sources/s13.html"
+ },
+ {
+  "id": "S14",
+  "kind": "file",
+  "path": "/private/tmp/claude-501/bundled-skills/2.1.317/c086c29eb71461efb88e6c9785c31212/plugin-authoring/types/claude-code.d.ts",
+  "time": "2026-11-04T17:24:27",
+  "bytes": 874113,
+  "sha256": "cdd812321cfda4b71e185959b6676b2e08bf08fc7750bbddaa6d7a7821ede4a6"
+ }
+]

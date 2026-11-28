@@ -1,0 +1,17 @@
+M1 command without marker                expect S3  changed=True caught=True -> OK
+M2 altered Jackson quote                 expect S5  changed=True caught=True -> OK
+M3 cite past end of file                 expect S4  changed=True caught=True -> OK
+M4 cite lands on a heading               expect S4  changed=True caught=True -> OK
+M5 owner on a larger model               expect S1  changed=True caught=True -> OK
+M6 private word                          expect S7  changed=True caught=True -> OK
+M7 path that does not exist              expect S6  changed=True caught=True -> OK
+M8 jargon not in Words                   expect S9  changed=True caught=True -> OK
+M9 task reads a file nothing makes       expect S2  changed=True caught=True -> OK
+M10 plan too long                        expect S8  changed=True caught=True -> OK
+M11 command not run, in spec             expect S3  changed=True caught=True -> OK
+M13 R-cited quote taken from another source expect S5  changed=True caught=True -> OK
+M14 R-cited quote altered, also in the plan expect S5  changed=True caught=True -> OK
+M15 pick of mine not listed in Q1 or H9  expect S10  changed=True caught=True -> OK
+M12 numbered fact without a source       expect S4  changed=True caught=True -> OK
+RESULT: all 15 broken copies caught
+exit 0

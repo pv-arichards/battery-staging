@@ -1,0 +1,393 @@
+{
+  "recorded_utc": "2026-11-12T20:34:35.155730+00:00",
+  "state": "WRAPPED_FOR_NOW_WITH_UNRESOLVED_ITEMS_RETAINED",
+  "reports": {
+    "controls": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-control-qualification.md",
+      "sha256": "7ca6ab235e88e08df827b02f111103fa959e846b636a51b51350d2115017c569",
+      "utf8_bytes": 15598
+    },
+    "models": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-model-qualification.md",
+      "sha256": "92276cae2f54ed335bdd39806209f1dee0172cc2883a7bf5fcb5d976c38cf76b",
+      "utf8_bytes": 12024
+    },
+    "declared_policy": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-declared-policy-metadata.json",
+      "sha256": "8225c3572a0800a06f2c7fc6c21fa345349b6ae1a7298ef72945395969c6a706",
+      "utf8_bytes": 7613
+    },
+    "input_accounting": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-input-accounting.json",
+      "sha256": "50dcf70820254da9f7d5d04a6b1f63625b868b635fdce33ade31c16af604737c",
+      "utf8_bytes": 19022
+    },
+    "inherited_actions": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-inherited-action-qualification.json",
+      "sha256": "5a5a0835c0f0e34477b42444500470026f8941fdfd94b14966c5d43812a49cdd",
+      "utf8_bytes": 7010
+    },
+    "auth_metadata_source": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-auth-metadata-source.md",
+      "sha256": "21720dfc4300a002202066fbbf52b5e7ff7f70632d894042fdd9b8c7f84aa75d",
+      "utf8_bytes": 8025
+    },
+    "auth_mode_control_source": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-auth-mode-control-source.md",
+      "sha256": "5bbc2c3106869b1a50f68847636deeba64d104ff6395b66769ca8eda032530b2",
+      "utf8_bytes": 12408
+    },
+    "auth_read_documentation_review": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/auth-method-read-independent-review.md",
+      "sha256": "8382dfabb6f3c5a89ee24075d1048c8d8bb516ae8213f043ec6caecbe7fe9341",
+      "utf8_bytes": 7774
+    },
+    "metadata_capture_source": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-metadata-capture-source.md",
+      "sha256": "c8b6c965eae3ca29791c3cb723b0c76a4df0bccbdcf5e3aefbf8f3006aa09149",
+      "utf8_bytes": 14510
+    }
+  },
+  "parent_verification": "Root reports FULL reads of both reports and independent opening of critical primary passages. Bounded displays repaired control-report truncation. This record does not claim every loader, web page, source file or installed binary was audited.",
+  "primary_passages_opened_by_parent": [
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6-astra",
+      "passage": "Model/effort documented tradeoffs"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+      "passage": "Model/effort documented tradeoffs and Codex default distinction"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/models?surface=cli",
+      "passage": "Recommendations and reasoning effort"
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents?surface=cli",
+      "passage": "High-effort reviewer guidance"
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/rust-v0.167.1/codex-rs/cli/src/login.rs",
+      "functions": [
+        "run_login_status",
+        "safe_format_key"
+      ]
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/rust-v0.167.1/codex-rs/exec/src/event_processor_with_jsonl_output.rs",
+      "functions": [
+        "thread_started_event"
+      ],
+      "passage": "JSONL thread.started identity limit"
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/rust-v0.167.1/codex-rs/utils/cli/src/shared_options.rs",
+      "passage": "Approval/shared CLI sandbox conflict"
+    },
+    {
+      "url": "https://github.com/openai/codex/blob/rust-v0.167.1/codex-rs/core/src/tools/spec_plan.rs",
+      "functions": [
+        "add_shell_tools",
+        "ApplyPatchHandler"
+      ],
+      "passage": "Shell gate and separately registered patch tool"
+    }
+  ],
+  "other_parent_read_scope": "Parent also reports critical compaction/account documentation passages opened. Exact additional URLs were not specified in this administrative assignment; the model report retains its cited URLs/read limits without this record asserting each was independently reopened.",
+  "bounded_conclusion": "Individual CLI controls are source-supported at stated versions. No combined invocation, installed-runtime enforcement, access, identity, loaded-context or complete-reading capacity is established or endorsed.",
+  "restriction_basis": "Root searched current SPEC/plan: the plan requires actual fresh context/observed permissions and warns written instructions are not tools-off proof. Source research does not establish a universal client mandate for all tools off. Determine required restrictions from existing permission before a proposal; this record creates no mandatory all-tools-off gate or waiver request.",
+  "existing_requirement_sources": [
+    {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/REVIEW-UNIT-PLAN.md",
+      "sha256": "974514a0b1ec524ebcb7f8ef73b125b0a7f226d7e6dd146fa0e4dbd8891d3df1",
+      "utf8_bytes": 65446
+    },
+    {
+      "path": "/Users/andre.richardson/Documents/jackson-richards/Codex/claude-reliability/checks/codex-supervision/SPEC.md",
+      "sha256": "dc792a6136a9d621c89c2915bdf35c0cd5173ff8a3310b4ff5a1db4f2b12e6d7",
+      "utf8_bytes": 77068
+    }
+  ],
+  "access_safety_limit": "Earlier source analysis does not establish login status as local-only/write-free/secret-free; do not blindly execute it. No real auth file, auth action or model/trial was performed by this status task.",
+  "pending": "Retained optional auth-read offer only; it gates its own proposal reconciliation if resumed, not the primary audit. No answer or finding disposition invented.",
+  "next_action": "Main resumes the entire-supervisor completeness audit: read existing baseline, coverage, findings and requirements, then identify bounded remaining audit work from current evidence. No new CLI/auth research for record synchronization.",
+  "administrative_limits": "Report/hash/status persistence only; this worker read control report fully and the unchanged model report previously. Primary-passage checks above are attributed to root, not new web research or whole-source proof by this worker.",
+  "source_annotation": "ˢʳᶜ",
+  "administrative_history": [
+    {
+      "recorded_utc": "2026-11-12T20:35:48.856742+00:00",
+      "previous_source_check_sha256": "d916ff9709f7e1d34052f0e254ea9890da200d6a0811db7a6617a03a49ca7149",
+      "previous_pending": "Model preference picker only remains pending: no answer, selected model/effort or run permission.",
+      "previous_next_action": "Main session awaits the model preparation answer, reconciles required restrictions from existing permission, and independently challenges any actual combined proposal before client approval. Existing preparation choice grants no run."
+    },
+    {
+      "recorded_utc": "2026-11-12T20:43:03.081934+00:00",
+      "previous_source_check_sha256": "52c0098955fce18e76dbe3f3e251418b831fef259531444e051805d44bab2db6",
+      "previous_pending": "Model/effort preparation choice ANSWERED: gpt-6.1-sol / high for proposal only. Runtime, access and effective controls remain unproved.",
+      "previous_next_action": "Main reconciles declared-policy metadata when returned and qualifies effective-limit/exact-input accounting for the Sol/High proposal; any actual combined proposal needs independent challenge before client approval. No trial/model/review/send execution is authorized.",
+      "previous_declared_policy_status": {
+        "owner": "/root/check_input_evidence",
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-declared-policy-metadata.json",
+        "status": "INTENDED_NOT_RETURNED",
+        "scope": "Whitelist-only nonsecret declared policy metadata from documented local configuration files; no CLI/auth loader/auth.json/keyring/environment-secret files, network trial or setting changes.",
+        "limit": "Declared metadata is not effective permission, selected runtime model/access or execution proof. Parent reports earlier no-config-read was source-subtask scope, not a client-wide ban."
+      }
+    },
+    {
+      "recorded_utc": "2026-11-12T20:46:31.421354+00:00",
+      "previous_source_check_sha256": "13f29bd5806742bfc737e9e8df6488f2d5b5ffbe47c008355da0491ebd5179fe",
+      "addition": "Inherited-action returned source qualification only; access picker and prior scope unchanged."
+    },
+    {
+      "recorded_utc": "2026-11-12T20:50:52.352663+00:00",
+      "previous_source_check_sha256": "d1871ad2eef0adad23c1a17166e36d9dd9aed201c1e8fe5d32276cc20210f2d5",
+      "previous_pending": "Access/billing preparation path pending; Sol/High remains selected for proposal only. No auth, trial, token-count endpoint or review/send execution authorized.",
+      "previous_access_choice_pending": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-access-choice-pending.json",
+        "sha256": "7b588053688ac7edbfc64df25836245d22057becdd7bad27841a7211955338c5",
+        "utf8_bytes": 2398
+      },
+      "previous_next_action": "After the access/billing preparation answer, main prepares the exact bounded CLI qualification proposal under that chosen path; any actual proposal requires independent challenge before client approval. Any necessary trial, authentication or token-count endpoint request needs separate approval."
+    },
+    {
+      "recorded_utc": "2026-11-12T21:09:17.634543+00:00",
+      "previous_source_check_sha256": "b88a961c6019cd5954dcb919eb5303543fd1c6e0937e8df30f55e5bd77ca877a",
+      "previous_state": "SUBSCRIPTION_SOL_HIGH_DOCUMENTATION_PROPOSAL_PREPARATION_NOT_ENDORSED",
+      "previous_pending": "Access preference ANSWERED: ChatGPT subscription for Sol/High proposal only; actual sign-in/eligibility, capacity and execution remain unproved/unapproved.",
+      "previous_next_action": "Main coordinates the bounded subscription-path Sol/High documentation proposal and independently challenges the actual returned proposal before client approval. No login/auth action, trial, review/model run, API count, send or settings change is authorized."
+    },
+    {
+      "recorded_utc": "2026-11-12T21:13:20.558676+00:00",
+      "previous_source_check_sha256": "324975e970d091d494f1c89d9dce89a7fd6dd5b1e5a1bbe76fe3e56698409acb",
+      "previous_trial_draft": {
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/CODEX-CLI-QUALIFICATION-PROPOSAL.md",
+        "sha256": "a7d71c8beab10af414929033dcb4a7272abface8662f82345238788b82de4af4",
+        "utf8_bytes": 19904
+      },
+      "previous_metadata_capture_status": {
+        "owner": "/root/check_input_evidence",
+        "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-metadata-capture-source.md",
+        "status": "INTENDED_NOT_VERIFIED_RETURNED",
+        "scope": "Source-only metadata-capture investigation; no CLI/server/auth trial or credential-file action."
+      }
+    },
+    {
+      "recorded_utc": "2026-11-13T02:06:46.495216+00:00",
+      "previous_source_check_sha256": "9e6035233fef98bef01d1f499388d81c61d0160857ed738b8dbcb1868c8a5cb5",
+      "previous_state": "AUTH_READ_DOCUMENTATION_REVIEW_RETURNED_REQUIRED_OFFER_PENDING",
+      "previous_pending": "Required local-versus-additional-model review-preparation choice pending; no answer or finding reconciliation.",
+      "previous_next_action": "Main awaits the required review-preparation offer answer, then source-checks/reconciles reported findings before any substantiated correction and independent recheck. Optional auth-file access is not selected or authorized; no actual file-read approval request before the method is selected, corrected and endorsed.",
+      "user_direction": {
+        "user_wrap_exact": "wrap it up so you can finish your original task",
+        "earlier_delay_critique_exact": "What is taking so long for you to just update your records and make sure that it is all captured and in place in order for you to move forward with this task?",
+        "provenance": "Wrap quote and invoked skills supplied by parent as actual current user direction; earlier critique read directly in prior INDEX top notice. No native message ID or user-event timestamp supplied or invented.",
+        "invoked_skills": [
+          {
+            "name": "code-simplification",
+            "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/code-simplification/SKILL.md"
+          },
+          {
+            "name": "karpathy-guidelines",
+            "path": "/Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/global/.agents/skills/karpathy-guidelines/SKILL.md"
+          }
+        ],
+        "applied_scope": "Simplify the live entry and needed current next-action metadata only; preserve evidence/permissions/history. No product-code change or full skill-workflow/test pass claimed."
+      },
+      "previous_index_top_sha256": "c2ed5ef7d66ede433b0e03cb415decf9fa2c56896755f48a2d4d97699a482ecb"
+    }
+  ],
+  "current_model_choice": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-model-choice.json",
+    "sha256": "fad7c51827ec906a3d0c909ff73c318f46f537164dcb0dd38ea181667e9e3746",
+    "utf8_bytes": 2833
+  },
+  "declared_policy_metadata_followup": {
+    "owner": "/root/check_input_evidence",
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-declared-policy-metadata.json",
+    "status": "RETURNED_SOURCE_ONLY_BOUNDED_ROOT_REVIEW",
+    "scope": "Whitelist-only nonsecret declared policy metadata from documented local configuration files; no CLI/auth loader/auth.json/keyring/environment-secret files, network trial or setting changes.",
+    "limit": "Declared metadata is not effective permission, selected runtime model/access or execution proof. Parent reports earlier no-config-read was source-subtask scope, not a client-wide ban.",
+    "binding": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-declared-policy-metadata.json",
+      "sha256": "8225c3572a0800a06f2c7fc6c21fa345349b6ae1a7298ef72945395969c6a706",
+      "utf8_bytes": 7613
+    }
+  },
+  "source_qualification_closeout": {
+    "root_review": "Parent reports full policy receipt and complete accounting JSON read; independent critical primary passages checked, not every package check, loader or whole binary.",
+    "primary_passages": [
+      {
+        "url": "https://raw.githubusercontent.com/openai/tiktoken/0.14.0/tiktoken/model.py",
+        "scope": "Complete mappings and lookup; no exact Sol entry or matching prefix."
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/token-counting",
+        "scope": "Request formatting and input/instructions/tool counting limits."
+      },
+      {
+        "url": "https://developers.openai.com/api/reference/resources/responses/subresources/input_tokens/methods/count",
+        "scope": "Documented input-token count endpoint; no request made."
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/auth?surface=cli",
+        "scope": "ChatGPT subscription versus API billing distinction."
+      },
+      {
+        "url": "https://learn.chatgpt.com/docs/app-server",
+        "scope": "model/list account-dependent limits; not actual account inventory."
+      }
+    ],
+    "declarations": {
+      "source": "One whitelisted policy-file receipt, not effective runtime configuration.",
+      "reasoning_effort": "medium",
+      "mcp_immediate_table_entries": 4,
+      "notify_immediate_entries": 2,
+      "counts_limit": "Not active-server/tool/hook counts; future requested Sol/High remains separate and no source configuration was edited."
+    },
+    "root_presence_metadata": {
+      "expression": "\"OPENAI_API_KEY\" in os.environ",
+      "result": false,
+      "provenance": "Parent reports its process-only presence check; no value retrieved.",
+      "limit": "Only that process variable absence; not absence of other credentials, access or authentication."
+    },
+    "accounting": {
+      "candidate_tokens": null,
+      "manifest_tokens": null,
+      "status": "UNESTABLISHED",
+      "limit": "No exact model mapping/offline encoding or full runtime request accounting established. tiktoken0.14.0 install alone does not fix missing Sol mapping; no character estimate, endpoint call or capacity proof."
+    },
+    "proposal_status": "Bounded documentation proposal delegated; intended artifact/return and independent challenge not yet verified. No actual invocation or runtime endorsement.",
+    "verification_limit": "Primary checks attributed to root; this administrative worker read both returned JSON reports fully, verified hashes/fields, and performed no new source probe."
+  },
+  "inherited_action_source_return": {
+    "root_review": "Parent reports full JSON read and independent critical tagged-source verification; no runtime/recipient execution or entire config/loader audit.",
+    "primary_passages": [
+      {
+        "url": "https://github.com/openai/codex/blob/rust-v0.167.1/codex-rs/hooks/src/legacy_notify.rs",
+        "sections": [
+          "production payload",
+          "notify_hook spawn"
+        ]
+      },
+      {
+        "url": "https://github.com/openai/codex/blob/rust-v0.167.1/codex-rs/hooks/src/registry.rs",
+        "sections": [
+          "Hooks::from_config legacy registration separate from feature_enabled"
+        ]
+      }
+    ],
+    "bounded_observations": "Four declared MCP identifiers have no declared enabled booleans; neither source-default enabled nor declarations establish active runtime inventory. Notify recipient basename is SkyComputerUseClient; no eligible source-script path was found.",
+    "retained_limits": "Recipient/downstream behavior, actual activation, effective loaded actions and installed provenance remain unproved. Legacy notification registration is separate from feature-gated engine; source-only qualification grants no runtime clearance.",
+    "snapshot_binding": "Report records unchanged known config8990a9… and earlier policy receipt8225…; this administrative task checks the receipt artifacts, not source configuration or execution.",
+    "administrative_read": "This worker read returned JSON fully and verified its hash; critical primary checks above are parent-reported. No new probe, tool trial or research."
+  },
+  "current_access_choice": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-access-choice.json",
+    "sha256": "66587b5551850b6dbec18a86eaf2e4f9ea9e01a44ac916f1ca4db8405406a7f2",
+    "utf8_bytes": 4030
+  },
+  "intended_proposal": {
+    "owner": "/root/check_input_evidence",
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/CODEX-CLI-QUALIFICATION-PROPOSAL.md",
+    "status": "INTENDED_EXISTENCE_AND_RETURN_UNVERIFIED",
+    "limit": "Parent-delegated documentation draft only; if absent draft, if present inspect actual artifact before reliance; no completion or overwrite inferred."
+  },
+  "current_documentation_phase": {
+    "full_trial_draft": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/CODEX-CLI-QUALIFICATION-PROPOSAL.md",
+      "sha256": "b01ecb3daa87c590979053a58418429eb055e5a247628ecf3169c4a6b9173067",
+      "utf8_bytes": 21670
+    },
+    "full_trial_status": "CURRENT_INTERNAL_INCOMPLETE_NOT_ENDORSED; metadata source candidates updated, none selected; final argv/capture/access method unresolved.",
+    "optional_auth_read_proposal": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-auth-method-read-proposal.md",
+      "sha256": "5caf9b1ce695a14e56af35f5851be8cd863a5bd8b5c74349a3c05e5e9e70f61b",
+      "utf8_bytes": 8799
+    },
+    "optional_method_status": "UNSELECTED_READ_UNAPPROVED",
+    "review_cycle": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/auth-method-read-review-cycle.json",
+      "sha256": "1f7d5998d3d9f57d9d64dea08da4dfdebec918d3cfc742508d3409419712ee61",
+      "utf8_bytes": 3252
+    },
+    "reported_findings": "Two reviewer-reported cancellation/retry issues; root classification/adoption/reconciliation NOT PERFORMED pending required offer answer.",
+    "synthetic_limits": "Parent reports27 author and reviewer reports5 pure synthetic documentation cases only; OS reader/signal/race behavior untested. No formal/Sound clearance.",
+    "root_bounded_read": "Parent FULL read earlier a7d71c8… draft, auth source/proposal/review reports. Current b01ecb3… draft changed paragraphs/hash read only; source note fully read. Critical primary checks bounded, not complete auth/runtime audit.",
+    "primary_sources": [
+      {
+        "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.167.1/codex-rs/login/src/auth/storage.rs",
+        "sections": [
+          "AuthDotJson",
+          "get_auth_file"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.167.1/codex-rs/protocol/src/auth.rs",
+        "sections": [
+          "AuthMode"
+        ]
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/codex/rust-v0.167.1/codex-rs/login/src/auth/manager.rs",
+        "sections": [
+          "restrictions",
+          "logout paths"
+        ]
+      }
+    ],
+    "source_comparison_limit": "App-server conditional network effects and no exposed user exec auth-mode filter established on searched surfaces only; not universal absence.",
+    "declared_metadata_limit": "Parent reports same8990a9… config snapshot; model/auth-store/forced-method undeclared. Parser declarations do not establish effective authentication.",
+    "activity_precision": "Internal documentation reviews HAVE run; actual CLI trial and SESSION-STATE review HAVE NOT. No actual credential-file stat/open/read, keyring/env-secret/auth action or server/model trial occurred."
+  },
+  "current_documentation_review_cycle": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/auth-method-read-review-cycle.json",
+    "sha256": "1f7d5998d3d9f57d9d64dea08da4dfdebec918d3cfc742508d3409419712ee61",
+    "utf8_bytes": 3252
+  },
+  "current_cross_model_review_choice_pending": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/auth-method-read-cross-model-choice-pending.json",
+    "sha256": "93e897600b0b9555be51c2219bd2fd4d58b07b81868f1f142a433cf4c5413505",
+    "utf8_bytes": 2070
+  },
+  "metadata_capture_source_followup": {
+    "owner": "/root/check_input_evidence",
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-metadata-capture-source.md",
+    "status": "RETURNED_SOURCE_ONLY_NO_METHOD_ADOPTED",
+    "scope": "Source-only metadata-capture investigation; no CLI/server/auth trial or credential-file action.",
+    "binding": {
+      "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/codex-cli-metadata-capture-source.md",
+      "sha256": "c8b6c965eae3ca29791c3cb723b0c76a4df0bccbdcf5e3aefbf8f3006aa09149",
+      "utf8_bytes": 14510
+    }
+  },
+  "metadata_capture_return": {
+    "parent_read": "Root reports full source-note read using repaired bounded displays. This worker read the note fully and checked its hash; no runtime or collector execution.",
+    "source_candidates": [
+      "Human stderr summary",
+      "JSONL plus exact new non-ephemeral rollout",
+      "Typed thread/start response"
+    ],
+    "limits": "Source-described candidates only; none adopted/runtime-proven. Human effort comes from local Config while model/provider come from returned settings; normal exec has no pre-turn checkpoint. Saved SessionConfigured is transient/non-durable; complete injected context and backend attestation remain unproved.",
+    "root_primary_check": {
+      "url": "https://github.com/openai/codex/blob/rust-v0.167.1/codex-rs/exec/src/event_processor_with_human_output.rs",
+      "functions": [
+        "print_config_summary",
+        "config_summary_entries"
+      ],
+      "scope": "Parent directly read named same-tag production passages only."
+    },
+    "source_fetch_note": "Root reports initial raw-primary cache miss, promptly disclosed; successfully opened the SAME tagged GitHub view and read named functions. Source retrieval failure resolved via alternate view, no model/task retry.",
+    "draft_read_limit": "Parent FULL read prior a7d71c8… draft. For current b01ecb3… parent read changed metadata/review-status paragraphs and hash only; author reported exact delta/readback and all other text unchanged. No full-new-body semantic-read claim.",
+    "worker_status": "Parent reports new source workers completed their bounded notes; no independent ready source task before mandatory review-preparation choice.",
+    "permission_limit": "Optional reader proposal/review stay fixed with two UNCLASSIFIED/UNADOPTED reported findings. No reconciliation before offer answer; no auth-file read, CLI trial or SESSION-STATE review. Documentation reviews have occurred."
+  },
+  "detour_status": "WRAPPED_FOR_NOW_WITH_UNRESOLVED_ITEMS_RETAINED",
+  "primary_audit_status": "RESUMED",
+  "primary_task_ref": {
+    "path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/work/exhaustive-audit-contract.md",
+    "heading": "Entire-supervisor completeness audit — contract",
+    "todo_path": "/Users/andre.richardson/Documents/Codex/2026-11-11/supervisor-refinement/outputs/TODO.md",
+    "todo_heading": "SESSION-03 Finish-package-audit"
+  },
+  "retained_optional_scope": "Optional auth-read offer remains unanswered and mandatory only for that proposal if resumed; it is not a global blocker. Findings remain unclassified/unadopted. Approved work is not cancelled and no goal is paused or declared complete."
+}

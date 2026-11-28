@@ -1,0 +1,134 @@
+[
+ {
+  "id": "S1",
+  "kind": "web",
+  "address": "https://developers.openai.com/api/docs/models/gpt-6-astra.md",
+  "time": "2026-11-11T13:14:11",
+  "content_type": "text/markdown",
+  "bytes": 3960,
+  "sha256": "a9b79d0f5988c879aea6f4f7adb19743c469ee538d8e19744bdaee13d0c50ae2",
+  "saved_as": "sources/s1.txt"
+ },
+ {
+  "id": "S2",
+  "kind": "web",
+  "address": "https://developers.openai.com/api/docs/models/gpt-6.1-sol.md",
+  "time": "2026-11-11T13:14:11",
+  "content_type": "text/markdown",
+  "bytes": 4335,
+  "sha256": "02dff9ef937bbc97fb24ba7c936269a549563cfb8a49b91a6ba1c1575d2b77c0",
+  "saved_as": "sources/s2.txt"
+ },
+ {
+  "id": "S3",
+  "kind": "web",
+  "address": "https://developers.openai.com/api/docs/guides/reasoning.md",
+  "time": "2026-11-11T13:14:11",
+  "content_type": "text/markdown",
+  "bytes": 70324,
+  "sha256": "5a499fae534f66a5944132858a06dc6048c6e46fb9a47e9ec61be0ca778ddb3b",
+  "saved_as": "sources/s3.txt"
+ },
+ {
+  "id": "S4",
+  "kind": "web",
+  "address": "https://learn.chatgpt.com/docs/sandboxing/auto-review.md",
+  "time": "2026-11-11T13:14:11",
+  "content_type": "text/markdown",
+  "bytes": 11319,
+  "sha256": "c9c88533faf92a77bf195cbf82566e5ae2378b7298e0bff23491a09a27839d54",
+  "saved_as": "sources/s4.txt"
+ },
+ {
+  "id": "S5",
+  "kind": "web",
+  "address": "https://learn.chatgpt.com/docs/config-file/config-reference.md",
+  "time": "2026-11-11T13:14:12",
+  "content_type": "text/markdown",
+  "bytes": 152782,
+  "sha256": "f6bef51b85be81c6e02e93eee3d98fa7ba78785d2c858187ee45c3ec0b65128b",
+  "saved_as": "sources/s5.txt"
+ },
+ {
+  "id": "S6",
+  "kind": "web",
+  "address": "https://developers.openai.com/api/docs/guides/deployment-checklist.md",
+  "time": "2026-11-11T13:14:39",
+  "content_type": "text/markdown",
+  "bytes": 73290,
+  "sha256": "8596791bd214d6a3e30b47e8521fd89bf1ef0b627de9b153679b76dc7e354c82",
+  "saved_as": "sources/s6.txt"
+ },
+ {
+  "id": "S7",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/source-driven-development/SKILL.md",
+  "time": "2026-11-11T13:16:11",
+  "bytes": 10104,
+  "sha256": "df38a852658679a67c7a9e4840160570c95094a13a63307e834045ddbf8aa287"
+ },
+ {
+  "id": "S8",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/context-engineering/SKILL.md",
+  "time": "2026-11-11T13:16:11",
+  "bytes": 15514,
+  "sha256": "5ee2929d3aded01587aa24fc9907693c8820f87f807ea0c52a263af718b62d0b"
+ },
+ {
+  "id": "S9",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/debugging-and-error-recovery/SKILL.md",
+  "time": "2026-11-11T13:16:11",
+  "bytes": 10893,
+  "sha256": "01cff31fbd8796b444225f8a8386219792c25cebb5d4d76df664afd1d13ed610"
+ },
+ {
+  "id": "S10",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/code-review-and-quality/SKILL.md",
+  "time": "2026-11-11T13:16:11",
+  "bytes": 21263,
+  "sha256": "a47551daf26e3cc5670f5286f9e4850c2fc662d5ba08b86eee895254f3851797"
+ },
+ {
+  "id": "S11",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/observability-and-instrumentation/SKILL.md",
+  "time": "2026-11-11T13:16:11",
+  "bytes": 13948,
+  "sha256": "e7fcb0820306d46268de9594d676ad98e35040858926c412b7000faa52a61f87"
+ },
+ {
+  "id": "S12",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/planning-and-task-breakdown/SKILL.md",
+  "time": "2026-11-11T13:16:11",
+  "bytes": 10564,
+  "sha256": "ed0f90cc5951ddd4bcab7f871f64efec93a49af9279ef93bc470da77ad8da3f7"
+ },
+ {
+  "id": "S13",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/bat-code-review-workflow/SKILL.md",
+  "time": "2026-11-11T13:16:11",
+  "bytes": 22343,
+  "sha256": "51a532e3e4f9ebee90a9bd544f0a651bcfcd365cb6f70c4f8961912dd4927f09"
+ },
+ {
+  "id": "S14",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-query/SKILL.md",
+  "time": "2026-11-11T13:16:11",
+  "bytes": 14575,
+  "sha256": "ae5aa28e46f256e50100537105d16d5ba57a95c672f90f7a7b47292c5c0539f4"
+ },
+ {
+  "id": "S15",
+  "kind": "file",
+  "path": "/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-research/SKILL.md",
+  "time": "2026-11-11T13:16:11",
+  "bytes": 10127,
+  "sha256": "7ce66ff16f0f9b8d035c4a308c55c6f5a52772f8db4eb8918fc8d1a376c9f593"
+ }
+]

@@ -1,0 +1,8 @@
+vault-lint /Users/andre.richardson/Documents/jackson-richards/research_notes/Agent vault examples and setup customization/lintdemo_evidence/fixture_copy_of_lintdemo: 6 markdown files, 5 markdown links, 0 wikilinks
+  errors 0: broken md links 0, broken wikilinks 0, ambiguous wikilinks 0, frontmatter 0
+  warnings: orphans 1, folders without index 1, duplicate basenames 0, links outside root 0
+  folders without an index:
+    sub
+  orphans (no inbound link):
+    sub/d.md
+exit 0

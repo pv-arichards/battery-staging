@@ -1,0 +1,1425 @@
+[
+ {
+  "receipt": "2026-11-02-ledger-round2-mechanical.md",
+  "reviewed": "drafts/ledger-2026-11-02.md, round 2 (mechanical audit)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "F1",
+    "finding": "Heading's out-of-order list omits S22/S23",
+    "severity": "MED",
+    "quote": "Heading omits S22/S23. Record R143 order is S20, S21, S23",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Wrote out-of-order list without checking record R143 order",
+    "knowable_then": "yes: record order was readable in the file"
+   },
+   {
+    "id": "F2",
+    "finding": "STATED label defined narrowly but used for questions and 'I do not know' replies",
+    "severity": "MED",
+    "quote": "STATED is defined as \"his own view or fact\" but is used for his questions and \"I do not know this\" replies.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Label definition contradicts how rows use it",
+    "knowable_then": "yes: definition and rows both in draft"
+   },
+   {
+    "id": "F3",
+    "finding": "Relates-to range S40-S44 includes rows without 'not excited' wording",
+    "severity": "LOW",
+    "quote": "Relates-to \"S40-S44\" is wrong: S41 (\"would be excited only for the cap feather\") and S44 (\"if i must\") do not carry",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Range written without re-reading each row's words",
+    "knowable_then": "yes: rows were in the draft"
+   },
+   {
+    "id": "F4",
+    "finding": "Lists two HW-ADJ-unconfirmed items, omits B1.3",
+    "severity": "LOW",
+    "quote": "Lists B1.2 and B1.24 as tagged HW-ADJ-unconfirmed but omits B1.3 (Like, same tag).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Tag list incomplete; one same-tag item left out",
+    "knowable_then": "yes: grep of the tag would show it"
+   },
+   {
+    "id": "F5",
+    "finding": "Left-out list omits R206 process instruction",
+    "severity": "LOW",
+    "quote": "Left-out list omits R206 (Jackson: \"find all the fixes iteratively and exhaustively and not some each rounf\"), a process instruction.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Left-out list missing a record line",
+    "knowable_then": "yes: record was available"
+   },
+   {
+    "id": "F6",
+    "finding": "S45-S48 notes give a reading without MY-READING tag required by line 3",
+    "severity": "LOW",
+    "quote": "\"Not understanding the item, not a preference\" is a reading without the MY-READING tag required by line 3.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Draft's own tag rule not applied to four rows",
+    "knowable_then": "yes: rule on line 3 of the same file"
+   },
+   {
+    "id": "F7",
+    "finding": "S13 Topic 'Dislike: aviation (boring)' breaks naming and collides with Dislike mark",
+    "severity": "LOW",
+    "quote": "\"Dislike: aviation (boring)\" breaks the naming of S05/S14/S17 (\"Don't N\") and collides with the Dislike mark.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Topic naming inconsistent with sibling rows",
+    "knowable_then": "yes: sibling rows in same file"
+   },
+   {
+    "id": "F8",
+    "finding": "'S49 to S51 added after round 1 audit' not establishable from permitted files",
+    "severity": "LOW",
+    "quote": "\"S49 to S51 added after the round 1 audit\": not establishable from the permitted files",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Stated a timing fact without a source",
+    "knowable_then": "yes: record does not say it; checkable"
+   },
+   {
+    "id": "F9",
+    "finding": "Quote cells wrapped in quotes for S01-S23, S49-S51 but not S24-S48",
+    "severity": "LOW",
+    "quote": "Quote cells are wrapped in double quotes for S01-S23 and S49-S51 but not for S24-S48.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Two formats in one table, not explained",
+    "knowable_then": "yes: visible in the file"
+   },
+   {
+    "id": "F10",
+    "finding": "Hardware-rows list includes S18/S21 whose cells don't say hardware, omits S29/S49",
+    "severity": "LOW",
+    "quote": "Hardware-rows list includes S18 and S21 but their own cells do not say hardware",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "List built without checking each row's cell",
+    "knowable_then": "yes: rows were in the draft"
+   },
+   {
+    "id": "F12",
+    "finding": "'R165-198' for S24-S48 wrong; rows come from R167-197",
+    "severity": "LOW",
+    "quote": "\"R165-198\" for S24-S48: rows come from R167-197; R165 is a heading and R198 is the ranking (no row).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Wrong record line range cited",
+    "knowable_then": "yes: record lines checkable"
+   },
+   {
+    "id": "F14",
+    "finding": "Section 2 labeled MY-GUESS but record calls it 'Likely reading, NOT confirmed'",
+    "severity": "LOW",
+    "quote": "Labeled MY-GUESS but the record line (R145) calls it \"Likely reading, NOT confirmed\".",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Label does not match source's own wording",
+    "knowable_then": "yes: record line was readable"
+   }
+  ],
+  "no_findings_reason": null,
+  "excluded_non_defects": "F11 and F13 are listed as findings but each says no error / no fix needed, so not counted."
+ },
+ {
+  "receipt": "2026-11-02-spec-final-read.md",
+  "reviewed": "Home-screen proof spec.md (1076 lines) final read after independent-read-2 changes",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "M1",
+    "finding": "A316 reads 'either side' as above and right, which satisfies neither B395 nor B478 literally",
+    "severity": "minor (M1)",
+    "quote": "B395 (his pick, \"where they fit\") and B478 (newer, \"either side\") point different ways; the spec's reading satisfies neither literally.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Conflict between two of his picks resolved silently, not put to him",
+    "knowable_then": "yes: both B codes were in the plan"
+   },
+   {
+    "id": "M2",
+    "finding": "B480 'motions' plural: spring-back, seconds marker, haze pulse, ripple not addressed",
+    "severity": "minor (M2)",
+    "quote": "Not addressed: hand spring-back about 1 s (A285, A286, B254), seconds marker, haze pulse, and the ripple",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Only some motions covered; rest left out unstated",
+    "knowable_then": "yes: B480 text says plural"
+   },
+   {
+    "id": "M3",
+    "finding": "Menu takes 1.6 s but dashboard rows slide and cycle-arrow glide have no duration",
+    "severity": "minor (M3)",
+    "quote": "Menu now takes 1.6 s (A474, A475) but the dashboard rows slide with no time (A111, line 576)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "B",
+    "cause_note": "New B480 slow-motion edit left sibling lines without a time",
+    "knowable_then": "yes: editor could grep related motion lines"
+   },
+   {
+    "id": "M4",
+    "finding": "A472 holds an unmarked pick (arrows show while menu open)",
+    "severity": "minor (M4)",
+    "quote": "A472 (line 961) holds an unmarked pick.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Own pick not marked (mine) per the standing rule",
+    "knowable_then": "yes: rule existed"
+   },
+   {
+    "id": "M5",
+    "finding": "Several acceptance lines not testable (no distance, angle, curve, colour, count)",
+    "severity": "minor (M5)",
+    "quote": "Hard to test as written: A316 (\"just above\", \"just to its right\": no distance), A474/A475 (\"slight turn\": no angle",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Acceptance lines with no measurable pass/fail",
+    "knowable_then": "yes: testability checkable at draft"
+   },
+   {
+    "id": "M6",
+    "finding": "Slower motions credited to version 12/B484; plan puts them in version 11/B481",
+    "severity": "minor (M6)",
+    "quote": "slower motions are credited to version 12 / B484. The plan puts them in version 11 (B481)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Wrong version/B code cited",
+    "knowable_then": "yes: plan was open"
+   },
+   {
+    "id": "M7",
+    "finding": "Unchecked notes name only F1-F13; later edits also unchecked; line 96 cites 226 and 474 but not 475",
+    "severity": "minor (M7)",
+    "quote": "Unchecked notes at lines 123, 1067, 1068 name only F1 to F13.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "B",
+    "cause_note": "Edits after independent-read-2 not added to unchecked list",
+    "knowable_then": "yes: drafter knew which lines changed"
+   }
+  ],
+  "no_findings_reason": null,
+  "excluded_non_defects": "'A248 departs from his word two' is explicitly 'not a finding' (marked mine)."
+ },
+ {
+  "receipt": "2026-11-02-spec-interaction-review.md",
+  "reviewed": "Home-screen spec.md Acceptance + canvas Main.dc.html v4, interaction-design checks P1-P19 (single reviewer, UNCHECKED)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "P1-1",
+    "finding": "Collapsed menu: nothing says which page is current",
+    "severity": "CONCERN",
+    "quote": "With the menu collapsed, the spec shows the centre button, the time and the arrows (A180) and nothing says which page is current.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Spec silent on a visible-state case",
+    "knowable_then": "yes: P1 checklist item; spec readable"
+   },
+   {
+    "id": "P1-2",
+    "finding": "Canvas 'done' text uses live clock so 'last refreshed' changes every minute",
+    "severity": "CONCERN",
+    "quote": "The \"done\" text uses the live clock (canvas line 231 uses `clock`, line 175), so \"last refreshed 3:45\" changes every minute after the refresh.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Canvas built without checking against A88",
+    "knowable_then": "yes: A88 in spec"
+   },
+   {
+    "id": "P1-3",
+    "finding": "Canvas day/night button always sun; menu stays closed after Zen, contrary to A53/A326",
+    "severity": "CONCERN",
+    "quote": "The day/night button always draws a sun (canvas line 59); A53 asks for the mode now.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Canvas not run against spec lines",
+    "knowable_then": "yes: spec lines existed"
+   },
+   {
+    "id": "P3",
+    "finding": "Canvas search note is a placeholder that vanishes on typing; A45 not met",
+    "severity": "PASS (canvas differs)",
+    "quote": "the search box's note is its placeholder, which vanishes once he types, so A45 (\"say search is not built yet when he types\") is not met by it.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Canvas behaviour not checked against A45",
+    "knowable_then": "yes: A45 in spec"
+   },
+   {
+    "id": "P4-1",
+    "finding": "No Acceptance line for hover/pressed/loading/disabled states on controls",
+    "severity": "CONCERN",
+    "quote": "No Acceptance line asks for hover, pressed, loading or disabled on Refresh, the cycle arrows, the header buttons or the page points.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Control states left out of spec",
+    "knowable_then": "yes: standard interaction checklist"
+   },
+   {
+    "id": "P4-2",
+    "finding": "Canvas Refresh not locked while refreshing; two presses skip a cycle step",
+    "severity": "CONCERN",
+    "quote": "Refresh is not locked while refreshing. Two quick presses start two timers and count as two presses",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Canvas logic not exercised for double press",
+    "knowable_then": "yes: readable in code"
+   },
+   {
+    "id": "P7",
+    "finding": "Canvas differs from spec on motion: ripple 2.4 s vs ~1 s, no day/night fade, no centre ripple",
+    "severity": "PASS (canvas differs)",
+    "quote": "Canvas differs: ripple lasts 2.4 s (line 163), A381 starts at about 1 s, judged by eye",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Canvas not matched to spec timings",
+    "knowable_then": "yes: spec numbers existed"
+   },
+   {
+    "id": "P9-1",
+    "finding": "Zen/dashboard/menu enter instantly, leave with fade: not a reverse; spec silent on motion",
+    "severity": "CONCERN",
+    "quote": "Zen: entering is an instant cut (unmount, canvas 27-31); leaving fades the interface in over 0.5 s (line 22). It is not a reverse.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Motion for enter/exit left out of spec",
+    "knowable_then": "yes: A317, A324-A327 readable"
+   },
+   {
+    "id": "P9-2",
+    "finding": "Page click: points jump to new places with no movement defined",
+    "severity": "CONCERN",
+    "quote": "the clicked point, the old current page's point and the old previous page's point all jump to new places with no movement",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Glide vs snap is Jackson's call, not on open list",
+    "knowable_then": "yes: spec defines places not move"
+   },
+   {
+    "id": "P13",
+    "finding": "No spec lines for drag feedback (grabbed look, target cue, failed drop); A139 jumps",
+    "severity": "CONCERN",
+    "quote": "The spec has no line for a grabbed look, for a cue over a valid, invalid or empty spot, or for a failed drop.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Drag feedback cases left out",
+    "knowable_then": "yes: checklist item"
+   },
+   {
+    "id": "P15",
+    "finding": "Snap grid undefined while menu open (stepped rows, different widths)",
+    "severity": "NOT TESTABLE YET",
+    "quote": "the grid\" a drop snaps to is not defined for stepped rows",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Decision for Jackson (snap grid) not on open list",
+    "knowable_then": "yes: A100 and A136 both in spec"
+   },
+   {
+    "id": "P16-1",
+    "finding": "A118 resize doesn't say it needs arrange mode; conflicts with A128; no edge cue",
+    "severity": "CONCERN",
+    "quote": "A118 does not say resize needs arrange mode, while A128 says widgets must not move when dragged with it off.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Two spec lines leave a gesture conflict",
+    "knowable_then": "yes: both lines in spec"
+   },
+   {
+    "id": "P16-2",
+    "finding": "Zoom gesture in free look unstated (wheel, pinch or key)",
+    "severity": "CONCERN",
+    "quote": "The slight zoom in free look (S183 note, A339) has no stated gesture (wheel, pinch or key).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Gesture left out of spec",
+    "knowable_then": "yes: A339 readable"
+   },
+   {
+    "id": "P16-3",
+    "finding": "Canvas: clicking anywhere in Zen leaves it, no Esc; spec allows only Esc or faint button",
+    "severity": "CONCERN",
+    "quote": "Clicking anywhere in Zen leaves it (canvas 27-29), and the canvas has no Esc. A341 and A342 allow only Esc or the faint button.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Canvas not checked against A341/A342",
+    "knowable_then": "yes: spec lines existed"
+   },
+   {
+    "id": "P18",
+    "finding": "Reset layout has no undo or confirmation; mis-reset loses arrangement",
+    "severity": "CONCERN",
+    "quote": "A reset therefore throws away a hand-arranged layout with no way back.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Undo/confirm is Jackson's choice, missing from decisions",
+    "knowable_then": "yes: A137 shows reset with no undo"
+   },
+   {
+    "id": "P19",
+    "finding": "Canvas failure is small amber line beside button, not fourth Advisory line; reason is stand-in",
+    "severity": "PASS (canvas differs)",
+    "quote": "Canvas differs: the failure is a small amber line beside the button, not a fourth line above the three",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Canvas not matched to A79-A81",
+    "knowable_then": "yes: spec lines existed"
+   },
+   {
+    "id": "DIFF",
+    "finding": "Canvas v4 differs from spec on many points (opens at once, no grow, no Esc, no hover, page names 55%)",
+    "severity": "none given (not spec defects)",
+    "quote": "Dashboard and menu start open at once (A182 says collapsed first). No grow in the menu open, only a fade",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Sample canvas built without full spec check",
+    "knowable_then": "unclear: canvas is a sample he called good enough (B451)"
+   }
+  ],
+  "no_findings_reason": null,
+  "excluded_non_defects": "P2,P5,P6,P8,P10,P12,P17 PASS; P11,P14 NOT TESTABLE YET need a build, no drafter defect; reviewer's own limits (canvas not run, clarifications not read) not counted."
+ },
+ {
+  "receipt": "2026-11-04-enforcement-candidates-check.md",
+  "reviewed": "drafts/enforcement-mods-candidates.md (draft round not stated)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "R3a",
+    "finding": "Row 3 quote joins two sentences with '...' (shortened quote)",
+    "severity": "none given",
+    "quote": "Both fragments are verbatim; the \"...\" joins two sentences. work-from-the-record.md says never shorten a quote with \"...\".",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Shortened quote against standing rule",
+    "knowable_then": "yes: rule in memory"
+   },
+   {
+    "id": "R9",
+    "finding": "Row 9 quote is project CLAUDE.md's sentence, not Jackson's words",
+    "severity": "FAIL",
+    "quote": "Not in read-everything-before-replying.md or any memory file. It is project CLAUDE.md's own sentence",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Note-taker/file words cited as Jackson's",
+    "knowable_then": "yes: greppable in memory"
+   },
+   {
+    "id": "R10",
+    "finding": "Row 10 cites follow-invoked-skill-exactly, a different rule",
+    "severity": "none given",
+    "quote": "follow-invoked-skill-exactly.md is a different rule (run an invoked skill on his words as written, no substitute draft).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Cited source does not say what the row needs",
+    "knowable_then": "yes: memory file readable"
+   },
+   {
+    "id": "R11",
+    "finding": "Row 11 'My guess' check may conflict with interview-format.md",
+    "severity": "none given",
+    "quote": "A check that blocks any question without \"My guess\" could conflict with it.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Rule row conflicts with another memory file",
+    "knowable_then": "yes: both files in memory"
+   },
+   {
+    "id": "R17",
+    "finding": "Row 17 points to jackson-voice.md in memory; it is in output-styles",
+    "severity": "FAIL",
+    "quote": "The file is not in the memory folder. It is /Users/andre.richardson/.claude/output-styles/jackson-voice.md.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Wrong file path",
+    "knowable_then": "yes: ls would show it"
+   },
+   {
+    "id": "V05",
+    "finding": "'same kind of text check that leaked in v0.5' not found anywhere",
+    "severity": "UNVERIFIED",
+    "quote": "no matching entry found. hooks-build/SELF-AUDIT.md mentions v0.5 only for a backup zip. UNVERIFIED.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Historical claim written without source",
+    "knowable_then": "yes: greppable"
+   },
+   {
+    "id": "TS",
+    "finding": "turn.step hold-text/buffer-reply is not documented",
+    "severity": "UNPROVEN",
+    "quote": "Buffering the whole reply and then releasing or replacing it is not documented. It is the likely use of that API, but I did not find it stated. UNPROVEN.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "API capability assumed without finding it in the types",
+    "knowable_then": "yes: d.ts readable"
+   },
+   {
+    "id": "R1",
+    "finding": "Row 1: spec-approved and build commands not decidable by the API",
+    "severity": "UNPROVEN",
+    "quote": "\"A spec he approved exists\" and \"build commands\" are not decidable by the API.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Feasibility claimed without checking the API",
+    "knowable_then": "yes: d.ts readable"
+   },
+   {
+    "id": "R2",
+    "finding": "Row 2: cannot tell his last message approved that exact git command",
+    "severity": "UNPROVEN",
+    "quote": "UNPROVEN that a program can tell his last message approved that exact command; that needs a rule or judge.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Feasibility claimed without checking",
+    "knowable_then": "yes: d.ts readable"
+   },
+   {
+    "id": "R3",
+    "finding": "Row 3: 'fable' model not refused; Workflow-script agents not covered",
+    "severity": "none given",
+    "quote": "row 3 must also refuse \"fable\", not only \"Opus\".",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Case left out (model value, Workflow scripts)",
+    "knowable_then": "yes: enum in d.ts; memory names Workflow"
+   },
+   {
+    "id": "R4",
+    "finding": "Row 4 omits banned PR line 'Generated with Claude Code'",
+    "severity": "none given",
+    "quote": "The memory also bans the PR line \"Generated with Claude Code\"; the row omits it.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Part of memory rule left out",
+    "knowable_then": "yes: memory file readable"
+   },
+   {
+    "id": "R6",
+    "finding": "Row 6 'unless he asks for more' needs judge or flag",
+    "severity": "none given",
+    "quote": "\"Unless he asks for more\" needs the judge or a flag.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Program-check claimed for a judgment rule",
+    "knowable_then": "yes: reasoning only"
+   },
+   {
+    "id": "R7",
+    "finding": "Row 7 'factual paragraph' not program-decidable",
+    "severity": "none given",
+    "quote": "\"Factual paragraph\" is not program-decidable. Move that part to the judge.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Program-check claimed for a judgment rule",
+    "knowable_then": "yes: reasoning only"
+   },
+   {
+    "id": "R8",
+    "finding": "Row 8: bare mark names no source, so a mod can't map mark to file",
+    "severity": "UNPROVEN",
+    "quote": "a mod cannot tell which file a mark cites. Reads through `cat` in Bash are not visible as reads.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Feasibility claimed without thinking through API",
+    "knowable_then": "yes: CLAUDE.md format visible"
+   },
+   {
+    "id": "R9b",
+    "finding": "Row 9 required-file list is not in any cited source",
+    "severity": "none given",
+    "quote": "The list of \"required files\" is not in any source the draft cites.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Needed list never defined",
+    "knowable_then": "yes: memory rule wider than row"
+   },
+   {
+    "id": "R12",
+    "finding": "Row 12 checks replies only; memory covers docs and agent files too",
+    "severity": "none given",
+    "quote": "The memory rule also covers docs and agent files, so Write/Edit `content` would need checking too; the row does not say so.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Scope narrower than the rule",
+    "knowable_then": "yes: memory readable"
+   },
+   {
+    "id": "R13",
+    "finding": "Row 13: staged files from git add/commit not resolvable by API",
+    "severity": "UNPROVEN",
+    "quote": "Which files a `git add .` or `commit` includes needs a git call.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Feasibility claimed without checking",
+    "knowable_then": "yes: reference.md readable"
+   },
+   {
+    "id": "R16",
+    "finding": "Row 16 counts 'checker runs on one plan file'; memory counts drafts",
+    "severity": "UNPROVEN",
+    "quote": "The draft counts \"checker runs on one plan file\", which the memory does not define.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Draft's definition differs from memory rule",
+    "knowable_then": "yes: memory readable"
+   },
+   {
+    "id": "MISS",
+    "finding": "Nine repeated rules from memory missing from table (name, absolute paths, TASTE.md, etc.)",
+    "severity": "none given",
+    "quote": "Present in memory files, not in the table:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Read memory files partially; rules left out",
+    "knowable_then": "yes: all 33 memory files existed"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-repeated-asks-check.md",
+  "reviewed": "drafts/repeated-asks-data (704 corrections, 29 themes) and jackson-repeated-asks.md table",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "M127",
+    "finding": "One of 70 sampled ids misplaced in a theme",
+    "severity": "none given (verdict PASS)",
+    "quote": "Misplaced: 1 of 70 (1.4%), threshold is under 10%.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Theme assigned without reading message meaning closely",
+    "knowable_then": "unclear: sample-level error rate 1.4% within threshold"
+   },
+   {
+    "id": "BORD",
+    "finding": "Several ids are weak fits in their themes",
+    "severity": "none given",
+    "quote": "Borderline, counted as YES (weak fit): 97 (T25, \"have u updated anything yet?\"), 50 (T18, stale files)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Weak theme fits accepted without check",
+    "knowable_then": "unclear: counted YES by reviewer"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-squire-hide-flagged-lines-review.md",
+  "reviewed": "frontend/src/home hide-flagged-lines implementation and tests",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "pages.test.ts flags both lines so always-empty code passes",
+    "severity": "MEDIUM",
+    "quote": "pages.test.ts:157-166 flags BOTH digest lines and expects empty/absent output, so an implementation that always returns note null / zero KITT items passes.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Test cannot fail for the wrong implementation",
+    "knowable_then": "yes: test readable at write time"
+   },
+   {
+    "id": "2",
+    "finding": "WidgetPage test never flags action_items/open_questions, so hide-all passes",
+    "severity": "MEDIUM",
+    "quote": "never flags an action_items or open_questions line, so an implementation that hides all kinds passes.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Test cannot fail for over-hiding",
+    "knowable_then": "yes: old page behaviour known"
+   },
+   {
+    "id": "3",
+    "finding": "mapper.test.ts covers only 'first flagged, second shows'",
+    "severity": "LOW",
+    "quote": "Missing: all lines flagged -> latest null; flagged line in later position; no `flags` at all; empty or non-string flag text.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Test cases left out",
+    "knowable_then": "yes: obvious edge cases"
+   },
+   {
+    "id": "4",
+    "finding": "Fail-open when line check fails: unchecked lines show as facts",
+    "severity": "LOW",
+    "quote": "new, unchecked lines show as normal facts. Old page did the same, so parity, but it conflicts with \"no unbacked claim as fact\".",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Decision for Jackson (mark unchecked) not raised",
+    "knowable_then": "yes: reviewer notes it needs his decision"
+   },
+   {
+    "id": "5",
+    "finding": "Exact string equality matching, no test documents it",
+    "severity": "LOW",
+    "quote": "matching is exact string equality (same as old page). A flagged text that differs by whitespace from the displayed line will not hide it.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Whitespace case unconsidered/untested",
+    "knowable_then": "yes: parity known"
+   },
+   {
+    "id": "6",
+    "finding": "MeetingSummary shows nothing if all lines flagged",
+    "severity": "LOW",
+    "quote": "MeetingSummary silently shows nothing if every Summary/Decisions line is flagged",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "All-flagged case unhandled",
+    "knowable_then": "yes: edge case"
+   },
+   {
+    "id": "7",
+    "finding": "flaggedTexts called once per channel; new Set each render",
+    "severity": "NIT",
+    "quote": "pages.ts:110 calls flaggedTexts(dash) once per channel inside flatMap; WidgetPage.tsx:129 builds a new Set each render.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "NEW:minor-inefficiency",
+    "cause_note": "Not covered by A-J; style/efficiency nit | Computed repeatedly instead of once",
+    "knowable_then": "yes: visible in code"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-train-spec-3-review.md",
+  "reviewed": "pv-arichards/battery-harness/docs/specs/2026-11-03-skill-map-research/train-mvp-spec.md, draft 3 (piece 1 only)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "B1",
+    "finding": "Self-made choices not marked (mine); legend says they are",
+    "severity": "BLOCKING",
+    "quote": "Line 4: \"(mine) = my choice, listed under Open questions.\" `grep -o \"(mine)\"` finds it once: in that legend.",
+    "is_new": false,
+    "repeat_of": "Draft 2 review A item 8 (unmarked self-made choices)",
+    "cause": "I",
+    "cause_note": "Own picks left unmarked despite 'never the client' rule",
+    "knowable_then": "yes: rule in AGENTS.md and contract"
+   },
+   {
+    "id": "B2",
+    "finding": "Criterion 2 passes if logs are missing; log location not from a saved page",
+    "severity": "BLOCKING",
+    "quote": "If the log files are missing, empty, not found, or not matched to a helper, \"no tool call\" is true and the criterion passes.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Partly a prior repair (log located) not applied, review B repair 3 | Check that cannot fail when its evidence is absent",
+    "knowable_then": "yes: fail-closed rule existed"
+   },
+   {
+    "id": "B3",
+    "finding": "Criteria 3 and 4 passable without proving loading (fallback helper can use Skill/training)",
+    "severity": "BLOCKING",
+    "quote": "If the name does not resolve and a general helper runs, it has the `Skill` tool, and `zz-probe` is linked in `~/.claude/skills/`",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Test passable by fallback or training",
+    "knowable_then": "yes: reasoning from files in hand"
+   },
+   {
+    "id": "B4",
+    "finding": "Approval to start the workflow and the restart/resume file not named as Jackson steps",
+    "severity": "BLOCKING",
+    "quote": "Contract: \"every step that needs Jackson named.\" s2.txt:48 \"Claude Code asks whether to allow the workflow.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Step needing Jackson not named",
+    "knowable_then": "yes: s2.txt:48 and contract rule existed"
+   },
+   {
+    "id": "S1",
+    "finding": "Line 22 mixes saved-page and unsaved-source facts without saying so",
+    "severity": "SHOULD-FIX",
+    "quote": "Line 22 mixes saved-page and unsaved-source facts without saying so.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Missing source label",
+    "knowable_then": "yes: line 21 labelled the other facts"
+   },
+   {
+    "id": "S2",
+    "finding": "Criterion 4 failure not diagnosable (links vs workflow agent resolution confounded)",
+    "severity": "SHOULD-FIX",
+    "quote": "Two independent unknowns are tested together",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Test design confounds two causes",
+    "knowable_then": "yes: design-time observation"
+   },
+   {
+    "id": "S3",
+    "finding": "Version check missing (omitClaudeMd needs v2.1.271); effort on Haiku unproven",
+    "severity": "SHOULD-FIX",
+    "quote": "Version check missing (draft 2 review B, repair 5, unfixed).",
+    "is_new": false,
+    "repeat_of": "Draft 2 review B repair 5",
+    "cause": "NEW:prior-finding-not-applied",
+    "cause_note": "Defined: a finding from the previous round's receipt was not applied | Earlier review repair not carried into next draft",
+    "knowable_then": "yes: draft-2 receipt existed"
+   },
+   {
+    "id": "S4",
+    "finding": "Pre-run grep of marker in other injected sources missing",
+    "severity": "SHOULD-FIX",
+    "quote": "Pre-run grep for the marker in other injected sources is missing (review B, repair 4).",
+    "is_new": false,
+    "repeat_of": "Draft 2 review B repair 4",
+    "cause": "NEW:prior-finding-not-applied",
+    "cause_note": "Earlier review repair not carried into next draft",
+    "knowable_then": "yes: draft-2 receipt existed"
+   },
+   {
+    "id": "S5",
+    "finding": "No commands listed (marker, check_probe.py, workflow, tests, hash)",
+    "severity": "SHOULD-FIX",
+    "quote": "No commands (draft 2 review A S8, recurs). The spec names no exact command",
+    "is_new": false,
+    "repeat_of": "Draft 2 review A S8",
+    "cause": "A",
+    "cause_note": "Commands not written and run as given",
+    "knowable_then": "yes: rule 'check it before you say it'"
+   },
+   {
+    "id": "S6",
+    "finding": "Tests don't trace to Jackson's asks; check_probe.py lacks negative cases",
+    "severity": "SHOULD-FIX",
+    "quote": "Tests do not trace to Jackson's asks, and `check_probe.py` has no negative cases",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Tests not tied to asks; no failing fixtures",
+    "knowable_then": "yes: AGENTS.md rule existed"
+   },
+   {
+    "id": "S7",
+    "finding": "Diff file has no header; copy not named",
+    "severity": "SHOULD-FIX",
+    "quote": "The diff file has no header and the copy is not named (review A B4, unfixed).",
+    "is_new": false,
+    "repeat_of": "Draft 2 review A B4",
+    "cause": "NEW:prior-finding-not-applied",
+    "cause_note": "Earlier review finding not applied",
+    "knowable_then": "yes: draft-2 receipt existed"
+   },
+   {
+    "id": "S8",
+    "finding": "Undefined jargon; Boundaries contradict (back up nothing vs record in P); 'four links' unexplained",
+    "severity": "SHOULD-FIX",
+    "quote": "Contradiction: Boundaries say \"back up nothing (no existing file changes)\" and also \"record his answers in P\" (an existing file, P).",
+    "is_new": false,
+    "repeat_of": "Draft 2 review A S12",
+    "cause": "I",
+    "cause_note": "Plain-words rule not followed; self-contradiction",
+    "knowable_then": "yes: AGENTS.md rule existed"
+   },
+   {
+    "id": "m1",
+    "finding": "'Never touch his settings' conflicts with possible Workflow allow rule",
+    "severity": "MINOR",
+    "quote": "Line 25 and Boundaries line 54: \"Never: ... touch his settings\" but the Workflow allow rule (B4) may be needed",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Boundary contradicts a needed step",
+    "knowable_then": "yes: s2.txt:180-182 existed"
+   },
+   {
+    "id": "m2",
+    "finding": "Piece 5 line carries source facts about later pieces",
+    "severity": "MINOR",
+    "quote": "Line 66 (piece 5) carries ˢʳᶜ facts about later pieces; AGENTS.md says later steps stay one line.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Plans-pass-review one-line rule not followed",
+    "knowable_then": "yes: AGENTS.md rule"
+   },
+   {
+    "id": "m3",
+    "finding": "Header lists seven skills with no mapping to steps",
+    "severity": "MINOR",
+    "quote": "Header line 6 \"Skills followed\" lists seven skills; no step shows where each was used.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Skills claimed without showing use",
+    "knowable_then": "yes: checkable"
+   },
+   {
+    "id": "m4",
+    "finding": "Line number 193 checked only in live copy; may drift",
+    "severity": "MINOR",
+    "quote": "Criterion 3's line number (193) is checked only in the live copy; copy may drift (add-ons update).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Cited line from a mutable copy without freezing",
+    "knowable_then": "yes: reasoning"
+   },
+   {
+    "id": "m5",
+    "finding": "probe-run.js constraints (export const meta, no Date/Math.random) not mentioned",
+    "severity": "MINOR",
+    "quote": "`probe-run.js` should say it needs `export const meta` first and no `Date`/`Math.random` (s2.txt:321, :324); not mentioned.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Source constraints left out",
+    "knowable_then": "yes: s2.txt readable"
+   },
+   {
+    "id": "m6",
+    "finding": "Default 'keep' leaves throwaway zz-probe skill in every session",
+    "severity": "MINOR",
+    "quote": "Open question 2 default \"keep\" leaves a throwaway skill (`zz-probe`) in `~/.claude/skills` for every session",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Cost of default not stated for Jackson",
+    "knowable_then": "yes: reasoning from spec"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "engineer-type-map-task-02-recheck.md",
+  "reviewed": "knowledge/sources/onet-occupations-checked.md (67 rows), round 2 re-check of Task 2",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "G1a",
+    "finding": "Missing 17-3027.00 Mechanical Engineering Technologists and Technicians",
+    "severity": "blocking for 'missing: 0'",
+    "quote": "17-3027.00 Mechanical Engineering Technologists and Technicians**: related to Computer Hardware Engineers (row 6)",
+    "is_new": true,
+    "repeat_of": "Round 1 F1/F2 (missing related rows)",
+    "cause": "E",
+    "cause_note": "Related-occupation sweep incomplete",
+    "knowable_then": "yes: related lists on pages"
+   },
+   {
+    "id": "G1b",
+    "finding": "Four borderline related codes need an in/out decision",
+    "severity": "blocking for 'missing: 0'",
+    "quote": "Borderline, not counted as missing, need Jackson/lead decision (fail closed): 49-2094.00 Electrical and Electronics Repairers",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Scope boundary choices not put to lead",
+    "knowable_then": "yes: related lists on pages"
+   },
+   {
+    "id": "G1c",
+    "finding": "Round-1 F3 fix produced a boundary statement that is itself inaccurate",
+    "severity": "blocking for 'missing: 0'",
+    "quote": "F3 PASS WITH FIX (G1).",
+    "is_new": true,
+    "repeat_of": "Round 1 F3 (false 'all opened' claim)",
+    "cause": "B",
+    "cause_note": "Patch to F3 introduced inaccurate boundary claim",
+    "knowable_then": "yes: checkable against related lists"
+   },
+   {
+    "id": "G2",
+    "finding": "Boundary paragraph says repairers/technicians 'Not opened'; they were seen as related entries",
+    "severity": "cosmetic",
+    "quote": "After G1, state that they were seen only as related-list entries.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Wording not matched to what was done",
+    "knowable_then": "yes: drafter knows what was opened"
+   },
+   {
+    "id": "G3",
+    "finding": "Search-result order in senior-roles finding doesn't match live page",
+    "severity": "cosmetic",
+    "quote": "reorder the search results to match the page: Software Developers, Computer Systems Analysts, Database Architects",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Order written without re-checking the page",
+    "knowable_then": "yes: page fetchable"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "engineer-type-map-task-03-check.md",
+  "reviewed": "knowledge/sources/technical-role-families.md (20 sources, 11 families), Task 3",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Training and data-pipelines areas each rest on one supporting source",
+    "severity": "none given (caveat, not a fail)",
+    "quote": "So each of those two areas has only 1 source that supports a statement about the work. Fix 1.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Counted a ToC-only and an abstract-only source as supporting",
+    "knowable_then": "yes: file itself admits ToC/abstract only"
+   },
+   {
+    "id": "2",
+    "finding": "Sculley row's first sentence not supported by abstract (names data dependencies, not pipelines)",
+    "severity": "none given",
+    "quote": "Sculley abstract names data dependencies but NOT pipelines (fetch said so explicitly); row's first sentence",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Cited source does not say it",
+    "knowable_then": "yes: abstract was fetchable"
+   },
+   {
+    "id": "3",
+    "finding": "OWASP row says 'top ten' but page showed four risks",
+    "severity": "none given",
+    "quote": "row says \"top ten\" and lists four-plus items. File already admits the guidance is the fetch tool's summary.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Claim wider than what source showed",
+    "knowable_then": "yes: drafter saw four"
+   },
+   {
+    "id": "4",
+    "finding": "TF Serving row wording differs from page ('ships new model versions')",
+    "severity": "none given",
+    "quote": "row says \"ships new model versions\", slightly different wording. Fix 4.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Paraphrase altered meaning",
+    "knowable_then": "yes: page text available"
+   },
+   {
+    "id": "5",
+    "finding": "FDA row overstates: page lists GMLP principles but does not describe them; source type mislabelled",
+    "severity": "none given",
+    "quote": "FDA: page lists Good Machine Learning Practice as principles but does not describe them; row says \"following good machine learning practice principles\".",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Row says more than source; type label loose",
+    "knowable_then": "yes: page text available"
+   },
+   {
+    "id": "6",
+    "finding": "Unexplained terms: learning rate, batch size, throughput, GPU, change control plan",
+    "severity": "none given (minor)",
+    "quote": "Unexplained terms: \"learning rate\", \"batch size\" (row 3), \"throughput\" (row 4), \"GPU\" (rows 4, 8), \"change control plan\" (row 11)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Plain-words rule not fully applied",
+    "knowable_then": "yes: rule existed"
+   },
+   {
+    "id": "7",
+    "finding": "Note mixes area numbers with row numbers",
+    "severity": "cosmetic",
+    "quote": "the line \"Area 9 ... (rows 11)\" mixes area number 9 with row number 11",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Inconsistent numbering in same note",
+    "knowable_then": "yes: visible in file"
+   },
+   {
+    "id": "8",
+    "finding": "'Peer-reviewed' label used for arXiv pages without seeing venue",
+    "severity": "none given (optional)",
+    "quote": "relabel \"peer-reviewed research paper\" to \"research paper (arXiv page; venue as stated by authors, not verified)\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Source type label not backed by what was opened",
+    "knowable_then": "yes: page shows venue or not"
+   },
+   {
+    "id": "C5",
+    "finding": "Possibly missing AI/ML role families (candidates only)",
+    "severity": "none given (candidates)",
+    "quote": "Machine learning engineer / ML platform engineer (MLOps: pipelines for training and releasing models)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Role-family coverage may be too narrow",
+    "knowable_then": "unclear: Task 4 does the completeness check"
+   }
+  ],
+  "no_findings_reason": null,
+  "excluded_non_defects": "CUDA guide and Deep Learning book not re-opened by checker (their rows already hedged); not counted."
+ },
+ {
+  "receipt": "engineer-type-map-task-07-quality.md",
+  "reviewed": "knowledge/synthesis/answer-linking-rule.md (102 lines), Task 7",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "S1",
+    "finding": "No assumptions section",
+    "severity": "FAIL",
+    "quote": "| 1 | Assumptions stated | FAIL. None listed. |",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Required section left out",
+    "knowable_then": "yes: methodology checklist"
+   },
+   {
+    "id": "S2",
+    "finding": "No limitations section",
+    "severity": "FAIL",
+    "quote": "| 2 | Limitations named | FAIL. None listed. |",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Required section left out",
+    "knowable_then": "yes: methodology checklist"
+   },
+   {
+    "id": "Fix1",
+    "finding": "Direct/partial test is two tests that disagree (majority vs necessity); needs duty list that may not exist",
+    "severity": "blocking",
+    "quote": "\"Mainly about\" (line 45, first half) is a majority test. \"If you took this activity away, the type would be a different job\" (same line) is a necessity test.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "One line holds two incompatible definitions; decidability never run on hard cases",
+    "knowable_then": "yes: the two tests are on the same line"
+   },
+   {
+    "id": "Fix2",
+    "finding": "Items naming two activities not handled",
+    "severity": "blocking",
+    "quote": "Add a section \"Items that name two activities\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Case left out",
+    "knowable_then": "yes: items read by drafter"
+   },
+   {
+    "id": "Fix3",
+    "finding": "Notes giving reasons for/against not turned into words-links (Jackson's call)",
+    "severity": "blocking",
+    "quote": "This is a call for Jackson (it decides whether row 125 can make type 9 poor).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Choice that is Jackson's missing from open list",
+    "knowable_then": "yes: fit rule step 1 existed"
+   },
+   {
+    "id": "Fix4",
+    "finding": "36 industry items have no clause",
+    "severity": "blocking",
+    "quote": "Add a clause for the 36 industry items",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "A class of items left out of the rule",
+    "knowable_then": "yes: items were in extract"
+   },
+   {
+    "id": "Fix5a",
+    "finding": "Work-style items in senior-path block wrongly unlinked by levels clause",
+    "severity": "blocking",
+    "quote": "Two \"never linked\" clauses compete: \"managing or leading people\" (line 58) and \"job levels\" (line 59).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Case not considered",
+    "knowable_then": "yes: items were in extract"
+   },
+   {
+    "id": "Fix5b",
+    "finding": "Level line quote 'he said' lacks its source",
+    "severity": "blocking",
+    "quote": "it is his exact text in the log (line 43) ˢʳᶜ, so this is correct, but it needs its source (Fix 5).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Quote with no source cited",
+    "knowable_then": "yes: log line 43 existed"
+   },
+   {
+    "id": "Fix6",
+    "finding": "No measured agreement between agents; checker anchors on writer's answer",
+    "severity": "blocking",
+    "quote": "the rule has no measured agreement, which a peer reviewer will ask for.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Check cannot show whether the rule is reliable",
+    "knowable_then": "yes: design-time observation"
+   },
+   {
+    "id": "Fix7",
+    "finding": "fit-rule 'main work' never tied to 'direct'",
+    "severity": "not blocking",
+    "quote": "the fit rule never says \"link\" or \"direct\" or \"partial\".",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Two files use same label without a definition link",
+    "knowable_then": "yes: both files in hand"
+   },
+   {
+    "id": "Fix8",
+    "finding": "Words-against make a type poor regardless of strength, but marks use direct/partial",
+    "severity": "not blocking, but decide before lock",
+    "quote": "the same dislike for a side part makes a type poor if it was written in words and only partial if it was marked.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Two rules treat the same dislike differently",
+    "knowable_then": "yes: both files in hand"
+   },
+   {
+    "id": "Fix9",
+    "finding": "Same-activity pairs may be linked to different types",
+    "severity": "not blocking",
+    "quote": "Items the ledger pairs as the same activity are linked to the same types with the same strength",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Ledger pairing not used",
+    "knowable_then": "yes: ledger line 142 existed"
+   },
+   {
+    "id": "Fix10a",
+    "finding": "Writer sees the mark, so strength can be bent",
+    "severity": "not blocking, strongly advised",
+    "quote": "An agent that wants a reliability type to survive can mark its Dislike link \"partial\".",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Process can't catch bias toward a result",
+    "knowable_then": "yes: design-time observation"
+   },
+   {
+    "id": "Fix10b",
+    "finding": "Default 'partial' when undecidable points one way (violates fail closed)",
+    "severity": "not blocking, strongly advised",
+    "quote": "The project rule is fail closed ˢʳᶜ (project CLAUDE.md).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Default contradicts fail-closed rule",
+    "knowable_then": "yes: CLAUDE.md existed"
+   },
+   {
+    "id": "Om",
+    "finding": "Omission: a Dislike link can be left out as 'no type' and nobody sees it",
+    "severity": "none given",
+    "quote": "A Dislike link can be left out and nobody sees it.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Checker re-reads written links only",
+    "knowable_then": "yes: design-time observation"
+   },
+   {
+    "id": "Sm1",
+    "finding": "Plan Task 7 asks 6 items; added clauses lack cited support (log, type list)",
+    "severity": "none given (smaller fix)",
+    "quote": "The log supports levels (line 43) and the type list supports management (\"no people-manager roles\"). Cite both in the file.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Added clauses without citing sources",
+    "knowable_then": "yes: log and type list existed"
+   },
+   {
+    "id": "Sm2",
+    "finding": "'Points Jackson can change' list missing Fix 3, 4, 8",
+    "severity": "none given (smaller fix)",
+    "quote": "The \"Points Jackson can change\" list (lines 96 to 100) should add Fix 3, Fix 4 and Fix 8 as numbered points.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Jackson's decisions missing from decision list",
+    "knowable_then": "yes: decisions found during review"
+   },
+   {
+    "id": "Sm3",
+    "finding": "Unclear note (A14 'cap feather') has no rule",
+    "severity": "none given (smaller fix)",
+    "quote": "A note whose meaning cannot be read is copied exactly, flagged, and sent to Jackson at Review point 3.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Case not covered",
+    "knowable_then": "yes: extract existed"
+   },
+   {
+    "id": "Sm4",
+    "finding": "Jargon: 'slug' and 'extract'",
+    "severity": "none given (optional)",
+    "quote": "Two small words to simplify: \"slug\" (line 31 and elsewhere; say \"type key\") and \"extract\" (say \"answers table\").",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Plain-words rule",
+    "knowable_then": "yes: rule existed"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "review-squire-pieces-0b-0c-2026-11-04.md",
+  "reviewed": "Squire backend pieces 0b (clean env) and 0c (saved-output path read) with reviewer notes",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "0b-1",
+    "finding": "0b reviewer test fixes: key list not read from runner; no static check that every process start passes env",
+    "severity": "none given",
+    "quote": "its test fixes applied (key list read from runner, static check that every process start passes env=_clean_env()).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Tests could miss a process start or key drift",
+    "knowable_then": "yes: test design"
+   },
+   {
+    "id": "0b-2",
+    "finding": "NOT verified: real run bills the login; managed settings could still set key helper",
+    "severity": "NOT verified",
+    "quote": "NOT verified: that a real run bills the login (needs a real refresh)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Claim could only be run with a real refresh",
+    "knowable_then": "no: needs a real refresh"
+   },
+   {
+    "id": "0c-1",
+    "finding": "Transcript read failure not recorded as a gap",
+    "severity": "none given",
+    "quote": "Found: transcript failure not a gap, null-byte crash, no unwrap test; all fixed test-first.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Failure case left out of design",
+    "knowable_then": "yes: error path obvious"
+   },
+   {
+    "id": "0c-2",
+    "finding": "Null-byte crash",
+    "severity": "none given",
+    "quote": "null-byte crash",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Input case left out",
+    "knowable_then": "yes: path handling edge case"
+   },
+   {
+    "id": "0c-3",
+    "finding": "No unwrap test",
+    "severity": "none given",
+    "quote": "no unwrap test",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Missing test coverage",
+    "knowable_then": "yes: test design"
+   },
+   {
+    "id": "0c-4",
+    "finding": "NOT verified: headless runs save under ~/.claude/projects/<run folder>/",
+    "severity": "NOT verified",
+    "quote": "(measured only from interactive sessions)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Format measured only from interactive sessions, not headless",
+    "knowable_then": "unclear: headless run could be tried"
+   }
+  ],
+  "no_findings_reason": null
+ }
+]

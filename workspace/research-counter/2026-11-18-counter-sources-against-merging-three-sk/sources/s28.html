@@ -1,0 +1,1138 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+<head><meta charset="UTF-8">
+<title>Eradicating Non-Determinism in Tests</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8" /><script defer src="https://cloud.umami.is/script.js" data-website-id="eb12527f-b713-4afa-905a-8a50f8a7f157"></script>
+<meta content = 'summary' name = 'twitter:card'></meta>
+
+<meta content = '16665197' name = 'twitter:site:id'></meta>
+
+<meta content = '@martinfowler' name = 'twitter:site'></meta>
+
+<meta content = 'Eradicating Non-Determinism in Tests' property = 'og:title'></meta>
+
+<meta content = 'https://martinfowler.com/articles/nonDeterminism.html' property = 'og:url'></meta>
+
+<meta content = 'Flaky tests can ruin your test suite, so you must quarantine them now. But then go on to solve their non-deterministic behavior' property = 'og:description'></meta>
+
+<meta content = 'https://martinfowler.com/logo-sq.png' property = 'og:image'></meta>
+
+<meta content = 'martinfowler.com' property = 'og:site_name'></meta>
+
+<meta content = 'article' property = 'og:type'></meta>
+
+<meta content = '2011-04-14 09:18 EDT' property = 'og:article:modified_time'></meta>
+
+<meta content = 'width=device-width, initial-scale=1' name = 'viewport'></meta>
+
+<link href = '/article.css' rel = 'stylesheet' type = 'text/css'></link>
+</head>
+
+<body><header id = 'banner' style = 'background-image: url("/banner.png"); background-repeat: no-repeat'>
+
+<div class = 'name-logo'><a href = 'https://martinfowler.com'><img src = '/mf-name-white.png'></img></a></div>
+  <div class = 'search'>
+    <!-- SiteSearch Google -->
+    <form method='GET' action="https://www.google.com/search">
+      <input type='hidden' name='ie' value='UTF-8'/>
+      <input type='hidden' name='oe' value='UTF-8'/>
+      <input class = 'field' type='text' 
+             name='q' size='15' maxlength='255' value=""/>
+      <button class = 'button' type='submit' 
+             name='btnG' value=" " title = "Search"/>
+      <input type='hidden' name='domains' value="martinfowler.com"/>
+      <input type='hidden' name='sitesearch' value=""/> 
+      <input
+          type='hidden' name='sitesearch' value="martinfowler.com"/>
+    </form>
+  </div>
+
+<div class = 'menu-button navmenu-button'><a class = 'icon icon-bars' href = '#navmenu-bottom'></a></div>
+
+<nav class = 'top-menu'>
+<ul>
+<li><a class = '' href = 'https://refactoring.com'>Refactoring</a></li>
+
+<li><a class = '' href = '/agile.html'>Agile</a></li>
+
+<li><a class = '' href = '/architecture'>Architecture</a></li>
+
+<li><a class = '' href = '/aboutMe.html'>About</a></li>
+
+<li><a class = 'tw' href = 'https://www.thoughtworks.com/engineering'>Thoughtworks</a></li>
+
+<li><a class = 'icon icon-rss' href = '/feed.atom' title = 'feed'></a></li>
+
+<li><a class = 'icon icon-twitter' href = 'https://www.twitter.com/martinfowler' title = 'Twitter stream'></a></li>
+
+<li class = 'icon'><a href = 'https://toot.thoughtworks.com/@mfowler' title = 'Mastodon stream'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M21.2595 13.9898C20.9852 15.4006 18.8033 16.9446 16.2974 17.2439C14.9907 17.3998 13.7041 17.5431 12.3321 17.4802C10.0885 17.3774 8.31809 16.9446 8.31809 16.9446C8.31809 17.163 8.33156 17.371 8.3585 17.5655C8.65019 19.7797 10.5541 19.9124 12.3576 19.9742C14.1779 20.0365 15.7987 19.5254 15.7987 19.5254L15.8735 21.1711C15.8735 21.1711 14.6003 21.8548 12.3321 21.9805C11.0814 22.0493 9.52849 21.9491 7.71973 21.4703C3.79684 20.432 3.12219 16.2504 3.01896 12.0074C2.98749 10.7477 3.00689 9.55981 3.00689 8.56632C3.00689 4.22771 5.84955 2.95599 5.84955 2.95599C7.2829 2.29772 9.74238 2.0209 12.2993 2H12.3621C14.919 2.0209 17.3801 2.29772 18.8133 2.95599C18.8133 2.95599 21.6559 4.22771 21.6559 8.56632C21.6559 8.56632 21.6916 11.7674 21.2595 13.9898ZM18.3029 8.9029C18.3029 7.82924 18.0295 6.97604 17.4805 6.34482C16.9142 5.71359 16.1726 5.39001 15.2522 5.39001C14.187 5.39001 13.3805 5.79937 12.8473 6.61819L12.3288 7.48723L11.8104 6.61819C11.2771 5.79937 10.4706 5.39001 9.40554 5.39001C8.485 5.39001 7.74344 5.71359 7.17719 6.34482C6.62807 6.97604 6.3547 7.82924 6.3547 8.9029V14.1562H8.43597V9.05731C8.43597 7.98246 8.88822 7.4369 9.79281 7.4369C10.793 7.4369 11.2944 8.08408 11.2944 9.36376V12.1547H13.3634V9.36376C13.3634 8.08408 13.8646 7.4369 14.8648 7.4369C15.7694 7.4369 16.2216 7.98246 16.2216 9.05731V14.1562H18.3029V8.9029Z"></path></svg>
+</a></li>
+
+<li class = 'icon'><a href = 'https://www.linkedin.com/in/martin-fowler-com/' title = 'LinkedIn'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4.00098 3H20.001C20.5533 3 21.001 3.44772 21.001 4V20C21.001 20.5523 20.5533 21 20.001 21H4.00098C3.44869 21 3.00098 20.5523 3.00098 20V4C3.00098 3.44772 3.44869 3 4.00098 3ZM5.00098 5V19H19.001V5H5.00098ZM7.50098 9C6.67255 9 6.00098 8.32843 6.00098 7.5C6.00098 6.67157 6.67255 6 7.50098 6C8.3294 6 9.00098 6.67157 9.00098 7.5C9.00098 8.32843 8.3294 9 7.50098 9ZM6.50098 10H8.50098V17.5H6.50098V10ZM12.001 10.4295C12.5854 9.86534 13.2665 9.5 14.001 9.5C16.072 9.5 17.501 11.1789 17.501 13.25V17.5H15.501V13.25C15.501 12.2835 14.7175 11.5 13.751 11.5C12.7845 11.5 12.001 12.2835 12.001 13.25V17.5H10.001V10H12.001V10.4295Z"></path></svg>
+</a></li>
+
+<li class = 'icon'><a href = 'https://bsky.app/profile/martinfowler.com' title = 'BlueSky'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 11.3884C11.0942 9.62673 8.62833 6.34423 6.335 4.7259C4.13833 3.17506 3.30083 3.4434 2.75167 3.69256C2.11583 3.9784 2 4.95506 2 5.52839C2 6.10339 2.315 10.2367 2.52 10.9276C3.19917 13.2076 5.61417 13.9776 7.83917 13.7309C4.57917 14.2142 1.68333 15.4017 5.48083 19.6292C9.65833 23.9542 11.2058 18.7017 12 16.0392C12.7942 18.7017 13.7083 23.7651 18.4442 19.6292C22 16.0392 19.4208 14.2142 16.1608 13.7309C18.3858 13.9784 20.8008 13.2076 21.48 10.9276C21.685 10.2376 22 6.10256 22 5.52923C22 4.95423 21.8842 3.97839 21.2483 3.6909C20.6992 3.44256 19.8617 3.17423 17.665 4.72423C15.3717 6.34506 12.9058 9.62756 12 11.3884Z"></path></svg></a></li>
+</ul>
+</nav>
+</header>
+<nav id = 'top-navmenu'>
+<nav class = 'navmenu'>
+<div class = 'nav-head'>  <div class = 'search'>
+    <!-- SiteSearch Google -->
+    <form method='GET' action="https://www.google.com/search">
+      <input type='hidden' name='ie' value='UTF-8'/>
+      <input type='hidden' name='oe' value='UTF-8'/>
+      <input class = 'field' type='text' 
+             name='q' size='15' maxlength='255' value=""/>
+      <button class = 'button' type='submit' 
+             name='btnG' value=" " title = "Search"/>
+      <input type='hidden' name='domains' value="martinfowler.com"/>
+      <input type='hidden' name='sitesearch' value=""/> 
+      <input
+          type='hidden' name='sitesearch' value="martinfowler.com"/>
+    </form>
+  </div>
+
+<div class = 'closediv'>
+<span class = 'close' title = 'close'></span>
+</div>
+</div>
+
+<div class = 'nav-body'>
+<div class = 'topics'>
+<h2>Topics</h2>
+
+<p><a href = '/architecture'>Architecture</a></p>
+
+<p><a href = 'https://refactoring.com'>Refactoring</a></p>
+
+<p><a href = '/agile.html'>Agile</a></p>
+
+<p><a href = '/delivery.html'>Delivery</a></p>
+
+<p><a href = '/microservices'>Microservices</a></p>
+
+<p><a href = '/data'>Data</a></p>
+
+<p><a href = '/testing'>Testing</a></p>
+
+<p><a href = '/dsl.html'>DSL</a></p>
+</div>
+
+<div class = 'about'>
+<h2>about me</h2>
+
+<p><a href = '/aboutMe.html'>About</a></p>
+
+<p><a href = '/books'>Books</a></p>
+
+<p><a href = '/faq.html'>FAQ</a></p>
+</div>
+
+<div class = 'content'>
+<h2>content</h2>
+
+<p><a href = '/videos.html'>Videos</a></p>
+
+<p><a href = '/tags'>Content Index</a></p>
+
+<p><a href = '/fragments'>Fragments</a></p>
+
+<p><a href = '/boardgames'>Board Games</a></p>
+
+<p><a href = '/photos'>Photography</a></p>
+</div>
+
+<div class = 'tw'>
+<h2>Thoughtworks</h2>
+
+<p><a href = 'https://thoughtworks.com'>Home</a></p>
+
+<p><a href = 'https://thoughtworks.com/insights'>Insights</a></p>
+
+<p><a href = 'https://thoughtworks.com/careers'>Careers</a></p>
+
+<p><a href = 'https://thoughtworks.com/radar'>Radar</a></p>
+
+<p><a href = 'https://www.thoughtworks.com/engineering'>Engineering</a></p>
+</div>
+
+<div class = 'feeds'>
+<h2>follow</h2>
+
+<p><a href = '/feed.atom'>RSS</a></p>
+
+<p><a href = 'https://toot.thoughtworks.com/@mfowler'>Mastodon</a></p>
+
+<p><a href = 'https://www.linkedin.com/in/martin-fowler-com/'>LinkedIn</a></p>
+
+<p><a href = 'https://bsky.app/profile/martinfowler.com'>Bluesky</a></p>
+
+<p><a href = 'https://www.twitter.com/martinfowler'>X</a></p>
+
+<p><a href = 'https://boardgamegeek.com/blog/13064/martins-7th-decade'>BGG</a></p>
+</div>
+</div>
+</nav>
+</nav>
+
+<nav id = 'toc-dropdown'>
+<button class = 'dropdown-button'>
+<h2>Table of Contents</h2>
+</button>
+
+<div class = 'hidden' id = 'dropdownLinks'>
+<ul>
+<li><a href = '#top'>Top</a></li>
+
+<li><a href = '#WhyNon-deterministicTestsAreAProblem'>Why non-deterministic tests are a problem</a></li>
+
+<li><a href = '#Quarantine'>Quarantine</a></li>
+
+<li><a href = '#LackOfIsolation'>Lack of Isolation</a></li>
+
+<li><a href = '#AsynchronousBehavior'>Asynchronous Behavior</a></li>
+
+<li><a href = '#RemoteServices'>Remote Services</a></li>
+
+<li><a href = '#Time'>Time</a></li>
+
+<li><a href = '#ResourceLeaks'>Resource Leaks</a></li>
+</ul>
+</div>
+</nav>
+
+<main>
+<h1>Eradicating Non-Determinism in Tests</h1>
+
+<section class = 'frontMatter'>
+<p class = 'abstract'><i>An automated regression suite can play a vital role on a
+software project, valuable both for reducing defects in production and
+essential for evolutionary design. In talking with development teams
+I've often heard about the problem of non-deterministic tests - tests
+that sometimes pass and sometimes fail. Left uncontrolled,
+non-deterministic tests can completely destroy the value of an
+automated regression suite. In this article I outline how to deal with
+non-deterministic tests. Initially quarantine helps to reduce their
+damage to other tests, but you still have to fix them soon. Therefore I
+discuss treatments for the common causes for non-determinism: lack of
+isolation, asynchronous behavior, remote services, time, and resource
+leaks.</i></p>
+
+<p class = 'date'>14 April 2011</p>
+
+<hr style = 'clear: both'></hr>
+
+<div class = 'front-grid'>
+<div class = 'author-list'>
+<div class = 'author'>
+<div class = 'photo'><a href = '/'><img alt = 'Photo of Martin Fowler' src = '/mf.jpg' width = '80'></img></a></div>
+
+<address class = 'name'><a href = '/' rel = 'author'>Martin Fowler</a></address>
+</div>
+</div>
+
+<div class = 'tags'>
+<p class = 'tag-link'><a href = /tags/continuous%20delivery.html>continuous delivery</a></p>
+
+<p class = 'tag-link'><a href = /tags/testing.html>testing</a></p>
+</div>
+
+<div class = 'contents'>
+<h2>Contents</h2>
+
+<ul>
+<li><a href = '#WhyNon-deterministicTestsAreAProblem'>Why non-deterministic tests are a problem</a></li>
+
+<li><a href = '#Quarantine'>Quarantine</a></li>
+
+<li><a href = '#LackOfIsolation'>Lack of Isolation</a></li>
+
+<li><a href = '#AsynchronousBehavior'>Asynchronous Behavior</a></li>
+
+<li><a href = '#RemoteServices'>Remote Services</a></li>
+
+<li><a href = '#Time'>Time</a></li>
+
+<li><a href = '#ResourceLeaks'>Resource Leaks</a></li>
+</ul>
+</div>
+</div>
+<hr></hr></section>
+
+<div class = 'paperBody shallow'>
+<p>I've enjoyed watching Thoughtworks tackle
+  many difficult enterprise applications, bringing successful
+  deliveries to many clients who have rarely seen success. Our
+  experiences have been a great demonstration that agile methods,
+  deeply controversial and distrusted when we wrote the manifesto a
+  decade ago, can be used successfully. </p>
+
+<p>There are many flavors of agile development out there, but in
+  what we do there is a central role for automated testing. Automated
+  testing was a core approach to Extreme Programming from the
+  beginning, and that philosophy has been the biggest inspiration to
+  our agile work. So we've gained a lot of experience in using
+  automated testing as a core part of software development.</p>
+
+<p>Automated testing can look easy when presented in a text
+  book. And indeed the basic ideas are really quite simple. But in the
+  pressure-cooker of a delivery project, trials come up that are often
+  not given much attention in texts. As I know too well, authors have a
+  habit of skimming over many details in order to get a core point
+  across. In my conversations with our delivery teams, one recurring
+  problem that we've run into is tests which have become unreliable,
+  so unreliable that people don't pay much attention to whether they
+  pass or fail. A primary cause of this unreliability is that some
+  tests have become non-deterministic.</p>
+
+<p>A test is non-deterministic when it passes sometimes and fails
+    sometimes, without any noticeable change in the code, tests, or
+    environment. Such tests fail, then you re-run them and they
+    pass. Test failures for such tests are seemingly random.</p>
+
+<p>Non-determinism can plague any kind of test, but it's
+    particularly prone to affect tests with a broad scope, such as
+    acceptance or functional tests. </p>
+
+<section id = 'WhyNon-deterministicTestsAreAProblem'>
+<h2>Why non-deterministic tests are a problem</h2>
+
+<p>Non-deterministic tests have two problems, firstly they are
+    useless, secondly they are a virulent infection that can
+    completely ruin your entire test suite. As a result they need to
+    be dealt with as soon as you can, before your entire deployment
+    pipeline is compromised.</p>
+
+<p>I'll start with expanding on their uselessness. The primary
+    benefit of having automated tests is that they provide bug
+    detection mechanism by acting as regression tests<span class = 'foot-ref' data-footnote='footnote-regression'>1</span>. When a regression test goes red, you know
+    you've got an immediate problem, often because a bug has crept
+    into the system without you realizing.</p>
+
+<div class = 'post-block-footnote footnote-regression'>
+<p><span class = 'num'>1: </span>
+    Yes, I know many advocates of TDD consider that a primary
+    virtue of testing is the way it drives requirements and design. I
+    agree that this is a big benefit, but I consider the regression
+    suite to be the single biggest benefit that automated tests give
+    us. Even without TDD tests are worth the cost for that.
+  </p>
+</div>
+
+<p>Having such a bug detector has huge benefits. Most obviously it
+    means that you can find and fix bugs just after they are
+    introduced. Not just does this give you the warm fuzzies because
+    you kill bugs quickly, it also makes it easier to remove them
+    since you know the bug got in with the last set of changes that
+    are fresh in your mind. As a result you know where to look for the
+    bug, which is more than half the battle in squashing it. </p>
+
+<p>The second level of benefit is that as you gain confidence in
+    your bug detector, you gain the courage to make big changes
+    knowing that when you goof, the bug detector will go off and you
+    can fix the mistake quickly. <span class = 'foot-ref' data-footnote='footnote-broken-test'>2</span> Without this teams are frightened to
+    make the changes code needs in order to be kept clean, which leads
+    to a rotting of the code base and plummeting development speed.</p>
+
+<div class = 'post-block-footnote footnote-broken-test'>
+<p><span class = 'num'>2: </span>
+    Sometimes, of course, a test failure is due to a change in what
+    the code is supposed to do, but the test hasn't been updated to
+    reflect the new behavior. This is essentially a bug in the tests,
+    but is equally easy to fix if it's caught right away.
+  </p>
+</div>
+
+<p>The trouble with non-deterministic tests is that when they go
+    red, you have no idea whether its due to a bug, or just part of
+    the non-deterministic behavior. Usually with these tests a
+    non-deterministic failure is relatively common, so you end up
+    shrugging your shoulders when these tests go red. Once you start
+    ignoring a regression test failure, then that test is useless and
+    you might as well throw it away.<span class = 'foot-ref' data-footnote='footnote-useful-nondeterminism'>3</span></p>
+
+<div class = 'post-block-footnote footnote-useful-nondeterminism'>
+<p><span class = 'num'>3: </span>
+    There is a useful role for non-deterministic tests. Tests seeded
+    from a randomizer can help hunt out edge cases. Performance tests
+    will always come back with different values. But these kinds of
+    tests are quite different from automated regression tests, which
+    are my focus here.
+  </p>
+</div>
+
+<p>Indeed you really ought to throw a non-deterministic test away,
+    since if you don't it has an infectious quality. If you have a
+    suite of 100 tests with 10 non-deterministic tests in them, than
+    that suite will often fail. Initially people will look at the
+    failure report and notice that the failures are in
+    non-deterministic tests, but soon they'll lose the discipline to
+    do that. Once that discipline is lost, then a failure in the
+    healthy deterministic tests will get ignored too. At that point
+    you've lost the whole game and might as well get rid of all the
+    tests. </p>
+</section>
+
+<section id = 'Quarantine'>
+<h2>Quarantine</h2>
+
+<p>My principal aim in this article is to outline common cases
+      of non-deterministic tests and how to eliminate the
+      non-determinism. But before I get there I offer one piece of
+      essential advice: quarantine your non-deterministic
+      tests. If you have non-deterministic tests keep them in a
+      different test suite to your healthy tests. That way you'll you
+      can continue to pay attention to what's going on with your
+      healthy tests and get good feedback from them.</p>
+
+<div class = 'soundbite'>
+<p>Place any non-deterministic test in a quarantined
+      area. (But fix quarantined tests quickly.)</p>
+</div>
+
+<p>Then the question is what to do with the quarantined test
+      suites. They are useless as regression tests, but they do
+      have a future as work items for cleaning up. You should not
+      abandon such tests, since any tests you have in quarantine are
+      not helping you with your regression coverage.</p>
+
+<p>A danger here is that tests keep getting thrown into
+      quarantine and forgotten, which means your bug detection system
+      is eroding. As a result it's worthwhile to have a mechanism that
+      ensures that tests don't stay in quarantine too long. I've come
+      across various ways to do this. One is a simple numeric limit:
+      e.g. only allow 8 tests in quarantine. Once you hit the limit
+      you must spend time to clear all the tests out. This has the
+      advantage of batching up your test-cleaning if that's how you
+      like to do things. Another route is to put a time limit on how
+      long a test may be in quarantine, such as no longer than a
+      week.</p>
+
+<p>The general approach with quarantine is to take the
+      quarantined tests out of the main deployment pipeline so that
+      you still get your regular build process. However a good team can
+      be more aggressive. Our Mingle
+      team puts its quarantine suite into the deployment pipeline one
+      stage after its healthy tests. That way it can get the
+      feedback from the healthy tests but is also forced to ensure
+      that it sorts out the quarantined tests quickly. <span class = 'foot-ref' data-footnote='footnote-mingle'>4</span></p>
+
+<div class = 'post-block-footnote footnote-mingle'>
+<p><span class = 'num'>4: </span>
+    This works well for the Mingle team as they are skillful enough to
+    find and fix non-deterministic tests quickly and disciplined
+    enough to ensure they do it quickly. If your build remains
+    broken for long due to your quarantine tests failing you will lose
+    the value of continuous integration. So for most teams I'd advise
+    keeping the quarantined tests out of the main pipeline.
+  </p>
+</div>
+</section>
+
+<section id = 'LackOfIsolation'>
+<h2>Lack of Isolation</h2>
+
+<p>In order to get tests to run reliably, you must have clear
+      control over the environment in which they run, so you have a
+      well-known state at the beginning of the test. If one test
+      creates some data in the database and leaves it lying around, it
+      can corrupt the run of another test which may rely on a
+      different database state.</p>
+
+<p>Therefore I find it's really important to focus on keeping
+      tests isolated. Properly isolated tests can be run in any
+      sequence. As you get to the larger operational scope of functional
+      tests, it gets progressively harder to keep tests isolated. When
+      you are tracking down a non-determinism, lack of isolation is a
+      common and frustrating cause.</p>
+
+<div class = 'soundbite'>
+<p>Keep your tests isolated from each other, so that
+      execution of one test will not affect any others.</p>
+</div>
+
+<p>There are a couple of ways to get isolation - either always
+      rebuild your starting state from scratch, or ensure that each
+      test cleans up properly after itself. In general I prefer the
+      former, as it's often easier - and in particular easier to find
+      the source of a problem. If a test fails because it didn't build
+      up the initial state properly, then it's easy to see which test
+      contains the bug. With clean-up, however, one test will contain
+      the bug, but another test will fail - so it's hard to find the
+      real problem.</p>
+
+<p>Starting from a blank state is usually easy with unit tests,
+      but can be much harder with functional tests <span class = 'foot-ref' data-footnote='footnote-functional-unit'>5</span> - particularly if you have a lot of data
+      in a database that needs to be there. Rebuilding the database
+      each time can add a lot of time to test runs, so that argues for
+      switching to a clean-up strategy.<span class = 'foot-ref' data-footnote='footnote-copy-database'>6</span></p>
+
+<div class = 'post-block-footnote footnote-functional-unit'>
+<p><span class = 'num'>5: </span>
+    There's no hard-and-fast definitions here, but I'm using the early
+    Extreme Programming terminology of using “unit test” to mean
+    something fine-grained and “functional test” as a test that's more
+    end-to-end and feature related.
+  </p>
+</div>
+
+<div class = 'post-block-footnote footnote-copy-database'>
+<p><span class = 'num'>6: </span>
+     One trick is to create the
+     initial database and copy it using file system commands before
+     opening it for each test run. File system copies are often faster
+     than loading data using the database commands. 
+  </p>
+</div>
+
+<p>One trick that's handy when you're using databases, is to
+      conduct your tests inside a transaction, and then to rollback
+      the transaction at the end of the test. That way the transaction
+      manager cleans up for you, reducing the chance of
+      errors<span class = 'foot-ref' data-footnote='footnote-transaction-rollback'>7</span>.</p>
+
+<div class = 'post-block-footnote footnote-transaction-rollback'>
+<p><span class = 'num'>7: </span>
+    Of course this trick only works when you can conduct the test
+    without committing any transactions.
+  </p>
+</div>
+
+<p>Another approach is to do a single build of a
+      mostly-immutable starting fixture before running a group of
+      tests. Then ensure that the tests don't change that initial
+      state (or if they do, they reverse the changes in
+      tear-down). This tactic is more error-prone than rebuilding the
+      fixture for each test, but it may be worthwhile iff it takes too
+      long to build the fixture each time.</p>
+
+<p>Although databases are a common cause for isolation problems,
+      there are plenty of times you can get these in-memory too. In
+      particular be aware with static data and singletons. A good
+      example for this kind of problem is contextual environment, such
+      as the currently logged in user.</p>
+
+<p>If you have an explicit tear-down in a test, be wary of
+      exceptions that occur during the tear-down. If this happens the
+      test can pass, but cause isolation failures for subsequent
+      tests. So ensure that if you do get a problem in a tear-down,
+      it makes a loud noise.</p>
+
+<p>Some people prefer to put less emphasis on isolation and more
+      on defining clear dependencies to force tests to run in a
+      specified order. I prefer isolation because it gives you more
+      flexibility in running subsets of tests and parallelizing tests.</p>
+</section>
+
+<section id = 'AsynchronousBehavior'>
+<h2>Asynchronous Behavior</h2>
+
+<p>Asynchrony is a boon that allows you to keep software
+      responsive while taking on long term tasks. Ajax calls allow a
+      browser to stay responsive while going back to the server for
+      more data, asynchronous message allow a server process to
+      communicate with other system without being tied to their
+      laggardly latency.</p>
+
+<p>But in testing, asynchrony can be curse. The common mistake
+      here is to throw in a sleep:</p>
+
+<pre>
+        //pseudo-code
+        makeAsyncCall;
+        sleep(aWhile);
+        readResponse;
+      </pre>
+
+<p>This can bite you two ways. First off you'll want to set the
+      sleep time to long enough that it gives plenty of time to get
+      the response. But that means that you'll spend a lot of time
+      idly waiting for the response, thus slowing down your tests. The
+      second bite is that, however long you sleep, sometimes it won't
+      be enough. There will be some change in the environment that will
+      cause you to exceed the sleep - and you'll get false failure. As
+      a result I strongly urge you to never use bare sleeps
+      like this.</p>
+
+<div class = 'soundbite'>
+<p>Never use bare sleeps to wait for asynchonous
+      responses: use a callback or polling.</p>
+</div>
+
+<p>There are basically two tactics you can do for testing an
+      asynchronous response. The first is for the asynchronous service
+      to take a callback which it can call when done. This is the best
+      since it means you'll never have to wait any longer than you
+      need to <span class = 'foot-ref' data-footnote='footnote-callback-timeout'>8</span>. The biggest problem with this is that the environment
+      needs to be able to do this and then the service provider needs
+      to do it. This is one of the advantages of having the
+      development team integrated with testing - if they can provide a
+      callback then they will.</p>
+
+<div class = 'post-block-footnote footnote-callback-timeout'>
+<p><span class = 'num'>8: </span>
+    Although you'll still need a timeout in case you never get a reply
+    - and that time out is subject to the same danger when you move to
+    a different environment. Fortunately you can set that timeout to
+    be pretty high, which minimizes the chances of that biting you.
+  </p>
+</div>
+
+<p>The second option is to poll on the
+      answer. This is more than just looking once, but looking
+      regularly, something like this</p>
+
+<pre>
+        //pseudo-code
+        makeAsyncCall
+        startTime = Time.now;
+        while(! responseReceived) {
+          if (Time.now - startTime &gt; waitLimit) 
+            throw new TestTimeoutException;
+          sleep (pollingInterval);
+        }
+        readResponse
+      </pre>
+
+<p>The point of this approach is that you can set the
+      <code>pollingInterval</code> to a pretty small value, and know that that's
+      the maximum amount of dead time you'll lose to waiting for a
+      response. This means you can set the <code>waitLimit</code> very
+      high, which minimizes the chance of hitting it unless something
+      serious has gone wrong. <span class = 'foot-ref' data-footnote='footnote-high-wait-limit'>9</span></p>
+
+<div class = 'post-block-footnote footnote-high-wait-limit'>
+<p><span class = 'num'>9: </span>
+    In that case, however the tests will run very slowly. You may want
+    to consider aborting the whole test suite if you reach the
+    wait limit.
+  </p>
+</div>
+
+<p>Make sure you use a clear exception class that
+      indicates this is a test timeout that's failing. This will help
+      make it clear what's gone wrong should it happen, and perhaps
+      allow a more sophisticated test harness to take account of this
+      information in its display.</p>
+
+<p>The time values, in particular the <code>waitLimit</code>,
+      should never be literal values. Make sure they are always values
+      that can be easily set in bulk, either by using constants or set
+      through the runtime environment. That way if you need to tweak
+      them (and you will) you can tweak them all quickly.</p>
+
+<p>All this advice is handy for async calls where you expect a
+      response from the provider, but how about those where there is
+      no response. These are calls where we invoke a command on
+      something and expect it to happen without any
+      acknowledgment. This is the trickiest case since you can test
+      for your expected response, but there's nothing to do to detect
+      a failure other than timing-out. If the provider is something
+      you're building you can handle this by ensuring the provider
+      implements some way of indicating that it's done - essentially
+      some form of callback. Even if only the testing code uses it,
+      it's worth it - although often you'll find this kind of
+      functionality is valuable for other purposes too<span class = 'foot-ref' data-footnote='footnote-async-ui'>10</span>. If the provider is someone else's work, you
+      can try persuasion, but otherwise may be stuck. Although this is
+      also a case when using <a href = '/bliki/TestDouble.html'>Test Doubles</a> for remote services is worthwhile (which I'll
+      discuss more in the next section).</p>
+
+<div class = 'post-block-footnote footnote-async-ui'>
+<p><span class = 'num'>10: </span>
+      If your asynchronous behavior is triggered from the UI, it's
+      often a good UI choice to have some indicator to show an
+      asynchronous operation is in progress. Having this be part of
+      the UI also helps testing as the hooks required to stop this
+      indicator can be the same hooks as detecting when to progress
+      the test logic.
+  </p>
+</div>
+
+<p>If you have a general failure in something asynchronous, such
+      that it's not responding at all, then you'll always be waiting
+      for timeouts and your test suite will take a long time to
+      fail. To combat this it's a good idea to use a smoke test to
+      check that the asynchronous service is responding at all and
+      stop the test run right away if it isn't.</p>
+
+<aside class = 'sidebar'>
+<p>Gerard Meszaros's book, <a href = '/books/meszaros.html'>xUnit Test Patterns</a>,
+      contains lots of good patterns for constructing tests.</p>
+</aside>
+
+<p>You can also often side-step the asynchrony
+      completely. Gerard Meszaros's <a href = 'http://xunitpatterns.com/Humble%20Object.html'>Humble Object
+      pattern</a> says that whenever you have some logic that's in a
+      hard-to-test environment, you should isolate the logic you need
+      to test from that environment. In this case it means put most of
+      the logic you need to test in a place where you can test it
+      synchronously. The asynchronous behavior should be as minimal
+      (humble) as possible, that way you don't need that much testing
+      of it.</p>
+</section>
+
+<section id = 'RemoteServices'>
+<h2>Remote Services</h2>
+
+<p>Sometimes I'm asked if Thoughtworks does any integration
+      work, which I find somewhat amusing since there's hardly any
+      project we do that doesn't involve a fair bit of integration. By
+      their nature, enterprise applications involve a great deal of
+      combining data from different systems. These systems are
+      maintained by other teams operating to their own schedules,
+      teams that often use a very different software philosophy to our
+      heavily test-driven agile approach.</p>
+
+<p>Testing with such remote systems brings a number of problems,
+      and non-determinism is high on the list. Often remote systems
+      don't have test system we can call, which means hitting a live
+      system. If there is a test system, it may not be stable enough
+      to provide deterministic responses.</p>
+
+<p>In this situation it's vital to ensure determinism, so it's
+      time to reach for a <a href = '/bliki/TestDouble.html'>Test Double</a> - a component that looks like
+      the remote service, but is really just a pretend version that
+      mimics the remote system's behavior. The double needs to be
+      setup so that it provides the right kind of response in interaction
+      with our system, but in a way we control. In this manner we can
+      ensure determinism.</p>
+
+<p>Using a double has a downside, in particular when we are
+      testing across a broad scope. How can we be sure that the double
+      behaves in the same way that remote system does? We can tackle
+      this again using tests, a form of test that I call 
+      <a href = '/bliki/ContractTest.html'>Contract Tests</a>. These run the same interaction with the remote
+      system and the double, and check that the two match. In this
+      case 'match' may not mean coming up with the same result (due to
+      the non-determinisms), but results that share the same essential
+      structure. Integration Contract Tests need to be run
+      frequently, but not part of our system's deployment
+      pipeline. Periodic running based on the rate of the change of
+      the remote system is usually best.</p>
+
+<p>For writing these kinds of test doubles, I'm a big fan of
+      <a href = '/bliki/SelfInitializingFake.html'>Self Initializing Fakes</a> - since these are very simple to manage.</p>
+
+<p>Some people are firmly against using <a href = '/bliki/TestDouble.html'>Test Doubles</a> in
+      functional tests, believing that you must test with real
+      connection in order to ensure end-to-end behavior. While I
+      sympathize with their argument, automated tests are useless if they are
+      non-deterministic. So any advantage you gain by talking to the
+      real system is overwhelmed by the need to stamp out
+      non-determinism<span class = 'foot-ref' data-footnote='footnote-double-pros'>11</span>.</p>
+
+<div class = 'post-block-footnote footnote-double-pros'>
+<p><span class = 'num'>11: </span>
+    There are other advantages to using a test double in these
+    circumstances, even if the remote system is deterministic. Often
+    response time is too slow to use a remote system. If you can only
+    talk to a live system, then your tests can generate significant,
+    and unappreciated, load on that system.
+  </p>
+</div>
+</section>
+
+<section id = 'Time'>
+<h2>Time</h2>
+
+<p>Few things are more non-deterministic than a call to the
+      system clock. Each time you call it, you get a new result, and
+      any tests that depend on it can thus change. Ask for all the
+      todos due in the next hour, and you regularly get a different
+      answer<span class = 'foot-ref' data-footnote='footnote-time-todos'>12</span>.</p>
+
+<div class = 'post-block-footnote footnote-time-todos'>
+<p><span class = 'num'>12: </span>
+    You could reseed your datastore for each test based on the current
+    time. But that's a lot of work, and fraught with potential timing errors.
+  </p>
+</div>
+
+<p>The most important thing here is to ensure that you always
+      wrap the system clock with routines that can be replaced with a
+      seeded value for testing. A clock stub can be set to particular
+      time and frozen at that time, allowing your tests to have
+      complete control over its movements. That way you can synchronize
+      your test data to the values in the seeded clock.<span class = 'foot-ref' data-footnote='footnote-clock-isolation'>13</span><span class = 'foot-ref' data-footnote='footnote-run-late'>14</span></p>
+
+<div class = 'post-block-footnote footnote-clock-isolation'>
+<p><span class = 'num'>13: </span>
+    In this case the clock stub is a common way to break isolation,
+    each test that uses it should ensure it's properly re-initialized.
+  </p>
+</div>
+
+<div class = 'post-block-footnote footnote-run-late'>
+<p><span class = 'num'>14: </span>
+    One of my colleagues likes to force a test run just before and
+    after midnight in order to catch tests that use the current time
+    and assume it's the same day an hour or two later. This is
+    especially good at times like the last day of the month.
+  </p>
+</div>
+
+<div class = 'soundbite'>
+<p>Always wrap the system clock, so it can be easily
+      substituted for testing.</p>
+</div>
+
+<p>One thing to watch with this, is that eventually your test
+      data might start having problems because it's too old, and you
+      get conflicts with other time based factors in your
+      application. In this case you can move the data, and your clock
+      seeds to new values. When you do this, ensure that this is the
+      only thing you do. That way you can be sure that any tests that
+      fail are due to time-movement in the test data. </p>
+
+<p>Another area where time can be a problem is when you rely on
+      other behaviors from the clock. I once saw a system that
+      generated random keys based on clock values. This systems
+      started failing when it was moved to a faster machine that could
+      allocate multiple ids within a single clock tick.<span class = 'foot-ref' data-footnote='footnote-single-clock-tick'>15</span></p>
+
+<div class = 'post-block-footnote footnote-single-clock-tick'>
+<p><span class = 'num'>15: </span>
+    Although, of course, this isn't always a non-determinism bug,
+    but one that's due to a change in environment. Depending on how
+    close the clock ticks are to the id allocation, it could result in
+    non-deterministic behavior.
+  </p>
+</div>
+
+<p>I've heard so many problems due to direct calls to the system
+      clock that I'd argue for finding a way to use code analysis to
+      detect any direct calls to the system clock and failing the
+      build right there. Even a simple regex check might save you a
+      frustrating debugging session after a call at an ungodly hour.</p>
+</section>
+
+<section id = 'ResourceLeaks'>
+<h2>Resource Leaks</h2>
+
+<p>If your application has some kind of resource leak, this will
+      lead to random tests failing, since it's just which test causes
+      the resource leak to go over a limit that gets the failure. This
+      case is awkward because any test can fail intermittently due to
+      this problem. If it isn't a case of one test being
+      non-deterministic then resource leaks are a good candidate to
+      investigate. </p>
+
+<p>By resource leak, I mean any resource that the application
+      has to manage by acquiring and releasing. In non-memory-managed
+      environments, the obvious example is memory. Memory-management
+      did much to remove this problem, but other resources still need
+      to be managed, such as database connections.</p>
+
+<p>Usually the best way to handle these kind of resources is through
+      a <a href = '/bliki/ResourcePool.html'>Resource Pool</a>. If you do this then a good
+      tactic is to configure the pool to a size of 1 and make it throw
+      an exception should it get a request for a resource when it has
+      none left to give. That way the first test to request a resource
+      after the leak will fail - which makes it a lot easier to find
+      the problem test.</p>
+
+<p>This idea of limiting resource pool sizes, is about
+      increasing constraints to make errors more likely to crop up in
+      tests. This is good because we want errors to show in tests so
+      we can fix them before they manifest themselves in
+      production. This principle can be used in other ways too. One
+      story I heard was of a system which generated randomly named
+      temporary files, didn't clean them up properly, and crashed on a
+      collision. This kind of bug is very hard to find, but one way to
+      manifest it is to stub the randomizer for testing so it always
+      returns the same value. That way you can surface the problem
+      more quickly.</p>
+</section>
+
+<hr class = 'bodySep'></hr>
+</div>
+
+<div class = 'appendix'>
+<div class = 'footnote-list' id = 'footnote-list'>
+<h2>Footnotes</h2>
+
+<div class = 'footnote-list-item' id = 'footnote-regression'>
+<p><span class = 'num'>1: </span>
+    Yes, I know many advocates of TDD consider that a primary
+    virtue of testing is the way it drives requirements and design. I
+    agree that this is a big benefit, but I consider the regression
+    suite to be the single biggest benefit that automated tests give
+    us. Even without TDD tests are worth the cost for that.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-broken-test'>
+<p><span class = 'num'>2: </span>
+    Sometimes, of course, a test failure is due to a change in what
+    the code is supposed to do, but the test hasn't been updated to
+    reflect the new behavior. This is essentially a bug in the tests,
+    but is equally easy to fix if it's caught right away.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-useful-nondeterminism'>
+<p><span class = 'num'>3: </span>
+    There is a useful role for non-deterministic tests. Tests seeded
+    from a randomizer can help hunt out edge cases. Performance tests
+    will always come back with different values. But these kinds of
+    tests are quite different from automated regression tests, which
+    are my focus here.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-mingle'>
+<p><span class = 'num'>4: </span>
+    This works well for the Mingle team as they are skillful enough to
+    find and fix non-deterministic tests quickly and disciplined
+    enough to ensure they do it quickly. If your build remains
+    broken for long due to your quarantine tests failing you will lose
+    the value of continuous integration. So for most teams I'd advise
+    keeping the quarantined tests out of the main pipeline.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-functional-unit'>
+<p><span class = 'num'>5: </span>
+    There's no hard-and-fast definitions here, but I'm using the early
+    Extreme Programming terminology of using “unit test” to mean
+    something fine-grained and “functional test” as a test that's more
+    end-to-end and feature related.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-copy-database'>
+<p><span class = 'num'>6: </span>
+     One trick is to create the
+     initial database and copy it using file system commands before
+     opening it for each test run. File system copies are often faster
+     than loading data using the database commands. 
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-transaction-rollback'>
+<p><span class = 'num'>7: </span>
+    Of course this trick only works when you can conduct the test
+    without committing any transactions.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-callback-timeout'>
+<p><span class = 'num'>8: </span>
+    Although you'll still need a timeout in case you never get a reply
+    - and that time out is subject to the same danger when you move to
+    a different environment. Fortunately you can set that timeout to
+    be pretty high, which minimizes the chances of that biting you.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-high-wait-limit'>
+<p><span class = 'num'>9: </span>
+    In that case, however the tests will run very slowly. You may want
+    to consider aborting the whole test suite if you reach the
+    wait limit.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-async-ui'>
+<p><span class = 'num'>10: </span>
+      If your asynchronous behavior is triggered from the UI, it's
+      often a good UI choice to have some indicator to show an
+      asynchronous operation is in progress. Having this be part of
+      the UI also helps testing as the hooks required to stop this
+      indicator can be the same hooks as detecting when to progress
+      the test logic.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-double-pros'>
+<p><span class = 'num'>11: </span>
+    There are other advantages to using a test double in these
+    circumstances, even if the remote system is deterministic. Often
+    response time is too slow to use a remote system. If you can only
+    talk to a live system, then your tests can generate significant,
+    and unappreciated, load on that system.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-time-todos'>
+<p><span class = 'num'>12: </span>
+    You could reseed your datastore for each test based on the current
+    time. But that's a lot of work, and fraught with potential timing errors.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-clock-isolation'>
+<p><span class = 'num'>13: </span>
+    In this case the clock stub is a common way to break isolation,
+    each test that uses it should ensure it's properly re-initialized.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-run-late'>
+<p><span class = 'num'>14: </span>
+    One of my colleagues likes to force a test run just before and
+    after midnight in order to catch tests that use the current time
+    and assume it's the same day an hour or two later. This is
+    especially good at times like the last day of the month.
+  </p>
+</div>
+
+<div class = 'footnote-list-item' id = 'footnote-single-clock-tick'>
+<p><span class = 'num'>15: </span>
+    Although, of course, this isn't always a non-determinism bug,
+    but one that's due to a change in environment. Depending on how
+    close the clock ticks are to the id allocation, it could result in
+    non-deterministic behavior.
+  </p>
+</div>
+</div>
+
+<section id = 'Acknowledgments'>
+<h2>Acknowledgments</h2>
+
+<p>As usual, I need to thank many Thoughtworks colleagues for sharing
+their experiences and thus providing the material to put together this
+article. </p>
+
+<p>Michael Dietz, Danilo Sato, Badrinath Janakiraman, Matt Savage, Krystan Vingrys and Brandon
+Byers read the article and gave me some further feedback.</p>
+
+<p>Ed Sykes reminded me about the approach of using a file-system copy
+of a database file to create initial databases for each test.</p>
+</section>
+</div>
+
+<div class = 'appendix'>
+<details id = 'SignificantRevisions'>
+<summary>Significant Revisions</summary>
+
+<p><i>14 April 2011: </i>First published</p>
+
+<p><i>24 March 2011: </i>draft posted for review within Thoughtworks</p>
+
+<p><i>16 February 2011: </i>started article</p>
+</details>
+</div>
+</main>
+
+<nav id = 'bottom-navmenu'>
+<nav class = 'navmenu'>
+<div class = 'nav-head'>  <div class = 'search'>
+    <!-- SiteSearch Google -->
+    <form method='GET' action="https://www.google.com/search">
+      <input type='hidden' name='ie' value='UTF-8'/>
+      <input type='hidden' name='oe' value='UTF-8'/>
+      <input class = 'field' type='text' 
+             name='q' size='15' maxlength='255' value=""/>
+      <button class = 'button' type='submit' 
+             name='btnG' value=" " title = "Search"/>
+      <input type='hidden' name='domains' value="martinfowler.com"/>
+      <input type='hidden' name='sitesearch' value=""/> 
+      <input
+          type='hidden' name='sitesearch' value="martinfowler.com"/>
+    </form>
+  </div>
+
+<div class = 'closediv'>
+<span class = 'close' title = 'close'></span>
+</div>
+</div>
+
+<div class = 'nav-body'>
+<div class = 'topics'>
+<h2>Topics</h2>
+
+<p><a href = '/architecture'>Architecture</a></p>
+
+<p><a href = 'https://refactoring.com'>Refactoring</a></p>
+
+<p><a href = '/agile.html'>Agile</a></p>
+
+<p><a href = '/delivery.html'>Delivery</a></p>
+
+<p><a href = '/microservices'>Microservices</a></p>
+
+<p><a href = '/data'>Data</a></p>
+
+<p><a href = '/testing'>Testing</a></p>
+
+<p><a href = '/dsl.html'>DSL</a></p>
+</div>
+
+<div class = 'about'>
+<h2>about me</h2>
+
+<p><a href = '/aboutMe.html'>About</a></p>
+
+<p><a href = '/books'>Books</a></p>
+
+<p><a href = '/faq.html'>FAQ</a></p>
+</div>
+
+<div class = 'content'>
+<h2>content</h2>
+
+<p><a href = '/videos.html'>Videos</a></p>
+
+<p><a href = '/tags'>Content Index</a></p>
+
+<p><a href = '/fragments'>Fragments</a></p>
+
+<p><a href = '/boardgames'>Board Games</a></p>
+
+<p><a href = '/photos'>Photography</a></p>
+</div>
+
+<div class = 'tw'>
+<h2>Thoughtworks</h2>
+
+<p><a href = 'https://thoughtworks.com'>Home</a></p>
+
+<p><a href = 'https://thoughtworks.com/insights'>Insights</a></p>
+
+<p><a href = 'https://thoughtworks.com/careers'>Careers</a></p>
+
+<p><a href = 'https://thoughtworks.com/radar'>Radar</a></p>
+
+<p><a href = 'https://www.thoughtworks.com/engineering'>Engineering</a></p>
+</div>
+
+<div class = 'feeds'>
+<h2>follow</h2>
+
+<p><a href = '/feed.atom'>RSS</a></p>
+
+<p><a href = 'https://toot.thoughtworks.com/@mfowler'>Mastodon</a></p>
+
+<p><a href = 'https://www.linkedin.com/in/martin-fowler-com/'>LinkedIn</a></p>
+
+<p><a href = 'https://bsky.app/profile/martinfowler.com'>Bluesky</a></p>
+
+<p><a href = 'https://www.twitter.com/martinfowler'>X</a></p>
+
+<p><a href = 'https://boardgamegeek.com/blog/13064/martins-7th-decade'>BGG</a></p>
+</div>
+</div>
+</nav>
+</nav>
+<footer id='page-footer'>
+<div class='tw-logo'>
+<a href='https://www.thoughtworks.com/engineering'>
+<img src='/thoughtworks_white.png'>
+</a>
+</div>
+<div class='menu-button'>
+<div class='icon-bars navmenu-button'></div>
+</div>
+<div class='copyright'>
+<p>© Martin Fowler | <a href="/aboutMe.html#disclosures">Disclosures</a></p>
+</div>
+</footer>
+
+<script src = '/jquery-1.11.3.min.js' type = 'text/javascript'></script>
+
+<script src = '/mfcom.js' type = 'text/javascript'></script>
+</body>
+</html>

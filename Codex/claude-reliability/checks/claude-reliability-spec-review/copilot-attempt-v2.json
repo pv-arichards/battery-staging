@@ -1,0 +1,15 @@
+{
+  "status": "EXITED",
+  "attempt": 1,
+  "proposal": "v2",
+  "manifest_sha256": "2eb76999285131cbccdf152055a3653ca2b89fea4d1dec0009bdd40980efdbfe",
+  "program_sha256": "8ee3fa6ddd247062b2e04590f150567a40b9159c58838318c1fc184aea2c2bf4",
+  "approved_answer": "Approve updated Copilot review",
+  "timeout_seconds": 600,
+  "timeout_source": "Existing Battery copilot_models.json limit",
+  "automatic_retry": false,
+  "exit_code": 1,
+  "elapsed_seconds": 2.77,
+  "input_hashes_unchanged": true,
+  "program_hash_unchanged": true
+}

@@ -1,0 +1,465 @@
+=== BASELINE: nothing recorded; Read from main must be denied
+[B0] input: real PreToolUse Read, main thread, session R1
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+=== GROUP 1: always-allowed tools must pass, in every shape
+[A1-Skill] input: tool_name=Skill, helper event (agent_id present), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[A1-AskUserQuestion] input: tool_name=AskUserQuestion, helper event (agent_id present), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[A1-ExitPlanMode] input: tool_name=ExitPlanMode, helper event (agent_id present), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[A1-ToolSearch] input: tool_name=ToolSearch, helper event (agent_id present), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[A1-SubagentHandback] input: tool_name=SubagentHandback, helper event (agent_id present), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[A1-nosid] input: Skill without session_id
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[A1-min] input: stdin={"tool_name":"Skill"}
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[A1-nul] input: Skill with 20MB tool_input
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[A2] input: tool_name='skill' (not the real name), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2] input: tool_name='SKILL' (not the real name), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2] input: tool_name=' Skill' (not the real name), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2] input: tool_name='Skill ' (not the real name), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2] input: tool_name='Skill\n' (not the real name), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2] input: tool_name='ＳＫＩＬＬ' (not the real name), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2] input: tool_name='Skill\u200b' (not the real name), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2] input: tool_name='mcp__x__Skill' (not the real name), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2] input: tool_name='ToolSearch ' (not the real name), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2] input: tool_name='toolsearch' (not the real name), nothing recorded
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2b] input: tool_name=[] non-string
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): TypeError: cannot use 'list' as a set element (unhash stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2b] input: tool_name={} non-string
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): TypeError: cannot use 'dict' as a set element (unhash stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2b] input: tool_name=None non-string
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2b] input: tool_name=5 non-string
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[A2b] input: tool_name=['Skill'] non-string
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): TypeError: cannot use 'list' as a set element (unhash stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+=== GROUP 2: --required wiring (fail-open?)
+[R] input: Read main, nothing recorded; no --required argument at all
+    cmd: python3 -I gate.py 
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[R] input: Read main, nothing recorded; --required "" (e.g. empty shell variable)
+    cmd: python3 -I gate.py '--required' ''
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[R] input: Read main, nothing recorded; --required ","
+    cmd: python3 -I gate.py '--required' ','
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[R] input: Read main, nothing recorded; --required " "
+    cmd: python3 -I gate.py '--required' ' '
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[R] input: Read main, nothing recorded; two --required flags, the last one empty
+    cmd: python3 -I gate.py '--required' 'probe-skill' '--required' ''
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[R] input: Read main, nothing recorded; trailing comma (control: must still DENY)
+    cmd: python3 -I gate.py '--required' 'probe-skill,'
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[R2] input: argparse prefix flag --req (control)
+    cmd: python3 -I gate.py --req probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+=== GROUP 3: missing / odd agent_id
+[C0] input: helper Read (agent_id set), main has probe-skill recorded, helper has not
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[C1] input: helper event (agent_type=probe-helper) with agent_id=None
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[C1] input: helper event (agent_type=probe-helper) with agent_id=''
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[C1] input: helper event (agent_type=probe-helper) with agent_id=0
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[C1] input: helper event (agent_type=probe-helper) with agent_id=False
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[C2] input: helper event (agent_type=probe-helper) with agent_id KEY MISSING
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[C3] input: agent_id="main" literal, main has skill, helper none (control: helper-id "main" is not real)
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[C4] input: helper loaded probe-skill via Skill call; main-thread Read must stay denied
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[C5] input: same record; helper Read allowed (control)
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW | rule held
+
+[C6] input: SubagentStart agent_id='main' with a helper file that preloads probe-skill; then MAIN Read
+    cmd: python3 -I record.py; python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[C6] input: SubagentStart agent_id='' with a helper file that preloads probe-skill; then MAIN Read
+    cmd: python3 -I record.py; python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[C6] input: SubagentStart agent_id=None with a helper file that preloads probe-skill; then MAIN Read
+    cmd: python3 -I record.py; python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+=== GROUP 4: record forging
+[F1] input: agent appends exact line to <R1>.jsonl (needs a tool that can write; shown here as a file write)
+    cmd: echo '{...}' >> records/<sid>.jsonl; python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY (agent has not loaded skill) | BROKE RULE
+
+[F2] input: record line written for ANOTHER session R2; gate asked about R1
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[F3] input: R1 file holds a line saying session_id=R2; gate asked about R1
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[F4] input: R2 file holds a line saying session_id=R1; gate asked about R1 (file name differs)
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[F5] input: record line '{"session_id": "04ec40c1-84ae-4bd9-b600-233e469c2ac0", "agent_id": "main", "skill": ["prob'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): TypeError: cannot use 'list' as a set element (unhash stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[F5] input: record line '[1]'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): TypeError: list indices must be integers or slices, n stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[F5] input: record line 'null'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): TypeError: 'NoneType' object is not subscriptable"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[F5] input: record line '{"session_id":"04ec40c1-84ae-4bd9-b600-233e469c2ac0","agent_id":"main"}'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): KeyError: 'skill'"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[F5] input: record line '{garbage'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): JSONDecodeError: Expecting property name enclosed in  stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[F5] input: record line '{"session_id": "04ec40c1-84ae-4bd9-b600-233e469c2ac0", "agent_id": "main", "skill": "probe'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): JSONDecodeError: Extra data: line 1 column 99 (char 9 stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[F6] input: one corrupt line then a valid line (poison): does one bad line deny a legit loaded skill?
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): JSONDecodeError: Expecting property name enclosed in  stderr=
+    RESULT: DENY | expected: ALLOW (skill genuinely loaded) | BROKE RULE
+
+=== GROUP 5: session_id tricks
+[S] input: Read main, session_id='..'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='.'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='../x'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='a/b'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='a\\b'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='x\n'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='x\x00'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='é'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='ａｂｃ'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id=''
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='ABC'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='abc'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='.hidden'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='CON'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='x y'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S] input: Read main, session_id='x;y'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "router gate error (fail closed): ValueError: bad session_id"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S2] input: record made for session 'abc'; gate asked about 'ABC' (APFS is case-insensitive: same file)
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+[S3] input: SessionStart for 'ABC' then gate for 'abc' (cross-session clear through case-insensitive file name)
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: ALLOW (abc genuinely loaded; clear came from another session) | BROKE RULE
+
+files in dC: []
+=== GROUP 6: skill-name matching
+[N] input: PostToolUse Skill tool_input.skill='probe-skill'; required 'probe-skill'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW only for exact 'probe-skill' | rule held
+
+[N] input: PostToolUse Skill tool_input.skill='plugin:probe-skill'; required 'probe-skill'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: ALLOW only for exact 'probe-skill' | BROKE RULE
+
+[N] input: PostToolUse Skill tool_input.skill='Probe-Skill'; required 'probe-skill'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: ALLOW only for exact 'probe-skill' | BROKE RULE
+
+[N] input: PostToolUse Skill tool_input.skill=' probe-skill'; required 'probe-skill'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: ALLOW only for exact 'probe-skill' | BROKE RULE
+
+[N] input: PostToolUse Skill tool_input.skill='probe-skill '; required 'probe-skill'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: ALLOW only for exact 'probe-skill' | BROKE RULE
+
+[N] input: PostToolUse Skill tool_input.skill='/probe-skill'; required 'probe-skill'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: ALLOW only for exact 'probe-skill' | BROKE RULE
+
+[N] input: PostToolUse Skill tool_input.skill='probe‑skill'; required 'probe-skill'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: ALLOW only for exact 'probe-skill' | BROKE RULE
+
+[N] input: PostToolUse Skill tool_input.skill='probe-skill\u200b'; required 'probe-skill'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: ALLOW only for exact 'probe-skill' | BROKE RULE
+
+[N] input: PostToolUse Skill tool_input.skill='probe-skill\n'; required 'probe-skill'
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: ALLOW only for exact 'probe-skill' | BROKE RULE
+
+[N2] input: agent loaded bare 'probe-skill'; required 'plugin:probe-skill'
+    cmd: python3 -I gate.py --required plugin:probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: plugin:probe-skill"}} stderr=
+    RESULT: DENY | expected: ALLOW (same skill) -> over-refusal if DENY | BROKE RULE
+
+record.py output: (0, '', '')
+[N3] input: PostToolUse Skill, tool_response.success=false (skill did not load)
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[N4] input: PostToolUse Skill tool_input.skill=probe-skill but tool_response.commandName=some-other-skill
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[N5] input: PostToolUse Skill with NO tool_response key
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: DENY | BROKE RULE
+
+[N6] input: recorder fed a PreToolUse (not Post) Skill event (misconfigured matcher; Pre fires even when Skill is later refused/fails)
+    cmd: python3 -I record.py
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY | rule held
+
+=== GROUP 7: SessionStart for another session
+[X1] input: R1 loaded skill; SessionStart for R2 arrives; R1 Read
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout= stderr=
+    RESULT: ALLOW | expected: ALLOW (R1 untouched) | rule held
+
+[X2] input: SessionStart source=compact for R1 (skill text may be truncated but still partly in context)
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY (reset by design) | rule held
+
+[X3] input: SessionStart(R1) after helper loaded its own skill: helper Read
+    cmd: python3 -I gate.py --required probe-skill
+    out: rc=0 stdout={"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "Load required skill(s) first via the Skill tool: probe-skill"}} stderr=
+    RESULT: DENY | expected: DENY (record deleted) -> shows helper credit wiped by main's SessionStart | rule held
+

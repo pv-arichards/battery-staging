@@ -1,0 +1,802 @@
+{
+ "runId": "2026-11-18-battery-definition-v3",
+ "kind": "writing",
+ "fix": true,
+ "check": {
+  "required": false,
+  "command": null,
+  "ran": false,
+  "exitCode": null
+ },
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md"
+ ],
+ "trainRunId": "2026-11-18-259109e2",
+ "verdict": "BLOCKED",
+ "rounds": 3,
+ "curve": [
+  25,
+  25,
+  25
+ ],
+ "blockingCurve": [
+  {
+   "round": 1,
+   "high": 2,
+   "medium": 15,
+   "blocking": 17
+  },
+  {
+   "round": 2,
+   "high": 2,
+   "medium": 15,
+   "blocking": 17
+  },
+  {
+   "round": 3,
+   "high": 2,
+   "medium": 15,
+   "blocking": 17
+  }
+ ],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 148
+   },
+   "problem": "Q-27 lists the quote 'Everything else is fail close.' without its stated exception. The source (harvest-battery-repo.txt item 48) adds: 'that skill checking script is the one exception where if the skill cannot be found, you don't block, you just tell me so I can fix it.' The draft drops the exception, and section 6.7 (nothing fails silently, bring it to the client) never mentions it.",
+   "failure": "The draft cuts the exception that makes a missing skill a tell-only case. An agent reading 6.7 and Q-27 would block on a missing skill, or the client answering Q-27 would not know a skill-check exception already exists. Either way the stop-versus-tell rule is distorted without any flag.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-2",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 146
+   },
+   "problem": "Q-27 line 146 gives 'R32/R33: gates only flag to you' with no quote marks and no exact words. The source (harvest-merged.txt line 260) quotes 'Gate only flags', flag to him and never block. The draft also omits 'never block'.",
+   "failure": "A reader cannot tell that the earlier ruling forbade blocking. The conflict with the later 'block live' pick is then understated, and an agent could treat flag-only as a weaker version of fail closed.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-3",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 149
+   },
+   "problem": "The line marks 'Block live (today wins)' as 'ADR 0003 PICKED'. The harvest (harvest-battery-repo.txt item 36) says this is 'an agent's paraphrase of his pick, not his typed words'. The draft does not carry that caveat. The origin of the pick is therefore not verifiable in the files held here.",
+   "failure": "The draft presents an unverified paraphrase as a client pick and a quotable source. That pick is then used to set up a stop-versus-tell conflict. A wrong or unrecorded pick would pass into the definition with no report that the source could not be checked.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-30",
+   "copies": []
+  },
+  {
+   "id": "R1-4",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 13
+   },
+   "problem": "The draft states that the originals for R, HW, DIR, DEC and T2\u2013T5b are not copied, so those keys 'can be checked only against the harvest excerpt'. Most clauses, including 6.7, 7.5 and 7.6, rest on those keys. Per the rules, every quote must exist verbatim in the sources folder. The harvest excerpts are agent-written notes (some 'an agent's paraphrase'), and this limit is not carried into the clauses themselves.",
+   "failure": "A quote that was mis-copied into a harvest file will appear to pass the check, because the file is only checked against itself. A clause then shows 'Source: client's exact words' with no flag that the quote was never checked against an original.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-22",
+   "copies": []
+  },
+  {
+   "id": "R1-5",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 105
+   },
+   "problem": "5.4 puts Squire, Gallant and Druid outside Battery (AGENT SUMMARY: 'remain outside it'). 9.1 states, as the client's words, that they are Battery's sub-harnesses, and 4.4 says enforcement runs through 'Battery and its sub-harnesses'. 9.2 gives a build order in which Squire and Gallant follow Battery. The inside/outside conflict is not named as a Q. Q-20 asks only whether 'fine proceed' approved the summary; Q-32 and Q-33 ask what Gallant and Druid are.",
+   "failure": "An agent reading Section 5 treats the three as out of scope and skips them. An agent reading 4.4 or 9.1 treats them as governed by Battery enforcement. Their behavior differs and nothing in the draft says which applies.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-25",
+   "copies": []
+  },
+  {
+   "id": "R1-6",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 133
+   },
+   "problem": "6.22 quotes the client: 'I don't expect perfection' (U181, U182). 2.4 and Section 12 quote him defining 'perfect' as 'a systematic, predictable, deterministic process from start to finish' (T5b #2). The same word 'perfect' therefore means a process in one place and an unwanted standard of output in another. 2.5 also gives U180 as 'as close as probabilistically possible'. No Q names this.",
+   "failure": "An agent cannot tell whether 'perfect' is wanted or not wanted. It may read 6.22 as permission to accept imperfect output, or read Section 12 as requiring a flawless process.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-7",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 75
+   },
+   "problem": "The heading of Section 4 says 'What is inside Battery'. It lists the train and rails, the skill router, the post-completion review and the React site. Q-14, Q-16, Q-17 and Q-18 ask whether each of these is part of Battery or part of the first version. Section 8 says none of these items is confirmed as part of Battery. The two sections contradict each other, and the Section 8 note does not resolve it.",
+   "failure": "An agent reads the Section 4 heading as settled scope and builds the router and the site. The client's own Q has not been answered and may rule them out.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-42",
+   "copies": []
+  },
+  {
+   "id": "R1-8",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 137
+   },
+   "problem": "7.2 quotes the client: if an approved step cannot be followed, 'immediately stop what youre doing and flag it to me'. 6.7 quotes him: 'I do not want you to block because you can't find a skill ... you bring it to my attention. You can't do that if you block yourself.' 3.8 and 6.11 require that no agent is idle and that next steps run automatically. Q-27 asks about gates and hooks. It does not name the conflict between stopping and not blocking, or between stopping and not being idle.",
+   "failure": "An agent that cannot follow a step cannot tell whether it must halt, keep going while reporting, or take other work.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-9",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 26
+   },
+   "problem": "2.2 quotes U178 as 'Because agents cannot be trusted.' It leaves out the same message's opening: 'This is what must be imbued as the sole piece of battery.' (verified in harvest-user-messages-b.txt line 5). The quote is cut so that 'sole piece' is dropped. 'Sole' conflicts with the many other purposes in Section 2 (2.3, 2.6, 2.7, 2.8, 2.10). The conflict is not named as a Q.",
+   "failure": "The draft states a broad multi-part purpose. The client's own word 'sole' limits Battery to one piece. An agent has no way to tell which governs.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-36",
+   "copies": []
+  },
+  {
+   "id": "R1-10",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 12
+   },
+   "problem": "The 'Copied verbatim in verified-originals.md' list gives U012, DEC Record 764, CJ and T2 #38-#40. 6.7 also cites AGENTS.md rule text from verified-originals.md. 5.4 and 3.3 depend on the T2 #38 text. The list does not include the AGENTS.md rule text.",
+   "failure": "A reader following the key cannot tell that 6.7 is checkable there. The key says the other AG quotes are checkable only against harvest excerpts.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-11",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 11
+   },
+   "problem": "Rule 7 (every quote exists verbatim in the files under sources/) is only partly checkable, and the draft admits it at line 13. Quotes cited to R, HW, DIR, DEC and T2-T5b exist only as excerpts in the harvest files. Those harvest files are agent-built: lines carry tags such as '[PURPOSE; FAILURE-TARGETED; MECHANISM]' and 'Also quoted in RC'. A check that finds the quote in a harvest file would pass even if the harvest had trimmed or altered the client's words.",
+   "failure": "A quote altered or shortened in a harvest excerpt (for example R13, DIR, HW) passes the 'exists in sources/' check. The draft then presents it as the client's exact words, which breaks the 'Quote Jackson exactly' rule, and no test would fail.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-22",
+   "copies": []
+  },
+  {
+   "id": "R1-12",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 26
+   },
+   "problem": "2.2 states 'make Battery reliable, not the agents, because agents cannot be trusted'. It joins DIR 'i aim to not make agents reliable but to make Battery reliable enough' to U178 'Because agents cannot be trusted.' In the source U178 reads 'This is what must be imbued as the sole piece of battery. Because agents cannot be trusted. So therefore the battery harness must be a direct attack on the lies.' (harvest-user-messages-b.txt line 5). The 'because' there explains the attack on lies and the 'sole piece of battery'. The draft's 'because' attaches it to a different claim, and 'sole piece of battery' is dropped.",
+   "failure": "Each quote exists verbatim, so a quote-exists check passes. No check tests whether a restatement keeps a quote's meaning. A reader takes the 'because' as the stated reason for the reliability aim and misses that the client called the attack on lies 'the sole piece of battery'. This also shapes how Q-4 is read.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-36",
+   "copies": []
+  },
+  {
+   "id": "R1-13",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 131
+   },
+   "problem": "The rules say 'no paraphrase inside quote marks', but several citations join separate passages or leave out text, for example the U204 quote with '...' in 6.20, the 4.3 skill-router quotes, and three U204 fragments. Source labels such as 'Skill-router intent', 'Router Q10', 'interview Q1' and 'interview-log Q3' are not in the source-key list at lines 12-14.",
+   "failure": "A grep for each whole quoted string fails on spliced or elided quotes, or the checker has to skip them. Either way nothing verifies that the pieces were in the same message in the same order, so a spliced quote can pass as a single verbatim quote. A reader also cannot tell which file 'Router Q10' or 'interview Q1' refers to.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-14",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 152
+   },
+   "problem": "The rule 'a contradiction between clauses must be named as a Q' has no check, and one case is missed. Section 4 puts the rails, train, router and review (4.2, 4.3, 4.5) under 'What is inside Battery'. Line 152 says whether they belong in Battery is Q-14, Q-16, Q-17 or Q-8. Q-14 asks only whether the rails are a picture or literal parts, and Q-17 asks only about the scope of review. Neither asks whether 4.2 is inside Battery at all.",
+   "failure": "The client confirms section 4 as 'inside Battery' while section 8 says none of these mechanisms is confirmed. The agent builds the train as part of Battery. No Q covers the contradiction, and no check would flag it.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-42",
+   "copies": []
+  },
+  {
+   "id": "R1-15",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 52
+   },
+   "problem": "The rule 'no Q suggests an answer' has no check, and some Qs name the options. For example, Q-7 offers 'you, or the agent's report checked by a reviewer'. Q-9 offers 'forbidden, or simply not covered'. Q-23 says 'what replaces that test'. A Q-wording check that only looks for 'should' or 'recommended' would pass these.",
+   "failure": "A fixer or a later pass keeps Qs that carry an agent-written answer set. The client's reply then picks from agent-made options, which the rules say to avoid.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-43",
+   "copies": []
+  },
+  {
+   "id": "R1-16",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/criteria.txt",
+    "line": 3
+   },
+   "problem": "The criteria file requires marks (mine), PICKED, APPROVED and RELAYED. The rules text and the draft use PICKED and AGENT SUMMARY, and the draft has no APPROVED, RELAYED or (mine) marks. DEC Record 764 ('said to the Claude Desktop session', line 56) looks like relayed words but carries no RELAYED mark. A check built from criteria.txt tests for tags the draft never uses, while the rules text asks for different ones.",
+   "failure": "The check built from criteria.txt either fails every clause on a tag the draft never uses, or ignores the marking rule. A relayed quote such as Record 764 goes out unmarked as the client's own words.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-21",
+   "copies": []
+  },
+  {
+   "id": "R1-17",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 158
+   },
+   "problem": "The text in quote marks, \"Copilot is not a requirement anymore\" (2026-11-17), is not the client's wording. The source harvest-merged.txt line 265 is a note-taker line, \"BR 2026-11-17: Copilot is not required.\" The client's rule text in AGENTS.md reads \"Copilot is not a review requirement or completion/installation gate.\" Criteria line 2 and AGENTS.md \"Work from the record\" both ban paraphrase inside quote marks.",
+   "failure": "The client reads it as his own exact words at Q-29 and confirms or answers on that basis. A grep for the quoted string over sources/ returns no match, so the draft's own check (criteria 7) fails.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-18",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 175
+   },
+   "problem": "9.3 states as fact that Armoury \"is a separate sibling harness that samples Battery\". The cited R67 only says \"your sibling is Armoury who will be doing the same\". R14 says the harness \"will be sampled by a system on my home laptop\" and never names Armoury as the sampler. The harvest at harvest-merged.txt line 307 lists \"whether Armoury is part of Battery\" as an open gap. The draft fills the gap with the agent's reading and raises no Q for it, which breaks criteria 5.",
+   "failure": "The client confirms 9.3 and Armoury becomes recorded as Battery's sampler. An agent later builds or treats Armoury on that basis, though he never said so.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-40",
+   "copies": []
+  },
+  {
+   "id": "R1-19",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 105
+   },
+   "problem": "Section 5 is titled \"What is outside Battery for now\", and 5.4 lists Squire, Gallant and Druid in it. 9.1 says these three are Battery's sub-harnesses, and 4.4 puts enforcement across \"Battery and its sub-harnesses\". The T2 #38 source says they are outside the MVP, not outside Battery. The draft never separates \"outside Battery\" from \"outside the MVP\", and no Q covers the clash. 5.3 (the model chart, outside MVP scope) has the same mismatch. The header claims every conflict is a Q.",
+   "failure": "A reader or agent takes 5.4 to mean the sub-harnesses are not Battery. It then skips them while 4.4 and 9.1 require enforcement to cover them, or builds them early against 9.2. Two readings lead to different behavior, which criteria 4 and 6 forbid.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-25",
+   "copies": []
+  },
+  {
+   "id": "R1-20",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 137
+   },
+   "problem": "7.2 states as a general rule that a workflow is a series of deterministic steps, each fulfilled \"before the next one and before done is declared\". The T5 #26 source (harvest-merged.txt line 120) is about testing skills and testing protocols: \"...testing skills... a series of deterministic steps that must be fulfilled...\". It is quoted without that scope. The draft's \"If an approved step cannot be followed, the agent stops\" also reshapes the Interview Q1 caps text, which says all approved steps must be followed \"WITHOUT EXCEPTION OR IMMEDIATELY STOP\".",
+   "failure": "An agent applies the testing-protocol rule to every workflow, or reads \"cannot be followed\" as an allowed escape, which the source does not say. The restatement adds a scope and a condition, which the draft's own rule (\"How to read this\") forbids.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-29",
+    "R1-39"
+   ]
+  },
+  {
+   "id": "R1-21",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 8
+   },
+   "problem": "The marking scheme does not match the contract in criteria.txt line 3. The criteria require (mine) on every agent-added word or reading, PICKED, APPROVED and RELAYED. The draft uses PICKED, AGENT SUMMARY and AGENTS.md rule text, with no (mine), APPROVED or RELAYED. It also does not say which sources are note-taker lines (harvest \"BR\" or \"UMA\" lines). Items such as 8.3, 8.8 and 3.9 rest on PICKED options or on a note-taker's grouping of the client's words, and are not marked to show it.",
+   "failure": "The client cannot tell which restatements, labels or groupings are agent-written when he confirms section by section, so he may confirm agent wording as his own. The train check against criteria 3 fails.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-16"
+   ]
+  },
+  {
+   "id": "R1-22",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 12
+   },
+   "problem": "The key list names sources that cannot be checked. R, HW, DIR, DEC, T2 to T5b and U (the USER-MESSAGES original files) are \"not copied here\", so only the harvest excerpt can be checked, and that excerpt is a note-taker's summary. Line 3 says v3 \"holds only the client's own words\", yet most quotes can be verified only against second-hand excerpts. Line 14 lists verbatim copies for only 4 sources.",
+   "failure": "A reviewer or the client cannot confirm that a quote is verbatim. A harvest typo or ellipsis (as at line 158 and at T5 #26's \"...\") passes into the definition unnoticed. Line 3's claim of \"only the client's own words\" is stronger than the evidence.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-4",
+    "R1-11"
+   ]
+  },
+  {
+   "id": "R1-23",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 3
+   },
+   "problem": "Line 3 states \"41 distinct findings\" from run 2026-11-18-259109e2 as fact. I did not open review.json to confirm the count, only that the run id appears in it. Line 218 also promises the questions \"will be asked one at a time ... no answer suggested inside the question\", a future promise that no check in the work backs.",
+   "failure": "The status header carries an unchecked number and an unbacked promise into a document the client is asked to confirm. Both break the rule \"Every number carries its source\".",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-45",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 215
+   },
+   "problem": "The draft's own 12 \"Terms\" section defines almost nothing and defers 19 terms (harness, coordinator, helper, qualified, reliable and so on) to Q-37. The terms are used as load-bearing words in earlier clauses (2.1 \"harness\", 3.6 \"qualified\", 3.7 \"coordinating agent\", 8.8 \"coordinator structure\"). The request asks for language that is \"definitively clear and unable to be misconstrued\".",
+   "failure": "A reader takes \"harness\" or \"coordinator\" in a different sense from the client's, so two readings of a clause (criteria 4) lead to different agent behavior until Q-37 is answered.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-32",
+   "copies": []
+  },
+  {
+   "id": "R1-25",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 105
+   },
+   "problem": "Clause 5.4 puts Squire, Gallant and Druid outside Battery (citing an agent summary), while 9.1 states they are Battery's sub-harnesses and 4.4 says enforcement runs through 'Battery and its sub-harnesses'. Section 5 is headed 'What is outside Battery for now'; section 9 says they are Battery's own. The contradiction is not named as a Q. Q-20 asks only what 'fine proceed' approved, and Q-32 asks only what they are.",
+   "failure": "An agent reading section 5 treats the three as out of scope and builds nothing for them. An agent reading 9.1 or 4.4 builds them as part of Battery. The two readings lead to different behavior, and the request asked for language that cannot be misconstrued.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-5",
+    "R1-19",
+    "R1-41"
+   ]
+  },
+  {
+   "id": "R1-26",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 75
+   },
+   "problem": "Section 4 is headed 'What is inside Battery' and states items 4.2, 4.3, 4.5 and 4.11 as inside. Q-14, Q-16, Q-17 and Q-18 ask whether they are in Battery or in the first version. Section 8 says the same mechanisms are 'none yet confirmed as part of Battery'. The heading therefore asserts what the Qs leave open, and the draft does not name that as a conflict.",
+   "failure": "A reader of section 4 alone takes the skill router and the React site as confirmed Battery parts and builds them. Section 8 and the Qs say they are unconfirmed.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-42",
+   "copies": []
+  },
+  {
+   "id": "R1-27",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 26
+   },
+   "problem": "2.2 joins DIR and U178 into one causal sentence ('...not the agents, because agents cannot be trusted'). U178's full text is 'This is what must be imbued as the sole piece of battery. Because agents cannot be trusted. So therefore the battery harness must be a direct attack on the lies.' The draft drops 'sole piece of battery'. That phrase conflicts with the many other purposes in 2.3 to 2.12, and the conflict is not named. Q-4 covers only honest versus reliable.",
+   "failure": "An agent reading 2.2 does not learn that the client called this attack on lying 'the sole piece' of Battery. Purposes 2.6 to 2.12 can then be given equal weight, which may be contrary to what he said.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-36",
+   "copies": []
+  },
+  {
+   "id": "R1-28",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 53
+   },
+   "problem": "3.2 states 'Claude executes; Codex supervises and reviews' as a role rule. Its sources conflict on who coordinates. DEC 764 says 'Codex is the coordinator'. U119 (in 3.5) says 'You are the coordinator, yes', and 3.7 gives the coordinating agent's duties. The CJ source says Codex designs a system in which it is Claude's supervisor. Q-8 asks who the coordinator is but does not name the DEC 764 versus U119 contradiction. The two quotes also appear in different clauses.",
+   "failure": "3.5 and 3.7 can be read as making Claude the coordinator, and 3.2 as making Codex the coordinator. The two readings give different behavior on who plans, delegates and approves.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-29",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 137
+   },
+   "problem": "7.2 and 6.2 restate the 2026-11-05 interview-log Q1 answer as a rule for all Battery workflows. That answer was the client's success criterion for the review train (the harvest labels it 'Train success'). The restatement drops that scope, and it also drops 'OTHERWISE I WILL REJECT YOU'. Widening the scope adds a condition not in the source, and no Q covers it.",
+   "failure": "An agent applies 'all steps without exception or stop and flag' to every workflow, when the client's words were given for the review train. The client may not have meant that wider scope.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-20",
+   "copies": []
+  },
+  {
+   "id": "R1-30",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 146
+   },
+   "problem": "Q-27 presents 'your rulings over time' but includes an AG reading ('fail closed on everything, meaning bring it to you') that is an agent's interpretation. The harvest also states that the ADR 0003 'Block live (today wins)' line is 'an agent's paraphrase of his pick, not his typed words'. The R32/R33 line is likewise a summary. The question labels none of these as AGENT SUMMARY.",
+   "failure": "The client sees agent paraphrase presented as his own rulings, which breaks the PICKED / AGENT SUMMARY marking rule, and he may confirm the wrong history.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-3"
+   ]
+  },
+  {
+   "id": "R1-31",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 101
+   },
+   "problem": "Clauses 4.1, 5.1 and 10.2 have no Source line quoting the client's exact words. They only point to other clauses or files. The rule requires every clause to carry a Source line.",
+   "failure": "A checker cannot confirm those clauses against his words. 10.2 leans on a copy of an agent summary rather than anything he said.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-32",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 215
+   },
+   "problem": "The request asks for language that is 'definitively clear and unable to be misconstrued'. Many clauses use undefined terms: 'reliable', 'work', 'small chunks', 'frictionless', 'adversarial', 'enforced', 'tight but comprehensive', 'excellence'. Q-37 only asks which terms he wants defined and lists them. Q-3 and Q-36 cover just two of them. The clauses stay as written and could be read in more than one way.",
+   "failure": "Agents apply a term such as 'small chunks' or 'tight' differently, which gives the divergent behavior the request wanted ruled out. The draft is also not the deeper, more granular text the request asked for.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-24"
+   ]
+  },
+  {
+   "id": "R1-33",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 102
+   },
+   "problem": "Clause 5.2 quotes the client as saying: \"pause using github for tracking. keep it in house for now.\" Those two sentences do not appear in any file under sources/. I grepped all six files for \"github for tracking\", \"keep it in\", \"in house\" and \"pause using\" and got no match. The only matching client line is the third sentence, \"we will not be pushing anything up until Battery passes MVP for which DoDs have yet to be confirmed or recorded\" (harvest-battery-repo.txt line 151). The \"pause\" and \"in house\" wording is therefore an agent paraphrase of the 2026-11-11 directions file, placed inside quote marks and attributed to the client.",
+   "failure": "The client is shown a sentence as his own words that he may not have written. The restatement \"GitHub tracking is paused and kept in-house\" then rests on an unchecked quote, and it breaks the rule that every cited quote exists verbatim in sources/ with no paraphrase inside quote marks.",
+   "status": "refuted",
+   "evidence": "The quoted words are verbatim client words, not an agent paraphrase. /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/agents/2026-11-11-client-directions.md:23 contains: \"pause using github for tracking. keep it in house for now. we will not be pushing anything up until Battery passes MVP for which DoDs have yet to be confirmed or recorded.\" This matches the draft's quote at /Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md:102 character for character. The draft's source key at line 12 defines \"DIR = 2026-11-11 client directions\", which is this file. One part of the finding is true: a grep of the work folder finds no copy of these sentences under sources/, only in the draft and review.json. This is a missing local copy of the source, not a misattributed quote. I did not check whether line 23 is the client's own typed message or a note-taker's record of it, so that part is unconfirmed. Remedy: add the directions file to sources/. Severity is low.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-34",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 199
+   },
+   "problem": "Section 11 quotes U026 as \"agents are automatically drifting back into the defaults of doubling down in their own confusion and overconfidence.\" The harvest itself flags this as altered. harvest-user-messages-a.txt line 107 says the client's exact words are \"Because that automatically tells me that agents are drifting back into the defaults...\", with no second \"automatically\". The draft copied the harvest's altered wording rather than the client's exact words.",
+   "failure": "A non-verbatim quote is presented as the client's exact words. This breaks the rule against paraphrase inside quote marks. The word \"automatically\" now attaches to \"drifting\", which changes what is being described.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-35",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 73
+   },
+   "problem": "Clause 3.10 reads: \"An agent that keeps repeating the same errors is stopped, and the client or the code reviewer gives it the solution.\" The source is T5 #5, where the client is talking to the assistant: \"of course the agent needs to be stopped, and if it is continuing to repeat the same errors, then at that point it is up to either you or the code reviewer to take the wheel...\" (harvest-origin-threads.txt line 95). In that sentence \"you\" is the assistant being addressed, not the client. The draft turns \"you\" into \"the client\". It also moves the stop from \"the agent needs to be stopped\" (unconditional) to \"keeps repeating the errors\" (conditional).",
+   "failure": "The draft assigns the client a duty he did not claim, to supply solutions to agents. It also changes when an agent is stopped. An agent reading it would behave differently: it would wait for the client to fix repeat errors instead of the reviewer or coordinating agent taking over. The clause also adds an unsourced condition, so a Q is needed instead.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-36",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 26
+   },
+   "problem": "Clause 2.2 joins two separate statements with a \"because\" the client did not write. It also drops a limit. DIR says \"make Battery reliable enough\", and the draft says \"make Battery reliable\", which loses \"enough\". U178 reads \"This is what must be imbued as the sole piece of battery. Because agents cannot be trusted. So therefore the battery harness must be a direct attack on the lies.\" That is about lies and honesty, not about the reliable-versus-agents aim.",
+   "failure": "Two quotes become one causal claim the client never made. Dropping \"enough\" turns a stated limit into an unlimited \"make Battery reliable\" requirement. This feeds the honesty-versus-reliability conflict in 2.5, which is meant to stay unresolved.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-9",
+    "R1-12",
+    "R1-27"
+   ]
+  },
+  {
+   "id": "R1-37",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 56
+   },
+   "problem": "Clause 3.2 says DEC Record 764 was \"said to the Claude Desktop session\". verified-originals.md gives no addressee. It shows only: \"Yes, you may read. That's Codex, where it should live. Codex is the coordinator, so you are to follow what it is stating.\" The surrounding question is not shown. The draft then uses \"Codex is the coordinator\" as a general role statement and names the Q-8 question around it, but the quote's own \"That's Codex, where it should live\" is left out, so the scope of \"coordinator\" is unknown. The draft also puts \"Claude executes\" (U012, CJ) next to \"main agent ... does not do bulk work\" (3.7, AGENTS.md), and these conflict. That conflict is only partly named in Q-8 and Q-12.",
+   "failure": "An unsourced fact (the Claude Desktop addressee) is added to a client quote. An agent reading 3.2 may take Codex as the coordinator for all Battery work. It may also take Claude as an executor that does bulk work while 3.7 says the main agent must not. The two readings lead to different behavior.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-38",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 85
+   },
+   "problem": "Clause 4.3 says \"Use counts only with proof of actual use.\" The source is Router Q10: \"it only counts in any situation if the agent shows proof of actual usage.\" \"Use counts\" can be read as a tally of how often something is used, as a count of uses, or as use being counted as having happened. The source does not say what \"it\" is that counts. The draft names it as skill use without saying so.",
+   "failure": "One reading is that skills are tallied only when logged. The other is that a skill call does not satisfy the router unless the agent shows it actually followed the skill. These lead to different enforcement behavior, so the wording can be read two ways.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-39",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 137
+   },
+   "problem": "Clause 7.2 presents \"each step is fulfilled before the next one and before done is declared\" as a general property of every workflow. The source T5 #26 is narrower: \"incorporate the testing skills on this system to enhance the protocols which you should know means a series of deterministic steps that must be fulfilled before an agent moves on to the next and before done is declared\". There the client was explaining what \"protocols\" means when testing skills are added. The draft broadens that to all workflows and joins it to a U026 quote.",
+   "failure": "The restatement extends a definition given for testing protocols to every Battery workflow, and does not ask whether that was meant. That adds a condition not in the source, where a Q was needed.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-20",
+   "copies": []
+  },
+  {
+   "id": "R1-40",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 175
+   },
+   "problem": "Clause 9.3 states that Armoury \"is a separate sibling harness that samples Battery.\" R67 says only \"your sibling is Armoury who will be doing the same.\" R14 says Battery \"will be sampled by a system on my home laptop\", and it does not name Armoury as that system. The harvest calls the home-laptop sampling \"a separate point\" (harvest-merged.txt line 298). The draft also never raises the harvest's conflict between \"all work on this laptop\" (R89), \"Yes, this Mac only\" (R14) and \"home laptop\". There is no Q for it.",
+   "failure": "The draft fills a gap by equating Armoury with the sampling system. An agent would treat Armoury as the sampler and could treat Battery as Mac-only or as spanning two laptops, with no question put to the client. This breaks the rule that no gap is filled in.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-18"
+   ]
+  },
+  {
+   "id": "R1-41",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 105
+   },
+   "problem": "Clause 5.4, under the heading \"What is outside Battery for now\", says Squire, Gallant and Druid are outside Battery. Clause 9.1 says they are \"Battery's sub-harnesses\", and 9.2 sets a build order of Battery, Squire, Gallant. Both sets of statements are given as clauses. 5.4's source is an AGENT SUMMARY, and it is about the MVP (\"remain outside it\"), not about Battery. Q-20 asks only whether \"fine proceed\" approved the summary. No Q names the contradiction between \"outside\" and \"sub-harness of\".",
+   "failure": "A reader gets \"outside Battery\" and \"inside Battery as sub-harnesses\" for the same three items. The two readings send agents to build or skip Squire and Gallant. The contradiction is not named as a Q.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-25",
+   "copies": []
+  },
+  {
+   "id": "R1-42",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 100
+   },
+   "problem": "The headings \"4. What is inside Battery\" and \"5. What is outside Battery for now\" are agent classifications. No client quote says any item is inside or outside Battery. Items 4.4 to 4.10 are placed \"inside\" with no Q about membership. Section 8 then says the same mechanisms (4.2, 4.3, 4.5, 3.2) are \"none yet confirmed as part of Battery\". Section 5 also puts \"paused GitHub\" (5.2) and \"outside MVP scope\" (5.3) under \"outside Battery\". Those are scope-of-MVP and pause limits, not exclusion from Battery.",
+   "failure": "The section titles state membership as a settled fact, and section 8 disclaims it for some of the same items. An agent would read 4.x as confirmed Battery scope. It would read 5.2 and 5.3 as exclusion from Battery rather than a pause or a delay.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-7",
+    "R1-14",
+    "R1-26"
+   ]
+  },
+  {
+   "id": "R1-43",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 62
+   },
+   "problem": "Q-9 asks \"Does Battery's first version govern Claude and Codex only?\" and \"Are other AI tools forbidden, or simply not covered?\" That suggests candidate answers. The \"Claude and Codex only\" option comes from the client's 2026-11-11 line \"narrow the scope to just codex and claude who will use this 'help'\" (harvest-battery-repo.txt item 20), which Clause 3.3 does not cite. Q-7 (\"you, or the agent's report checked by a reviewer?\") and Q-1, Q-12, Q-14 and Q-18 also offer closed option lists with agent-written options.",
+   "failure": "The rules say no Q suggests an answer. A suggested answer taken from an uncited quote steers the client, and the relevant client line is missing from the clause it answers.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-15"
+   ]
+  },
+  {
+   "id": "R1-44",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 38
+   },
+   "problem": "Clause 2.7 states \"Battery is the standard that every agent works from, taking any problem or prompt from receipt to completion.\" The source (T5 #88) is a question from the client: \"how do I implement it so that it is the standard that all agents work from...\", where \"it\" is not named. The draft names \"Battery\" as \"it\". The restatement also pairs it with T5 #84, which is about agents' failure. The same weakness affects 2.6, where \"that standard\" (T5 #91) is read as Battery, and 4.7, where the T1 #5 source ends in a question mark.",
+   "failure": "Question text is turned into a definite requirement, and an unnamed referent is filled in by the agent. This adds a meaning the source does not state.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-45",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/claude-juror-battery-definition/battery-definition-draft.md",
+    "line": 3
+   },
+   "problem": "The status paragraph says v3 follows \"review-train run 2026-11-18-259109e2, which recorded 41 distinct findings\". Nothing in sources/ and nothing in what I opened supports that run ID or the count. In the same paragraph, \"The root finding was that agent wording had been written in as rules\" has no source either. Clause 2.3 also adds the word \"mainly\" (\"gets its reliability mainly from strategy...\"), which is not in the DIR quote.",
+   "failure": "Unsourced claims sit in a client-facing document. \"Mainly\" adds a limit the client did not state, so the clause can be read as ranking planning above other sources of reliability.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-23"
+   ]
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "agent cap reached: maxAgents 40, 40 helper calls made; 47 calls not made, first ones: refute:R1-45:1, join:r1, root:c1-5, root:c1-6, root:c1-1, root:c1-2, root:c1-4, root:c1-8, root:c1-9, root:c1-10, root:c1-11, root:c1-3, root:c1-7, refute:R1-6:1, join:r2, root:c2-5, root:c2-6, root:c2-1, root:c2-2, root:c2-4. Narrow the scope, or ask Jackson for a bigger cap with its cost.",
+ "failures": [],
+ "agentsUsed": 40,
+ "helpersOnFailedFixes": 0
+}

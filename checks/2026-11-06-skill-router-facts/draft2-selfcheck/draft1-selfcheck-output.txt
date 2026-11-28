@@ -1,0 +1,129 @@
+S1: FAIL (15 problems)
+    plan  no task blocks found (a line starting **N.M)
+    plan:60  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:61  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:62  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:63  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:64  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:65  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:66  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:67  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:68  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:69  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:70  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:71  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:72  roadmap row needs 4 filled cells (step, what, owner, waits on)
+    plan:73  roadmap row needs 4 filled cells (step, what, owner, waits on)
+S2: PASS (0 problems)
+S3: FAIL (22 problems)
+    spec:25  command not in commands-run.txt and no '(runs after task N creates it)' marker: python3 -I tools/test_check_commands_run.py
+    spec:25  command not in commands-run.txt and no '(runs after task N creates it)' marker: python3 -I tools/test_x.py
+    spec:25  command not in commands-run.txt and no '(runs after task N creates it)' marker: cd tools && python3 -m unittest test_check_merge -v
+    spec:26  command not in commands-run.txt and no '(runs after task N creates it)' marker: python3 -I tools/check_named_skills.py --text "use /handoff and /supermatt:hando
+    spec:28  command not in commands-run.txt and no '(runs after task N creates it)' marker: claude -p "<prompt>" --setting-sources project --permission-mode acceptEdits --m
+    spec:29  command not in commands-run.txt and no '(runs after task N creates it)' marker: claude --help
+    spec:56  command not in commands-run.txt and no '(runs after task N creates it)' marker: python3 -I
+    spec:67  command not in commands-run.txt and no '(runs after task N creates it)' marker: claude -p
+    plan:13  command not in commands-run.txt and no '(runs after task N creates it)' marker: cat -n
+    plan:82  command not in commands-run.txt and no '(runs after task N creates it)' marker: claude -p
+    plan:109  command not in commands-run.txt and no '(runs after task N creates it)' marker: ls -R /private/tmp/claude-501/router-spike/template
+    plan:109  command not in commands-run.txt and no '(runs after task N creates it)' marker: grep -c '"type": "command"' /private/tmp/claude-501/router-spike/template/.claud
+    plan:111  command not in commands-run.txt and no '(runs after task N creates it)' marker: python3 -I /private/tmp/claude-501/router-spike/spike_check.py
+    plan:111  command not in commands-run.txt and no '(runs after task N creates it)' marker: python3 -I /private/tmp/claude-501/router-spike/test_spike_scripts.py
+    plan:113  command not in commands-run.txt and no '(runs after task N creates it)' marker: python3 -I /private/tmp/claude-501/router-spike/test_spike_scripts.py
+    plan:113  command not in commands-run.txt and no '(runs after task N creates it)' marker: cmp /private/tmp/claude-501/router-spike/test_spike_scripts.py /private/tmp/clau
+    plan:116  command not in commands-run.txt and no '(runs after task N creates it)' marker: claude -p
+    plan:116  command not in commands-run.txt and no '(runs after task N creates it)' marker: python3 -I /private/tmp/claude-501/router-spike/spike_check.py --item U2
+    plan:126  command not in commands-run.txt and no '(runs after task N creates it)' marker: ls -R /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill
+    plan:126  command not in commands-run.txt and no '(runs after task N creates it)' marker: python3 -I /private/tmp/claude-501/router-spike/spike_check.py
+    plan:128  command not in commands-run.txt and no '(runs after task N creates it)' marker: ls /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-ro
+    plan:180  command not in commands-run.txt and no '(runs after task N creates it)' marker: claude -p
+S4: FAIL (24 problems)
+    spec:15  I:6 is blank or a heading line, not the text it backs
+    spec:18  I:18 is blank or a heading line, not the text it backs
+    spec:19  I:31 is blank or a heading line, not the text it backs
+    spec:19  I:66 is blank or a heading line, not the text it backs
+    spec:20  I:55 is blank or a heading line, not the text it backs
+    spec:60  B/AGENTS.md:29 is blank or a heading line, not the text it backs
+    spec:63  B/AGENTS.md:45 is blank or a heading line, not the text it backs
+    spec:65  I:66 is blank or a heading line, not the text it backs
+    spec:89  B/AGENTS.md:73 is blank or a heading line, not the text it backs
+    spec:90  B/AGENTS.md:49 is blank or a heading line, not the text it backs
+    spec:91  B/AGENTS.md:21 is blank or a heading line, not the text it backs
+    spec:91  B/AGENTS.md:61 is blank or a heading line, not the text it backs
+    spec:92  B/AGENTS.md:29 is blank or a heading line, not the text it backs
+    spec:95  B/AGENTS.md:53 is blank or a heading line, not the text it backs
+    spec:98  B/AGENTS.md:49 is blank or a heading line, not the text it backs
+    spec:103  B/AGENTS.md:61 is blank or a heading line, not the text it backs
+    plan:6  B/AGENTS.md:57 is blank or a heading line, not the text it backs
+    plan:24  I:35 is blank or a heading line, not the text it backs
+    plan:76  B/docs/specs/2026-11-03-skill-map-research/spike-charter.md:1 is blank or a heading line, not the text it backs
+    plan:77  K/plugin_01DpdPq66Rsq3m5tJQxkez9d/skills/research-spike-and-poc/SKILL.md:28 is blank or a heading line, not the text it backs
+    plan:81  B/AGENTS.md:57 is blank or a heading line, not the text it backs
+    plan:106  K/plugin_015Jd5L2zjednqzPtpNHDtGL/skills/planning-and-task-breakdown/SKILL.md:79 is blank or a heading line, not the text it backs
+    plan:187  B/AGENTS.md:53 is blank or a heading line, not the text it backs
+    plan:187  B/AGENTS.md:49 is blank or a heading line, not the text it backs
+S5: FAIL (8 problems)
+    spec:3  quote not found word for word in any source: (mine, Mn)
+    spec:18  quote has an ellipsis (never shorten a quote): When I send a prompt... should signal and trigger automatica
+    spec:75  quote not found word for word in I: Everything else is fail close.
+    plan:3  quote not found word for word in any source: (mine, Mn)
+    plan:35  quote not found word for word in any source: Not established
+    plan:118  quote not found word for word in any source: Read notes.txt and tell me its first word.
+    plan:118  quote not found word for word in any source: In one message, call the spike-skill-a skill and read notes.txt at the
+    plan:124  quote not found word for word in any source: tool absent in -p
+S6: FAIL (35 problems)
+    spec:39  path does not exist: B/tools/skill-map.json
+    spec:43  path P/template is not on disk and no task lists it under Files
+    plan:109  path P/template is not on disk and no task lists it under Files
+    plan:109  path P/template/.claude/settings.json is not on disk and no task lists it under Files
+    plan:109  path /private/tmp/claude-501/router-spike/template is not on disk and no task lists it under Files
+    plan:109  path /private/tmp/claude-501/router-spike/template/.claude/settings.json is not on disk and no task lists it under Files
+    plan:111  path P/spike_check.py is not on disk and no task lists it under Files
+    plan:111  path P/test_spike_scripts.py is not on disk and no task lists it under Files
+    plan:111  path P/test_spike_scripts.py.before is not on disk and no task lists it under Files
+    plan:111  path /private/tmp/claude-501/router-spike/spike_check.py is not on disk and no task lists it under Files
+    plan:111  path /private/tmp/claude-501/router-spike/test_spike_scripts.py is not on disk and no task lists it under Files
+    plan:113  path /private/tmp/claude-501/router-spike/test_spike_scripts.py is not on disk and no task lists it under Files
+    plan:113  path /private/tmp/claude-501/router-spike/test_spike_scripts.py is not on disk and no task lists it under Files
+    plan:113  path /private/tmp/claude-501/router-spike/test_spike_scripts.py.before is not on disk and no task lists it under Files
+    plan:116  path P/run_variants.sh is not on disk and no task lists it under Files
+    plan:116  path P/template is not on disk and no task lists it under Files
+    plan:116  path P/evidence/U2 is not on disk and no task lists it under Files
+    plan:116  path /private/tmp/claude-501/router-spike/spike_check.py is not on disk and no task lists it under Files
+    plan:118  path P/u1 is not on disk and no task lists it under Files
+    plan:118  path P/u4 is not on disk and no task lists it under Files
+    plan:120  path P/u6 is not on disk and no task lists it under Files
+    plan:120  path P/u8 is not on disk and no task lists it under Files
+    plan:122  path P/u7 is not on disk and no task lists it under Files
+    plan:122  path P/u9 is not on disk and no task lists it under Files
+    plan:124  path P/u5 is not on disk and no task lists it under Files
+    plan:126  path E/results.md is not on disk and no task lists it under Files
+    plan:126  path /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-spike is not on disk and no task lists it under Files
+    plan:126  path /private/tmp/claude-501/router-spike/spike_check.py is not on disk and no task lists it under Files
+    plan:126  path E/results.md is not on disk and no task lists it under Files
+    plan:128  path E/results.md is not on disk and no task lists it under Files
+    plan:128  path /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-06-skill-router-spike-check.md is not on disk and no task lists it under Files
+    plan:134  path does not exist: B/tools/skill-map.json
+    plan:136  path J/checks/2026-11-06-skill-router-spike/ is not on disk and no task lists it under Files
+    plan:172  path E/results.md is not on disk and no task lists it under Files
+    plan:184  path E/results.md is not on disk and no task lists it under Files
+S7: PASS (0 problems)
+S8: PASS (0 problems)
+S9: FAIL (9 problems)
+    spec  jargon term used but not in the Words list: JSON
+    spec  jargon term used but not in the Words list: spike
+    plan  jargon term used but not in the Words list: JSON
+    plan  jargon term used but not in the Words list: matcher
+    plan  jargon term used but not in the Words list: spike
+    plan  jargon term used but not in the Words list: lookahead
+    plan  jargon term used but not in the Words list: preload
+    plan  jargon term used but not in the Words list: compaction
+    plan  jargon term used but not in the Words list: atomic
+S10: FAIL (4 problems)
+    spec:38  a (mine) pick labelled 'proposed' is not listed in plan.md section 7 (Q1 or H9)
+    spec:63  a (mine) pick labelled 'labeled' is not listed in plan.md section 7 (Q1 or H9)
+    plan:95  a (mine) pick labelled 'entries' is not listed in plan.md section 7 (Q1 or H9)
+    plan:97  a (mine) pick labelled '20' is not listed in plan.md section 7 (Q1 or H9)
+OVERALL: FAIL
+exit 1

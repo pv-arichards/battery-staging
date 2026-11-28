@@ -1,0 +1,57 @@
+total 24
+drwxr-xr-x  56 andre.richardson  staff  1792 Nov  2 06:18 .
+drwxr-xr-x  63 andre.richardson  staff  2016 Nov  2 08:51 ..
+-rw-r--r--   1 andre.richardson  staff  8196 Jun 21 07:42 .DS_Store
+drwxr-xr-x@ 81 andre.richardson  staff  2592 Nov  1 22:03 .trash
+lrwxr-xr-x   1 andre.richardson  staff    47 Jun 21 07:42 agent-harness-construction -> ../../.agents/skills/agent-harness-construction
+lrwxr-xr-x   1 andre.richardson  staff    85 Jun 21 07:42 broker -> /Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/wlu/rubrix/broker
+lrwxr-xr-x@  1 andre.richardson  staff    31 Oct 22 13:53 browser-qa -> ../../.agents/skills/browser-qa
+lrwxr-xr-x   1 andre.richardson  staff    28 Jun 21 07:42 caveman -> ../../.agents/skills/caveman
+lrwxr-xr-x   1 andre.richardson  staff    37 Jun 21 07:42 caveman-compress -> ../../.agents/skills/caveman-compress
+lrwxr-xr-x@  1 andre.richardson  staff    44 Oct 30 02:19 checking-hindsight-bias -> ../../.agents/skills/checking-hindsight-bias
+lrwxr-xr-x   1 andre.richardson  staff    39 Jun 21 07:42 claude-md-improver -> ../../.agents/skills/claude-md-improver
+drwxr-xr-x   3 andre.richardson  staff    96 Jun 21 07:42 codebase-to-course
+drwxr-xr-x@  4 andre.richardson  staff   128 Jul 15 13:40 coding-standard-review
+drwxr-xr-x   3 andre.richardson  staff    96 Jun 21 07:42 commit-message-generator
+lrwxr-xr-x@  1 andre.richardson  staff    37 Oct 30 02:19 context-switcher -> ../../.agents/skills/context-switcher
+lrwxr-xr-x@  1 andre.richardson  staff    36 Oct 30 02:19 decision-matrix -> ../../.agents/skills/decision-matrix
+lrwxr-xr-x   1 andre.richardson  staff    96 Jun 21 07:42 eval-audit -> /Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/wlu/rubrix/skills/eval-audit
+lrwxr-xr-x   1 andre.richardson  staff   101 Jun 21 07:42 eval-driven-dev -> /Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/wlu/rubrix/skills/eval-driven-dev
+lrwxr-xr-x@  1 andre.richardson  staff    45 Oct 30 02:19 exploring-thought-graphs -> ../../.agents/skills/exploring-thought-graphs
+lrwxr-xr-x   1 andre.richardson  staff    36 Jun 21 07:42 finance-manager -> ../../.agents/skills/finance-manager
+lrwxr-xr-x   1 andre.richardson  staff    32 Jun 21 07:42 find-skills -> ../../.agents/skills/find-skills
+drwxr-xr-x@  4 andre.richardson  staff   128 Jul 15 04:59 grill-me
+drwxr-xr-x@  4 andre.richardson  staff   128 Oct 22 03:44 grilling
+drwxr-xr-x@  4 andre.richardson  staff   128 Nov  2 01:55 handoff
+lrwxr-xr-x   1 andre.richardson  staff    38 Jun 21 07:42 jest-rtl-composer -> ../../.agents/skills/jest-rtl-composer
+lrwxr-xr-x   1 andre.richardson  staff   105 Nov  2 01:29 jx-handoff -> /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.claude/skills/jx-handoff
+lrwxr-xr-x   1 andre.richardson  staff    40 Jun 21 07:42 karpathy-guidelines -> ../../.agents/skills/karpathy-guidelines
+lrwxr-xr-x   1 andre.richardson  staff   103 Jun 21 07:42 llm-obs-trace-rca -> /Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/wlu/rubrix/skills/llm-obs-trace-rca
+lrwxr-xr-x   1 andre.richardson  staff    99 Jun 21 07:42 phoenix-evals -> /Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/wlu/rubrix/skills/phoenix-evals
+lrwxr-xr-x   1 andre.richardson  staff    35 Jun 21 07:42 playwright-cli -> ../../.agents/skills/playwright-cli
+lrwxr-xr-x   1 andre.richardson  staff   113 Jun 21 07:42 post-mortems-retrospectives -> /Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/wlu/rubrix/skills/post-mortems-retrospectives
+lrwxr-xr-x   1 andre.richardson  staff   104 Jun 21 07:42 postmortem-writing -> /Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/wlu/rubrix/skills/postmortem-writing
+drwxr-xr-x   3 andre.richardson  staff    96 Jun 21 07:42 prep-pull-review
+lrwxr-xr-x   1 andre.richardson  staff    37 Jun 21 07:42 prompt-optimizer -> ../../.agents/skills/prompt-optimizer
+lrwxr-xr-x@  1 andre.richardson  staff    39 Oct 30 02:19 proving-with-logic -> ../../.agents/skills/proving-with-logic
+lrwxr-xr-x@  1 andre.richardson  staff    36 Oct 30 02:19 reasoning-chain -> ../../.agents/skills/reasoning-chain
+lrwxr-xr-x@  1 andre.richardson  staff    36 Oct 30 02:19 reasoning-guide -> ../../.agents/skills/reasoning-guide
+lrwxr-xr-x@  1 andre.richardson  staff    38 Oct 30 02:19 red-teaming-ideas -> ../../.agents/skills/red-teaming-ideas
+lrwxr-xr-x@  1 andre.richardson  staff    41 Oct 30 02:19 refining-iteratively -> ../../.agents/skills/refining-iteratively
+lrwxr-xr-x   1 andre.richardson  staff   105 Jun 21 07:42 research-synthesize -> /Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/wlu/rubrix/skills/research-synthesize
+drwxr-xr-x@  4 andre.richardson  staff   128 Jul 15 04:59 resolving-merge-conflicts
+lrwxr-xr-x   1 andre.richardson  staff   106 Jun 21 07:42 self-improving-agent -> /Users/andre.richardson/Desktop/ajcode/obsidian/jackson-dev/agentic/wlu/rubrix/skills/self-improving-agent
+lrwxr-xr-x@  1 andre.richardson  staff    40 Oct 30 02:19 sequential-thinking -> ../../.agents/skills/sequential-thinking
+lrwxr-xr-x@  1 andre.richardson  staff    42 Oct 30 02:19 structured-reflection -> ../../.agents/skills/structured-reflection
+drwxr-xr-x   4 andre.richardson  staff   128 Jun 21 07:42 superplan
+drwxr-xr-x   8 andre.richardson  staff   256 Oct 30 02:02 synced
+drwxr-xr-x@  8 andre.richardson  staff   256 Jul 15 04:59 teach
+drwxr-xr-x@  5 andre.richardson  staff   160 Jul 15 01:26 two-axis-review
+lrwxr-xr-x   1 andre.richardson  staff    46 Jun 21 07:42 typescript-advanced-types -> ../../.agents/skills/typescript-advanced-types
+lrwxr-xr-x   1 andre.richardson  staff    38 Jun 21 07:42 using-superpowers -> ../../.agents/skills/using-superpowers
+lrwxr-xr-x   1 andre.richardson  staff    48 Jun 21 07:42 vercel-composition-patterns -> ../../.agents/skills/vercel-composition-patterns
+lrwxr-xr-x   1 andre.richardson  staff    48 Jun 21 07:42 vercel-react-best-practices -> ../../.agents/skills/vercel-react-best-practices
+lrwxr-xr-x@  1 andre.richardson  staff    42 Nov  2 06:18 web-design-guidelines -> ../../.agents/skills/web-design-guidelines
+lrwxr-xr-x   1 andre.richardson  staff    35 Jun 21 07:42 webapp-testing -> ../../.agents/skills/webapp-testing
+drwxr-xr-x@  5 andre.richardson  staff   160 Jul 15 01:15 writing-great-skills
+drwxr-xr-x   3 andre.richardson  staff    96 Jun 21 07:42 youtube-to-ebook

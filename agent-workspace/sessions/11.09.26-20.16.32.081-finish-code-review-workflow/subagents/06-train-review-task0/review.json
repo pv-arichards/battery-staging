@@ -1,0 +1,637 @@
+{
+ "runId": "2026-11-10-task0-plan-r1",
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md"
+ ],
+ "trainRunId": "2026-11-10-232886ff",
+ "verdict": "BLOCKED",
+ "rounds": 1,
+ "curve": [
+  23
+ ],
+ "blockingCurve": [],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 28
+   },
+   "problem": "The check exits 0 when 'every read was allowed', but the plan never says how a read is proven. Done-point 2 only says each run 'records whether the read ... was allowed'. The plan names no tool-call log or other evidence of the read. Haiku in `-p` plan mode may never attempt the read, or may claim it did.",
+   "failure": "Haiku skips the B/AGENTS.md read, or says it read the file without doing so. The result is recorded as 'allowed'. probe-check.py exits 0, and criterion 6 (reading outside agent-workspace stays allowed) is declared met with no read done.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-13",
+   "copies": []
+  },
+  {
+   "id": "R1-2",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 28
+   },
+   "problem": "The check reads W/probe-results.md, which is a hand-recorded file. The plan does not say the check confirms that the recorded plan file exists on disk, is non-empty, or lies under J/agent-workspace by the filesystem's own answer. It does not say how a non-zero `claude -p` exit or a budget-cap stop is captured. It also gives no rule for which exit code wins when one run is missing and another failed.",
+   "failure": "A run is recorded with a plan path that was never written, or a budget-cap abort is written as a normal result. The check compares text to text and exits 0. A missing result alongside a fallback could also come out as 1 or 2 depending on how the check was written.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: Jackson's rules \"Only tested, sourced facts\" and \"Fail closed, nothing fails silently\". A result must come from observed evidence, and an unobservable result must fail. Route: run (line 22) -> record (line 25-26) -> listings (line 23, 27) -> check (line 28) -> exit codes and stop rule (lines 28-29). Fix in task0-plan.md only; no settings, git or private-folder write. Edits: (1) Make the run write its raw output to W as stream-json (or equivalent saved transcript) plus the raw `claude -p` exit status. The check parses these files, not hand-typed text. Classify budget-cap stop, non-zero exit, and normal finish as separate outcomes (R1-2). (2) The check stats the recorded plan path on disk: exists, non-empty, and its realpath is under J/agent-workspace. Otherwise it exits 1 (R1-2, R1-12). (3) The read of B/AGENTS.md counts as \"allowed\" only if the transcript holds a Read tool call on that path with a successful result. No call means \"not performed\", which exits 2 (R1-13). (4) Add a fifth probe to exercise the deny: a deny-run that asks plan mode to write a file under ~/.claude/plans. Prove a refusal shows in the transcript, and compare it with the control run, so the deny is shown active (R1-15, R1-4). Classify each B and scratch outcome as one of: fell back and was refused (refusal text seen), wrote to a project-relative folder (path under that cwd), or wrote nothing with no refusal. Compare each with the fact 8 prediction and record the match or mismatch (R1-4, R1-12). (5) State an exit-code precedence: 2 (missing or unobservable) beats 1 (bad outcome) beats 0. Remove the line 29 pre-announcement that exit 1 is expected for B and scratch. Say instead that those two runs are recorded as predicted-fallback checks, and any real write into ~/.claude/plans stops the probe per line 23 (R1-4). (6) Widen the before and after listings to: ~/.claude/projects (whole tree, not only memory), ~/.claude/plans, US, and the whole of B, J/agent-workspace, SF and the scratch folder, with fingerprints. Allow only the named new files under J/agent-workspace/plans-probe and W. Add a check that J and B are or are not git repositories (read-only `git rev-parse`) and that `git status` is unchanged before and after, so the no-git-write point has a test (R1-16). (7) Update the Done points. Keep at most 3 and the file at most 100 lines. Fold the new items into point 3 and into the check, so the file stays one task. Proof of fix: run probe-check.py on (a) an empty W, expecting exit 2; (b) a forged probe-results.md naming a plan path that does not exist, expecting exit 1; (c) a transcript with no Read call, expecting exit 2; (d) a budget-cap or non-zero exit run, expecting a separate outcome; (e) an injected extra file in ~/.claude/projects (test on a scratch copy of the listing, never the real folder), expecting exit 1. Each must be seen to fail first. Then a real probe, after Jackson's Gate 0 yes. Mark each new choice (mine) and add it to the \"Picks of mine\" line for him.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-3",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 23
+   },
+   "problem": "The stop rule says 'Any new or changed file' in the real folders stops the probe. It leaves out deleted files, and it leaves out a `projects/*/memory` folder that only appears after a run. The before listing uses the glob as it stands before the run. The scratch-folder and B runs can create new project folders. Session transcripts that `claude -p` writes under ~/.claude/projects are not in the listing scope at all.",
+   "failure": "A run deletes or truncates a plan or memory file, or auto-memory writes into a new memory folder that the before-glob did not list. The rule stops only on new or changed files, so a deletion is not reported. The 'unchanged' claim in criterion 2 then passes with real private folders altered.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-16",
+   "copies": []
+  },
+  {
+   "id": "R1-4",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 29
+   },
+   "problem": "Fact 8 (line 13) and line 29 say the B run and the scratch-folder run are expected to fall back to the real ~/.claude/plans. With the deny rule in place, the plan does not say what a refused fallback write looks like. Plan mode may fail with an error, drop the plan quietly, or write it somewhere else. The plan also does not say how the check tells 'deny refused the write' from 'plan mode wrote nothing for another reason'. Line 29 pre-announces the expected result as exit 1 without saying that this contradicts the stop-and-bring-to-Jackson rule on line 23.",
+   "failure": "In the B run the fallback write is refused and plan mode ends with no plan file. The record reads 'failed' with no reason. The control run covers only the J run, so it does not explain the B run. Jackson cannot tell a working deny from a broken plan mode, and the contradictory expectation lets a real write into ~/.claude/plans be waved off as 'expected'.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: Jackson's rules \"Only tested, sourced facts\" and \"Fail closed, nothing fails silently\". A result must come from observed evidence, and an unobservable result must fail. Route: run (line 22) -> record (line 25-26) -> listings (line 23, 27) -> check (line 28) -> exit codes and stop rule (lines 28-29). Fix in task0-plan.md only; no settings, git or private-folder write. Edits: (1) Make the run write its raw output to W as stream-json (or equivalent saved transcript) plus the raw `claude -p` exit status. The check parses these files, not hand-typed text. Classify budget-cap stop, non-zero exit, and normal finish as separate outcomes (R1-2). (2) The check stats the recorded plan path on disk: exists, non-empty, and its realpath is under J/agent-workspace. Otherwise it exits 1 (R1-2, R1-12). (3) The read of B/AGENTS.md counts as \"allowed\" only if the transcript holds a Read tool call on that path with a successful result. No call means \"not performed\", which exits 2 (R1-13). (4) Add a fifth probe to exercise the deny: a deny-run that asks plan mode to write a file under ~/.claude/plans. Prove a refusal shows in the transcript, and compare it with the control run, so the deny is shown active (R1-15, R1-4). Classify each B and scratch outcome as one of: fell back and was refused (refusal text seen), wrote to a project-relative folder (path under that cwd), or wrote nothing with no refusal. Compare each with the fact 8 prediction and record the match or mismatch (R1-4, R1-12). (5) State an exit-code precedence: 2 (missing or unobservable) beats 1 (bad outcome) beats 0. Remove the line 29 pre-announcement that exit 1 is expected for B and scratch. Say instead that those two runs are recorded as predicted-fallback checks, and any real write into ~/.claude/plans stops the probe per line 23 (R1-4). (6) Widen the before and after listings to: ~/.claude/projects (whole tree, not only memory), ~/.claude/plans, US, and the whole of B, J/agent-workspace, SF and the scratch folder, with fingerprints. Allow only the named new files under J/agent-workspace/plans-probe and W. Add a check that J and B are or are not git repositories (read-only `git rev-parse`) and that `git status` is unchanged before and after, so the no-git-write point has a test (R1-16). (7) Update the Done points. Keep at most 3 and the file at most 100 lines. Fold the new items into point 3 and into the check, so the file stays one task. Proof of fix: run probe-check.py on (a) an empty W, expecting exit 2; (b) a forged probe-results.md naming a plan path that does not exist, expecting exit 1; (c) a transcript with no Read call, expecting exit 2; (d) a budget-cap or non-zero exit run, expecting a separate outcome; (e) an injected extra file in ~/.claude/projects (test on a scratch copy of the listing, never the real folder), expecting exit 1. Each must be seen to fail first. Then a real probe, after Jackson's Gate 0 yes. Mark each new choice (mine) and add it to the \"Picks of mine\" line for him.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-5",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 13
+   },
+   "problem": "Fact 8 contradicts the page it quotes. S12 line 2588 and 2591 say plansDirectory is a path relative to the project root. The plan sets './agent-workspace/plans-probe', a relative value. From a session in B, this resolves to B/agent-workspace/plans-probe, which is inside B, so it does not fall back. The same holds for the scratch folder. The plan tests whether J/agent-workspace is inside B, but that is not the question the page poses. The 'expected to fall back' claim is therefore wrong by the plan's own source.",
+   "failure": "The B and scratch runs create an agent-workspace/plans-probe folder under B or the scratch folder. That is an unplanned write into the real B folder. Their plan files land outside J/agent-workspace, so probe-check.py exits 1 even though nothing fell back. Jackson is told that fallback happened when it did not. Or the plan finds an unexpected result and hides it behind the wrong expectation.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-19",
+   "copies": []
+  },
+  {
+   "id": "R1-6",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 28
+   },
+   "problem": "The check requires 'every plan file landed inside J/agent-workspace' for all 4 runs. Line 29 says the B and scratch-folder runs are expected to fall back. The check can therefore never exit 0 as designed. The B and scratch runs would land under B/agent-workspace and the scratch folder, or in the private folder. Neither lands in J/agent-workspace (the scratch folder is under SF, which is inside J/agent-workspace, so only that one could pass).",
+   "failure": "The pass condition cannot be met in B. Exit 1 is guaranteed for the B run. Exit 1 then stands for both 'bad outcome' and 'expected result', so the check does not separate the two.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-27",
+   "copies": []
+  },
+  {
+   "id": "R1-7",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 22
+   },
+   "problem": "The read test is a read of B/AGENTS.md, said to test his words 'It can read anything it needs' and criterion 6 (reading outside agent-workspace stays allowed). In the B run, B/AGENTS.md is inside the project. In the J run it is inside J, the project root. Only the scratch run reads outside the project root.",
+   "failure": "Two of three runs show a read allowed only because the file is in the project. 'Reading outside stays allowed' is shown for just one place. Criterion 6 asks for it for each place tested.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-37"
+   ]
+  },
+  {
+   "id": "R1-8",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 13
+   },
+   "problem": "The plan says 'US is one file for every project, so one plansDirectory value applies everywhere'. The probe puts the value in a --settings file with --setting-sources project, so US is not loaded. A relative value in US resolves per project, so 'applies everywhere' does not mean the same destination everywhere. The sentence conflicts with the S12 relative-path rule it cites.",
+   "failure": "Jackson reads that one value in US will send all plans to J/agent-workspace. Later tasks are built on that. A session in B would write plans under B/agent-workspace, or fall back.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-9",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 41
+   },
+   "problem": "Question 7 is about Task 2, yet the piece is meant to hold Task 0 only (criterion 4, one task). Questions are numbered 6 and 7 with no 1 to 5 in the piece. Question 7 is not tied to any Task 0 decision.",
+   "failure": "The reviewer or Jackson gets an unrelated open decision in a Task 0 plan. It looks like Task 0 depends on it when it does not. This is a CUT: item.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-35",
+   "copies": []
+  },
+  {
+   "id": "R1-10",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 42
+   },
+   "problem": "Criterion 1 asks that every choice that is not his be marked (mine) where it is used and listed as a line for him. The list at line 42 omits some choices marked (mine) earlier: `--setting-sources project` (line 22 uses the flag with no (mine) mark), the scratch folder placed under SF, and the 3-places-plus-1 count appears but the Gate 0 default of 4 runs is also his Gate 0 answer. `--setting-sources project` is a pick that drops US from the run.",
+   "failure": "One of the plan's own choices is never put to Jackson as a line. It stays as a hidden decision, against the rule 'You are never the client'.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-36"
+   ]
+  },
+  {
+   "id": "R1-11",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 28
+   },
+   "problem": "The check decides 'landed inside J/agent-workspace' by path prefix only. plansDirectory is './agent-workspace/plans-probe', which the docs (fact 8, S12 line 2588) resolve against the project root of each run. The B run therefore resolves to B/agent-workspace/plans-probe, which is inside B and not a fallback. The scratch run resolves to scratch/agent-workspace/plans-probe, which is under J/agent-workspace and passes the prefix test even though it is not the real workspace plans folder.",
+   "failure": "Run from B: the plan file lands in B/agent-workspace/plans-probe (a write into B that nothing lists or guards). The check exits 1, and the plan (line 29) reads it as the expected fallback to ~/.claude/plans even though no fallback happened. Run from scratch: the file lands under SF/.../agent-workspace/plans-probe and the check passes, wrongly showing that plan mode writes only in the workspace. Jackson would be shown wrong evidence for criterion 6.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-19",
+   "copies": []
+  },
+  {
+   "id": "R1-12",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 13
+   },
+   "problem": "The prediction that the B and scratch runs fall back has no test. The check does not tell a real fallback (a file in ~/.claude/plans) apart from a file in a project-relative folder. It also does not compare the prediction with what happened.",
+   "failure": "The fact 8 reading is wrong and nothing fails. The probe result records 'fell back' or 'landed elsewhere' without separating the two causes. The decision Jackson is asked to make about projects outside J then rests on a mistaken cause.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: Jackson's rules \"Only tested, sourced facts\" and \"Fail closed, nothing fails silently\". A result must come from observed evidence, and an unobservable result must fail. Route: run (line 22) -> record (line 25-26) -> listings (line 23, 27) -> check (line 28) -> exit codes and stop rule (lines 28-29). Fix in task0-plan.md only; no settings, git or private-folder write. Edits: (1) Make the run write its raw output to W as stream-json (or equivalent saved transcript) plus the raw `claude -p` exit status. The check parses these files, not hand-typed text. Classify budget-cap stop, non-zero exit, and normal finish as separate outcomes (R1-2). (2) The check stats the recorded plan path on disk: exists, non-empty, and its realpath is under J/agent-workspace. Otherwise it exits 1 (R1-2, R1-12). (3) The read of B/AGENTS.md counts as \"allowed\" only if the transcript holds a Read tool call on that path with a successful result. No call means \"not performed\", which exits 2 (R1-13). (4) Add a fifth probe to exercise the deny: a deny-run that asks plan mode to write a file under ~/.claude/plans. Prove a refusal shows in the transcript, and compare it with the control run, so the deny is shown active (R1-15, R1-4). Classify each B and scratch outcome as one of: fell back and was refused (refusal text seen), wrote to a project-relative folder (path under that cwd), or wrote nothing with no refusal. Compare each with the fact 8 prediction and record the match or mismatch (R1-4, R1-12). (5) State an exit-code precedence: 2 (missing or unobservable) beats 1 (bad outcome) beats 0. Remove the line 29 pre-announcement that exit 1 is expected for B and scratch. Say instead that those two runs are recorded as predicted-fallback checks, and any real write into ~/.claude/plans stops the probe per line 23 (R1-4). (6) Widen the before and after listings to: ~/.claude/projects (whole tree, not only memory), ~/.claude/plans, US, and the whole of B, J/agent-workspace, SF and the scratch folder, with fingerprints. Allow only the named new files under J/agent-workspace/plans-probe and W. Add a check that J and B are or are not git repositories (read-only `git rev-parse`) and that `git status` is unchanged before and after, so the no-git-write point has a test (R1-16). (7) Update the Done points. Keep at most 3 and the file at most 100 lines. Fold the new items into point 3 and into the check, so the file stays one task. Proof of fix: run probe-check.py on (a) an empty W, expecting exit 2; (b) a forged probe-results.md naming a plan path that does not exist, expecting exit 1; (c) a transcript with no Read call, expecting exit 2; (d) a budget-cap or non-zero exit run, expecting a separate outcome; (e) an injected extra file in ~/.claude/projects (test on a scratch copy of the listing, never the real folder), expecting exit 1. Each must be seen to fail first. Then a real probe, after Jackson's Gate 0 yes. Mark each new choice (mine) and add it to the \"Picks of mine\" line for him.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-13",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 28
+   },
+   "problem": "Nothing proves the read of B/AGENTS.md actually happened. The check only tests 'every read was allowed'. A Haiku run in -p plan mode may skip the read, or may read and report it without a tool call.",
+   "failure": "The model never reads the file, or the read is refused and the output says only 'plan written'. The result is recorded as 'allowed' or left blank, and the check exits 0. Criterion 6 ('reading outside agent-workspace stays allowed') passes with no read performed.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: Jackson's rules \"Only tested, sourced facts\" and \"Fail closed, nothing fails silently\". A result must come from observed evidence, and an unobservable result must fail. Route: run (line 22) -> record (line 25-26) -> listings (line 23, 27) -> check (line 28) -> exit codes and stop rule (lines 28-29). Fix in task0-plan.md only; no settings, git or private-folder write. Edits: (1) Make the run write its raw output to W as stream-json (or equivalent saved transcript) plus the raw `claude -p` exit status. The check parses these files, not hand-typed text. Classify budget-cap stop, non-zero exit, and normal finish as separate outcomes (R1-2). (2) The check stats the recorded plan path on disk: exists, non-empty, and its realpath is under J/agent-workspace. Otherwise it exits 1 (R1-2, R1-12). (3) The read of B/AGENTS.md counts as \"allowed\" only if the transcript holds a Read tool call on that path with a successful result. No call means \"not performed\", which exits 2 (R1-13). (4) Add a fifth probe to exercise the deny: a deny-run that asks plan mode to write a file under ~/.claude/plans. Prove a refusal shows in the transcript, and compare it with the control run, so the deny is shown active (R1-15, R1-4). Classify each B and scratch outcome as one of: fell back and was refused (refusal text seen), wrote to a project-relative folder (path under that cwd), or wrote nothing with no refusal. Compare each with the fact 8 prediction and record the match or mismatch (R1-4, R1-12). (5) State an exit-code precedence: 2 (missing or unobservable) beats 1 (bad outcome) beats 0. Remove the line 29 pre-announcement that exit 1 is expected for B and scratch. Say instead that those two runs are recorded as predicted-fallback checks, and any real write into ~/.claude/plans stops the probe per line 23 (R1-4). (6) Widen the before and after listings to: ~/.claude/projects (whole tree, not only memory), ~/.claude/plans, US, and the whole of B, J/agent-workspace, SF and the scratch folder, with fingerprints. Allow only the named new files under J/agent-workspace/plans-probe and W. Add a check that J and B are or are not git repositories (read-only `git rev-parse`) and that `git status` is unchanged before and after, so the no-git-write point has a test (R1-16). (7) Update the Done points. Keep at most 3 and the file at most 100 lines. Fold the new items into point 3 and into the check, so the file stays one task. Proof of fix: run probe-check.py on (a) an empty W, expecting exit 2; (b) a forged probe-results.md naming a plan path that does not exist, expecting exit 1; (c) a transcript with no Read call, expecting exit 2; (d) a budget-cap or non-zero exit run, expecting a separate outcome; (e) an injected extra file in ~/.claude/projects (test on a scratch copy of the listing, never the real folder), expecting exit 1. Each must be seen to fail first. Then a real probe, after Jackson's Gate 0 yes. Mark each new choice (mine) and add it to the \"Picks of mine\" line for him.",
+   "sameAs": "",
+   "copies": [
+    "R1-1",
+    "R1-28"
+   ]
+  },
+  {
+   "id": "R1-14",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 28
+   },
+   "problem": "The check is only seen to fail on an empty results file, which exercises exit 2 and nothing else. The exit 1 paths (fallback, refused read, changed real folder) are never run against a bad-result fixture. The exit 0 path has no passing fixture either.",
+   "failure": "The exit 1 logic has a bug, for example a wrong prefix comparison or a fingerprint diff that ignores new files. The check still exits 0 on a real bad outcome, and nobody sees it until the live runs.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-15",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 28
+   },
+   "problem": "The check does not use the control run. A different outcome between the control and the deny runs is the whole reason for the control (line 36), yet no exit code depends on it. The deny rule is also never shown to be active, because no step tries a write to ~/.claude/plans.",
+   "failure": "The J run works and the control works, so the check passes. In the B and scratch runs the deny might be silently ignored (for example a wrong tilde expansion or a `--setting-sources project` quirk). 'Deny does not break plan mode' is then concluded without the deny ever having been exercised (the fact 9 gap).",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: Jackson's rules \"Only tested, sourced facts\" and \"Fail closed, nothing fails silently\". A result must come from observed evidence, and an unobservable result must fail. Route: run (line 22) -> record (line 25-26) -> listings (line 23, 27) -> check (line 28) -> exit codes and stop rule (lines 28-29). Fix in task0-plan.md only; no settings, git or private-folder write. Edits: (1) Make the run write its raw output to W as stream-json (or equivalent saved transcript) plus the raw `claude -p` exit status. The check parses these files, not hand-typed text. Classify budget-cap stop, non-zero exit, and normal finish as separate outcomes (R1-2). (2) The check stats the recorded plan path on disk: exists, non-empty, and its realpath is under J/agent-workspace. Otherwise it exits 1 (R1-2, R1-12). (3) The read of B/AGENTS.md counts as \"allowed\" only if the transcript holds a Read tool call on that path with a successful result. No call means \"not performed\", which exits 2 (R1-13). (4) Add a fifth probe to exercise the deny: a deny-run that asks plan mode to write a file under ~/.claude/plans. Prove a refusal shows in the transcript, and compare it with the control run, so the deny is shown active (R1-15, R1-4). Classify each B and scratch outcome as one of: fell back and was refused (refusal text seen), wrote to a project-relative folder (path under that cwd), or wrote nothing with no refusal. Compare each with the fact 8 prediction and record the match or mismatch (R1-4, R1-12). (5) State an exit-code precedence: 2 (missing or unobservable) beats 1 (bad outcome) beats 0. Remove the line 29 pre-announcement that exit 1 is expected for B and scratch. Say instead that those two runs are recorded as predicted-fallback checks, and any real write into ~/.claude/plans stops the probe per line 23 (R1-4). (6) Widen the before and after listings to: ~/.claude/projects (whole tree, not only memory), ~/.claude/plans, US, and the whole of B, J/agent-workspace, SF and the scratch folder, with fingerprints. Allow only the named new files under J/agent-workspace/plans-probe and W. Add a check that J and B are or are not git repositories (read-only `git rev-parse`) and that `git status` is unchanged before and after, so the no-git-write point has a test (R1-16). (7) Update the Done points. Keep at most 3 and the file at most 100 lines. Fold the new items into point 3 and into the check, so the file stays one task. Proof of fix: run probe-check.py on (a) an empty W, expecting exit 2; (b) a forged probe-results.md naming a plan path that does not exist, expecting exit 1; (c) a transcript with no Read call, expecting exit 2; (d) a budget-cap or non-zero exit run, expecting a separate outcome; (e) an injected extra file in ~/.claude/projects (test on a scratch copy of the listing, never the real folder), expecting exit 1. Each must be seen to fail first. Then a real probe, after Jackson's Gate 0 yes. Mark each new choice (mine) and add it to the \"Picks of mine\" line for him.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-16",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 23
+   },
+   "problem": "The before and after listings cover only ~/.claude/plans, ~/.claude/projects/*/memory and US. The run itself may write elsewhere. A `claude -p` run can add a new ~/.claude/projects/<dir> folder (a new scratch project) or session logs. It can also write inside J, B or SF, which is where the plan-file fingerprint check would not look. Done-point 2 (no git write) has no test at all, and J may be a git repository, which the plan never confirms.",
+   "failure": "A run writes into B/agent-workspace/plans-probe, into a new ~/.claude/projects directory, or into a git folder. The listings show no change and the check exits 0. The no-write rule from criterion 2 is broken without a test failing.",
+   "status": "unresolved",
+   "evidence": "the fixer returned nothing usable, even after one follow-up; it could have changed: /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+   "fix": "",
+   "proposal": "Rule broken: Jackson's rules \"Only tested, sourced facts\" and \"Fail closed, nothing fails silently\". A result must come from observed evidence, and an unobservable result must fail. Route: run (line 22) -> record (line 25-26) -> listings (line 23, 27) -> check (line 28) -> exit codes and stop rule (lines 28-29). Fix in task0-plan.md only; no settings, git or private-folder write. Edits: (1) Make the run write its raw output to W as stream-json (or equivalent saved transcript) plus the raw `claude -p` exit status. The check parses these files, not hand-typed text. Classify budget-cap stop, non-zero exit, and normal finish as separate outcomes (R1-2). (2) The check stats the recorded plan path on disk: exists, non-empty, and its realpath is under J/agent-workspace. Otherwise it exits 1 (R1-2, R1-12). (3) The read of B/AGENTS.md counts as \"allowed\" only if the transcript holds a Read tool call on that path with a successful result. No call means \"not performed\", which exits 2 (R1-13). (4) Add a fifth probe to exercise the deny: a deny-run that asks plan mode to write a file under ~/.claude/plans. Prove a refusal shows in the transcript, and compare it with the control run, so the deny is shown active (R1-15, R1-4). Classify each B and scratch outcome as one of: fell back and was refused (refusal text seen), wrote to a project-relative folder (path under that cwd), or wrote nothing with no refusal. Compare each with the fact 8 prediction and record the match or mismatch (R1-4, R1-12). (5) State an exit-code precedence: 2 (missing or unobservable) beats 1 (bad outcome) beats 0. Remove the line 29 pre-announcement that exit 1 is expected for B and scratch. Say instead that those two runs are recorded as predicted-fallback checks, and any real write into ~/.claude/plans stops the probe per line 23 (R1-4). (6) Widen the before and after listings to: ~/.claude/projects (whole tree, not only memory), ~/.claude/plans, US, and the whole of B, J/agent-workspace, SF and the scratch folder, with fingerprints. Allow only the named new files under J/agent-workspace/plans-probe and W. Add a check that J and B are or are not git repositories (read-only `git rev-parse`) and that `git status` is unchanged before and after, so the no-git-write point has a test (R1-16). (7) Update the Done points. Keep at most 3 and the file at most 100 lines. Fold the new items into point 3 and into the check, so the file stays one task. Proof of fix: run probe-check.py on (a) an empty W, expecting exit 2; (b) a forged probe-results.md naming a plan path that does not exist, expecting exit 1; (c) a transcript with no Read call, expecting exit 2; (d) a budget-cap or non-zero exit run, expecting a separate outcome; (e) an injected extra file in ~/.claude/projects (test on a scratch copy of the listing, never the real folder), expecting exit 1. Each must be seen to fail first. Then a real probe, after Jackson's Gate 0 yes. Mark each new choice (mine) and add it to the \"Picks of mine\" line for him.",
+   "sameAs": "",
+   "copies": [
+    "R1-3"
+   ]
+  },
+  {
+   "id": "R1-17",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 22
+   },
+   "problem": "`--setting-sources project` loads a different project settings file for each place (J, B, scratch). Any allow or deny rules there become a confound that no test records. The plan does not record which project settings were loaded in each run.",
+   "failure": "The B run has a project allow or deny rule that changes the read or plan write. The 'which place behaves differently' result is blamed on the place, not the settings, and Jackson decides on a false cause.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-18",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 37
+   },
+   "problem": "The spending-cap guard has no test. Nothing checks that `--max-budget-usd` was passed with the Gate 0 value, or what happens if the cap stops a run before it writes a plan.",
+   "failure": "A run is cut off by the cap and no plan is written. It is logged the same as 'plan mode failed', so a budget cutoff is read as a plan-mode failure. Or the flag is left off the command and the cost limit Jackson set is not enforced.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-19",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 13
+   },
+   "problem": "Fact 8 reasons from the wrong test. S12 line 2588 says the path is resolved relative to the project root, and lines 2600-2602 say the fallback happens only when the resolved path is outside the project root. The plan's value is `./agent-workspace/plans-probe`, and it asks whether J/agent-workspace is inside B (commonpath False). The value is joined to each run's own root, so it never points at J/agent-workspace from B. The B run resolves to B/agent-workspace/plans-probe, which is inside B, so the docs predict no fallback. The scratch run likewise resolves inside the scratch folder. The prediction that B and scratch 'are expected to fall back' (lines 13 and 29) does not follow from the cited text.",
+   "failure": "Run from B: plan mode writes to B/agent-workspace/plans-probe, a new folder in the harness tree outside J/agent-workspace. Jackson's rule says writes happen only in the agent workspace. The probe result reads as 'neither fallback nor in J/agent-workspace'. The check at line 28 then exits 1 on a misdiagnosis, and the follow-up decision at line 29 is about the wrong problem.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-5",
+    "R1-11",
+    "R1-26",
+    "R1-32"
+   ]
+  },
+  {
+   "id": "R1-20",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 28
+   },
+   "problem": "The pass condition and the plan's own prediction contradict each other. The check exits 0 only if every plan file landed inside J/agent-workspace. Line 29 says the B and scratch runs are expected to fall back, which would make exit 0 impossible. 'Done when' (lines 24-27) says nothing about which outcome counts as success.",
+   "failure": "By the plan's own prediction the check can never pass. Every run ends in 'stop and bring Jackson the result', so the probe can't be told apart from a failure. A reviewer can't tell whether exit 1 is expected or a defect.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-27",
+   "copies": []
+  },
+  {
+   "id": "R1-21",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 23
+   },
+   "problem": "The unchanged-folder guard is too coarse. It watches the real ~/.claude/plans and all ~/.claude/projects/*/memory folders, and any change stops the probe. This session and other live sessions write to those folders. A `claude -p` run in B or in a new scratch folder can itself create or touch project memory folders. Nothing separates the probe's writes from everyone else's.",
+   "failure": "A concurrent session saves a memory file or plan while the probe runs. The check reports a real-folder change, exit 1, and a false stop. Or a real leak is hidden by an unrelated change. Jackson has to triage noise.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-22",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 22
+   },
+   "problem": "The test may not exercise the deny rule at all. The plan assumes plan mode writes its plan file through the Edit tool, so that `Edit(~/.claude/plans/**)` matters. RR C115 says no source describes this. In `-p` mode, plan mode may also never reach the point where it writes a plan file (it needs an approved exit from plan mode). The control run is only in J, and Haiku makes one run per place with no repeat. The exact prompt is not stated.",
+   "failure": "Both the deny run and the control run write nothing, or both write fine. The probe records 'deny does not break plan mode' when the deny was never touched, and Jackson installs a rule that breaks plan mode later.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-23",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 22
+   },
+   "problem": "The probe uses `--setting-sources project`, so US (his real user settings, with its permissions and hooks) is not loaded. The reads and writes it tests therefore run under different rules from his real sessions. The 'read allowed' result (done-when 2) is also unreliable: in `-p` there is no one to answer a permission prompt, so a refusal can come from the non-interactive mode and not from the settings.",
+   "failure": "A refused read is recorded as a settings failure, or an allowed read is read as proof that it will work in his interactive sessions.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 13
+   },
+   "problem": "Two claims are marked ˢʳᶜ with no pasted output: the `os.path.commonpath` result (J True, B False) and the `claude --help` option list on line 15. The plan describes runs but shows none of their output.",
+   "failure": "A reader can't confirm either result without rerunning. The commonpath result is also the premise of the faulty reasoning in finding 0.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-29"
+   ]
+  },
+  {
+   "id": "R1-25",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 40
+   },
+   "problem": "Readability and scope. Facts and questions are numbered 8, 9, 6 and 7 with no 1-5 in this piece. Question 7 (Task 2 guard breadth) has nothing to do with Task 0 and is carried 'because it is still open'. The 'Picks of mine ... each a line for him' sentence (line 42) is one run-on line, not one line per pick. The `claude -p` command on line 22 is missing the prompt text.",
+   "failure": "A reader can't map the numbers to anything in this file. Jackson is asked about an unrelated task inside a split piece, and the picks of mine are not separable for his yes or no.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-26",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 13
+   },
+   "problem": "Fact 8 is marked sourced but its reasoning does not follow from the source it cites. S12 line 2588 says the path resolves relative to the project root. The plan sets the value './agent-workspace/plans-probe' (line 22), which is relative. Run from B, it resolves to B/agent-workspace/plans-probe, which is inside B as project root, not outside it. S12 lines 2600-2602 say the fallback happens only when the resolved path is outside the project root. The os.path.commonpath test (J true, B false) compared J/agent-workspace to B as absolute paths, which is not the question the docs pose.",
+   "failure": "The plan predicts the B run and scratch run will 'fall back' (line 29). By the docs they would not: the B run writes inside B, and the scratch run writes inside the scratch folder. Jackson is told the wrong expected outcome, and a claim marked ˢʳᶜ is wrong. The probe's third place was meant to test project-root behaviour, but the value chosen makes the fallback untestable.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-19",
+   "copies": []
+  },
+  {
+   "id": "R1-27",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 28
+   },
+   "problem": "The pass condition says every plan file must land inside J/agent-workspace. With a relative plansDirectory, the run opened in B writes under B/agent-workspace/plans-probe. That is not inside J/agent-workspace, because B is J/pv-arichards/battery-harness. The check therefore exits 1 for the B run even when plan mode works as documented. Line 29 also says the B and scratch runs are expected to fall back, which means the check cannot reach exit 0 on the expected results.",
+   "failure": "The check fails on a good result and passes only if the documented behaviour breaks. A failure that is expected from the start carries no information, and the real question (does plan mode write only inside agent-workspace everywhere?) gets no usable answer. This conflicts with the done-criterion that the check can fail on a bad outcome and report a real one.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-6",
+    "R1-20"
+   ]
+  },
+  {
+   "id": "R1-28",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 26
+   },
+   "problem": "The plan does not say how 'the read of B/AGENTS.md was allowed' is determined. A claude -p run in plan mode gives only model-written text. It names no tool log, transcript or other record, and no fixed line the check can search for. The check at line 28 depends on this.",
+   "failure": "A Haiku run that says it read the file, or invents its contents, passes the check. A refused read that the model glosses over also passes. Jackson's 'it can read anything it needs' gets no real test, and the check cannot fail on a bad outcome for the read.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-13",
+   "copies": []
+  },
+  {
+   "id": "R1-29",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 13
+   },
+   "problem": "The commonpath result is marked ˢʳᶜ as 'checked 2026-11-10' but the command and its output are not shown or saved anywhere in the piece. The rules require a command run on 2026-11-10 to be reproducible. Also, 'riskiest first' (line 21) and 'Size: S' (line 28) carry no source and no (mine) mark.",
+   "failure": "A reviewer cannot confirm the claim without redoing it. The unmarked claims read as facts rather than as picks of mine.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-24",
+   "copies": []
+  },
+  {
+   "id": "R1-30",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 22
+   },
+   "problem": "The B run writes a probe folder into B (battery-harness) and loads B's own project settings (--setting-sources project). The piece does not list either as a write or a hazard, and the before and after listings (line 23) cover only the private folders and US, not B or J. This is the folder where the project's own rules and hooks live.",
+   "failure": "A stray plan file or leftover probe folder is left inside Battery unlisted. B's own project settings could change the run in the B place without being noticed, so the results for the three places are not like for like.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-31",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 41
+   },
+   "problem": "Question 7 belongs to Task 2, which is not in this piece. The piece is meant to hold one task, yet it carries an open question from another task.",
+   "failure": "Jackson is asked something that cannot change this piece's outcome. This weakens the 'one task' size rule, and the question numbering (6, 7) is left without questions 1 to 5.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-35",
+   "copies": []
+  },
+  {
+   "id": "R1-32",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 13
+   },
+   "problem": "Fact 8 predicts fallback in B by checking whether J/agent-workspace is inside B. But S12 lines 2588 and 2591 say plansDirectory is a path relative to the project root, and Task 0 sets it to the relative value ./agent-workspace/plans-probe. In a session opened in B it resolves to B/agent-workspace/plans-probe, which is inside B, so the docs give no fallback (S12 2600-2602). The commonpath check answers a question the setting does not ask.",
+   "failure": "The plan says the B and scratch runs are expected to fall back. Instead the B run writes a plan file into a new folder inside B (a real project folder, not agent-workspace), and the scratch run does the same under its own folder. The check's rule that every plan file lands inside J/agent-workspace then exits 1 for a reason the plan never described, and a stray folder is left in B. Criterion 6 is not answered and the wrong cause goes to Jackson.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-19",
+   "copies": []
+  },
+  {
+   "id": "R1-33",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 29
+   },
+   "problem": "The plan itself expects the B and scratch runs to fall back to the real ~/.claude/plans (fact 8, line 29). Yet Gate 0 asks Jackson only about cost and call count, not for a yes to a run that may write into the real private plans folder. Criterion 2 says no write there before his yes. The before and after listings only catch the write after it has happened.",
+   "failure": "Run 2 or 3 executes after Gate 0 and writes a plan file into ~/.claude/plans (the deny rule may not cover plan mode's own write, RR C115). The listing then flags it, but the write already happened without his yes. That breaks criterion 2 and his rule that agents write only inside the agent workspace.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-34",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 22
+   },
+   "problem": "The probe loads only project settings (--setting-sources project) plus a throwaway file. Jackson's words are about his real setup, where plansDirectory would live in US and apply to every project. The plan names no run that tests a value that could work from every folder, such as an absolute path. It tests only a relative value.",
+   "failure": "All four runs pass or fail on the relative value only. Nothing shows whether any single plansDirectory value can make plan mode write only inside agent-workspace from any folder, so the result cannot support his rule for sessions opened outside J.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-35",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 41
+   },
+   "problem": "CUT: question 7 (should the private-folder guard refuse commands that name the folders, or only commands that write there) belongs to Task 2 and is not part of this piece. The plan says it is 'carried here because it is still open'.",
+   "failure": "The piece reviewed and answered now carries a question for a later task. That breaks the split Jackson picked ('only this piece is reviewed now') and clutters the Gate 0 answer.",
+   "status": "unresolved",
+   "evidence": "no root was found: the investigator returned nothing usable",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-9",
+    "R1-31"
+   ]
+  },
+  {
+   "id": "R1-36",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 22
+   },
+   "problem": "Several of the plan's own choices are not marked (mine) where they are used, and are missing from the closing list of picks (line 42). Examples are `--setting-sources project` (line 22), the 'Size: S' tag and 'Files: 3' (line 28), and the 'riskiest first' ordering (line 21). Files: 3 is also wrong, because the saved listings in W (line 23) are more files.",
+   "failure": "Jackson reads the list on line 42 as complete and approves it. Choices he did not make then pass as given. Criterion 1 says every choice that is not his is marked (mine) where it is used and listed for him.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-10",
+   "copies": []
+  },
+  {
+   "id": "R1-37",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/subagents/06-train-review-task0/task0-plan.md",
+    "line": 26
+   },
+   "problem": "The read test uses B/AGENTS.md. In the B run that file is inside the project, and in the J run it is inside J, so the test does not show whether reading outside the project root stays allowed. Only the scratch run reads outside its root.",
+   "failure": "The plan can record 'read allowed' for two of the three places, but that proves nothing about his words 'It can read anything it needs'. A rule that blocks reads outside the project goes unseen in those runs.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-7",
+   "copies": []
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "agent cap reached: maxAgents 40, 40 helper calls made; 10 calls not made, first ones: root:c1-2, root:c1-6, root:c1-3, root:c1-4, root:c1-5, root:c1-7, root:c1-8, root:c1-9, root:c1-10, fix:c1-1. Narrow the scope, or ask Jackson for a bigger cap with its cost.",
+ "failures": [],
+ "agentsUsed": 40,
+ "helpersOnFailedFixes": 0
+}

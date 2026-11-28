@@ -1,0 +1,14 @@
+Test 1 (2026-11-04): read-only scan of every session log under the second sign-in's app folder (account 71a9b085, org 3d8c2b82) for hook runs.
+Session logs found: 9
+Newest session log date: 2026-10-11
+session log: hook events by type {'PreToolUse': 7} | handoff-doc hook runs: 0
+session log: hook events by type {} | handoff-doc hook runs: 0
+session log: hook events by type {} | handoff-doc hook runs: 0
+session log: hook events by type {'SessionStart': 7, 'UserPromptSubmit': 20, 'Stop': 36, 'PreToolUse': 39, 'PostToolUse': 38} | handoff-doc hook runs: 0
+session log: hook events by type {'SessionStart': 6, 'Stop': 10, 'UserPromptSubmit': 9, 'PreToolUse': 17, 'PostToolUse': 15} | handoff-doc hook runs: 0
+session log: hook events by type {'SessionStart': 7, 'UserPromptSubmit': 1, 'PreToolUse': 6, 'PostToolUse': 5, 'Stop': 3} | handoff-doc hook runs: 0
+session log: hook events by type {} | handoff-doc hook runs: 0
+session log: hook events by type {} | handoff-doc hook runs: 0
+session log: hook events by type {} | handoff-doc hook runs: 0
+Error lines naming the broken path (Cannot find module '/Users/andre.richardson/Library/Application'): 0
+Sessions whose log lists the handoff-doc:handoff skill: 3

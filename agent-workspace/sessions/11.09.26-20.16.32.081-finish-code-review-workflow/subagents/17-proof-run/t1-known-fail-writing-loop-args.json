@@ -1,0 +1,47 @@
+{
+ "targets": [
+  "release-plan.md"
+ ],
+ "context": [
+  "request.txt",
+  "criteria.txt"
+ ],
+ "files": {
+  "release-plan.md": [
+   "# Release plan: search page update",
+   "",
+   "## Goal",
+   "Ship the new search page to all users with no downtime.",
+   "",
+   "## Rules for every release",
+   "- Releases go out Tuesday to Thursday only. No release on a Friday or a weekend.",
+   "- Every release has a named owner who stays online for two hours after it goes out.",
+   "- The error rate is watched for one hour after release; above 2% means stop.",
+   "",
+   "## Steps",
+   "1. Freeze changes to the search code on Monday at noon.",
+   "2. Run the full test suite and the search speed test on Monday afternoon.",
+   "3. Send the release notes to support on Tuesday morning.",
+   "4. Release to 10% of users on Thursday at 10:00.",
+   "5. If the error rate stays at or below 2% for one hour, release to everyone on Friday at 09:00.",
+   "6. Owner: Dana, online until 11:00 on the day of the full release.",
+   "",
+   "## After release",
+   "- Support collects user reports for one week.",
+   "- The team meets on the first Wednesday after the one-week collection ends to review the reports."
+  ],
+  "request.txt": [
+   "Check this release plan for problems."
+  ],
+  "criteria.txt": [
+   "Every release date in the plan falls on a Tuesday, Wednesday or Thursday.",
+   "No step in the plan puts a release on a Friday, a Saturday or a Sunday.",
+   "The plan names one owner for the release.",
+   "The named owner stays online for two hours after each release goes out.",
+   "The plan says the error rate is watched for one hour after each release.",
+   "The plan says to stop if the error rate goes above 2%.",
+   "Every step in the plan follows every rule listed under \"Rules for every release\"."
+  ]
+ },
+ "maxAgents": 10
+}

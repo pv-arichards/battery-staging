@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "session_key": "10.08.26-00.03.25.584-customize-supermatt-setup-needs",
+  "session_id": "136fd5a5-589c-4c69-9122-c5a11a2ba4f5",
+  "session_ids_seen": [
+    "136fd5a5-589c-4c69-9122-c5a11a2ba4f5",
+    "4c2b8aec-5e39-4945-81f9-140ccdcf7dfb",
+    "9493fea7-5d6e-40dd-b5aa-a94f298f0247"
+  ],
+  "registry": "../../agent-registry.json",
+  "status": "sunset-handoff-written",
+  "status_updated_at": "2026-10-08T11:44:24-04:00",
+  "last_activity": "2026-10-08T04:41:01-04:00",
+  "tags": [
+    "customize-supermatt-setup-needs",
+    "prepare-compaction-handoff-instructions",
+    "answer-andres-pending-questions",
+    "build-agent-workspace-template",
+    "rename-check-claims-skill",
+    "retro-nest-earlier-subagents",
+    "build-pv-agent-init",
+    "run-supermatt-setup-skill",
+    "build-andre-needs-register",
+    "close-research-round-two",
+    "run-independent-template-check",
+    "sequence-sdlc-stages-docs"
+  ],
+  "context": {
+    "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5.jsonl",
+    "format": "JSONL, one event per line; typed user messages have type=user (messages sent mid-turn are type=queue-operation)",
+    "full_prompt_log": "subagents/16-build-andre-needs-register/research-notes/andre_messages.md",
+    "full_prompt_log_note": "typed messages up to transcript line 1184 only; every later task-tied prompt is in user-prompts/",
+    "retention_note": "transcripts are deleted after the retention period; memory files are exempt (Claude Code memory docs). Archive at session end.",
+    "transcript_current": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/9493fea7-5d6e-40dd-b5aa-a94f298f0247.jsonl",
+    "transcript_note": "The conversation moved to a new transcript, 4c2b8aec, after the compaction; 136fd5a5 holds everything up to 04:08, including the subagent transcripts."
+  },
+  "memory": {
+    "ram": "memory/ram.md",
+    "rom": "memory/rom.md",
+    "note": "ram = temporary, rom = permanent (Andre, 10.08.26). Claude's own MEMORY.md is not used here; rom.md replaces it (Andre, 10.08.26 03:14)."
+  },
+  "tasks": {
+    "folder": "tasks/",
+    "order": "tasks/task-order.md",
+    "task_names": [
+      "prepare-compaction-handoff-instructions",
+      "answer-andres-pending-questions",
+      "build-agent-workspace-template",
+      "rename-check-claims-skill",
+      "retro-nest-earlier-subagents",
+      "build-pv-agent-init",
+      "run-supermatt-setup-skill",
+      "build-andre-needs-register",
+      "close-research-round-two",
+      "run-independent-template-check",
+      "sequence-sdlc-stages-docs"
+    ],
+    "backorder_names": [
+      "enforce-handoff-via-hooks",
+      "disable-rubrix-then-salvage",
+      "hookify-repeat-back-block",
+      "enforce-adversarial-opinion-section",
+      "route-plan-mode-files",
+      "capture-subagent-results-hook"
+    ]
+  },
+  "plans": {
+    "folder": "plans/",
+    "note": "Plan mode writes to ~/.claude/plans/ today; redirect is Backorder route-plan-mode-files"
+  },
+  "handoff": {
+    "file": "handoff/handoff.md",
+    "rule": "direct pass; the receiver derives no summary of its predecessor",
+    "written_for": [
+      "post-compact resume (same agent)",
+      "successor at session end"
+    ],
+    "last_written_at": "2026-10-08T04:41:01-04:00"
+  },
+  "prompts": {
+    "folder": "user-prompts/",
+    "rule": "verbatim prompts that tie directly to a task; frontmatter field 'task' is a task name"
+  },
+  "outputs": {
+    "reports": "reports/",
+    "research_notes": "research-notes/",
+    "verification_receipts": "verification-receipts/"
+  },
+  "children": {
+    "folder": null,
+    "note": "superseded by subagents[]; Andre's design adopted 10.08.26 (plans/subagent-tree-session-layout.md)"
+  },
+  "layout": {
+    "handoff/": "the handoff record: direct pass for post-compact resume and for a successor",
+    "memory/": "ram.md (temporary) and rom.md (permanent), plus one file per permanent note",
+    "user-prompts/": "verbatim user prompts tied to a task, one file each, named <prompt time>-<task-name>.md",
+    "plans/": "plans, including Plan-mode plans",
+    "tasks/": "one file per task or backorder, named by its four-word name, plus task-order.md",
+    "reports/": "deliverables for the user",
+    "research-notes/": "sourced notes behind the deliverables",
+    "verification-receipts/": "receipts from independent checks",
+    "subagents/": "one folder per subagent, NN-<four-hyphen-words>: tasks/ (its brief and definition of done), memory/, and research-notes/, verification-receipts/ or reports/ for its outputs"
+  },
+  "renamed_from": {
+    "research_notes/": "research-notes/",
+    "checks/": "verification-receipts/",
+    "scratch/": "memory/ram.md"
+  },
+  "moved_from": [
+    "research_notes/",
+    "reports/",
+    "checks/2026-10-07-*.md"
+  ],
+  "subagents": [
+    {
+      "n": 1,
+      "name": "research-agent-vault-patterns",
+      "folder": "subagents/01-research-agent-vault-patterns",
+      "agent_id": "a499acfaaae179c0f",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T22:27:19-04:00",
+      "state": "completed",
+      "task": "subagents/01-research-agent-vault-patterns/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a499acfaaae179c0f.jsonl",
+      "outputs": []
+    },
+    {
+      "n": 2,
+      "name": "inventory-relevant-installed-skills",
+      "folder": "subagents/02-inventory-relevant-installed-skills",
+      "agent_id": "a94d4327f81f19e6c",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T22:27:25-04:00",
+      "state": "completed",
+      "task": "subagents/02-inventory-relevant-installed-skills/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a94d4327f81f19e6c.jsonl",
+      "outputs": []
+    },
+    {
+      "n": 3,
+      "name": "research-agent-vault-examples",
+      "folder": "subagents/03-research-agent-vault-examples",
+      "agent_id": "a29ed465471dfefd3",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:03:09-04:00",
+      "state": "completed",
+      "task": "subagents/03-research-agent-vault-examples/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a29ed465471dfefd3.jsonl",
+      "outputs": [
+        "subagents/03-research-agent-vault-examples/research-notes/vault_examples.md"
+      ]
+    },
+    {
+      "n": 4,
+      "name": "research-agent-memory-evidence",
+      "folder": "subagents/04-research-agent-memory-evidence",
+      "agent_id": "a40a18bfa6f8e76b0",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:03:21-04:00",
+      "state": "completed",
+      "task": "subagents/04-research-agent-memory-evidence/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a40a18bfa6f8e76b0.jsonl",
+      "outputs": [
+        "subagents/04-research-agent-memory-evidence/research-notes/memory_evidence.md"
+      ]
+    },
+    {
+      "n": 5,
+      "name": "research-dashboard-tracker-examples",
+      "folder": "subagents/05-research-dashboard-tracker-examples",
+      "agent_id": "ae0a4c05cd6b8f2ea",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:03:32-04:00",
+      "state": "completed",
+      "task": "subagents/05-research-dashboard-tracker-examples/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-ae0a4c05cd6b8f2ea.jsonl",
+      "outputs": [
+        "subagents/05-research-dashboard-tracker-examples/research-notes/dashboard_and_trackers.md"
+      ]
+    },
+    {
+      "n": 6,
+      "name": "research-multirepo-code-rules",
+      "folder": "subagents/06-research-multirepo-code-rules",
+      "agent_id": "ae6678d43761a073a",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:03:45-04:00",
+      "state": "completed",
+      "task": "subagents/06-research-multirepo-code-rules/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-ae6678d43761a073a.jsonl",
+      "outputs": [
+        "subagents/06-research-multirepo-code-rules/research-notes/code_rules_multi_repo.md"
+      ]
+    },
+    {
+      "n": 7,
+      "name": "research-supermatt-setup-contract",
+      "folder": "subagents/07-research-supermatt-setup-contract",
+      "agent_id": "a67a026f0091cd7ff",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:03:59-04:00",
+      "state": "completed",
+      "task": "subagents/07-research-supermatt-setup-contract/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a67a026f0091cd7ff.jsonl",
+      "outputs": [
+        "subagents/07-research-supermatt-setup-contract/research-notes/supermatt_setup_contract.md"
+      ]
+    },
+    {
+      "n": 8,
+      "name": "research-learning-promotion-trackers",
+      "folder": "subagents/08-research-learning-promotion-trackers",
+      "agent_id": "a2093a05d133ed2e5",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:04:13-04:00",
+      "state": "completed",
+      "task": "subagents/08-research-learning-promotion-trackers/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a2093a05d133ed2e5.jsonl",
+      "outputs": [
+        "subagents/08-research-learning-promotion-trackers/research-notes/learning_and_wins_trackers.md"
+      ]
+    },
+    {
+      "n": 9,
+      "name": "write-vault-research-report",
+      "folder": "subagents/09-write-vault-research-report",
+      "agent_id": "a6c70149604924a22",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:12:23-04:00",
+      "state": "completed",
+      "task": "subagents/09-write-vault-research-report/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a6c70149604924a22.jsonl",
+      "outputs": [
+        "subagents/09-write-vault-research-report/reports/2026-10-07-2319-revision-log.md",
+        "reports/Agent vault examples and setup customization.md"
+      ]
+    },
+    {
+      "n": 10,
+      "name": "check-skills-footnotes-first",
+      "folder": "subagents/10-check-skills-footnotes-first",
+      "agent_id": "a54a7db25f1c66f09",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:19:50-04:00",
+      "state": "completed",
+      "task": "subagents/10-check-skills-footnotes-first/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a54a7db25f1c66f09.jsonl",
+      "outputs": [
+        "subagents/10-check-skills-footnotes-first/verification-receipts/2026-10-07-2319-skills-footnotes.md"
+      ]
+    },
+    {
+      "n": 11,
+      "name": "check-codebase-footnotes-first",
+      "folder": "subagents/11-check-codebase-footnotes-first",
+      "agent_id": "ac30d194bf8e0a2c5",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:19:55-04:00",
+      "state": "completed",
+      "task": "subagents/11-check-codebase-footnotes-first/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-ac30d194bf8e0a2c5.jsonl",
+      "outputs": [
+        "subagents/11-check-codebase-footnotes-first/verification-receipts/2026-10-07-2319-codebase-footnotes.md"
+      ]
+    },
+    {
+      "n": 12,
+      "name": "check-notes-report-fidelity",
+      "folder": "subagents/12-check-notes-report-fidelity",
+      "agent_id": "ab20ae8011c69a3c9",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:20:01-04:00",
+      "state": "completed",
+      "task": "subagents/12-check-notes-report-fidelity/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-ab20ae8011c69a3c9.jsonl",
+      "outputs": [
+        "subagents/12-check-notes-report-fidelity/verification-receipts/2026-10-07-2319-notes-to-report-fidelity.md"
+      ]
+    },
+    {
+      "n": 13,
+      "name": "check-external-footnotes-4564",
+      "folder": "subagents/13-check-external-footnotes-4564",
+      "agent_id": "a6d3881591d184d9f",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:20:06-04:00",
+      "state": "completed",
+      "task": "subagents/13-check-external-footnotes-4564/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a6d3881591d184d9f.jsonl",
+      "outputs": [
+        "subagents/13-check-external-footnotes-4564/verification-receipts/2026-10-07-2319-external-footnotes-45-64.md"
+      ]
+    },
+    {
+      "n": 14,
+      "name": "check-external-footnotes-6584",
+      "folder": "subagents/14-check-external-footnotes-6584",
+      "agent_id": "ad1c881bfbde42aa1",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:20:10-04:00",
+      "state": "completed",
+      "task": "subagents/14-check-external-footnotes-6584/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-ad1c881bfbde42aa1.jsonl",
+      "outputs": [
+        "subagents/14-check-external-footnotes-6584/verification-receipts/2026-10-07-2319-external-footnotes-65-84.md"
+      ]
+    },
+    {
+      "n": 15,
+      "name": "probe-missing-example-claims",
+      "folder": "subagents/15-probe-missing-example-claims",
+      "agent_id": "a9223022ccb4b3730",
+      "agent_type": "general-purpose",
+      "model": "opus",
+      "launched_at": "2026-10-07T23:20:19-04:00",
+      "state": "completed",
+      "task": "subagents/15-probe-missing-example-claims/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a9223022ccb4b3730.jsonl",
+      "outputs": [
+        "subagents/15-probe-missing-example-claims/verification-receipts/2026-10-07-2319-not-found-claims.md"
+      ]
+    },
+    {
+      "n": 16,
+      "name": "build-andre-needs-register",
+      "folder": "subagents/16-build-andre-needs-register",
+      "agent_id": "a6a7959e0c57d7c0b",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:43:17-04:00",
+      "state": "killed",
+      "task": "subagents/16-build-andre-needs-register/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a6a7959e0c57d7c0b.jsonl",
+      "outputs": [
+        "subagents/16-build-andre-needs-register/research-notes/andre_messages.md"
+      ]
+    },
+    {
+      "n": 17,
+      "name": "check-skills-footnotes-second",
+      "folder": "subagents/17-check-skills-footnotes-second",
+      "agent_id": "ab02df1099c0a2d6b",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:44:58-04:00",
+      "state": "completed",
+      "task": "subagents/17-check-skills-footnotes-second/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-ab02df1099c0a2d6b.jsonl",
+      "outputs": [
+        "subagents/17-check-skills-footnotes-second/verification-receipts/2026-10-07-2344-r2-skills-footnotes.md"
+      ]
+    },
+    {
+      "n": 18,
+      "name": "check-codebase-footnotes-second",
+      "folder": "subagents/18-check-codebase-footnotes-second",
+      "agent_id": "a0e158637409e30b1",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:46:53-04:00",
+      "state": "killed",
+      "task": "subagents/18-check-codebase-footnotes-second/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a0e158637409e30b1.jsonl",
+      "outputs": []
+    },
+    {
+      "n": 19,
+      "name": "check-external-footnotes-5482",
+      "folder": "subagents/19-check-external-footnotes-5482",
+      "agent_id": "ab84f7d8786e3363c",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:46:58-04:00",
+      "state": "killed",
+      "task": "subagents/19-check-external-footnotes-5482/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-ab84f7d8786e3363c.jsonl",
+      "outputs": []
+    },
+    {
+      "n": 20,
+      "name": "check-external-footnotes-83111",
+      "folder": "subagents/20-check-external-footnotes-83111",
+      "agent_id": "a9e1e684336a0f3f1",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:47:02-04:00",
+      "state": "killed",
+      "task": "subagents/20-check-external-footnotes-83111/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a9e1e684336a0f3f1.jsonl",
+      "outputs": [
+        "subagents/20-check-external-footnotes-83111/verification-receipts/2026-10-07-2344-r2-external-83-111.md"
+      ]
+    },
+    {
+      "n": 21,
+      "name": "audit-revision-completeness-second",
+      "folder": "subagents/21-audit-revision-completeness-second",
+      "agent_id": "a4658fb2c43635bfa",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-07T23:47:09-04:00",
+      "state": "killed",
+      "task": "subagents/21-audit-revision-completeness-second/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a4658fb2c43635bfa.jsonl",
+      "outputs": []
+    },
+    {
+      "n": 22,
+      "name": "probe-missing-example-verdicts",
+      "folder": "subagents/22-probe-missing-example-verdicts",
+      "agent_id": "a84b7de5fe0302083",
+      "agent_type": "general-purpose",
+      "model": "opus",
+      "launched_at": "2026-10-07T23:47:14-04:00",
+      "state": "killed",
+      "task": "subagents/22-probe-missing-example-verdicts/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a84b7de5fe0302083.jsonl",
+      "outputs": []
+    },
+    {
+      "n": 23,
+      "name": "check-template-structure-claims",
+      "folder": "subagents/23-check-template-structure-claims",
+      "agent_id": "ae73943e13ecae1a3",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-08T03:42:45-04:00",
+      "state": "completed",
+      "task": "subagents/23-check-template-structure-claims/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-ae73943e13ecae1a3.jsonl",
+      "outputs": [
+        "subagents/23-check-template-structure-claims/verification-receipts/2026-10-08-0350-agent-workspace-template-structure.md"
+      ]
+    },
+    {
+      "n": 24,
+      "name": "check-template-verbatim-quotes",
+      "folder": "subagents/24-check-template-verbatim-quotes",
+      "agent_id": "a4c7b9f46670e90bc",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-08T03:42:50-04:00",
+      "state": "completed",
+      "task": "subagents/24-check-template-verbatim-quotes/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a4c7b9f46670e90bc.jsonl",
+      "outputs": [
+        "subagents/24-check-template-verbatim-quotes/verification-receipts/2026-10-08-0350-agent-workspace-template-verbatim.md"
+      ]
+    },
+    {
+      "n": 25,
+      "name": "check-template-rulings-claims",
+      "folder": "subagents/25-check-template-rulings-claims",
+      "agent_id": "ab65e6da6bacd43d1",
+      "agent_type": "general-purpose",
+      "model": "opus",
+      "launched_at": "2026-10-08T03:42:54-04:00",
+      "state": "completed",
+      "task": "subagents/25-check-template-rulings-claims/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-ab65e6da6bacd43d1.jsonl",
+      "outputs": [
+        "subagents/25-check-template-rulings-claims/verification-receipts/2026-10-08-0350-agent-workspace-template-rulings.md"
+      ]
+    },
+    {
+      "n": 26,
+      "name": "check-template-external-claims",
+      "folder": "subagents/26-check-template-external-claims",
+      "agent_id": "a0da393575b599d2c",
+      "agent_type": "general-purpose",
+      "model": "sonnet",
+      "launched_at": "2026-10-08T03:42:59-04:00",
+      "state": "completed",
+      "task": "subagents/26-check-template-external-claims/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/agent-a0da393575b599d2c.jsonl",
+      "outputs": [
+        "subagents/26-check-template-external-claims/verification-receipts/2026-10-08-0350-agent-workspace-template-external.md"
+      ]
+    },
+    {
+      "n": 27,
+      "name": "check-compact-instructions-handoff",
+      "folder": "subagents/27-check-compact-instructions-handoff",
+      "agent_id": "a916cf1a3f85d0320",
+      "agent_type": "general-purpose",
+      "model": "opus",
+      "launched_at": "2026-10-08T04:41:01-04:00",
+      "state": "completed",
+      "task": "subagents/27-check-compact-instructions-handoff/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/4c2b8aec-5e39-4945-81f9-140ccdcf7dfb/subagents/agent-a916cf1a3f85d0320.jsonl",
+      "outputs": [
+        "subagents/27-check-compact-instructions-handoff/verification-receipts/2026-10-08-0440-compact-instructions-handoff.md"
+      ]
+    },
+    {
+      "n": 28,
+      "name": "check-sdlc-chain-claims",
+      "folder": "subagents/28-check-sdlc-chain-claims",
+      "agent_id": "a5d6c35e8996cb84e",
+      "agent_type": "general-purpose",
+      "model": "opus",
+      "launched_at": "2026-10-08T04:49:30-04:00",
+      "state": "completed",
+      "task": "subagents/28-check-sdlc-chain-claims/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/4c2b8aec-5e39-4945-81f9-140ccdcf7dfb/subagents/agent-a5d6c35e8996cb84e.jsonl",
+      "outputs": [
+        "subagents/28-check-sdlc-chain-claims/verification-receipts/2026-10-08-0449-sdlc-chain-claims.md"
+      ]
+    },
+    {
+      "n": 29,
+      "name": "check-vault-setup-files",
+      "folder": "subagents/29-check-vault-setup-files",
+      "agent_id": "ace6818e448c7889b",
+      "agent_type": "general-purpose",
+      "model": "opus",
+      "launched_at": "2026-10-08T06:33:30-04:00",
+      "state": "completed",
+      "task": "subagents/29-check-vault-setup-files/tasks/task.md",
+      "transcript": "/Users/andre.richardson/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/9493fea7-5d6e-40dd-b5aa-a94f298f0247/subagents/agent-ace6818e448c7889b.jsonl",
+      "outputs": [
+        "subagents/29-check-vault-setup-files/verification-receipts/2026-10-08-0633-vault-setup-files.md",
+        "subagents/29-check-vault-setup-files/verification-receipts/2026-10-08-0650-fixes-applied.md"
+      ]
+    }
+  ],
+  "subagents_note": "Andre's design: subagents register here and nest under subagents/. The 22 earlier subagents were nested on Andre's 'yes' (10.08.26); the 4 template checkers (23-26) are registered the same way. Their transcripts are the agent-*.jsonl files under ~/.claude/projects/-Users-andre-richardson-Documents-jackson-richards/136fd5a5-589c-4c69-9122-c5a11a2ba4f5/subagents/; Claude deletes transcripts after its retention period, so each folder's tasks/task.md keeps the brief verbatim."
+}

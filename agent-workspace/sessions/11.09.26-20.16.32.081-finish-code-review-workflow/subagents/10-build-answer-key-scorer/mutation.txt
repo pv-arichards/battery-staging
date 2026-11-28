@@ -1,0 +1,6 @@
+word check removed -> FAILED (failures=1)
+first pairing kept (greedy) -> FAILED (failures=11)
+extras ignored -> FAILED (failures=2)
+full path instead of file name -> FAILED (failures=15)
+no preference for planted -> FAILED (failures=1)
+word rule "from every group" changed to "from any one group" (fix round 1, scratch copy) -> FAILED (failures=4)

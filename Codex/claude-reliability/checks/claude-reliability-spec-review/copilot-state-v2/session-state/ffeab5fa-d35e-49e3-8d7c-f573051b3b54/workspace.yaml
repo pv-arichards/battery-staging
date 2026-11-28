@@ -1,0 +1,13 @@
+id: ffeab5fa-d35e-49e3-8d7c-f573051b3b54
+cwd: /Users/andre.richardson/Documents/jackson-richards/checks/claude-reliability-spec-review/copilot-inputs-v2
+client_name: github/cli
+last_client_name: github/cli
+name: |-
+  Perform a READ-ONLY adversarial review of specification.md as a REQUIREMENTS specification against request.txt, criteria.txt and root-fault-report.md. This is Jackson's explicitly authorized spec-only review exception, not an implementation task or a prescribed review-train run. No code, file, account or service changes are allowed.
+
+  Native skill use: invoke and apply the supplied karpathy-guidelines skill. Its applicable principles are think before acting, surface uncertainty, smallest fitting...
+user_named: false
+summary_count: 0
+fork_count: 0
+created_at: 2026-11-11T08:25:05.606Z
+updated_at: 2026-11-11T08:25:06.632Z

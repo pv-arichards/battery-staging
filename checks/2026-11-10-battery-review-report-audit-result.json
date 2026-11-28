@@ -1,0 +1,571 @@
+{
+ "runId": "2026-11-10-battery-review-report-audit",
+ "kind": "writing",
+ "fix": false,
+ "check": {
+  "required": false,
+  "command": null,
+  "ran": false,
+  "exitCode": null
+ },
+ "targets": [
+  "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md"
+ ],
+ "trainRunId": "standalone-audit-2026-11-10-no-train-run",
+ "verdict": "BLOCKED",
+ "rounds": 1,
+ "curve": [
+  18
+ ],
+ "blockingCurve": [
+  {
+   "round": 1,
+   "high": 0,
+   "medium": 6,
+   "blocking": 6
+  }
+ ],
+ "round2Blockers": false,
+ "findings": [
+  {
+   "id": "R1-1",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 24
+   },
+   "problem": "The probes behind the main new claims (a message of 'no, do not approve this' and 'is this ready to approve?' both gave 'approved'; a made-up transcript line accepted by the real harvest tool) are marked as run, but no probe script, output, or temp-folder path is pasted or saved. The only checkable part is the code line (train_ledger.py compares t.strip() == words.strip()), which supports the claim by reading but not the 'approved' result.",
+   "failure": "A reader cannot rerun or inspect these probes. If the real approve command refuses these messages for some other reason (for example a later check not shown), the 'No counts as approval' finding, the most alarming one, cannot be told apart from a guess.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-15",
+   "copies": []
+  },
+  {
+   "id": "R1-2",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 22
+   },
+   "problem": "The 'reproduced again today' line and 'the seven files hash the same as in the receipt' give results with no pasted output and no hash values. The prior receipt does contain the original_check/current_check/approval_rows lines, so the report may just be repeating them.",
+   "failure": "The reader cannot tell a fresh rerun from a copy of the earlier receipt. If the files had changed, or the program was not rerun, the 'nothing has been fixed since' claim would still read the same.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-15",
+   "copies": []
+  },
+  {
+   "id": "R1-3",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 81
+   },
+   "problem": "Correction 7 adds the acceptance row 'the test result was produced by a process, not by a model's reply', and corrections 4 and 5 add stop and approval conditions, but the report names no test that would fail if they were dropped. Failure 4 (the approval wording) is also not tied to any existing test in test_train_ledger.py or test_bat_train.py, so the report does not say whether the current tests cover or miss it.",
+   "failure": "The new acceptance rows could be written and later quietly lost with every test still green, which repeats the 'passing tests without proving the outcome' problem the request names.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-4",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 93
+   },
+   "problem": "The request's item 5 asks for 'anything that genuinely requires my decision'. The report has no decisions section. Section 5 ends with 'This waits on the decisions below.' but nothing below it lists any. Line 99 likewise says the second-model opinion is 'offered below', and no offer appears.",
+   "failure": "Jackson reads section 5, looks for the decisions it says wait on him, and finds none. He cannot tell what to approve (the probe, the keep/change/drop questions of section 3 item 3, the Codex-log read permission from line 71, the non-Anthropic sources conflict). The one return item that is his to act on is missing.",
+   "status": "surviving",
+   "evidence": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:93 reads: \"Stop there and bring him the result. This waits on the decisions below.\" Section 5 is the last numbered section, and the next heading is \"## Skills and tools used, and what was skipped\". /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:99 says the second-model opinion was \"not run; offered below\", and the file ends at line 100 with no offer. A case-insensitive search for \"decision\", \"Questions for you\", \"offered\" and \"approve\" returns hits only at lines 11, 22, 24, 56, 58, 63, 77, 79, 93 and 99. None of these is a decisions list, and lines 22, 24 and 99 were truncated in the output, so I did not read them in full. The report does not list the decisions Jackson must make, although the request's return item 5 asks for them. Line 77 does frame the keep/change/drop choices as \"each as a question to him\", but only as a correction to the plan. Two reasons keep the severity at medium. The missing material is partly scattered through the report, for example line 77. The next action itself is stated at line 93.",
+   "fix": "",
+   "proposal": "Rule broken: the request's return item 5 requires the next action AND anything needing Jackson's decision, and the report must not point to content that does not exist. Route: section 5 (line 91 to 93), the \"second-model opinion ... offered below\" sentence (line 99), and Copilot availability (line 32). Fix: (1) Add a \"Decisions for Jackson\" list at the end of section 5, with each item as a multiple-choice question carrying its source: a) keep, change or drop each approved item the plan replaced (the 5 pieces, proof gate, work kinds, watcher authority; from section 2 and section 3 item 3); b) allow reading the Codex chat logs or paste the messages (line 71); c) the non-Anthropic sources against \"If it doesn't come directly from Anthropic, you don't do it\" (line 69); d) whether to run the bounded probe in section 5; e) whether to want the second-model opinion (line 99). (2) Add Copilot availability as an open item in section 5: installed (1.0.105) but sign-in and ability to review untested, so do not assume it works; add a test of it to the probe or the next piece. (3) Reword line 99 to point to that list, or drop \"offered below\" if no offer is made. (4) Change \"This waits on the decisions below\" to name the list. Proof it is fixed: re-open the file, confirm section 5 contains the list and each item cites a quoted source or line of the report, that Copilot availability appears there as untested, and that no sentence says \"below\" without a target. The report still must state no Battery file was changed.",
+   "sameAs": "",
+   "copies": [
+    "R1-13"
+   ]
+  },
+  {
+   "id": "R1-5",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 9
+   },
+   "problem": "The request says 'Use plain language'. The report uses many technical terms with no same-sentence explanation: 'fingerprint', 'hash', 'manifest', 'SHA', 'Stop hook', 'hmac/signature', 'harvest', 'flock', 'exit code 2', 'stale pull request approvals', 'cap'. The 'plain words' rule asks for the same.",
+   "failure": "Jackson (who asked for plain words) hits 'the fingerprint is taken in after_review' or 'fcntl.flock' and cannot judge the finding without translating it, so the evidence is hard for him to act on.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-18",
+    "R1-31"
+   ]
+  },
+  {
+   "id": "R1-6",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 79
+   },
+   "problem": "Corrections 5 and 6 say the plan has 'no stopping decision' and that a cost and time stop 'None is stated'. The plan (line 86, 'within approved limits, then stop with saved evidence') and its line 26 (the cap 'must be reconciled with later decisions') do mention limits. The report does not say it checked these or quote what is missing.",
+   "failure": "Jackson takes 'none stated' as fact, but the plan does state a stop for the correction loop. The claim is stronger than the evidence shown and may be rejected on the first check.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-22",
+   "copies": []
+  },
+  {
+   "id": "R1-7",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 32
+   },
+   "problem": "The request asks about outside review 'and its availability'. The report notes the Copilot program is installed but says sign-in and ability to review were not tested. It does not list this as an open item for the investigation or as a decision.",
+   "failure": "The availability question stays unanswered, and it is not carried to the next action in section 5. Jackson may assume Copilot works when the report only shows the file exists.",
+   "status": "surviving",
+   "evidence": "The finding holds. /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:32 says \"The Copilot program is installed (`copilot --version`: 1.0.105); whether it is signed in and can review was not tested.\" That is a disclosure only. Nothing carries it forward as an open item. The next action at line 93 covers only a Stop-hook test run versus the helper-run test, and never mentions Copilot sign-in or availability. Section 3 (lines 75-82) has no correction about Copilot availability either. Line 93 ends \"This waits on the decisions below.\" No decisions follow. The report ends with \"Skills and tools used\" at line 95. Line 99 likewise says the second-model opinion is \"offered below\", and nothing is offered. So the user gets no decision or action item on whether Copilot works, only a \"version installed\" fact. The effect is small because line 32 states the gap plainly. Severity is low.",
+   "fix": "",
+   "proposal": "Rule broken: the request's return item 5 requires the next action AND anything needing Jackson's decision, and the report must not point to content that does not exist. Route: section 5 (line 91 to 93), the \"second-model opinion ... offered below\" sentence (line 99), and Copilot availability (line 32). Fix: (1) Add a \"Decisions for Jackson\" list at the end of section 5, with each item as a multiple-choice question carrying its source: a) keep, change or drop each approved item the plan replaced (the 5 pieces, proof gate, work kinds, watcher authority; from section 2 and section 3 item 3); b) allow reading the Codex chat logs or paste the messages (line 71); c) the non-Anthropic sources against \"If it doesn't come directly from Anthropic, you don't do it\" (line 69); d) whether to run the bounded probe in section 5; e) whether to want the second-model opinion (line 99). (2) Add Copilot availability as an open item in section 5: installed (1.0.105) but sign-in and ability to review untested, so do not assume it works; add a test of it to the probe or the next piece. (3) Reword line 99 to point to that list, or drop \"offered below\" if no offer is made. (4) Change \"This waits on the decisions below\" to name the list. Proof it is fixed: re-open the file, confirm section 5 contains the list and each item cites a quoted source or line of the report, that Copilot availability appears there as untested, and that no sentence says \"below\" without a target. The report still must state no Battery file was changed.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-8",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 99
+   },
+   "problem": "The report admits web quotes came through a summarising fetch tool and were never compared with the raw pages. Yet the same quotes are labelled as opened (\u02e2\u02b3\u1d9c) at lines 67, 86, 87 and 88 (Anthropic and OpenAI hook wording, GitHub 'Required checks must pass on the latest commit SHA', exit code 2 'Prevents Claude from stopping'). A summary's wording is passed off as a verbatim source.",
+   "failure": "Jackson reads \u02e2\u02b3\u1d9c as 'page opened and quoted exactly'. If the summariser paraphrased or dropped a limit, the quoted text is wrong, and the repair-or-reuse verdict in section 4 rests on it with no warning at the point of the claim.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-27",
+   "copies": []
+  },
+  {
+   "id": "R1-9",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 88
+   },
+   "problem": "The report says it did not read the far two-thirds of the Claude Code hooks page. Yet line 88 states flatly that a Stop-hook command 'answers failure 2 ... and failure 5'. The unread part could hold limits (whether Stop hooks fire for subagents, whether the agent can disable them); that gap is silently treated as nothing found.",
+   "failure": "The next action (line 93, a probe built on a Stop hook) is chosen on a partly read source. If the unread part shows the hook can be bypassed or does not fire when the agent claims completion, Jackson approves a probe aimed the wrong way.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-10",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 12
+   },
+   "problem": "'Every step of the path has an open failure shown below' overclaims. Items 9 and 10 are by reading or untested (line 36 says a hard kill was not tested) and item 8 says no live run. Untested steps are counted as shown failures.",
+   "failure": "A reader takes the verdict as backed by run evidence for every step; unrun items become 'failures shown' without notice.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-17",
+   "copies": []
+  },
+  {
+   "id": "R1-11",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 18
+   },
+   "problem": "The report says failures 2 to 4 are instances of failure 1 (the agent can rewrite its checks). But failure 2 is that a model helper's reply is taken as the test result, which needs no tampering. Failure 4 ('no' counts as approval) is a matching logic gap. Line 20 also says no faked helper result was found.",
+   "failure": "The single-root story sends the plan toward 'protect the files' only. Failure 2 and 4 stay even with perfect file protection, so they could be left unfixed.",
+   "status": "surviving",
+   "evidence": "The finding holds on its wording. /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:18 says \"This is the root. Failures 2 to 4 are instances of it.\" Failure 2 (line 20) is a model helper's reply being accepted as the test result: \"A reply of 'exit code 0' for a command that never ran would be accepted.\" That needs no file tampering. Failure 4 (line 24) is a matching gap: \"no, do not approve this\" produced `approved`. That is also a logic gap, not a file-protection problem. So the single-root claim is overstated. The report's own text also says \"No case of a helper doing this was found\" (line 20). The practical harm is smaller than the finding says, because the corrections section does not rely only on file protection. Line 88 says \"That answers failure 2 (a process, not a model, runs the test) and failure 5. It does not answer failure 1 on its own.\" Line 76 adds the approval finding to the first piece. Line 76 does repeat the mislabel: \"It shares the same root\". The real defect is a wrong framing that is partly offset by separate fixes in the corrections, so I rate it low.",
+   "fix": "",
+   "proposal": "Rule broken: a conclusion may not claim more than its evidence shows. Route: line 18 (root statement) feeds the section 3 correction that says the approval finding \"shares the same root\" and the section 5 probe, which only tests whether the agent's tools can change results. Edit the report as follows. (1) In failure 1, delete \"Failures 2 to 4 are instances of it.\" and say there are at least three independent roots: unprotected checks (failure 1), a model's reply taken as a test result (failure 2, with failure 3's late, single-file fingerprint as a related logic fault), and an approval check that matches words but not meaning (failure 4). (2) In section 3, change correction 2 so it does not say the approval finding \"shares the same root\". Give failure 2 and failure 4 their own fixes: run the test with a program and compare to the real exit code; read the approval as a yes bound to the run code and to the displayed files. (3) In section 5, add to the probe a check that failures 2 and 4 remain even when the files are protected. Proof it is fixed: grep the report for \"instances of it\" and find none; each of failures 2 to 4 names its own cause and its own fix; the probe lists a result for failures 2 and 4 with file protection on.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-12",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 3
+   },
+   "problem": "'No Battery file, test or setting was changed' is stated as fact, but no listing, hash or modification-time comparison is shown. The folder is not a git repository, so no diff could show it. Probes ran in 'throwaway temp folders' with no evidence they did not write into Battery.",
+   "failure": "If a helper probe wrote into Battery (for example a test run writing output files), nothing would reveal it and the report's required read-only claim would be false with no warning.",
+   "status": "surviving",
+   "evidence": "The finding holds. /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:3 reads \"Read-only review. No Battery file, test or setting was changed. ... Probes ran in throwaway temp folders.\" It carries no \u02e2\u02b3\u1d9c label, and no before/after listing, hash set or modification-time comparison of Battery. A search of the report for mtime, hash, newer, unchanged and scratch found nothing that supports the claim. The only hash mention is at line 22 (\"seven files hash the same as in the receipt\"). That covers the files of the earlier failure reproduction. It does not cover the Battery folder as a whole. The report's own line 24 admits some probes could not be run for being \"forbidden for this review\", so read-only matters here. The report's own labelling rule means an unsourced factual statement should not stand. The weakness is real but narrow. Nothing shows Battery was actually modified. The gap is that the read-only claim is unproven, so severity is low.",
+   "fix": "",
+   "proposal": "Rule broken: a claim of \"read-only\" needs evidence the reader can check, per the report's own rule that every claim cites something. Route: the reviewer's probes run (import tools, run the reproduction, harvest tool) then the receipt line 3 asserts nothing changed. Covers R1-12 and the three sibling claims in the same sentence (no git write, nothing sent to Copilot, only this receipt added). Fix: (1) Before and after the probes, record a listing with sizes and modification times plus a SHA-256 hash of every file under /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness, and the relevant settings file, in the scratchpad. (2) Compare the two with a diff and paste the empty result, or the exact differences, into the receipt, in plain words. (3) If __pycache__ files or other generated files changed, say so, because \"no Battery file changed\" would then be false as written. Reword to what the comparison shows. (4) Also run `find` with `-newer` against a marker file created at review start, to catch writes anywhere under Battery. (5) Replace \"Probes ran in throwaway temp folders\" with the folder paths used, or state that a probe imported Battery code from its real location. (6) Soften the claims on git writes and Copilot to what the evidence supports, for example the Copilot call logs, or mark them as unchecked. Proof it is fixed: the receipt contains the before and after listing result with the command, and the line-3 sentence matches it exactly.",
+   "sameAs": "",
+   "copies": [
+    "R1-32"
+   ]
+  },
+  {
+   "id": "R1-13",
+   "severity": "high",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 93
+   },
+   "problem": "The request's return item 5 asks for 'anything that genuinely requires my decision'. The receipt says the next action 'waits on the decisions below', but no decisions section exists. The file ends with 'Skills and tools used'. Line 99 also says the second-model opinion is 'offered below', and no offer follows.",
+   "failure": "Jackson reaches the end with no multiple-choice question or list of decisions. The probe is blocked on decisions that are never stated, and the review is missing one of the five required return parts.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-4",
+   "copies": []
+  },
+  {
+   "id": "R1-14",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 99
+   },
+   "problem": "Line 99 admits web quotes came through a fetch tool that summarises pages and were not compared with raw pages. Lines 67, 69, 86, 87 and 88 still mark those quotes with the source label (\u02e2\u02b3\u1d9c): Anthropic hooks page, OpenAI hooks, GitHub 'latest commit SHA' and 'Dismiss stale...', 'Prevents Claude from stopping'. The standing rule gives that label only to a page opened this session.",
+   "failure": "A reader trusts the 'exact' quotes, which may be paraphrases from a summariser. The repair-or-reuse verdict (section 4) and the 'conflict with his rule' point rest on them.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-27",
+   "copies": []
+  },
+  {
+   "id": "R1-15",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 24
+   },
+   "problem": "Probe results are stated but no run output is pasted. These include 'no, do not approve this' producing 'approved', the made-up transcript line accepted by the real harvest tool, and the reproduction values at line 22 (original_check= 0 current_check= 1 and so on). Four helpers ran these probes, and line 98 says only 'key quotes' were re-checked by the main agent. I confirmed that his_message_gap compares t.strip() == words.strip() and that TRAIN_HARVEST is read from the environment. The 'approved' outcomes themselves are unproven in this file.",
+   "failure": "A claim that something ran needs pasted output. Without it, the central failure (a 'no' counts as approval) and the 'reproduced again today' claim cannot be told apart from a helper's unchecked word, which is the failure mode this review criticises.",
+   "status": "surviving",
+   "evidence": "The finding holds. I opened /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md and found no pasted command output anywhere in it.\n\n- /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:24 states the probe results in prose only: \"Probe in a temp fixture: a message \"no, do not approve this\" produced `approved`; so did \"is this ready to approve?\". \u02e2\u02b3\u1d9c\". It names no command, shows no output and no fixture contents. The same line says \"A made-up transcript line in a scratch folder was accepted by the real harvest tool as his message. \u02e2\u02b3\u1d9c\", again with no output.\n- /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:98 says \"Four Sonnet helpers at high effort did the reading and probes; key quotes were re-checked against the files by the main agent.\" That covers re-checking quotes only. It does not say the probe outputs were re-run or re-read by the main agent.\n- The finding is slightly overstated on one point. /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:22 does give literal values: \"`original_check= 0 current_check= 1`, `after_review= (0, 'NEXT: copilot')`, `approve= (0, 'approved \u2026')`, `approval_rows= 1`\". But the approve value is truncated with \"\u2026\", and no command, script path or raw transcript is shown. These values cannot be checked from the file alone.\n\nThe \"approved\" results for the \"no\" and \"ready?\" messages, and the claim that the reproduction was run \"again today\", rest on stated results with \u02e2\u02b3\u1d9c labels and no pasted evidence. I did not re-run the probes, so I cannot say the claims are false, only that the file does not prove them.\n\nSeverity: the receipt is the work product and its central claim is unproven in the file. The fix is cheap (paste the outputs), so this is a medium gap, not a high one.",
+   "fix": "",
+   "proposal": "Rule broken: a claim may carry \u02e2\u02b3\u1d9c only if the raw output or raw source was opened by the author in this session and can be seen in the file. Route: helper probe, helper summary, report line labelled \u02e2\u02b3\u1d9c, with no raw artefact kept between them. This also covers every other \u02e2\u02b3\u1d9c in the report that came through a helper or fetch tool: \"no hmac/signature found\", \"all nine cited pages say what PLAN claims\", and the hooks quotes. Findings covered: R1-15, R1-26, R1-27.\n\nFix:\n(1) Re-run the \"no, do not approve this\" -> approved probe, the made-up transcript line probe and the reproduction in a scratch folder, in the main agent's own session. Paste the raw output, or save it as a file beside the receipt and cite it by name. Otherwise relabel those lines \u2071\u207f\u1da0 with the reason (helper-run, output not kept) and a fix.\n(2) Quote 783,079. The text found in the workspace is \"baseline\" in docs/ideation/2026-11-05-copilot-secondary.md (\"783,079-token baseline\") and \"tokens below 783,079\" in intent.md. Replace the invented \"across 8 helper runs\" quote with those exact words, or drop the quoted phrase. If the 8-run claim has a source, cite it by file and exact words.\n(3) Re-fetch the OpenAI, GitHub, Microsoft, LangGraph and Anthropic hooks quotes as raw page text. If that is not possible, mark them \u2071\u207f\u1da0 (summarised by a fetch tool, not compared with the raw page) and add a note in section 4 that the repair-or-reuse comparison rests on them. The OpenAI \"not a complete enforcement boundary\" quote is currently found nowhere else in the workspace.\n(4) Change the \"key quotes were re-checked\" line to list which quotes were checked.\n\nProof of fix: a grep of each quoted phrase finds it in a raw artefact. Every probe claim has pasted or linked raw output. No \u02e2\u02b3\u1d9c remains on a helper-only or summary-only claim.",
+   "sameAs": "",
+   "copies": [
+    "R1-1",
+    "R1-2"
+   ]
+  },
+  {
+   "id": "R1-16",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 56
+   },
+   "problem": "The receipt says 'His only recorded yes in this area' is 'Start the first repair'. Line 59 then relies on another recorded approval, 'Number one. Finish the 5 pieces.' (REC, 2026-11-09), and line 69 on another (REC, 2026-11-03). The 'only' claim is an absence claim, and the receipt does not say how complete the search of REC was.",
+   "failure": "A reader takes the list of unapproved agent choices (lines 44 to 54) as exhaustive and settled. If the record holds another approval, Jackson wrongly discards a choice he did make.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-20",
+   "copies": []
+  },
+  {
+   "id": "R1-17",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 12
+   },
+   "problem": "The verdicts claim 'Every step of the path has an open failure shown below', but section 1 shows nothing about several steps. These include test-before-review ordering and what happens after a retest passes. Failure 11 is a gap in limits, and failures 9 and 10 are marked untested. The claim is stronger than the evidence, and the user asked to keep conclusions within what the evidence establishes. The verdict line 11 ('three counts') also names points that are not clearly the same as those in section 3.",
+   "failure": "The 'NOT READY' verdict is right in direction but is reached by an overgeneralised statement. A reader cannot tell which steps were actually checked.",
+   "status": "surviving",
+   "evidence": "The finding holds in part. /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:12 says \"Every step of the path has an open failure shown below.\" The document never defines the path or lists its steps. Section 1 covers these topics: start of review (5), who runs tests (2), fingerprint (3), approval (4), Codex (6), review fix (7), outside review (8), several agents (9), recovery (10), limits (11) and the request check (12). It has no failure about test-before-review ordering. It has none about what happens after a retest passes. The only retest-related items are failure 3 (fingerprint taken after review) and failure 7 (the review step has not completed a fix). Failures 9 and 10 are partly untested. Line 36 says \"A hard kill mid-run was not tested\", and line 34 lists the shared-file point as a gap. Line 11 names \"three counts\" (treats as unknown what the code answers, replaces an approved order and proof gate, no stopping decision). Section 3's eight corrections (lines 75-82) are not mapped to those counts. The \"every step\" wording therefore overstates what section 1 shows. It does not change the NOT READY verdict, which section 1 supports through failures 1-4. So this is a wording and traceability flaw, not a wrong conclusion. I could not quote bytes that disprove it. Severity is low.",
+   "fix": "",
+   "proposal": "Rule broken: a conclusion may not claim more than its evidence shows. Route: the verdict line 12 (the Implementation verdict) draws on section 1. Fix, one edit to the Implementation bullet. Replace \"Every step of the path has an open failure shown below\" with a statement that names exactly which steps have a shown failure and which do not. Steps with a shown failure: the agent's reach over its own checks (failure 1), who runs the tests (2), stale approval (3), the approval message (4), the start of the review (5), the outside review (8), and the review's own fix step (7). Steps with only a gap or a partial check: limits (11, a missing limit), several agents at once (9, the work is unsafe but not run), and recovery (10, a hard kill was not tested). Steps with nothing shown: whether tests run before review. Optionally add the labels \"(first, second, third count)\" to line 11 and cite section 3 items 1, 3 and 5. Proof of fix: reread line 12. Every step named in it must appear in a numbered failure in section 1, with its \u02e2\u02b3\u1d9c or \u2071\u207f\u1da0 label matching. The word \"every\" must be gone unless a numbered list of the steps is added. Do not claim any Battery file changed.",
+   "sameAs": "",
+   "copies": [
+    "R1-10",
+    "R1-28"
+   ]
+  },
+  {
+   "id": "R1-18",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 22
+   },
+   "problem": "The plain-words rule is not followed. The text uses unexplained terms: 'fingerprint', 'hash', 'SHA', 'hmac/signature', 'flock', 'manifest', 'harvest'. The 'receipt's program' and 'the receipt' at line 22 are not named by path, so the 'seven files' comparison cannot be traced.",
+   "failure": "Jackson, who has said technical words must be explained in the same sentence, cannot follow failures 3, 4 and 8 without asking. He also cannot locate the reproduction that was re-run.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-5",
+   "copies": []
+  },
+  {
+   "id": "R1-19",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 28
+   },
+   "problem": "'Codex did the latest work' has no cited source. The line on the missing .Codex path is only partly shown. .Codex/skills appears in B/.agents/skills/jx-handoff/SKILL.md, and the .codex folder holds only agent files (confirmed by Glob). The claim that the Codex workflow copy points to a non-existent path cites no file and line.",
+   "failure": "The reader cannot check failure 6. If the .agents copy is the real Codex copy, the wording 'does not exist' may mislead.",
+   "status": "surviving",
+   "evidence": "The finding holds. /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:28 reads \"The Codex copy of the workflow skill points at B/.Codex/skills/\u2026/workflow.js, which does not exist.\" It names no file and line, and it gives no source for \"Codex did the latest work\". The line does end with the \u02e2\u02b3\u1d9c label, but no source sits beside it. The underlying claim is true in substance. Grep found \".Codex/skills\" in /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/.agents/skills/bat-code-review-workflow/SKILL.md at lines 19 and 103. Glob of .codex/** under battery-harness returns only .codex/agents/jx-*.toml, so no skills folder exists there. The wording is still loose, because the workflow copy lives under .agents/skills and not .codex. I did not check any other part of the review file for a source on this line. I did not test whether macOS case-insensitivity makes .Codex and .codex the same folder. Even if it does, there is still no skills subfolder.",
+   "fix": "",
+   "proposal": "Rule broken: every factual claim must cite a file, function name or quoted text. Route: line 28 of the receipt, failure 6, which feeds verdict \"implementation not ready\" through the \"path does not work from Codex\" argument. Covers finding R1-19 only. It is a citation fault, not a deeper cause; no wider cause was found.\n\nFacts I checked this session:\n(a) B/.codex/ holds only five helper files: agents/jx-council.toml, jx-finder.toml, jx-fixer.toml and jx-refuter.toml, plus jx-runner.toml. This was confirmed with Glob. Hooks are absent from this folder; the settings.json hooks were not re-checked.\n(b) B/.Codex/** matches nothing. The folder .Codex does not exist.\n(c) B/.agents/skills/bat-code-review-workflow/SKILL.md, line 19, names \".Codex/skills/jx-audit-tree-shake/workflow.js\". B/.agents/skills/jx-handoff/SKILL.md says its folder lives at \".Codex/skills/jx-handoff/\".\n(d) The real workflow file is at B/.claude/skills/jx-audit-tree-shake/workflow.js, which the receipt itself cites in failure 2. B/.agents/skills/jx-audit-tree-shake/workflow.js also exists in the Glob results. So the target is not missing in .agents; only the .Codex spelling is.\n(e) No file I opened says the .agents folder is \"the Codex copy\". The tie between .agents and Codex is not established. Fix: find a file that says so (for example HANDOFF.md or AGENTS.md), or call it \"the .agents copy\".\n(f) No cited file says Codex did the latest work. The first-repair check file has no mention of Codex. That fact comes from Jackson's request text only.\n\nEdit to make:\n1. Rewrite line 28 as three separate sentences, each with its own citation.\n   - \"B/.codex holds only five helper files (jx-council, jx-finder, jx-fixer, jx-refuter, jx-runner .toml); no hooks.\"\n   - \"B/.agents/skills/bat-code-review-workflow/SKILL.md names the path .Codex/skills/jx-audit-tree-shake/workflow.js; no folder named .Codex exists in B.\"\n   - \"The harvest tool reads only Claude Code and Cowork transcripts (DEFAULT_ROOTS in B/tools/harvest_his_words.py).\" Confirm that path and name by opening the file.\n2. Drop \"Codex did the latest work\", or cite Jackson's request (\"Codex recently declared a small repair complete\") as his words, not a file.\n3. Replace \"does not exist\" with \"has no .Codex folder\", and explain that the file exists under B/.agents/skills/jx-audit-tree-shake/ and B/.claude/skills/jx-audit-tree-shake/.\n4. Resolve line 99, which I did not read.\n\nProof it is fixed: grep the receipt for \"Codex\"; every hit sits beside a cited path or quote. Then glob each cited path: exists for B/.codex/agents/*.toml, absent for B/.Codex.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-20",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 56
+   },
+   "problem": "The report says his 'only recorded yes in this area' is the first-repair pick. Section 2 itself (line 59) cites another recorded answer from him: 'Number one. Finish the 5 pieces.' The answers record has that answer too (jackson-answers-record.md, 2026-11-09). The report contradicts itself on what he has approved.",
+   "failure": "A reader trusts 'only recorded yes' and concludes the 5 pieces were never approved. That would also make the list of unapproved agent choices wrong.",
+   "status": "surviving",
+   "evidence": "The finding holds. /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:56 says: \"His only recorded yes in this area: \\\"Start the first repair (Recommended)...\\\"\". The same report at :58-59 says: \"**Approved things PLAN drops or replaces without saying so:** ... - \\\"Number one. Finish the 5 pieces.\\\" (REC, 2026-11-09)\". So the report calls two of his answers approvals, and both can't be the only one. The answer exists in the record: /Users/andre.richardson/Documents/jackson-richards/backups/jackson-answers-record.md.before-2026-11-10-enrich:397 reads: \"His answers (exact, 2026-11-09, to the four open questions): \\\"Number one. Finish the 5 pieces. Number 2, 40...\\\"\". One possible defence is that \"in this area\" means the current proposal only. The report does not say that, and the contradiction with :59 stands. Severity is low to medium. Line 59 itself lists the 5 pieces as approved, so a careful reader would not be misled about the pieces. The real risk is the misleading \"only\" wording.",
+   "fix": "",
+   "proposal": "Rule broken: a conclusion may not claim more than its evidence shows. Route: report section 2, the three lists (agent-created choices; approvals PLAN drops; hidden assumptions), and correction 3 in section 3, which depends on them. Covers R1-20, R1-23, R1-24. Edits: (1) Change \"His only recorded yes in this area\" to name both recorded answers, the first-repair pick and \"Number one. Finish the 5 pieces.\" (jackson-answers-record.md, 2026-11-09), and say the 5 pieces are approved. Rework the unapproved-choices list so it does not imply the 5 pieces lack approval. (2) Move the 783,079 ceiling out of \"Hidden assumptions\". Say it is a user-chosen item (his Q1 answer \"Tokens below 783,079\", recorded in his-words-all.md) that PLAN flags openly (\"No new ceiling is invented\") with its scope unresolved. (3) In the watcher bullet, quote PLAN's full sentence, including \"Its access and authority belong in the evidence contract\". Add the later pick \"Block live (today wins)\" and the earlier conflicting \"Gate only flags\" ruling. Change the claim from \"dropped\" to \"PLAN defers watcher authority and does not restate blocking\". Proof of the fix: re-grep each quote in the cited files, confirm none of the three findings' claims remain as written, and have a separate agent check that no other bullet in sections 2-3 uses \"only\", \"hidden\" or \"drops\" without those same sources being opened. Caveat: I did not locate interview-log.md in the workspace, so the \"recorded as success criterion 7\" detail is unconfirmed. The quote itself was found in his-words-all.md and one evidence file. I did not re-open every other bullet in section 2.",
+   "sameAs": "",
+   "copies": [
+    "R1-16",
+    "R1-29"
+   ]
+  },
+  {
+   "id": "R1-21",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 87
+   },
+   "problem": "The report says GitHub required checks 'meet his stop' of 'no git right now. im not committing any of this slop until its cleaned up and actually functional'. His quote is a ban on committing. GitHub required checks, stale-approval dismissal and pull-request review only work on committed work, which the report admits two sentences earlier. The sentence says 'meets' where the evidence shows a clash. The record (answers record, 2026-11-10) also ties the quote to keeping the progress log out of git.",
+   "failure": "He reads that GitHub fits his stop. It conflicts with it, so he gets the wrong answer on the repair-or-reuse question.",
+   "status": "surviving",
+   "evidence": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:87 says: \"GitHub gives four of the missing parts for work that is committed and in a pull request ... nothing covers files that are not committed ... It also meets his stop \\\"no git right now. im not committing any of this slop until its cleaned up and actually functional\\\". \u02e2\u02b3\u1d9c (REC)\". The same line admits GitHub only works on committed work, while the quoted stop bans committing now. \"Meets\" overstates this. At best the two are compatible only after cleanup, which the sentence does not say. /Users/andre.richardson/Documents/jackson-richards/reports/Battery review workflow status.md:179 records the quote as Jackson's reply \"to the handoff's open question about keeping the progress log as a plain file instead of git\", which ties it to keeping things out of git. Nothing I opened shows GitHub meeting the stop. Severity is medium because it misleads on the repair-or-reuse question, but the line is marked as a recommendation (REC), so the effect is limited.",
+   "fix": "",
+   "proposal": "Rule broken: a conclusion may not claim more than its evidence shows. Route: section 4 bullet on GitHub, then the section 4 reading-of-evidence bullet that says to take the test run and approval out of the agent's hands \"using an existing mechanism\", then any \"decisions for Jackson\" list. Change the final sentence of the GitHub bullet to say: GitHub's controls need committed work, so they conflict with his stop \"no git right now. im not committing any of this slop until its cleaned up and actually functional\". The record ties that quote to keeping the progress log out of git, so whether it covers commits for GitHub checks is his call. Mark it as a question for him in the decisions section. Add that the GitHub option therefore cannot be chosen until he rules. Recheck that the reading-of-evidence bullet and the next-action text do not treat GitHub as compatible. Proof: grep the report for \"meets his stop\" and find none; read the GitHub bullet and see the word conflict plus a pointer to a decision question; confirm the decisions section lists the question. I checked only the one cited line and the other two git mentions (the header says no git write, and the non-Anthropic line). Neither repeats the error, so the fix is one sentence plus one decision entry.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-22",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 11
+   },
+   "problem": "The report says PLAN 'quietly replaces an order and a proof gate Jackson approved' and 'has no stopping decision'. PLAN contradicts both. PLAN calls itself a proposal and says changes to the accepted sequence 'go to Jackson first'. It says the recorded cap 'must be reconciled with later decisions in the answers record'. It keeps the intent constraints in a table. It states 'Implementation is stopped' and 'Jackson reviews the proposed phases before implementation'. Its next-piece step 4 says 'Show Jackson the proposed boundary, failure cases, and remaining limits before implementation.' The report does not mention any of this.",
+   "failure": "'Quietly' and 'no stopping decision' claim more than the PLAN text shows. The verdict 'not sound' then rests on overstated grounds. Correction 5 asks for a stopping decision that PLAN partly already has.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": [
+    "R1-6"
+   ]
+  },
+  {
+   "id": "R1-23",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 69
+   },
+   "problem": "The report lists the 783,079 ceiling as a 'hidden assumption'. Jackson's own Q1 answer in interview-log.md includes 'Tokens below 783,079', which is recorded as success criterion 7. PLAN's table row (the 'Tokens below the intent's 783,079 ceiling' row) states the ceiling openly, says its scope must be resolved, and says 'No new ceiling is invented'. So it is a stated and flagged item, not a hidden one. The report also says the ceiling's source was 'an agent's count ... which he picked from a list'. It does not say that the interview log records it as his answer.",
+   "failure": "The report presents an already-flagged, user-chosen item as a hidden agent assumption. That inflates the count of unapproved choices.",
+   "status": "surviving",
+   "evidence": "The finding's facts check out against the files. I could not quote any bytes that disprove it.\n\n- `/Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-05-bat-code-review-workflow/interview-log.md:12` reads \"7. Tokens below 783,079.\" It sits under \"Success criteria\" for Q1. The log records it as one of Jackson's success criteria.\n- `/Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/minimal-loop-plan.md:21` reads \"The historical ceiling is preserved. Its current scope and the availability of complete usage measurement must be resolved before claiming compliance. No new ceiling is invented.\" PLAN states the ceiling openly and flags its scope as unresolved.\n- `/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:70` lists it under \"Hidden assumptions\" as \"an agent's count of helper tokens for one earlier plan-review ... which he picked from a list. He never said what it covers.\"\n\nThe report does say he picked it, so it does not hide his choice. It does not mention that the interview log records it as his success criterion 7. The report's real point is the unclear scope, \"what it covers\". PLAN itself flags that scope as unresolved, so \"hidden\" is the wrong label for it. This is a small mislabel that slightly inflates the list, not a factual error.\n\nSeverity: low.",
+   "fix": "",
+   "proposal": "Rule broken: a conclusion may not claim more than its evidence shows. Route: report section 2, the three lists (agent-created choices; approvals PLAN drops; hidden assumptions), and correction 3 in section 3, which depends on them. Covers R1-20, R1-23, R1-24. Edits: (1) Change \"His only recorded yes in this area\" to name both recorded answers, the first-repair pick and \"Number one. Finish the 5 pieces.\" (jackson-answers-record.md, 2026-11-09), and say the 5 pieces are approved. Rework the unapproved-choices list so it does not imply the 5 pieces lack approval. (2) Move the 783,079 ceiling out of \"Hidden assumptions\". Say it is a user-chosen item (his Q1 answer \"Tokens below 783,079\", recorded in his-words-all.md) that PLAN flags openly (\"No new ceiling is invented\") with its scope unresolved. (3) In the watcher bullet, quote PLAN's full sentence, including \"Its access and authority belong in the evidence contract\". Add the later pick \"Block live (today wins)\" and the earlier conflicting \"Gate only flags\" ruling. Change the claim from \"dropped\" to \"PLAN defers watcher authority and does not restate blocking\". Proof of the fix: re-grep each quote in the cited files, confirm none of the three findings' claims remain as written, and have a separate agent check that no other bullet in sections 2-3 uses \"only\", \"hidden\" or \"drops\" without those same sources being opened. Caveat: I did not locate interview-log.md in the workspace, so the \"recorded as success criterion 7\" detail is unconfirmed. The quote itself was found in his-words-all.md and one evidence file. I did not re-open every other bullet in section 2.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-24",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 64
+   },
+   "problem": "The report says PLAN replaces 'Block and redirect live' with a watcher that 'observes progress and stops'. The record shows a later pick, 'Block live (today wins)', set against 'Gate only flags'. PLAN says 'stops' and defers the watcher's authority to the evidence contract ('Its access and authority belong in the evidence contract'). So PLAN does not clearly drop blocking. The report also leaves out the competing 'Gate only flags' ruling.",
+   "failure": "The report claims a dropped approval that PLAN does not clearly show. It also hides an earlier conflicting ruling from him.",
+   "status": "surviving",
+   "evidence": "The finding holds. (1) /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:64 says \"Watcher authority: he said \"Block and redirect live\". PLAN says the watcher \"observes progress and stops\".\" and lists it under \"Approved things PLAN drops or replaces without saying so\". PLAN at /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/minimal-loop-plan.md:20 reads \"A watcher observes progress and stops rather than inventing successful completion. Its access and authority belong in the evidence contract.\" So PLAN says \"stops\" and defers authority, and does not clearly drop blocking. (2) /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/memory/his-words-all.md:10758 records the later pick \"Block live (today wins)\" set against \"Gate only flags\" (also at his-words-all.md:7502). A search of the report for \"Gate only flags\", \"Block live\" and \"today wins\" found no matches, so the report omits both the later pick and the competing ruling. Caveat: the \"Gate only flags\" ruling was about the skill gate, and he later picked \"Block live (today wins)\" for the watcher, so the report's overall conclusion that blocking was approved is defensible. The flaw is the overstatement and the omission, which is low severity.",
+   "fix": "",
+   "proposal": "Rule broken: a conclusion may not claim more than its evidence shows. Route: report section 2, the three lists (agent-created choices; approvals PLAN drops; hidden assumptions), and correction 3 in section 3, which depends on them. Covers R1-20, R1-23, R1-24. Edits: (1) Change \"His only recorded yes in this area\" to name both recorded answers, the first-repair pick and \"Number one. Finish the 5 pieces.\" (jackson-answers-record.md, 2026-11-09), and say the 5 pieces are approved. Rework the unapproved-choices list so it does not imply the 5 pieces lack approval. (2) Move the 783,079 ceiling out of \"Hidden assumptions\". Say it is a user-chosen item (his Q1 answer \"Tokens below 783,079\", recorded in his-words-all.md) that PLAN flags openly (\"No new ceiling is invented\") with its scope unresolved. (3) In the watcher bullet, quote PLAN's full sentence, including \"Its access and authority belong in the evidence contract\". Add the later pick \"Block live (today wins)\" and the earlier conflicting \"Gate only flags\" ruling. Change the claim from \"dropped\" to \"PLAN defers watcher authority and does not restate blocking\". Proof of the fix: re-grep each quote in the cited files, confirm none of the three findings' claims remain as written, and have a separate agent check that no other bullet in sections 2-3 uses \"only\", \"hidden\" or \"drops\" without those same sources being opened. Caveat: I did not locate interview-log.md in the workspace, so the \"recorded as success criterion 7\" detail is unconfirmed. The quote itself was found in his-words-all.md and one evidence file. I did not re-open every other bullet in section 2.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-25",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 54
+   },
+   "problem": "The list of agent-created choices includes 'a list of supported hosts' and 'automatic start on a completion claim'. PLAN has no list of hosts. Piece 6 only says to prove it 'separately for each supported host'. It frames the start-on-claim as a proposed piece, and the goal already says Battery starts from 'an agent claiming code is finished', which is his request. The report did not check these against his request.",
+   "failure": "Two items are counted as agent inventions when they come from his stated request or from PLAN wording that proposes no list. The unapproved-choices list is padded.",
+   "status": "refuted",
+   "evidence": "The report lists both items as agent-created choices with no approval at /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:52 (\"- a list of supported hosts;\") and :53 (\"- automatic start on a completion claim;\").\n\n1. Automatic start on a completion claim. This is Jackson's own request, which says the goal is \"a workflow that starts when an agent claims code is finished\". PLAN also frames it as a proposed piece, not a rule. /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/minimal-loop-plan.md:74 reads \"| 6 | Start review on completion claims; depends on 3 and 5 | The actual supported agent host starts the review once for that exact work...\". The report did not check this item against his request.\n\n2. A list of supported hosts. PLAN has no list. The only wording is \"supported host\" at minimal-loop-plan.md:74 (\"Prove separately for each supported host\"), and minimal-loop-plan.md:97 says to identify \"actual available hosts\" in the existing code. :102 says \"for each supported host\". Grep for \"hosts\" found no enumerated list. PLAN asks for an inventory of hosts to be found, which is a different thing from an agent-chosen list. The report's wording overstates what PLAN contains.\n\nI read the PLAN lines above directly. The first item is clearly his request, and the second is not a list, so the unapproved-choices list is padded by these two items. Impact is small because the other items in the list are not affected. The \"supported host\" wording is a mild unapproved framing, so the second item is only partly wrong.",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-26",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 70
+   },
+   "problem": "The quote \"783,079 across 8 helper runs\" is given as record text marked src. Searching the whole workspace found the phrase only in this report. The plan says only \"the intent's 783,079 ceiling\".",
+   "failure": "A reader follows the claim that it was an earlier plan-review count over 8 helper runs and finds no such text. The point that the number is not a real ceiling rests on a quote that cannot be found.",
+   "status": "surviving",
+   "evidence": "A search of /Users/andre.richardson/Documents/jackson-richards for \"across 8 helper|8 helper runs\" matched only /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:70. That line reads: `He never said what it covers. \u02e2\u02b3\u1d9c` after `(\"783,079 across 8 helper runs\")`, and it is marked \u02e2\u02b3\u1d9c (opened this session).\n\nThe other places that mention 783,079 do not say \"8 helper runs\":\n- /Users/andre.richardson/Documents/jackson-richards/agent-workspace/sessions/11.09.26-20.16.32.081-finish-code-review-workflow/plans/minimal-loop-plan.md:21 says only \"the intent's 783,079 ceiling\".\n- /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/ideation/2026-11-05-copilot-secondary.md:96 says \"direct P:302 (783,079-token baseline)\". It names no helper count.\n- /Users/andre.richardson/Documents/jackson-richards/pv-arichards/battery-harness/docs/specs/2026-11-05-bat-code-review-workflow/interview-log.md:4 carries Jackson's answer, which ends \"Tokens below 783,079\". It gives no helper count.\n\nI did not search the Omitted-long-line hits in the evidence .txt files or in checks/2026-11-10-battery-full-plan-review.md:18, but the phrase search above covered them and found nothing. The Jackson-picked-from-a-list part may be true. The specific quoted text, presented as record text, is not found.\n\nSeverity is medium to low. It is a misquote or unsourced quotation, and the underlying point (the number is not a defined ceiling) is still backed by other lines.",
+   "fix": "",
+   "proposal": "Rule broken: a claim may carry \u02e2\u02b3\u1d9c only if the raw output or raw source was opened by the author in this session and can be seen in the file. Route: helper probe, helper summary, report line labelled \u02e2\u02b3\u1d9c, with no raw artefact kept between them. This also covers every other \u02e2\u02b3\u1d9c in the report that came through a helper or fetch tool: \"no hmac/signature found\", \"all nine cited pages say what PLAN claims\", and the hooks quotes. Findings covered: R1-15, R1-26, R1-27.\n\nFix:\n(1) Re-run the \"no, do not approve this\" -> approved probe, the made-up transcript line probe and the reproduction in a scratch folder, in the main agent's own session. Paste the raw output, or save it as a file beside the receipt and cite it by name. Otherwise relabel those lines \u2071\u207f\u1da0 with the reason (helper-run, output not kept) and a fix.\n(2) Quote 783,079. The text found in the workspace is \"baseline\" in docs/ideation/2026-11-05-copilot-secondary.md (\"783,079-token baseline\") and \"tokens below 783,079\" in intent.md. Replace the invented \"across 8 helper runs\" quote with those exact words, or drop the quoted phrase. If the 8-run claim has a source, cite it by file and exact words.\n(3) Re-fetch the OpenAI, GitHub, Microsoft, LangGraph and Anthropic hooks quotes as raw page text. If that is not possible, mark them \u2071\u207f\u1da0 (summarised by a fetch tool, not compared with the raw page) and add a note in section 4 that the repair-or-reuse comparison rests on them. The OpenAI \"not a complete enforcement boundary\" quote is currently found nowhere else in the workspace.\n(4) Change the \"key quotes were re-checked\" line to list which quotes were checked.\n\nProof of fix: a grep of each quoted phrase finds it in a raw artefact. Every probe claim has pasted or linked raw output. No \u02e2\u02b3\u1d9c remains on a helper-only or summary-only claim.",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-27",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 99
+   },
+   "problem": "The report admits web quotes (Microsoft, GitHub, LangGraph, OpenAI, Anthropic hooks) came through a summarising fetch tool and were never compared with the raw pages. Yet sections 2 and 4 mark them src and use them as evidence (OpenAI \"not a complete enforcement boundary\", GitHub \"Required checks must pass on the latest commit SHA\", Copilot \"not count toward required approvals\"). The OpenAI quote was not found anywhere in the workspace.",
+   "failure": "Quotes that may be paraphrases are presented as exact checked text. The repair-or-reuse comparison in section 4 depends on them, so a wrong paraphrase would tilt the verdict unnoticed.",
+   "status": "surviving",
+   "evidence": "The finding holds. /Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md:99 says \"Web quotes came through a fetch tool that summarises pages; they were not compared with the raw pages.\" Even so, the same file labels the quotes as sourced. Line 67 reads: \"OpenAI's says hooks are \"a useful guardrail, not a complete enforcement boundary\". \u02e2\u02b3\u1d9c\". Line 69 reads: \"All nine cited pages do say what PLAN claims. \u02e2\u02b3\u1d9c\". Line 87 gives the GitHub quotes with \u02e2\u02b3\u1d9c. The label \u02e2\u02b3\u1d9c is defined at line 5 as \"opened or run this session\", which these quotes do not meet if they came from a summarising tool. A search of the whole workspace for the OpenAI phrase \"not a complete enforcement boundary\" found only line 67 of this report, so there is no raw copy to check it against. The disclosure at line 99 is a partial mitigation, but it sits in the last section and does not change the labels on the quotes. Severity is medium at most: line 88 and the verdict at line 89 are already marked \u2071\u207f\u1da0, and the OpenAI quote only supports a hidden assumption, not a main failure.",
+   "fix": "",
+   "proposal": "Rule broken: a claim may carry \u02e2\u02b3\u1d9c only if the raw output or raw source was opened by the author in this session and can be seen in the file. Route: helper probe, helper summary, report line labelled \u02e2\u02b3\u1d9c, with no raw artefact kept between them. This also covers every other \u02e2\u02b3\u1d9c in the report that came through a helper or fetch tool: \"no hmac/signature found\", \"all nine cited pages say what PLAN claims\", and the hooks quotes. Findings covered: R1-15, R1-26, R1-27.\n\nFix:\n(1) Re-run the \"no, do not approve this\" -> approved probe, the made-up transcript line probe and the reproduction in a scratch folder, in the main agent's own session. Paste the raw output, or save it as a file beside the receipt and cite it by name. Otherwise relabel those lines \u2071\u207f\u1da0 with the reason (helper-run, output not kept) and a fix.\n(2) Quote 783,079. The text found in the workspace is \"baseline\" in docs/ideation/2026-11-05-copilot-secondary.md (\"783,079-token baseline\") and \"tokens below 783,079\" in intent.md. Replace the invented \"across 8 helper runs\" quote with those exact words, or drop the quoted phrase. If the 8-run claim has a source, cite it by file and exact words.\n(3) Re-fetch the OpenAI, GitHub, Microsoft, LangGraph and Anthropic hooks quotes as raw page text. If that is not possible, mark them \u2071\u207f\u1da0 (summarised by a fetch tool, not compared with the raw page) and add a note in section 4 that the repair-or-reuse comparison rests on them. The OpenAI \"not a complete enforcement boundary\" quote is currently found nowhere else in the workspace.\n(4) Change the \"key quotes were re-checked\" line to list which quotes were checked.\n\nProof of fix: a grep of each quoted phrase finds it in a raw artefact. Every probe claim has pasted or linked raw output. No \u02e2\u02b3\u1d9c remains on a helper-only or summary-only claim.",
+   "sameAs": "",
+   "copies": [
+    "R1-8",
+    "R1-14"
+   ]
+  },
+  {
+   "id": "R1-28",
+   "severity": "medium",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 12
+   },
+   "problem": "The verdict says \"Every step of the path has an open failure shown below\". The body says a hard kill was not tested, Copilot sign-in was not tested, the real transcript folder was not tested, and the review-step failure is a historical note rather than a run. It also says the Copilot approval gate and consent step work.",
+   "failure": "The conclusion claims more than the evidence shows. Jackson may read it as every step being shown broken, when several steps are only suspected or are shown to work.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-17",
+   "copies": []
+  },
+  {
+   "id": "R1-29",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 56
+   },
+   "problem": "The report says his \"only recorded yes in this area\" is \"Start the first repair\". Elsewhere it cites other recorded answers: \"Number one. Finish the 5 pieces\" and \"yes, no git right now\".",
+   "failure": "The report contradicts itself about what Jackson approved. A reader cannot tell which approvals stand, and the list of unapproved choices may be overstated.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-20",
+   "copies": []
+  },
+  {
+   "id": "R1-30",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 20
+   },
+   "problem": "Failure 2 is marked src twice, including for \"No case of a helper doing this was found\". That is a search result for absence, and the report does not say what was searched. The claim that a reply of exit code 0 for a command that never ran would be accepted is reasoned from reading code, not run.",
+   "failure": "A reasoning step is labelled as an observed fact. The severity ranking (rank 2) then rests on a conclusion never run against the real code.",
+   "status": "unresolved",
+   "evidence": "not judged: 1 of 1 refuter calls could not judge",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "",
+   "copies": []
+  },
+  {
+   "id": "R1-31",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 22
+   },
+   "problem": "Plain-words rule: technical terms are used without a same-sentence explanation. Examples are \"fingerprint\", \"hash\", \"manifest\", \"harvest\", \"SHA\", \"stale pull request approvals\", \"Stop hooks\", \"exit code 2\", \"fcntl.flock\" and \"signature\".",
+   "failure": "Jackson, who asked for plain language, cannot follow failures 3, 4, 8 and 9 without looking terms up.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-5",
+   "copies": []
+  },
+  {
+   "id": "R1-32",
+   "severity": "low",
+   "where": {
+    "path": "/Users/andre.richardson/Documents/jackson-richards/checks/2026-11-10-battery-workflow-adversarial-review.md",
+    "line": 3
+   },
+   "problem": "The report says \"No Battery file, test or setting was changed\" and \"Nothing was sent to Copilot\", but gives no evidence for either. The probes were run by four helpers, and no listing or comparison of Battery file times or hashes is cited.",
+   "failure": "The read-only claim is asserted without support. If a helper's probe touched Battery, the report would not show it.",
+   "status": "duplicate",
+   "evidence": "",
+   "fix": "",
+   "proposal": "",
+   "sameAs": "R1-12",
+   "copies": []
+  }
+ ],
+ "featureStop": [],
+ "report": null,
+ "stuck": [],
+ "error": "no root proposal for: R1-3, R1-5, R1-9, R1-22, R1-30",
+ "failures": [],
+ "agentsUsed": 37,
+ "helpersOnFailedFixes": 0
+}

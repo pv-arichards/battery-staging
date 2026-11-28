@@ -1,0 +1,10 @@
+{
+  "checked_utc": "2026-11-12T19:18:50.633600+00:00",
+  "scope": "Internal source-byte binding only; no target review, source semantic certification, packet endorsement or approval request.",
+  "native_exact_record_checks": 36,
+  "native_fixed_prefix_matches": true,
+  "boundary_exact_span_checks": 20,
+  "boundary_full_source_changes": [],
+  "version_context": "PENDING helper output; not assumed complete.",
+  "next_action": "Complete version-context byte checks; integrate source bindings into internal one-assignment correction without offering unendorsed work."
+}

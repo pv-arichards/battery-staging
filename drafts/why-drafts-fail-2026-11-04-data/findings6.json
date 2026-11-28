@@ -1,0 +1,1571 @@
+[
+ {
+  "receipt": "2026-11-02-evidence-first-soundness.md",
+  "reviewed": "scratchpad/evidence-first-design.md, draft 1 (evidence-first turn design)",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "B1",
+    "finding": "Prompt hook cannot open the evidence log (it is one LLM call over hook input only)",
+    "severity": "BLOCKING",
+    "quote": "a prompt hook cannot open the log",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Design assumed a prompt hook can read a file; hooks.md says otherwise",
+    "knowable_then": "yes: hooks.md L3917-3919 was available and states it"
+   },
+   {
+    "id": "B2",
+    "finding": "Stop hook fails open on judge error/timeout/impossible:true, violating fail-closed",
+    "severity": "BLOCKING",
+    "quote": "Stop fails OPEN. Violates \"fail closed\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Did not read hooks.md failure semantics against the project's fail-closed rule",
+    "knowable_then": "yes: hooks.md L784/L3930 and CLAUDE.md rule available"
+   },
+   {
+    "id": "B3",
+    "finding": "last_assistant_message may not cover whole reply; mid-turn claims could escape",
+    "severity": "BLOCKING",
+    "quote": "last_assistant_message coverage unproven",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Relied on a field whose coverage was never tested",
+    "knowable_then": "yes: docs silent; a test hook could have been run first"
+   },
+   {
+    "id": "N1",
+    "finding": "'Stop only re-checks what changed' cannot be done with documented fields",
+    "severity": "NON-BLOCKING",
+    "quote": "cannot be done by the docs' fields",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Claimed capability the Stop input lacks (no diff)",
+    "knowable_then": "yes: Stop input schema in hooks.md"
+   },
+   {
+    "id": "N2",
+    "finding": "Test counts wrong (12 and 9, not 14; 23 is folder total)",
+    "severity": "NON-BLOCKING",
+    "quote": "Test counts wrong",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Stated counts without running unittest",
+    "knowable_then": "yes: one unittest run gives the counts"
+   },
+   {
+    "id": "N3",
+    "finding": "tools/check_reply.py does not exist yet but design says 'run'",
+    "severity": "NON-BLOCKING",
+    "quote": "tools/check_reply.py does not exist yet",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Wrote 'run' for an unbuilt tool; no to-build label",
+    "knowable_then": "yes: ls would show it absent"
+   },
+   {
+    "id": "N4",
+    "finding": "Accepted gaps not stated: Stop does not run on interrupt; API errors fire StopFailure",
+    "severity": "NON-BLOCKING",
+    "quote": "Stop does not run on user interrupt",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Left out hook event cases",
+    "knowable_then": "yes: hooks.md L2734 states it"
+   },
+   {
+    "id": "N5",
+    "finding": "UserPromptSubmit timeout drops context silently; needs onFailure block",
+    "severity": "NON-BLOCKING",
+    "quote": "UserPromptSubmit timeout drops context silently",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Did not read timeout behavior (L1482)",
+    "knowable_then": "yes: L1482 states it"
+   },
+   {
+    "id": "N7",
+    "finding": "Prompt hook on PostToolUse/UserPromptSubmit ends the turn on ok:false; do not use there",
+    "severity": "NON-BLOCKING",
+    "quote": "ends the turn on ok:false",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Did not check prompt-hook behavior per stage",
+    "knowable_then": "yes: L3938-3941"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-fail-closed-final.md",
+  "reviewed": "Handover doc / battery-harness and squire-dashboard final state (final check)",
+  "receipt_date": "2026-11-02",
+  "findings": [],
+  "no_findings_reason": "Verdict PASS; five checks all Match; no defects raised."
+ },
+ {
+  "receipt": "2026-11-02-ledger-round1-semantic.md",
+  "reviewed": "drafts/ledger-2026-11-02.md round 1 semantic audit",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "H1",
+    "finding": "Table 1 omits his words 'no this is fine' (R115) though sections depend on it",
+    "severity": "HIGH",
+    "quote": "Table 1 omits \"no this is fine\".",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Left a substantive record line out of the table",
+    "knowable_then": "yes: R115 is in the record"
+   },
+   {
+    "id": "H2",
+    "finding": "Section 2 repeats audit claim the record (R131) corrected",
+    "severity": "HIGH",
+    "quote": "repeats the audit claim the record corrected",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Ledger text contradicts record's own correction",
+    "knowable_then": "yes: R131 correction already in record"
+   },
+   {
+    "id": "M1",
+    "finding": "Table 1 omits R150 (format rejection)",
+    "severity": "MED",
+    "quote": "Table 1 omits R150.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Treated a format rejection as a bare command",
+    "knowable_then": "yes: R150 in record"
+   },
+   {
+    "id": "M2",
+    "finding": "Section 2 omits R152, R156-158 and R127 row is stale",
+    "severity": "MED",
+    "quote": "never records R152 and R156-158, and the R127 row is stale",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Later record lines not carried in; stale row",
+    "knowable_then": "yes: record lines existed"
+   },
+   {
+    "id": "M3",
+    "finding": "S17 labeled CONFLICT as if 'that' meant hardware; antecedent unstated",
+    "severity": "MED",
+    "quote": "its antecedent is unstated",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Reading presented as fact, not tagged MY-READING",
+    "knowable_then": "yes: label rule in ledger header"
+   },
+   {
+    "id": "M4",
+    "finding": "S30 over-read in four places ('moral', 'exclude')",
+    "severity": "MED",
+    "quote": "S30 is over-read in four places.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "His words extended to a criterion he did not state; no reading tag",
+    "knowable_then": "yes: D7 text available"
+   },
+   {
+    "id": "M5",
+    "finding": "S32 equates 'ask you daily' with the S07 activity",
+    "severity": "MED",
+    "quote": "equate \"I ask you to do something daily\" with the S07 activity",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Joined two statements he did not join; reading unlabeled",
+    "knowable_then": "yes: his words available"
+   },
+   {
+    "id": "M6",
+    "finding": "Two Table 1 notes stale after later rows (S05, S23)",
+    "severity": "MED",
+    "quote": "Two Table 1 notes are stale against rows added later.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Did not update earlier notes when adding S33/S28",
+    "knowable_then": "yes: drafter added the later rows"
+   },
+   {
+    "id": "M7",
+    "finding": "S13 topic overstates 'boring'; 'Don't 2' is the assistant's heading",
+    "severity": "MED",
+    "quote": "\"Don't N\" is the assistant's heading",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Assistant's heading/word sold as his",
+    "knowable_then": "yes: R74-76 show heading is the assistant's"
+   },
+   {
+    "id": "M8",
+    "finding": "Section 3 omits open Decision 1, B (R64)",
+    "severity": "MED",
+    "quote": "Section 3 omits the open Decision 1, B",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Open item carried in Section 2 only",
+    "knowable_then": "yes: R64 in record"
+   },
+   {
+    "id": "M9",
+    "finding": "'Reliable' defined by S26 but not shown closed",
+    "severity": "MED",
+    "quote": "\"Reliable\" is defined by S26 but not shown as closed.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Did not update line 78 when S26 arrived",
+    "knowable_then": "yes: S26 in ledger"
+   },
+   {
+    "id": "M10",
+    "finding": "Conflicts list has a non-conflict and assistant wording attributed to him",
+    "severity": "MED",
+    "quote": "Conflicts list includes a pair that is not a conflict",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Assistant wording ('not ruled out') treated as his",
+    "knowable_then": "yes: R103 shows it is assistant's"
+   },
+   {
+    "id": "M11",
+    "finding": "Section 3 omits conflicts between his own marks and notes",
+    "severity": "MED",
+    "quote": "omits conflicts between his own marks and notes",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Did not compare marks to notes across items",
+    "knowable_then": "yes: all in raw answers data"
+   },
+   {
+    "id": "M12",
+    "finding": "R117 row drops clause that his words contradict",
+    "severity": "MED",
+    "quote": "drops the clause that his words contradict",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Shortened a record line, removing the contradicted clause",
+    "knowable_then": "yes: R117 text available"
+   },
+   {
+    "id": "M13",
+    "finding": "'only A14 and A15 speak to it' is wrong; others exist",
+    "severity": "MED",
+    "quote": "The raw statements show others",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Absence claim written without searching raw data",
+    "knowable_then": "yes: raw statements on disk"
+   },
+   {
+    "id": "M14",
+    "finding": "S28 labeled STATED though it contradicts S17",
+    "severity": "MED",
+    "quote": "S28 contradicts S17 but is labeled STATED",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Label inconsistent with S23 convention",
+    "knowable_then": "yes: header rule available"
+   },
+   {
+    "id": "M15",
+    "finding": "Header does not match table; labels undefined",
+    "severity": "MED",
+    "quote": "Header (lines 3 and 5) does not match the table",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Header claim 'his words only' false for columns; labels undefined",
+    "knowable_then": "yes: visible on reading the draft"
+   },
+   {
+    "id": "M16",
+    "finding": "R109 row treats S31 as about aviation; role-map clause not named",
+    "severity": "MED",
+    "quote": "states S31 against the aviation clause as if S31 were about aviation",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Reading stated as fact",
+    "knowable_then": "yes: S31 note itself says aviation not named"
+   },
+   {
+    "id": "M17",
+    "finding": "'My other goals' (S31) undefined and not on open list",
+    "severity": "MED",
+    "quote": "is an undefined term not on the open list",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Missed an undefined term of same shape as 'other things'",
+    "knowable_then": "yes: S31 text available"
+   },
+   {
+    "id": "L1",
+    "finding": "R143 questions to assistant not in Table 1",
+    "severity": "LOW",
+    "quote": "R143 questions to the assistant are not in Table 1",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Inconsistent inclusion standard",
+    "knowable_then": "yes: R143 in record"
+   },
+   {
+    "id": "L2",
+    "finding": "Heading 'His statements, in order' is untrue",
+    "severity": "LOW",
+    "quote": "The heading \"His statements, in order\" is not true.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Heading contradicts ordering of rows",
+    "knowable_then": "yes: row order visible"
+   },
+   {
+    "id": "L3",
+    "finding": "Wrong record cite (R25 vs R26)",
+    "severity": "LOW",
+    "quote": "cites \"(R25)\" for the UI-silence question",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Wrong R-number",
+    "knowable_then": "yes: record lines checkable"
+   },
+   {
+    "id": "L4",
+    "finding": "S03 Topic files a question under Likes",
+    "severity": "LOW",
+    "quote": "files a question under Likes",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Record heading used as his word",
+    "knowable_then": "yes: his words available"
+   },
+   {
+    "id": "L5",
+    "finding": "Unmarked assistant readings in Notes",
+    "severity": "LOW",
+    "quote": "Unmarked assistant readings in Notes",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Readings not tagged MY-READING",
+    "knowable_then": "yes: tag rule in header"
+   },
+   {
+    "id": "L6",
+    "finding": "S41 'cap feather' guess untagged",
+    "severity": "LOW",
+    "quote": "it is a guess",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Guess not labelled MY-GUESS",
+    "knowable_then": "yes: label rule in header"
+   },
+   {
+    "id": "L7",
+    "finding": "S42/S44 topics hide which areas/conditions",
+    "severity": "LOW",
+    "quote": "S42 and S44 Topics hide which areas and conditions",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Grouped rows omit item list",
+    "knowable_then": "yes: item ids available"
+   },
+   {
+    "id": "L8",
+    "finding": "R31-36 quote cut ('by a second agent yet'); no fitting label",
+    "severity": "LOW",
+    "quote": "The quote \"None of their output is audited\" cuts",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Shortened quote",
+    "knowable_then": "yes: R31 text available"
+   },
+   {
+    "id": "L9",
+    "finding": "Two different questions both called 'Q1'",
+    "severity": "LOW",
+    "quote": "Two different questions are both called \"Q1\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Duplicate name",
+    "knowable_then": "yes: visible on reading"
+   },
+   {
+    "id": "L10",
+    "finding": "1b omits that ranking was lost and redone",
+    "severity": "LOW",
+    "quote": "1b does not say the ranking was lost to a bug",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Omitted R156-158 history",
+    "knowable_then": "yes: R156-158 in record"
+   },
+   {
+    "id": "L11",
+    "finding": "Government item omits his stated interest in government",
+    "severity": "LOW",
+    "quote": "omits that he states an interest in government itself",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Left out S16/S19 content",
+    "knowable_then": "yes: S16/S19 in ledger"
+   },
+   {
+    "id": "L12",
+    "finding": "S29 'your guess' / 'not be interested' referent unstated",
+    "severity": "LOW",
+    "quote": "have no stated referent",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Referent assumed without tag",
+    "knowable_then": "yes: S29 text available"
+   },
+   {
+    "id": "L13",
+    "finding": "Dislike marks with no note: only 2 of 7 listed; untagged guess",
+    "severity": "LOW",
+    "quote": "lists only A15 and B1.23. Five other Dislike marks also have no note",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Absence list not checked against data",
+    "knowable_then": "yes: answers file available"
+   },
+   {
+    "id": "L14",
+    "finding": "S18 and S21 same kind of statement, labeled differently",
+    "severity": "LOW",
+    "quote": "S18 is labeled EXAMPLE",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Inconsistent labeling",
+    "knowable_then": "yes: both rows visible"
+   },
+   {
+    "id": "L15",
+    "finding": "S28 facts 'i work in software' / 'in school for AI/ML' not surfaced",
+    "severity": "LOW",
+    "quote": "carries two facts that the ledger does not surface",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Facts in his statement not extracted",
+    "knowable_then": "yes: S28 text available"
+   },
+   {
+    "id": "L16",
+    "finding": "'not a conflict' item listed under Conflicts",
+    "severity": "LOW",
+    "quote": "A non-conflict listed under that heading can be misread",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Misplaced item",
+    "knowable_then": "yes: visible on reading"
+   },
+   {
+    "id": "L17",
+    "finding": "Aviation bullet uses B1.4 as if it spoke to aircraft",
+    "severity": "LOW",
+    "quote": "uses B1.4 as if it spoke to aircraft",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Did not read B1.4 item text (excludes aircraft)",
+    "knowable_then": "yes: item text in data"
+   },
+   {
+    "id": "L18",
+    "finding": "R146 instruction and R143 questions untracked in Section 3",
+    "severity": "LOW",
+    "quote": "have no entry in Section 3",
+    "is_new": false,
+    "repeat_of": "checks/2026-11-02-ledger-check.md (earlier receipt: UNVERIFIED)",
+    "cause": "E",
+    "cause_note": "Process instruction left untracked (already UNVERIFIED in prior receipt)",
+    "knowable_then": "yes: prior receipt flagged it"
+   },
+   {
+    "id": "L19",
+    "finding": "S01-S04 date '2026-11-02 (pasted draft)' not supported by record",
+    "severity": "LOW",
+    "quote": "the record does not say when the draft was written",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Date asserted without source",
+    "knowable_then": "yes: R5 checkable"
+   },
+   {
+    "id": "L20",
+    "finding": "'retraining' text says 'model versus agent not stated' but S26 uses 'agents'",
+    "severity": "LOW",
+    "quote": "Neither names a model, an agent or a fine-tune.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Claim not checked against S25/S26 wording",
+    "knowable_then": "yes: S25/S26 in ledger"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-ledger-round5-semantic.md",
+  "reviewed": "drafts/ledger-2026-11-02.md round 5 semantic audit",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "F1",
+    "finding": "Scope rule 'after R198 out of scope' wrongly covers R214, R217-219",
+    "severity": "MED DEFECT",
+    "quote": "Record lines after R198 are about auditing this ledger and are out of scope.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Header scope claim contradicts record contents",
+    "knowable_then": "yes: record R214-219 exist"
+   },
+   {
+    "id": "F2",
+    "finding": "'state nothing about what he wants' excludes R143/R206 instructions yet S51 kept",
+    "severity": "LOW DEFECT",
+    "quote": "state nothing about what he wants",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Rule text inconsistent with rows kept",
+    "knowable_then": "yes: S51 present in same file"
+   },
+   {
+    "id": "F3",
+    "finding": "R121 rationale wrong: R121 does state a wanted format",
+    "severity": "LOW PREFERENCE",
+    "quote": "R121 states none",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Rationale contradicts R121",
+    "knowable_then": "yes: R121 text in record"
+   },
+   {
+    "id": "F4",
+    "finding": "S50/S51 precede R155 so cut-off never applied",
+    "severity": "LOW PREFERENCE",
+    "quote": "S50 is R150 and S51 is R143, both before R155",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Cut-off rationale misdescribed",
+    "knowable_then": "yes: R numbers visible"
+   },
+   {
+    "id": "F5",
+    "finding": "Cites R203/R211/R215 though later lines are out of scope",
+    "severity": "LOW DEFECT",
+    "quote": "the ledger cites R203 (line 66), R211 and R215 (line 94)",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Scope rule contradicted by own citations",
+    "knowable_then": "yes: citations in same file"
+   },
+   {
+    "id": "F6",
+    "finding": "'his words through R198' but R198 is assistant wording",
+    "severity": "LOW PREFERENCE",
+    "quote": "R198 is the ranking, written in my wording",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Assistant wording counted as his",
+    "knowable_then": "yes: R198 says wording is mine"
+   },
+   {
+    "id": "F7",
+    "finding": "S05 Note omits it answers Q1; heading numbering not flagged",
+    "severity": "LOW PREFERENCE",
+    "quote": "S05's Note omits that it answers Q1",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Context of the answer left out",
+    "knowable_then": "yes: R17 in record"
+   },
+   {
+    "id": "F8",
+    "finding": "S28 Note omits stated learning preference; may be conflated",
+    "severity": "LOW PREFERENCE",
+    "quote": "omits \"i like working with my hands because i learn better that way\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Fact in his words not extracted",
+    "knowable_then": "yes: S28 text available"
+   },
+   {
+    "id": "F9",
+    "finding": "S35 'conditional on his knowledge' untagged reading",
+    "severity": "LOW PREFERENCE",
+    "quote": "is an untagged reading",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Reading not tagged MY-READING",
+    "knowable_then": "yes: tag rule in header"
+   },
+   {
+    "id": "F10",
+    "finding": "S40 Topic names only A9 but row covers A10, A21",
+    "severity": "LOW PREFERENCE",
+    "quote": "names only A9, but the row covers A10",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Topic narrower than row",
+    "knowable_then": "yes: row visible"
+   },
+   {
+    "id": "F11",
+    "finding": "STATED and KNOWN-SO-FAR definitions overlap",
+    "severity": "LOW PREFERENCE",
+    "quote": "Overlap invites mislabelling.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Two label definitions overlap (defined in round 1 patch)",
+    "knowable_then": "yes: definitions in header"
+   },
+   {
+    "id": "F12",
+    "finding": "Dislikes list reads as refusals; A9/A10 notes not mentioned",
+    "severity": "LOW PREFERENCE",
+    "quote": "A bare list reads as refusals.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Left out notes that qualify marks",
+    "knowable_then": "yes: notes in answers file"
+   },
+   {
+    "id": "F13",
+    "finding": "MY-GUESS tag on line 66 missing on line 139",
+    "severity": "LOW PREFERENCE",
+    "quote": "Tag mismatch",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Same statement tagged in one place, not other",
+    "knowable_then": "yes: both lines in ledger"
+   },
+   {
+    "id": "F14",
+    "finding": "Glossary row: unsourced origin, wrong round (R211), omits S14",
+    "severity": "LOW DEFECT",
+    "quote": "has no source in the record",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Citations/round attribution wrong or unsourced",
+    "knowable_then": "yes: record lines checkable"
+   },
+   {
+    "id": "F15",
+    "finding": "R84 row UPDATE says nothing about what S30 does",
+    "severity": "LOW DEFECT",
+    "quote": "Does not say what S30 does or does not contradict.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Update text too vague to use",
+    "knowable_then": "yes: S30 text available"
+   },
+   {
+    "id": "F16",
+    "finding": "R103 row lacks UPDATE though S19/S30 qualify it",
+    "severity": "LOW PREFERENCE",
+    "quote": "has no UPDATE although S19",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Stale row after later statements",
+    "knowable_then": "yes: S19/S30 in ledger"
+   },
+   {
+    "id": "F17",
+    "finding": "R109 'if' attached to wrong clause",
+    "severity": "LOW PREFERENCE",
+    "quote": "The \"if\" belongs on S17, not on the clause.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "B",
+    "cause_note": "Wording from round-1 fix (M12/M16) misplaces the 'if'",
+    "knowable_then": "yes: fix wording was drafter's own"
+   },
+   {
+    "id": "F18",
+    "finding": "R145 'experiment' paraphrase not logged in Section 2",
+    "severity": "LOW DEFECT",
+    "quote": "Only \"wants projects that are useful to him personally\" is logged",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Part of R145 omitted",
+    "knowable_then": "yes: R145 in record"
+   },
+   {
+    "id": "F19",
+    "finding": "MY-NOTE/MY-READING labels misused on lines 80 and 94",
+    "severity": "LOW PREFERENCE",
+    "quote": "is labelled MY-NOTE, defined as \"not about him\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Label used against its own definition",
+    "knowable_then": "yes: definition in header"
+   },
+   {
+    "id": "F20",
+    "finding": "R21 guess may be read as borne out by Dislike marks",
+    "severity": "LOW PREFERENCE",
+    "quote": "A reader could treat the guess as borne out.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "No UPDATE tying later marks to old guess",
+    "knowable_then": "yes: marks in answers file"
+   },
+   {
+    "id": "F21",
+    "finding": "Decision 1, C says path 'not stated' though marks bear on it",
+    "severity": "MED DEFECT",
+    "quote": "reads as no information",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Omitted his marks that bear on the open item",
+    "knowable_then": "yes: marks in answers JSON"
+   },
+   {
+    "id": "F22",
+    "finding": "S16 'that' antecedent stated as fact",
+    "severity": "LOW DEFECT",
+    "quote": "states the antecedent of S16's \"that\" as fact",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Reading not tagged (same defect as r1 M3 pattern)",
+    "knowable_then": "yes: rule and prior finding exist"
+   },
+   {
+    "id": "F23",
+    "finding": "B1.20 cited without its 'excludes military' item text",
+    "severity": "LOW DEFECT",
+    "quote": "cites B1.20 without its item text",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Cited item without reading its text",
+    "knowable_then": "yes: item text in data"
+   },
+   {
+    "id": "F24",
+    "finding": "Ledger lists S26 as definition; GLOSSARY says none defined in full",
+    "severity": "LOW DEFECT",
+    "quote": "this ledger lists S26 as his definition",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Contradiction with GLOSSARY.md line 7",
+    "knowable_then": "yes: GLOSSARY.md available"
+   },
+   {
+    "id": "F25",
+    "finding": "Avionics background vs 'never done hardware' tension not noted",
+    "severity": "LOW DEFECT",
+    "quote": "Missing tension.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Cross-check between rows not made",
+    "knowable_then": "yes: S14, S20, R78 in ledger"
+   },
+   {
+    "id": "F26",
+    "finding": "UI-silence item omits A48 (Like on UI screens)",
+    "severity": "LOW DEFECT",
+    "quote": "Omits A48",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Relevant mark not consulted",
+    "knowable_then": "yes: A48 in answers data"
+   },
+   {
+    "id": "F27",
+    "finding": "Conflicts omits pairs C1-10 vs C2-03 etc.",
+    "severity": "LOW DEFECT (low confidence)",
+    "quote": "omits pairs the JSON supports",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Did not scan all marks for conflicts",
+    "knowable_then": "yes: JSON available"
+   },
+   {
+    "id": "F28",
+    "finding": "Process-map Stage 1 gate described too narrowly",
+    "severity": "LOW PREFERENCE",
+    "quote": "The process map's Stage 1 restate is",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Described another file without re-reading it",
+    "knowable_then": "yes: process-map file available"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-02-mvp-hooks-check.md",
+  "reviewed": "MVP hooks: check_named_skills.py (UserPromptSubmit), check_commands_run.py (Stop) and settings.json diff",
+  "receipt_date": "2026-11-02",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Stop hook has no onFailure; 60s timeout fails open",
+    "severity": "minor",
+    "quote": "Stop hook has no onFailure: a 60 s timeout fails open",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Did not apply fail-closed rule to Stop entry",
+    "knowable_then": "yes: hooks.md L784 and fail-closed rule"
+   },
+   {
+    "id": "2",
+    "finding": "UPS reads any /word as a skill; /api, /health block the prompt",
+    "severity": "minor",
+    "quote": "UPS reads any `/word` as a skill",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "No test with non-skill slash words",
+    "knowable_then": "yes: common input, easy test"
+   },
+   {
+    "id": "3",
+    "finding": "Stop check too strict ($ prompts, comments) and no stop_hook_active check; re-blocks to cap",
+    "severity": "minor",
+    "quote": "No stop_hook_active check, so it re-blocks until the 8-continuation cap",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Did not read Stop loop-guard docs; sibling hook already honored it",
+    "knowable_then": "yes: stop-verify.sh and hooks.md L2746"
+   },
+   {
+    "id": "4",
+    "finding": "Transcript lag and helper commands uncounted cause false blocks",
+    "severity": "minor",
+    "quote": "Transcript may lag (hooks.md:734) and helper (sidechain) commands are not counted",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Did not check transcript timing/sidechain behavior",
+    "knowable_then": "yes: hooks.md L734 states lag"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-03-design-doc-check.md",
+  "reviewed": "engineer-direction/input/ideas/engineer-type-map-design.md (128 lines), first review",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "Next Step missing hand-off to writing-research-plan",
+    "severity": "MEDIUM-HIGH",
+    "quote": "the hand-off is missing from Next Step",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Left out approved plan steps 5-6",
+    "knowable_then": "yes: plan lines 11-12"
+   },
+   {
+    "id": "2",
+    "finding": "../drafts/ link broken; files named not linked",
+    "severity": "MEDIUM",
+    "quote": "the `../drafts/` link is broken",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Wrote path without ls",
+    "knowable_then": "yes: ls shows missing dir"
+   },
+   {
+    "id": "3",
+    "finding": "'mark' used for two meanings (button vs strong/partial/poor)",
+    "severity": "MEDIUM",
+    "quote": "\"mark\" means two different things",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Broke plain-words/own definition rule",
+    "knowable_then": "yes: own definition on line 19"
+   },
+   {
+    "id": "4",
+    "finding": "Technical terms unexplained (AI/ML, O*NET, NIST, middle half...)",
+    "severity": "MEDIUM",
+    "quote": "technical terms are not explained in the same sentence",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Jargon-first against plain-words rule",
+    "knowable_then": "yes: CLAUDE.md idea-first rule"
+   },
+   {
+    "id": "5",
+    "finding": "'7 items that could not be read' untraceable",
+    "severity": "MEDIUM",
+    "quote": "not traceable to any file",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Count cited with no source in files",
+    "knowable_then": "yes: only plan has it; no label"
+   },
+   {
+    "id": "6",
+    "finding": "'Some types are expected to come out poor' unapproved prediction",
+    "severity": "LOW-MEDIUM",
+    "quote": "unapproved prediction",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Added a prediction Jackson did not approve",
+    "knowable_then": "yes: plan says only 'can'"
+   },
+   {
+    "id": "7",
+    "finding": "Bracket insertion [reliable] inside his quote",
+    "severity": "LOW",
+    "quote": "bracket insertion in a quote of his",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Altered quote; project rule says never shortened",
+    "knowable_then": "yes: engineer-direction/CLAUDE.md rule"
+   },
+   {
+    "id": "8",
+    "finding": "Feasibility section unapproved, placeholder 'Not decided'",
+    "severity": "LOW",
+    "quote": "the Feasibility section is not approved and is a placeholder",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Added section not in approved plan",
+    "knowable_then": "yes: plan sections listed"
+   },
+   {
+    "id": "9",
+    "finding": "Two example bullets describe his words beyond what he wrote",
+    "severity": "LOW",
+    "quote": "describe his words slightly beyond what he wrote",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Paraphrase overstates source (S02, S03)",
+    "knowable_then": "yes: ledger notes S03 is pasted draft"
+   },
+   {
+    "id": "10",
+    "finding": "Heading 'what is NOT investigated' makes phrase appear twice",
+    "severity": "LOW",
+    "quote": "makes \"not investigated\" appear twice",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Format rule (exactly one line) defeated by heading",
+    "knowable_then": "yes: rule known; grep would show"
+   },
+   {
+    "id": "11",
+    "finding": "Frontmatter author/tags untraced",
+    "severity": "LOW",
+    "quote": "frontmatter has untraced fields",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Fields invented without approval",
+    "knowable_then": "yes: not in plan"
+   },
+   {
+    "id": "12",
+    "finding": "'locked/revisable' split comes from brief not plan",
+    "severity": "INFO",
+    "quote": "comes from the brief, not the plan",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Jackson's approval of split not recorded",
+    "knowable_then": "yes: plan has no such words"
+   },
+   {
+    "id": "M1",
+    "finding": "Open check on O*NET Interest Profiler missing from doc",
+    "severity": "none given",
+    "quote": "The open check at plan line 44",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Left out open item from plan",
+    "knowable_then": "yes: plan line 44"
+   },
+   {
+    "id": "M2",
+    "finding": "Doc never says most marks are Like (117/152) so marks separate types poorly",
+    "severity": "none given",
+    "quote": "the doc never says so",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Plan friction not carried in",
+    "knowable_then": "yes: plan line 42"
+   },
+   {
+    "id": "M3",
+    "finding": "'why would it be fun' became 'why it fits you'; confirm",
+    "severity": "none given",
+    "quote": "the word \"fun\" is gone",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Wording change not raised for Jackson",
+    "knowable_then": "yes: plan 46,53 vs 19"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-03-job-material-removed.md",
+  "reviewed": "drafts/ questionnaire files after job-derived material removal",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "P1",
+    "finding": "Master line 10 still presents 'the role research' and '(title-derived)' as live source types",
+    "severity": "FAIL",
+    "quote": "still presents \"the role research\" as a live source type",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Removal missed a legend line using different words",
+    "knowable_then": "yes: grep for 'role research' finds it"
+   },
+   {
+    "id": "P2",
+    "finding": "StaffEng career-ladder sourcing remains; whether it counts is unresolved",
+    "severity": "judgment call",
+    "quote": "StaffEng career-ladder sourcing remains (judgment call",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Whether StaffEng is a career-ladder source is Jackson's to decide; unlisted",
+    "knowable_then": "yes: needed ruling known at removal time"
+   },
+   {
+    "id": "P3",
+    "finding": "No pre-edit baseline to prove answers intact",
+    "severity": "none given",
+    "quote": "No pre-edit baseline.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Edit made without snapshot, so 'intact' can't be proven byte-for-byte",
+    "knowable_then": "yes: snapshot possible before edit"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-squire-plain-words-review.md",
+  "reviewed": "Squire KITT backend/refresh.py plain-words code (explain_back_end etc.)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "(out or {}).get('items') iterated without type check; null/number items raise TypeError and fail whole repos source",
+    "severity": "Serious",
+    "quote": "`(out or {}).get(\"items\", [])` iterated without a type check",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Wrote parsing without probing non-list inputs; tests missed it",
+    "knowable_then": "yes: basic bad-output probe finds it"
+   },
+   {
+    "id": "2",
+    "finding": "explanation spend not in res['cost']; 'steps reported' total omits it",
+    "severity": "Small",
+    "quote": "explanation spend is not in res[\"cost\"]",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Cost accounting path not run end to end",
+    "knowable_then": "yes: log mismatch line shows it"
+   },
+   {
+    "id": "3",
+    "finding": "plain not length-capped",
+    "severity": "Small",
+    "quote": "`plain` is not length-capped",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "No bound on model output",
+    "knowable_then": "yes: obvious input bound"
+   },
+   {
+    "id": "4",
+    "finding": "isinstance(True, int) lets n=true match 1",
+    "severity": "Small",
+    "quote": "isinstance(True, int) lets n=true match 1",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Bool-as-int case not considered",
+    "knowable_then": "yes: known Python gotcha"
+   },
+   {
+    "id": "5",
+    "finding": "float(cost or 0.0) outside the try; non-numeric cost would raise",
+    "severity": "small (recheck note)",
+    "quote": "`float(cost or 0.0)` is outside the try",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Fix left a similar unguarded call",
+    "knowable_then": "yes: same class as finding 1"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "2026-11-04-voice-enforcer-plan-v2-check.md",
+  "reviewed": "drafts/voice-enforcer-plan.md v2",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "Other-1",
+    "finding": "'nothing verifies replies' unsourced; Stop hooks speak-style-gate etc. exist and were not opened",
+    "severity": "PARTLY (load-bearing)",
+    "quote": "\"Nothing verifies replies\" is unsourced",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Premise asserted without opening existing Stop hooks",
+    "knowable_then": "yes: hooks listed in settings.json"
+   },
+   {
+    "id": "A3b",
+    "finding": "\"'no praise' is a claim that something is absent\" is unlabelled inference",
+    "severity": "PARTLY",
+    "quote": "Plan's own inference, not labelled \"my inference\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Missing inference label",
+    "knowable_then": "yes: label rule"
+   },
+   {
+    "id": "A4",
+    "finding": "parallel-audit-investigation cited as prescribing; it is a worked example",
+    "severity": "PARTLY",
+    "quote": "it does not prescribe \"a checker should\"",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Cited source does not say it",
+    "knowable_then": "yes: section readable"
+   },
+   {
+    "id": "H6",
+    "finding": "'four allowed values' but voice.md names three causes",
+    "severity": "PARTLY",
+    "quote": "The fourth is the plan's own design, never stated.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Source cited for a value it lacks; fourth undefined",
+    "knowable_then": "yes: voice.md readable"
+   },
+   {
+    "id": "H7",
+    "finding": "v1 receipt wording: 2 of 7 were COULD-NOT-CHECK not PARTLY",
+    "severity": "PARTLY",
+    "quote": "2 of them were COULD-NOT-CHECK, not PARTLY",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Misdescribed prior receipt",
+    "knowable_then": "yes: v1 receipt on disk"
+   },
+   {
+    "id": "Other-2",
+    "finding": "Adversarial/premortem findings from authoring session not checkable",
+    "severity": "COULD-NOT-CHECK",
+    "quote": "Tool runs from the authoring session.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Evidence from outside reviewer's reach; no saved record",
+    "knowable_then": "yes: drafter could save output"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "engineer-type-map-task-02-check.md",
+  "reviewed": "engineer-direction/knowledge/sources/onet-occupations-checked.md (Task 2)",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "F1",
+    "finding": "Related-list occupations in computer/data groups missing (~12)",
+    "severity": "blocking",
+    "quote": "Related-list occupations in the computer and data groups are missing.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Did not follow O*NET Related Occupations lists",
+    "knowable_then": "yes: plan Task 2 rule says related occupations"
+   },
+   {
+    "id": "F2",
+    "finding": "Robotics/electronics/hardware related occupations missing",
+    "severity": "blocking for the robotics, electronics and hardware groups",
+    "quote": "Add, from the \"Robotics\" search",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Search/related lists not fully used",
+    "knowable_then": "yes: full lists on O*NET"
+   },
+   {
+    "id": "F3",
+    "finding": "Claim 'every related occupation... was opened' false",
+    "severity": "blocking text error",
+    "quote": "blocking text error",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Completeness claim written without checking",
+    "knowable_then": "yes: relied on F1/F2 check"
+   },
+   {
+    "id": "F4",
+    "finding": "'software architect' search result description inaccurate",
+    "severity": "accuracy",
+    "quote": "Line 35",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Search result described without reading page",
+    "knowable_then": "yes: page text available"
+   },
+   {
+    "id": "F5",
+    "finding": "Aerospace exclusion worded as settled; Jackson's judgment",
+    "severity": "judgement flag, not a defect",
+    "quote": "Judgement for Jackson, not a defect",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Scope call worded as settled",
+    "knowable_then": "yes: his words were 'military aircraft. Defense systems'"
+   },
+   {
+    "id": "F6",
+    "finding": "Line 16 contains literal 'outlook','wage','openings' that a project search would flag",
+    "severity": "cosmetic",
+    "quote": "would flag it",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "H",
+    "cause_note": "Wording defeats the zero-job-growth script check",
+    "knowable_then": "yes: own verification rule known"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "engineer-type-map-task-05-check.md",
+  "reviewed": "Task 5 extract: his-answers-extract CSVs and log (engineer-type-map plan)",
+  "receipt_date": "2026-11-03",
+  "findings": [
+   {
+    "id": "1",
+    "finding": "[HW-ADJ-unconfirmed] writer flag inside three statements Jackson may have seen",
+    "severity": "none given (PASS WITH FIXES)",
+    "quote": "Writer flags sit in the Source column, not in the answer cells.",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Questionnaire contradicts its own flag-placement rule",
+    "knowable_then": "yes: questionnaire line 104 states rule"
+   },
+   {
+    "id": "2",
+    "finding": "Provenance vs artifact store not checked",
+    "severity": "none given",
+    "quote": "Provenance not checked (scope limit).",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Check scope compared drafts only, not stored artifact answers",
+    "knowable_then": "yes: answers file notes ranking redone"
+   },
+   {
+    "id": "3",
+    "finding": "15 statements in answers file cut at 110 characters",
+    "severity": "none given",
+    "quote": "15 statements in the answers file are cut at 110 characters",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Truncated source text; later tasks might read it",
+    "knowable_then": "yes: visible in answers file"
+   }
+  ],
+  "no_findings_reason": null
+ },
+ {
+  "receipt": "cycle-2.md",
+  "reviewed": "Handoff document cold-start test, cycle 2 (new Sonnet helper)",
+  "receipt_date": "2026-11-04",
+  "findings": [
+   {
+    "id": "G1",
+    "finding": "Cold-start gap: first-turn write rule (harvest is the only write)",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G2",
+    "finding": "Cold-start gap: old 17:21 file renamed .SUPERSEDED",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G3",
+    "finding": "Cold-start gap: compact 'Before' block removed",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G4",
+    "finding": "Cold-start gap: jx-query coordinator step cannot run -> ask directly",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G5",
+    "finding": "Cold-start gap: skill-load failures reported",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G6",
+    "finding": "Cold-start gap: codes vs source/inference labels conflict",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G7",
+    "finding": "Cold-start gap: scope check timing",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G8",
+    "finding": "Cold-start gap: neutral first question",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "I",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G9",
+    "finding": "Cold-start gap: handoff-doc@synced is live without the bug",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "A",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G10",
+    "finding": "Cold-start gap: install.md is saved",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "J",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G11",
+    "finding": "Cold-start gap: P:101-102 cite",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "F",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G12",
+    "finding": "Cold-start gap: Workflow MVP-only",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G13",
+    "finding": "Cold-start gap: advisor setting is his",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G14",
+    "finding": "Cold-start gap: predecessor counts as record; fall back to transcript grep",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G15",
+    "finding": "Cold-start gap: ledger D12-D15 added",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "D",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   },
+   {
+    "id": "G16",
+    "finding": "Cold-start gap: git-add privacy note in D6",
+    "severity": "none given",
+    "quote": "Gaps found and fixed:",
+    "is_new": true,
+    "repeat_of": null,
+    "cause": "E",
+    "cause_note": "Receipt lists gap in one phrase only; cause inferred from the phrase",
+    "knowable_then": "unclear: receipt gives no detail"
+   }
+  ],
+  "no_findings_reason": null
+ }
+]
